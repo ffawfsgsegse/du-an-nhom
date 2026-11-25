@@ -17,22 +17,48 @@ function vendor_action(string $action): void
     if ($action === 'vendor_order_status') {
         $oid = positive_int($_POST['order_id'] ?? 0);
         $next = (string)($_POST['next_status'] ?? '');
-        $map = ['pending' => 'printing', 'printing' => 'shipping', 'shipping' => 'completed'];
         $pdo->beginTransaction();
         try {
             $o = dbone('SELECT * FROM orders WHERE id=? AND vendor_id=? FOR UPDATE', [$oid, $vendor['id']]);
-            if (!$o || !isset($map[$o['order_status']]) || $map[$o['order_status']] !== $next) throw new RuntimeException('Không thể chuyển trạng thái đơn theo yêu cầu.');
-            if ($o['payment_method'] === 'banking') {
+            if (!$o) throw new RuntimeException('Không tìm thấy đơn hàng thuộc gian hàng này.');
+
+            $allowed = [
+                'pending' => ['printing', 'cancelled'],
+                'printing' => ['shipping'],
+                'shipping' => ['completed'],
+                'completed' => [],
+                'cancelled' => [],
+            ];
+            $current = (string)$o['order_status'];
+            if (!in_array($next, $allowed[$current] ?? [], true)) {
+                throw new RuntimeException('Chuyển trạng thái không hợp lệ hoặc không theo quy trình xử lý.');
+            }
+
+            if ($o['payment_method'] === 'banking' && $next !== 'cancelled') {
                 $pay = dbone('SELECT status FROM order_payments WHERE order_id=?', [$oid]);
                 if (!$pay || $pay['status'] !== 'confirmed') throw new RuntimeException('Đơn QR DEMO chưa được xác nhận.');
             }
-            execsql('UPDATE orders SET order_status=?,completed_at=IF(?="completed",NOW(),completed_at) WHERE id=?', [$next, $next, $oid]);
+
+            execsql(
+                'UPDATE orders SET order_status=?,completed_at=IF(?="completed",NOW(),completed_at) WHERE id=?',
+                [$next, $next, $oid]
+            );
+
             if ($next === 'completed') {
                 if ($o['payment_method'] === 'cod') execsql('INSERT IGNORE INTO cod_collections(order_id,collected_by,note) VALUES(?,?,"DEMO: người bán xác nhận đã thu tiền COD")', [$oid, user()['id']]);
                 $fee = round((float)$o['total_amount'] * 0.05);
                 $net = (float)$o['total_amount'] - $fee;
                 execsql('INSERT IGNORE INTO vendor_earnings(order_id,vendor_id,gross_amount,platform_fee,net_amount,status,eligible_at) VALUES(?,?,?,?,?,"eligible",NOW())', [$oid, $vendor['id'], $o['total_amount'], $fee, $net]);
             }
+
+            if ($next === 'cancelled') {
+                foreach (order_items($oid) as $item) {
+                    if (!empty($item['product_id'])) {
+                        execsql('UPDATE products SET stock=stock+? WHERE id=?', [(int)$item['quantity'], (int)$item['product_id']]);
+                    }
+                }
+            }
+
             $pdo->commit();
             flash('Đã chuyển đơn sang ' . order_status_label($next) . '.');
             go('vendor_orders');

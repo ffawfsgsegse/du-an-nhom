@@ -101,7 +101,7 @@ $v = vendor_of_user(); ?>
 
                     <label class="payment-option">
                         <input type="checkbox" name="agree_terms" value="1" required>
-                        <span>Tôi cam kết bảo mật file thiết kế 3D của khách hàng, không nhận in sản phẩm vi phạm pháp luật và đồng ý chính sách phí sàn 5%.</span>
+                        <span>Tôi cam kết bảo mật file thiết kế 3D của khách hàng, không nhận in sản phẩm vi phạm pháp luật và đồng ý <a href="<?= h(url('policy')) ?>" target="_blank">Điều khoản &amp; chính sách</a>, bao gồm phí sàn 5%.</span>
                     </label>
 
                     <button class="btn btn-primary btn-lg">GỬI HỒ SƠ MỞ GIAN HÀNG →</button>

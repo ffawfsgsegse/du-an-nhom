@@ -156,6 +156,82 @@ td b {
   margin-top: 6px;
   font-size: 11px;
 }
+.shop-stat-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.shop-stat-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #37365c;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #1e1b3e, #161e36);
+}
+.shop-stat-card span,
+.shop-stat-card small {
+  display: block;
+  color: #aab6cd;
+  font-size: 12px;
+}
+.shop-stat-card strong {
+  display: block;
+  margin: 10px 0 6px;
+  color: #fff;
+  font: 700 25px "Space Grotesk", sans-serif;
+}
+.shop-stat-table {
+  min-width: 850px;
+}
+.shop-owner-meta {
+  display: block;
+  margin-top: 5px;
+  color: #91a0bc;
+  font-size: 11px;
+}
+.shop-status {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 6px 9px;
+  background: #282044;
+  color: #d9cfff;
+  font-size: 11px;
+}
+.shop-status.approved {
+  background: #173d31;
+  color: #72d4ad;
+}
+.shop-status.rejected {
+  background: #4a2028;
+  color: #ff9aaa;
+}
+.shop-status.pending {
+  background: #4a4020;
+  color: #ffd66b;
+}
+.shop-stat-note,
+.empty-state {
+  color: #91a0bc;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.shop-owner-summary {
+  margin-bottom: 20px;
+}
+.shop-owner-summary .shop-stat-cards {
+  margin-bottom: 0;
+}
+.policy-list {
+  margin: 0;
+  padding-left: 20px;
+  color: #b8c3d8;
+  line-height: 1.9;
+  font-size: 14px;
+}
+.policy-list li + li {
+  margin-top: 7px;
+}
 td.action-cell {
   display: table-cell;
   vertical-align: middle;

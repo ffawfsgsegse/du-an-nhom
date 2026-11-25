@@ -8,6 +8,7 @@ function checkout_action(string $action): void {
   $name=trim((string)($_POST['receiver_name']??''));$phone=trim((string)($_POST['receiver_phone']??''));$address=trim((string)($_POST['address']??''));$option=(string)($_POST['payment_option']??'cod');$method=$option==='cod'?'cod':'banking';
   if(strlen($name)<2||strlen($name)>100||!preg_match('/^[+0-9 .-]{8,20}$/',$phone)||strlen($address)<10||strlen($address)>255)throw new RuntimeException('Hãy nhập đúng tên, số điện thoại và địa chỉ nhận hàng.');
   if(!in_array($option,['cod','demo_bank','demo_momo'],true))throw new RuntimeException('Phương thức thanh toán không hợp lệ.');
+  if(empty($_POST['agree_purchase_terms']))throw new RuntimeException('Bạn cần đồng ý Điều khoản & Chính sách mua bán trước khi đặt hàng.');
   $cart=$_SESSION['cart']??[];if(!$cart)throw new RuntimeException('Giỏ hàng đang trống.');
   ksort($cart,SORT_NUMERIC);$pdo->beginTransaction();
   try{

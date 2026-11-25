@@ -20,6 +20,7 @@ function auth_action(string $action): void
         if (strlen($name) < 2 || strlen($name) > 100) throw new RuntimeException('Họ tên cần 2–100 ký tự.');
         if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 120) throw new RuntimeException('Email không hợp lệ.');
         if (strlen($pw) < 8 || $pw !== $confirm) throw new RuntimeException('Mật khẩu từ 8 ký tự và xác nhận phải trùng nhau.');
+        if (empty($_POST['agree_terms'])) throw new RuntimeException('Bạn cần đồng ý với Điều khoản & Chính sách.');
         if (dbone('SELECT id FROM users WHERE email=?', [$email])) throw new RuntimeException('Email đã tồn tại.');
         execsql('INSERT INTO users(full_name,email,password,role,status) VALUES(?,?,?,"client",1)', [$name, $email, password_hash($pw, PASSWORD_DEFAULT)]);
         flash('Đăng ký thành công. Hãy đăng nhập.');

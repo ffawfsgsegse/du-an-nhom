@@ -20,6 +20,7 @@ $routes = [
     'checkout' => 'pages/checkout.php',
     'my_orders' => 'pages/orders.php',
     'demo_payment' => 'pages/demo_payment.php',
+    'policy' => 'pages/policy.php',
     'vendor_dashboard' => 'vendor/dashboard.php',
     'vendor_products' => 'vendor/products.php',
     'vendor_product_edit' => 'vendor/product_form.php',
@@ -34,6 +35,7 @@ $routes = [
     'admin_users' => 'admin/users.php',
     'admin_orders' => 'admin/orders.php',
     'admin_analytics' => 'admin/analytics.php',
+    'admin_shop_stats' => 'admin/thong_ke_chu_shop.php',
 ];
 $page = (string)($_GET['page'] ?? 'home');
 if (!isset($routes[$page])) {

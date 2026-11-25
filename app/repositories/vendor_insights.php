@@ -20,6 +20,7 @@ function vendor_dashboard_insights(int $vendorId): array
         COALESCE(SUM(CASE WHEN order_status="printing" THEN 1 ELSE 0 END),0) AS printing_count,
         COALESCE(SUM(CASE WHEN order_status="shipping" THEN 1 ELSE 0 END),0) AS shipping_count,
         COALESCE(SUM(CASE WHEN order_status="completed" THEN 1 ELSE 0 END),0) AS completed_count,
+        COALESCE(SUM(CASE WHEN order_status="cancelled" THEN 1 ELSE 0 END),0) AS cancelled_count,
         COALESCE(SUM(CASE WHEN order_status="completed" THEN total_amount ELSE 0 END),0) AS revenue_total,
         COALESCE(SUM(CASE WHEN order_status="completed" AND
             COALESCE(completed_at,created_at)>=DATE_FORMAT(CURRENT_DATE(),"%Y-%m-01")

@@ -19,6 +19,10 @@
       <label for="confirm_password">Xác nhận mật khẩu
         <input id="confirm_password" required type="password" name="confirm_password" minlength="8" placeholder="Nhập lại mật khẩu" autocomplete="new-password">
       </label>
+      <label class="payment-option" style="display:flex;align-items:flex-start;gap:9px">
+        <input type="checkbox" name="agree_terms" value="1" required style="width:auto;margin-top:3px">
+        <span>Tôi đã đọc và đồng ý với <a href="<?= h(url('policy')) ?>" target="_blank">Điều khoản &amp; Chính sách</a> của 3DPrintHub.</span>
+      </label>
       <button class="btn btn-primary btn-lg" type="submit">Tạo tài khoản →</button>
     </form>
     <p class="muted auth-links">Đã có tài khoản? <a href="<?=h(url('login'))?>">Đăng nhập</a></p>

@@ -16,6 +16,9 @@
   .hero h1 {
     font-size: 53px;
   }
+  .shop-stat-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width:760px) {
@@ -108,6 +111,9 @@
   }
   .topbar .logo {
     font-size: 17px;
+  }
+  .shop-stat-cards {
+    grid-template-columns: 1fr;
   }
 }
 

@@ -24,6 +24,21 @@
    <?php if (!$approved): ?>
     <div class="notice notice-info">Gian hàng đang chờ duyệt hoặc chưa được phê duyệt. Các chức năng bán hàng sẽ mở sau khi Admin xác nhận.</div>
    <?php else: ?>
+     <section class="panel seller-owner-stats">
+      <div class="seller-panel-title">
+       <div>
+        <div class="eyebrow" style="margin:0 0 6px">THỐNG KÊ CHỦ SHOP</div>
+        <h2>Hiệu quả kinh doanh của <?=h($v['shop_name'])?></h2>
+       </div>
+       <span class="seller-status-pill is-active">Đã duyệt</span>
+      </div>
+      <div class="seller-owner-info">
+       <div><span>Chủ gian hàng</span><strong><?=h(user()['full_name'])?></strong></div>
+       <div><span>Ngày mở shop</span><strong><?=date('d/m/Y', strtotime($v['created_at']))?></strong></div>
+       <div><span>Đơn đã hủy</span><strong><?= (int)($ostat['cancelled_count']??0) ?></strong></div>
+       <div><span>Doanh thu hoàn tất</span><strong><?=money($ostat['revenue_total']??0)?></strong></div>
+      </div>
+     </section>
    <div class="seller-metric-grid" aria-label="Thống kê gian hàng">
     <div class="seller-metric"><span>Doanh thu tháng này</span><strong><?=money($ostat['revenue_month']??0)?></strong><small>Giá trị đơn hoàn tất, gồm phí giao</small></div>
     <div class="seller-metric"><span>Tổng đơn hàng</span><strong><?= (int)($ostat['total']??0) ?></strong><small><?= (int)($ostat['pending_count']??0) ?> đơn chờ xác nhận</small></div>

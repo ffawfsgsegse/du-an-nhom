@@ -2,6 +2,10 @@
 defined('APP_BOOTSTRAPPED') || exit;
 $v = approved_vendor();
 $selectedTech = array_map('trim', explode(',', (string)($v['printer_tech'] ?? 'FDM')));
+require_once __DIR__ . '/../../app/repositories/vendor_insights.php';
+$insights = vendor_dashboard_insights((int)$v['id']);
+$productStats = $insights['products'] ?? [];
+$orderStats = $insights['orders'] ?? [];
 ?>
 <section class="container section page-top">
     <div class="dash-layout">
@@ -10,6 +14,40 @@ $selectedTech = array_map('trim', explode(',', (string)($v['printer_tech'] ?? 'F
             <div class="eyebrow">SHOP SETTINGS</div>
             <h1 class="page-title">Hồ sơ <em>gian hàng</em></h1>
             <p class="muted">Cập nhật thông tin xưởng in, năng lực thiết bị và tài khoản ngân hàng nhận tiền đối soát.</p>
+
+            <div class="panel shop-owner-summary">
+                <div class="analytics-head">
+                    <div>
+                        <div class="eyebrow" style="margin:0 0 5px">THỐNG KÊ CHỦ SHOP</div>
+                        <h2>Tình hình kinh doanh gian hàng</h2>
+                    </div>
+                    <span class="shop-status <?= h($v['status']) ?>">
+                        <?= ['approved' => 'Đã duyệt', 'pending' => 'Chờ duyệt', 'rejected' => 'Từ chối'][$v['status']] ?? h($v['status']) ?>
+                    </span>
+                </div>
+                <div class="shop-stat-cards">
+                    <div class="shop-stat-card">
+                        <span>Sản phẩm đang bán</span>
+                        <strong><?= number_format((int)($productStats['active_count'] ?? 0)) ?></strong>
+                        <small><?= number_format((int)($productStats['total'] ?? 0)) ?> sản phẩm tổng cộng</small>
+                    </div>
+                    <div class="shop-stat-card">
+                        <span>Tổng đơn hàng</span>
+                        <strong><?= number_format((int)($orderStats['total'] ?? 0)) ?></strong>
+                        <small><?= number_format((int)($orderStats['pending_count'] ?? 0)) ?> đơn chờ xử lý</small>
+                    </div>
+                    <div class="shop-stat-card">
+                        <span>Đơn hoàn tất</span>
+                        <strong><?= number_format((int)($orderStats['completed_count'] ?? 0)) ?></strong>
+                        <small>Không tính đơn đã hủy</small>
+                    </div>
+                    <div class="shop-stat-card">
+                        <span>Doanh thu hoàn tất</span>
+                        <strong><?= money($orderStats['revenue_total'] ?? 0) ?></strong>
+                        <small>Tháng này: <?= money($orderStats['revenue_month'] ?? 0) ?></small>
+                    </div>
+                </div>
+            </div>
 
             <div class="panel">
                 <form method="post" action="<?= h(url('vendor_profile')) ?>" class="stack product-editor-form">

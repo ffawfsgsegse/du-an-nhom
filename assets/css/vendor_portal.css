@@ -2,6 +2,13 @@
 .seller-portal .seller-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
 .seller-portal .seller-heading .page-title{margin-bottom:7px}
 .seller-portal .seller-heading .muted{margin-bottom:0}
+.seller-portal .seller-owner-stats{margin:22px 0 13px;padding:20px}
+.seller-portal .seller-owner-stats h2{margin:0;font-size:19px;line-height:1.35}
+.seller-portal .seller-owner-stats .seller-panel-title{margin-bottom:16px;gap:12px}
+.seller-portal .seller-owner-info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.seller-portal .seller-owner-info>div{min-width:0;border:1px solid #62538a65;border-radius:13px;background:linear-gradient(140deg,#1d203e,#151b34);padding:16px 17px}
+.seller-portal .seller-owner-info span{display:block;color:#b0bcdb;font-size:12px;line-height:1.5;margin-bottom:9px}
+.seller-portal .seller-owner-info strong{display:block;color:#f5f4ff;font:700 clamp(16px,1.5vw,20px) 'Space Grotesk',sans-serif;line-height:1.35;overflow-wrap:anywhere}
 .seller-portal .seller-mini-metrics,.seller-portal .seller-metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:22px 0}
 .seller-portal .seller-mini-metrics>div,.seller-portal .seller-metric{border:1px solid #62538a65;background:linear-gradient(140deg,#1d203e,#151b34);border-radius:14px;padding:17px 18px;min-width:0}
 .seller-portal .seller-mini-metrics span,.seller-portal .seller-metric span{display:block;color:#b0bcdb;font-size:12px}
@@ -57,6 +64,8 @@
 .seller-portal .seller-status-pill.is-active,.seller-portal .seller-status-pill.is-completed{background:#1a3c3c;border-color:#387d79;color:#a2e8d3}
 .seller-portal .seller-status-pill.is-pending{background:#4d3623;border-color:#916d44;color:#f9d6a5}
 .seller-portal .seller-status-pill.is-hidden,.seller-portal .seller-status-pill.is-cancelled{background:#4b2a3a;border-color:#82516a;color:#f3afc7}
+.seller-portal .seller-order-status-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seller-portal .seller-order-status-form select{min-width:170px;padding:9px 11px;border:1px solid #505978;border-radius:9px;background:#171d34;color:#fff;font-size:12px}
 .seller-portal .seller-stock-list>div,.seller-portal .seller-recent-list>div{font-size:12px}
 .seller-portal .seller-cost-tool{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;align-items:end;gap:12px}
 .seller-portal .seller-cost-tool output{min-height:41px;display:grid;place-items:center;border-radius:10px;border:1px solid #6b5ca2;background:#28214b;font-size:16px;font-weight:800;color:#dfc9ff;text-align:center}
@@ -66,4 +75,6 @@
 .seller-visually-hidden{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 @media(max-width:1250px){.seller-portal .seller-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.seller-portal .seller-order-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.seller-portal .seller-cost-tool{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.seller-portal .seller-metric-grid,.seller-portal .seller-mini-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.seller-portal .seller-dashboard-columns,.seller-portal .seller-dashboard-columns+.seller-dashboard-columns{grid-template-columns:1fr}.seller-portal .seller-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.seller-portal .seller-owner-info{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:570px){.seller-portal .seller-filters,.seller-portal .seller-order-filters,.seller-portal .seller-cost-tool{grid-template-columns:1fr}.seller-portal .seller-filters .seller-filter-search{grid-column:span 1}.seller-portal .seller-mini-metrics,.seller-portal .seller-metric-grid{gap:8px}.seller-portal .seller-metric,.seller-portal .seller-mini-metrics>div{padding:13px}.seller-portal .seller-shortcuts .btn{width:100%}.seller-portal .seller-bar-chart{gap:6px}.seller-portal .seller-bar-value{font-size:8px}}
+@media(max-width:570px){.seller-portal .seller-owner-info{grid-template-columns:1fr}}

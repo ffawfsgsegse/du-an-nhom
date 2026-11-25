@@ -62,7 +62,7 @@
 | Dashboard Admin | `views/admin/dashboard.php` |
 | Quản lý SP Admin | `views/admin/products.php`, `views/admin/product_form.php` |
 | Quản lý danh mục | `views/admin/categories.php`, `app/actions/admin.php` |
-| Duyệt gian hàng | `views/admin/vendors.php`, `app/actions/admin.php` |
+| Duyệt gian hàng, xem doanh thu/số đơn/sản phẩm theo shop | `views/admin/vendors.php`, `app/actions/admin.php` |
 | Khóa/mở người dùng | `views/admin/users.php`, `app/actions/admin.php` |
 | Đơn hàng toàn sàn | `views/admin/orders.php` |
 | Biểu đồ / top shop/khách | `views/admin/analytics.php`, `app/repositories/analytics.php`, `assets/js/admin_charts.js` |
