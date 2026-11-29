@@ -3,10 +3,44 @@
 declare(strict_types=1);
 defined('APP_BOOTSTRAPPED') || exit;
 
+function upload_variant_image_at(int|string $idx): ?string
+{
+    if (empty($_FILES['variant_images']['name'][$idx])) {
+        return null;
+    }
+    $err = $_FILES['variant_images']['error'][$idx] ?? UPLOAD_ERR_NO_FILE;
+    if ($err === UPLOAD_ERR_NO_FILE) {
+        return null;
+    }
+    if ($err !== UPLOAD_ERR_OK) {
+        throw new RuntimeException('Lỗi tải lên ảnh biến thể.');
+    }
+    $size = (int)($_FILES['variant_images']['size'][$idx] ?? 0);
+    if ($size <= 0 || $size > 3 * 1024 * 1024) {
+        throw new RuntimeException('Ảnh biến thể vượt quá 3MB.');
+    }
+    $tmp = $_FILES['variant_images']['tmp_name'][$idx];
+    $mime = mime_content_type($tmp);
+    $extMap = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+    if (!isset($extMap[$mime])) {
+        throw new RuntimeException('Ảnh biến thể chỉ hỗ trợ JPG, PNG hoặc WEBP.');
+    }
+    $dir = __DIR__ . '/../../uploads/products';
+    if (!is_dir($dir)) {
+        mkdir($dir, 0775, true);
+    }
+    $filename = 'var_' . date('Ymd_His') . '_' . bin2hex(random_bytes(4)) . '.' . $extMap[$mime];
+    if (!move_uploaded_file($tmp, $dir . '/' . $filename)) {
+        throw new RuntimeException('Không thể lưu ảnh biến thể.');
+    }
+    return 'uploads/products/' . $filename;
+}
+
 function product_action(string $action): void
 {
     global $pdo;
     $admin = str_starts_with($action, 'admin_');
+    $seller = null;
     if ($admin) need_role('admin');
     else $seller = approved_vendor();
 
@@ -73,13 +107,15 @@ function product_action(string $action): void
 
         $cleanVariants = [];
         $seenCombos = [];
-        foreach ($rawVariants as $row) {
+        $hasNewVariantImage = false;
+        foreach ($rawVariants as $idx => $row) {
             $vMat = trim((string)($row['material_name'] ?? ''));
             $vCol = trim((string)($row['color'] ?? ''));
             $vSize = trim((string)($row['size_label'] ?? 'Tiêu chuẩn'));
             $vPrice = safe_price($row['price'] ?? 0);
             $vStock = (int)($row['stock'] ?? -1);
             $vId = (int)($row['id'] ?? 0);
+            $existingImg = trim((string)($row['existing_image'] ?? ''));
 
             if (strlen($vMat) < 1 || strlen($vMat) > 80 || strlen($vCol) < 1 || strlen($vCol) > 60 || strlen($vSize) < 1 || strlen($vSize) > 80) {
                 throw new RuntimeException('Vật liệu, màu sắc và kích thước của từng phân loại không được để trống.');
@@ -94,6 +130,12 @@ function product_action(string $action): void
             }
             $seenCombos[$comboKey] = true;
 
+            $uploadedVarImg = upload_variant_image_at($idx);
+            if ($uploadedVarImg) {
+                $hasNewVariantImage = true;
+            }
+            $finalVarImg = $uploadedVarImg ?: ($existingImg !== '' ? $existingImg : null);
+
             $cleanVariants[] = [
                 'id' => $vId,
                 'material_name' => $vMat,
@@ -101,6 +143,7 @@ function product_action(string $action): void
                 'size_label' => $vSize,
                 'price' => $vPrice,
                 'stock' => $vStock,
+                'image_path' => $finalVarImg,
             ];
         }
 
@@ -115,13 +158,10 @@ function product_action(string $action): void
 
         $image = upload_image();
 
-        // Xác định trạng thái sau khi lưu:
-        // Nếu Admin lưu -> active.
-        // Nếu Vendor sửa sản phẩm đang 'active' và CHỈ thay đổi tồn kho (không đổi tên, ảnh, giá, thuộc tính) -> giữ nguyên 'active'.
         $nextStatus = $admin ? 'active' : 'pending';
         $nextRejectReason = null;
 
-        if (!$admin && $old && $old['status'] === 'active' && !$image) {
+        if (!$admin && $old && $old['status'] === 'active' && !$image && !$hasNewVariantImage) {
             $coreUnchanged = (
                 $old['name'] === $name &&
                 (int)$old['category_id'] === $category &&
@@ -180,14 +220,14 @@ function product_action(string $action): void
             foreach ($cleanVariants as $cv) {
                 if ($cv['id'] > 0 && dbone('SELECT id FROM product_variants WHERE id=? AND product_id=?', [$cv['id'], $id])) {
                     execsql(
-                        'UPDATE product_variants SET material_name=?, color=?, size_label=?, price=?, stock=? WHERE id=? AND product_id=?',
-                        [$cv['material_name'], $cv['color'], $cv['size_label'], $cv['price'], $cv['stock'], $cv['id'], $id]
+                        'UPDATE product_variants SET material_name=?, color=?, size_label=?, price=?, stock=?, image_path=? WHERE id=? AND product_id=?',
+                        [$cv['material_name'], $cv['color'], $cv['size_label'], $cv['price'], $cv['stock'], $cv['image_path'], $cv['id'], $id]
                     );
                     $keepIds[] = $cv['id'];
                 } else {
                     execsql(
-                        'INSERT INTO product_variants(product_id, material_name, color, size_label, price, stock) VALUES(?,?,?,?,?,?)',
-                        [$id, $cv['material_name'], $cv['color'], $cv['size_label'], $cv['price'], $cv['stock']]
+                        'INSERT INTO product_variants(product_id, material_name, color, size_label, price, stock, image_path) VALUES(?,?,?,?,?,?,?)',
+                        [$id, $cv['material_name'], $cv['color'], $cv['size_label'], $cv['price'], $cv['stock'], $cv['image_path']]
                     );
                     $keepIds[] = (int)$pdo->lastInsertId();
                 }

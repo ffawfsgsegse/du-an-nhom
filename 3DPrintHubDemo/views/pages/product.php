@@ -33,6 +33,28 @@ if (!$p) {
     $colorsList = array_values(array_unique(array_column($variants, 'color')));
     $sizesList = array_values(array_unique(array_column($variants, 'size_label')));
     $defaultVariant = $variants[0] ?? null;
+
+    // Tạo danh sách Gallery ảnh (Ảnh chính + Ảnh các biến thể)
+    $galleryItems = [];
+    if (!empty($p['image_path'])) {
+        $galleryItems[] = [
+            'src' => $p['image_path'],
+            'label' => 'Ảnh tổng quan',
+            'variant_id' => $defaultVariant ? (int)$defaultVariant['id'] : 0,
+        ];
+    }
+    foreach ($variants as $vr) {
+        if (!empty($vr['image_path'])) {
+            $galleryItems[] = [
+                'src' => $vr['image_path'],
+                'label' => $vr['material_name'] . ' · ' . $vr['color'] . ' · ' . $vr['size_label'],
+                'variant_id' => (int)$vr['id'],
+            ];
+        }
+    }
+    $initialHeroImg = ($defaultVariant && !empty($defaultVariant['image_path']))
+        ? $defaultVariant['image_path']
+        : ($p['image_path'] ?? '');
 }
 ?>
 <section class="container section page-top">
@@ -52,9 +74,32 @@ if (!$p) {
 
         <a class="back" href="<?= h(url($isPreview ? 'vendor_products' : 'catalog')) ?>">← <?= $isPreview ? 'Quay lại quản lý sản phẩm' : 'Quay lại tất cả sản phẩm' ?></a>
         <div class="detail">
-            <div class="detail-visual">
-                <?php if ($p['image_path']): ?><img src="<?= h($p['image_path']) ?>" alt="<?= h($p['name']) ?>"><?php else: ?><span class="shape">⬡</span><?php endif; ?>
+            <div>
+                <div class="detail-visual" id="productMainVisual">
+                    <?php if ($initialHeroImg): ?>
+                        <img id="mainProductImg" src="<?= h($initialHeroImg) ?>" alt="<?= h($p['name']) ?>">
+                    <?php else: ?>
+                        <span class="shape">⬡</span>
+                    <?php endif; ?>
+                </div>
+
+                <?php if (count($galleryItems) > 1): ?>
+                    <div id="productGalleryThumbs" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+                        <?php foreach ($galleryItems as $gIdx => $gItem): ?>
+                            <button type="button"
+                                class="gallery-thumb-btn"
+                                data-src="<?= h($gItem['src']) ?>"
+                                data-variant-id="<?= (int)$gItem['variant_id'] ?>"
+                                title="<?= h($gItem['label']) ?>"
+                                style="padding:3px;border-radius:10px;border:2px solid <?= $gItem['src'] === $initialHeroImg ? '#6ee7ff' : 'rgba(255,255,255,.12)' ?>;background:rgba(255,255,255,.03);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;max-width:82px">
+                                <img src="<?= h($gItem['src']) ?>" alt="<?= h($gItem['label']) ?>" style="width:68px;height:68px;object-fit:cover;border-radius:7px;display:block">
+                                <span style="font-size:0.7rem;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:72px"><?= h($gItem['label']) ?></span>
+                            </button>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
             </div>
+
             <div class="detail-info">
                 <div class="eyebrow"><?= h($p['category_name']) ?> · <?= h($p['shop_name']) ?></div>
                 <h1><?= h($p['name']) ?></h1>
@@ -201,6 +246,7 @@ if (!$p) {
     <script>
         (function() {
             const isPreview = <?= $isPreview ? 'true' : 'false' ?>;
+            const defaultProductImg = <?= json_encode($p['image_path'] ?? '', JSON_UNESCAPED_UNICODE) ?>;
             const variants = <?= json_encode($variants, JSON_UNESCAPED_UNICODE) ?>;
             const state = {
                 material_name: variants[0].material_name,
@@ -214,12 +260,26 @@ if (!$p) {
             const variantInput = document.getElementById('selectedVariantId');
             const qtyInput = document.getElementById('buyQtyInput');
             const submitBtn = document.getElementById('addToCartBtn');
+            const visualBox = document.getElementById('productMainVisual');
 
             function formatVND(num) {
                 return Number(num).toLocaleString('vi-VN') + 'đ';
             }
 
-            function updateUI() {
+            function setHeroImage(src) {
+                if (!visualBox || !src) return;
+                let img = document.getElementById('mainProductImg');
+                if (!img) {
+                    visualBox.innerHTML = `<img id="mainProductImg" src="${src}" alt="">`;
+                } else {
+                    img.src = src;
+                }
+                document.querySelectorAll('.gallery-thumb-btn').forEach(btn => {
+                    btn.style.borderColor = (btn.dataset.src === src) ? '#6ee7ff' : 'rgba(255,255,255,.12)';
+                });
+            }
+
+            function updateUI(overrideImgSrc) {
                 document.querySelectorAll('.attr-pill').forEach(btn => {
                     const attr = btn.dataset.attr;
                     const val = btn.dataset.val;
@@ -247,6 +307,7 @@ if (!$p) {
                         submitBtn.disabled = true;
                         submitBtn.textContent = 'Không khả dụng';
                     }
+                    if (overrideImgSrc) setHeroImage(overrideImgSrc);
                     return;
                 }
 
@@ -254,6 +315,9 @@ if (!$p) {
                 stockBadge.textContent = `Còn ${matched.stock} sản phẩm`;
                 noteEl.innerHTML = `Đang chọn: <b>${matched.material_name} · ${matched.color} · ${matched.size_label}</b>`;
                 if (variantInput) variantInput.value = matched.id;
+
+                const targetImg = overrideImgSrc || matched.image_path || defaultProductImg;
+                if (targetImg) setHeroImage(targetImg);
 
                 if (!isPreview && submitBtn) {
                     if (Number(matched.stock) > 0) {
@@ -268,20 +332,37 @@ if (!$p) {
                 }
             }
 
+            // Chiều 1: Bấm chọn nút thuộc tính -> tự nhảy sang ảnh biến thể tương ứng
             document.querySelectorAll('.attr-pill').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const attr = btn.dataset.attr;
                     state[attr] = btn.dataset.val;
 
                     const exact = variants.find(v => v.material_name === state.material_name && v.color === state.color && v.size_label === state.size_label);
-                    if (!exact && attr === 'material_name') {
-                        const fallback = variants.find(v => v.material_name === state.material_name);
+                    if (!exact) {
+                        const fallback = variants.find(v => v[attr] === state[attr]);
                         if (fallback) {
+                            state.material_name = fallback.material_name;
                             state.color = fallback.color;
                             state.size_label = fallback.size_label;
                         }
                     }
                     updateUI();
+                });
+            });
+
+            // Chiều 2: Bấm vào hình ảnh thu nhỏ -> tự động chuyển sang biến thể & thuộc tính của ảnh đó
+            document.querySelectorAll('.gallery-thumb-btn').forEach(thumb => {
+                thumb.addEventListener('click', () => {
+                    const vid = Number(thumb.dataset.variantId || 0);
+                    const src = thumb.dataset.src || '';
+                    const targetVar = variants.find(v => Number(v.id) === vid);
+                    if (targetVar) {
+                        state.material_name = targetVar.material_name;
+                        state.color = targetVar.color;
+                        state.size_label = targetVar.size_label;
+                    }
+                    updateUI(src);
                 });
             });
         })();

@@ -20,6 +20,7 @@ if (!$variants) {
         'size_label' => 'Tiêu chuẩn',
         'price' => $product['price'] ?? '',
         'stock' => $product['stock'] ?? 10,
+        'image_path' => '',
     ]];
 }
 ?>
@@ -27,6 +28,7 @@ if (!$variants) {
     <?php csrf_field(); ?>
     <input type="hidden" name="action" value="<?= h($actionName) ?>">
     <input type="hidden" name="id" value="<?= $editMode ? (int)$product['id'] : 0 ?>">
+
     <?php if ($editMode && ($product['status'] ?? '') === 'rejected' && !empty($product['reject_reason'])): ?>
         <div class="notice" style="background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.35);color:#ffb3b3">
             <b>⚠️ Sản phẩm từng bị Admin từ chối duyệt:</b> <?= h($product['reject_reason']) ?><br>
@@ -96,17 +98,17 @@ if (!$variants) {
         <small class="muted" style="display:block;margin-top:6px">Dùng để đơn vị vận chuyển (ViettelPost / GHN) tính cước phí và khối lượng quy đổi thể tích.</small>
     </div>
 
-    <!-- Bảng đa thuộc tính -->
+    <!-- Bảng đa thuộc tính kèm ảnh từng biến thể -->
     <div class="panel" style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);padding:16px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px;flex-wrap:wrap">
             <div>
                 <div class="eyebrow">MULTI-ATTRIBUTE VARIANTS</div>
-                <h3 style="margin:4px 0 0">Phân loại thuộc tính (Vật liệu · Màu sắc · Kích thước)</h3>
+                <h3 style="margin:4px 0 0">Phân loại thuộc tính &amp; Ảnh từng biến thể</h3>
             </div>
             <button type="button" class="btn btn-outline btn-sm" id="addVariantBtn">+ Thêm phân loại</button>
         </div>
         <div style="overflow-x:auto">
-            <table class="table" id="variantsTable" style="width:100%;min-width:620px">
+            <table class="table" id="variantsTable" style="width:100%;min-width:760px">
                 <thead>
                     <tr>
                         <th>Vật liệu in *</th>
@@ -114,6 +116,7 @@ if (!$variants) {
                         <th>Kích thước / Độ mịn *</th>
                         <th>Giá bán (VNĐ) *</th>
                         <th>Tồn kho *</th>
+                        <th>Ảnh biến thể (Tùy chọn)</th>
                         <th></th>
                     </tr>
                 </thead>
@@ -122,19 +125,28 @@ if (!$variants) {
                         <tr class="variant-row">
                             <td>
                                 <input type="hidden" name="variants[<?= $idx ?>][id]" value="<?= (int)($vr['id'] ?? 0) ?>">
-                                <input name="variants[<?= $idx ?>][material_name]" required maxlength="80" value="<?= h($vr['material_name']) ?>" placeholder="VD: PLA+, PETG, Resin 8K">
+                                <input type="hidden" name="variants[<?= $idx ?>][existing_image]" value="<?= h($vr['image_path'] ?? '') ?>">
+                                <input name="variants[<?= $idx ?>][material_name]" required maxlength="80" value="<?= h($vr['material_name']) ?>" placeholder="VD: PLA+, PETG">
                             </td>
                             <td>
-                                <input name="variants[<?= $idx ?>][color]" required maxlength="60" value="<?= h($vr['color']) ?>" placeholder="VD: Đen nhám, Trắng">
+                                <input name="variants[<?= $idx ?>][color]" required maxlength="60" value="<?= h($vr['color']) ?>" placeholder="VD: Đen, Trắng">
                             </td>
                             <td>
-                                <input name="variants[<?= $idx ?>][size_label]" required maxlength="80" value="<?= h($vr['size_label']) ?>" placeholder="VD: 15cm / Layer 0.2mm">
+                                <input name="variants[<?= $idx ?>][size_label]" required maxlength="80" value="<?= h($vr['size_label']) ?>" placeholder="VD: 15cm / 0.2mm">
                             </td>
                             <td>
                                 <input type="number" name="variants[<?= $idx ?>][price]" min="1000" max="1000000000" step="1000" required value="<?= h((string)($vr['price'] !== '' ? (int)$vr['price'] : '')) ?>" placeholder="150000">
                             </td>
                             <td>
                                 <input type="number" name="variants[<?= $idx ?>][stock]" min="0" max="100000" required value="<?= h((string)$vr['stock']) ?>">
+                            </td>
+                            <td>
+                                <div style="display:flex;align-items:center;gap:6px">
+                                    <?php if (!empty($vr['image_path'])): ?>
+                                        <img src="<?= h($vr['image_path']) ?>" alt="" style="width:36px;height:36px;object-fit:cover;border-radius:6px;border:1px solid rgba(255,255,255,.15)">
+                                    <?php endif; ?>
+                                    <input type="file" name="variant_images[<?= $idx ?>]" accept="image/png,image/jpeg,image/webp" style="max-width:175px;font-size:0.8rem">
+                                </div>
                             </td>
                             <td>
                                 <button type="button" class="btn btn-ghost btn-sm remove-variant-btn" title="Xóa dòng">✕</button>
@@ -144,16 +156,16 @@ if (!$variants) {
                 </tbody>
             </table>
         </div>
-        <small class="muted" style="display:block;margin-top:8px">Giá hiển thị ngoài danh mục sẽ tự động lấy theo phân loại có giá thấp nhất; tổng tồn kho là tổng của tất cả phân loại.</small>
+        <small class="muted" style="display:block;margin-top:8px">Khi khách bấm vào ảnh của biến thể nào trên trang sản phẩm, hệ thống sẽ tự động chọn đúng Vật liệu · Màu sắc · Kích thước đó.</small>
     </div>
 
-    <label>Ảnh sản phẩm JPG/PNG/WEBP (tối đa 3MB)
+    <label>Ảnh đại diện chính JPG/PNG/WEBP (tối đa 3MB)
         <input type="file" name="image" accept="image/png,image/jpeg,image/webp">
     </label>
     <?php if ($editMode && !empty($product['image_path'])): ?>
         <div class="editor-preview">
             <img src="<?= h($product['image_path']) ?>" alt="Ảnh hiện tại">
-            <span>Ảnh đang sử dụng. Chọn ảnh mới để thay.</span>
+            <span>Ảnh đại diện chính đang sử dụng. Chọn ảnh mới để thay.</span>
         </div>
     <?php endif; ?>
 
@@ -175,12 +187,14 @@ if (!$variants) {
             tr.innerHTML = `
             <td>
                 <input type="hidden" name="variants[${nextIdx}][id]" value="0">
+                <input type="hidden" name="variants[${nextIdx}][existing_image]" value="">
                 <input name="variants[${nextIdx}][material_name]" required maxlength="80" placeholder="VD: PETG, Resin 8K">
             </td>
             <td><input name="variants[${nextIdx}][color]" required maxlength="60" placeholder="VD: Trắng sứ"></td>
             <td><input name="variants[${nextIdx}][size_label]" required maxlength="80" value="Tiêu chuẩn"></td>
             <td><input type="number" name="variants[${nextIdx}][price]" min="1000" max="1000000000" step="1000" required placeholder="200000"></td>
             <td><input type="number" name="variants[${nextIdx}][stock]" min="0" max="100000" required value="10"></td>
+            <td><input type="file" name="variant_images[${nextIdx}]" accept="image/png,image/jpeg,image/webp" style="max-width:175px;font-size:0.8rem"></td>
             <td><button type="button" class="btn btn-ghost btn-sm remove-variant-btn" title="Xóa dòng">✕</button></td>
         `;
             tbody.appendChild(tr);
