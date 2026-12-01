@@ -36,6 +36,60 @@ function upload_variant_image_at(int|string $idx): ?string
     return 'uploads/products/' . $filename;
 }
 
+function get_uncategorized_id(): int
+{
+    global $pdo;
+    $row = dbone('SELECT id, status FROM categories WHERE LOWER(name) = LOWER(?) LIMIT 1', ['Chưa phân loại']);
+    if ($row) {
+        if ((int)$row['status'] !== 1) {
+            execsql('UPDATE categories SET status = 1 WHERE id = ?', [(int)$row['id']]);
+        }
+        return (int)$row['id'];
+    }
+    try {
+        execsql('INSERT INTO categories(name, slug, status) VALUES(?, ?, 1)', ['Chưa phân loại', 'chua-phan-loai']);
+    } catch (Throwable $e) {
+        execsql('INSERT INTO categories(name, status) VALUES(?, 1)', ['Chưa phân loại']);
+    }
+    return (int)$pdo->lastInsertId();
+}
+
+function resolve_or_create_category(int $categoryId, string $newCategoryName): int
+{
+    global $pdo;
+    $cleanName = trim($newCategoryName);
+    if ($cleanName !== '') {
+        if (mb_strlen($cleanName) < 2 || mb_strlen($cleanName) > 120) {
+            throw new RuntimeException('Tên danh mục mới phải từ 2 đến 120 ký tự.');
+        }
+        $existing = dbone('SELECT id, status FROM categories WHERE LOWER(name) = LOWER(?) LIMIT 1', [$cleanName]);
+        if ($existing) {
+            if ((int)$existing['status'] !== 1) {
+                execsql('UPDATE categories SET status = 1 WHERE id = ?', [(int)$existing['id']]);
+            }
+            return (int)$existing['id'];
+        }
+        $slugBase = preg_replace('/[^a-z0-9]+/i', '-', iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $cleanName) ?: '');
+        $slugBase = trim(strtolower((string)$slugBase), '-');
+        if ($slugBase === '') {
+            $slugBase = 'danh-muc';
+        }
+        $slug = $slugBase . '-' . bin2hex(random_bytes(2));
+
+        try {
+            execsql('INSERT INTO categories(name, slug, status) VALUES(?, ?, 1)', [$cleanName, $slug]);
+        } catch (Throwable $e) {
+            execsql('INSERT INTO categories(name, status) VALUES(?, 1)', [$cleanName]);
+        }
+        return (int)$pdo->lastInsertId();
+    }
+
+    if ($categoryId <= 0 || !dbone('SELECT id FROM categories WHERE id=? AND status=1', [$categoryId])) {
+        throw new RuntimeException('Vui lòng chọn danh mục hợp lệ hoặc tạo danh mục mới.');
+    }
+    return $categoryId;
+}
+
 function product_action(string $action): void
 {
     global $pdo;
@@ -45,6 +99,33 @@ function product_action(string $action): void
     else $seller = approved_vendor();
 
     $id = (int)($_POST['id'] ?? 0);
+
+    if (in_array($action, ['vendor_category_delete', 'admin_category_delete'], true)) {
+        $catId = (int)($_POST['category_id'] ?? 0);
+        if ($catId <= 0) {
+            throw new RuntimeException('Vui lòng chọn danh mục cần xóa.');
+        }
+        $cat = dbone('SELECT id, name FROM categories WHERE id=?', [$catId]);
+        if (!$cat) {
+            throw new RuntimeException('Danh mục không tồn tại.');
+        }
+        $fallbackCatId = get_uncategorized_id();
+        if ($catId === $fallbackCatId) {
+            throw new RuntimeException('Không thể xóa danh mục mặc định của hệ thống.');
+        }
+        $pdo->beginTransaction();
+        try {
+            execsql('UPDATE products SET category_id = ? WHERE category_id = ?', [$fallbackCatId, $catId]);
+            execsql('UPDATE categories SET status = 0 WHERE id = ?', [$catId]);
+            $pdo->commit();
+        } catch (Throwable $e) {
+            if ($pdo->inTransaction()) $pdo->rollBack();
+            throw $e;
+        }
+        flash('Đã xóa danh mục "' . $cat['name'] . '". Các sản phẩm liên quan đã được đặt về chưa phân loại.');
+        $targetPage = $admin ? ($id > 0 ? 'admin_product_edit' : 'admin_product_edit') : ($id > 0 ? 'vendor_product_edit' : 'vendor_product_edit');
+        go($targetPage, $id > 0 ? ['id' => $id] : []);
+    }
 
     if (in_array($action, ['vendor_product_delete', 'admin_product_delete'], true)) {
         $p = dbone('SELECT * FROM products WHERE id=? AND deleted_at IS NULL', [$id]);
@@ -81,7 +162,8 @@ function product_action(string $action): void
     if (in_array($action, ['vendor_product_save', 'admin_product_save'], true)) {
         $vendor = $admin ? positive_int($_POST['vendor_id'] ?? 0) : (int)$seller['id'];
         $name = trim((string)($_POST['name'] ?? ''));
-        $category = positive_int($_POST['category_id'] ?? 0);
+        $rawCategoryId = (int)($_POST['category_id'] ?? 0);
+        $newCategoryName = trim((string)($_POST['new_category_name'] ?? ''));
         $material = positive_int($_POST['material_id'] ?? 0);
         $dimensions = trim((string)($_POST['dimensions'] ?? ''));
 
@@ -97,7 +179,7 @@ function product_action(string $action): void
             throw new RuntimeException('Cân nặng (1–50.000g) và kích thước đóng gói Dài × Rộng × Cao (1–200cm) không hợp lệ.');
         }
         if (!dbone('SELECT id FROM vendors WHERE id=? AND status="approved"', [$vendor])) throw new RuntimeException('Gian hàng chưa được duyệt.');
-        if (!dbone('SELECT id FROM categories WHERE id=? AND status=1', [$category])) throw new RuntimeException('Danh mục không hợp lệ.');
+        $category = resolve_or_create_category($rawCategoryId, $newCategoryName);
         if (!dbone('SELECT id FROM materials WHERE id=? AND vendor_id=? AND status=1', [$material, $vendor])) throw new RuntimeException('Vật liệu không thuộc gian hàng đã chọn.');
 
         $rawVariants = $_POST['variants'] ?? [];

@@ -6,6 +6,7 @@
 /** @var array $vendors */
 $editMode = isset($product) && $product;
 $actionName = $adminMode ? 'admin_product_save' : 'vendor_product_save';
+$deleteCatAction = $adminMode ? 'admin_category_delete' : 'vendor_category_delete';
 $pageName = $adminMode ? 'admin_product_edit' : 'vendor_product_edit';
 $returnPage = $adminMode ? 'admin_products' : 'vendor_products';
 
@@ -24,9 +25,9 @@ if (!$variants) {
     ]];
 }
 ?>
-<form method="post" enctype="multipart/form-data" action="<?= h(url($pageName, $editMode ? ['id' => $product['id']] : [])) ?>" class="stack product-editor-form">
+<form method="post" enctype="multipart/form-data" action="<?= h(url($pageName, $editMode ? ['id' => $product['id']] : [])) ?>" class="stack product-editor-form" id="productEditorForm">
     <?php csrf_field(); ?>
-    <input type="hidden" name="action" value="<?= h($actionName) ?>">
+    <input type="hidden" name="action" id="productFormAction" value="<?= h($actionName) ?>">
     <input type="hidden" name="id" value="<?= $editMode ? (int)$product['id'] : 0 ?>">
 
     <?php if ($editMode && ($product['status'] ?? '') === 'rejected' && !empty($product['reject_reason'])): ?>
@@ -51,14 +52,26 @@ if (!$variants) {
         <label>Tên sản phẩm
             <input name="name" required maxlength="200" minlength="3" value="<?= h($product['name'] ?? '') ?>" placeholder="Ví dụ: Cánh tay Robot 4 bậc">
         </label>
-        <label>Danh mục
-            <select name="category_id" required>
+        <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;flex-wrap:wrap">
+                <span style="font-size:0.9rem;font-weight:500">Danh mục</span>
+                <div style="display:flex;gap:6px;align-items:center">
+                    <button type="button" class="btn btn-ghost btn-sm" id="deleteCategoryBtn" style="padding:3px 9px;font-size:0.78rem;color:#ff7b72" title="Xóa danh mục đang chọn">✕ Xóa danh mục</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="toggleNewCategoryBtn" style="padding:3px 10px;font-size:0.78rem">+ Tạo danh mục mới</button>
+                </div>
+            </div>
+            <select name="category_id" id="categorySelect" required>
                 <option value="">-- Chọn danh mục --</option>
                 <?php foreach ($cats as $c): ?>
+                    <?php if (mb_strtolower(trim($c['name'])) === 'chưa phân loại') continue; ?>
                     <option value="<?= $c['id'] ?>" <?= ($editMode && (int)$product['category_id'] === (int)$c['id']) ? 'selected' : '' ?>><?= h($c['name']) ?></option>
                 <?php endforeach; ?>
             </select>
-        </label>
+            <div id="newCategoryWrap" style="display:none;margin-top:8px">
+                <input type="text" name="new_category_name" id="newCategoryInput" maxlength="120" placeholder="Nhập tên danh mục mới (VD: Phụ kiện Cosplay)...">
+                <small class="muted" style="display:block;margin-top:4px">Hệ thống sẽ tự động thêm danh mục này khi bạn bấm Lưu sản phẩm.</small>
+            </div>
+        </div>
     </div>
 
     <div class="market-form-row">
@@ -177,6 +190,51 @@ if (!$variants) {
 
 <script>
     (function() {
+        const form = document.getElementById('productEditorForm');
+        const actionInput = document.getElementById('productFormAction');
+        const toggleCatBtn = document.getElementById('toggleNewCategoryBtn');
+        const deleteCatBtn = document.getElementById('deleteCategoryBtn');
+        const catSelect = document.getElementById('categorySelect');
+        const newCatWrap = document.getElementById('newCategoryWrap');
+        const newCatInput = document.getElementById('newCategoryInput');
+        let creatingCat = false;
+
+        toggleCatBtn?.addEventListener('click', () => {
+            creatingCat = !creatingCat;
+            if (creatingCat) {
+                newCatWrap.style.display = 'block';
+                catSelect.style.display = 'none';
+                if (deleteCatBtn) deleteCatBtn.style.display = 'none';
+                catSelect.required = false;
+                newCatInput.required = true;
+                newCatInput.focus();
+                toggleCatBtn.textContent = '← Chọn danh mục có sẵn';
+            } else {
+                newCatWrap.style.display = 'none';
+                catSelect.style.display = 'block';
+                if (deleteCatBtn) deleteCatBtn.style.display = 'inline-flex';
+                catSelect.required = true;
+                newCatInput.required = false;
+                newCatInput.value = '';
+                toggleCatBtn.textContent = '+ Tạo danh mục mới';
+            }
+        });
+
+        deleteCatBtn?.addEventListener('click', () => {
+            const catId = catSelect.value;
+            if (!catId) {
+                alert('Vui lòng chọn danh mục cần xóa trước.');
+                return;
+            }
+            const catLabel = catSelect.options[catSelect.selectedIndex]?.text || '';
+            if (!confirm(`Xóa danh mục "${catLabel}"?\nCác sản phẩm thuộc danh mục này sẽ tự động chuyển về trạng thái chưa chọn danh mục.`)) {
+                return;
+            }
+            form.noValidate = true;
+            actionInput.value = '<?= h($deleteCatAction) ?>';
+            form.submit();
+        });
+
         const tbody = document.getElementById('variantsBody');
         const addBtn = document.getElementById('addVariantBtn');
         let nextIdx = tbody.querySelectorAll('tr.variant-row').length;

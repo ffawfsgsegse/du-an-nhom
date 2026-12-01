@@ -57,6 +57,72 @@ if (!$p) {
         : ($p['image_path'] ?? '');
 }
 ?>
+<style>
+    .qty-stepper {
+        display: inline-flex;
+        align-items: center;
+        height: 44px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        overflow: hidden;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .qty-stepper:focus-within,
+    .qty-stepper:hover {
+        border-color: rgba(124, 92, 255, 0.65);
+        box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.14);
+    }
+    .qty-stepper-btn {
+        width: 42px;
+        height: 100%;
+        border: none;
+        background: transparent;
+        color: #e2e8f0;
+        font-size: 1.15rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.18s ease, color 0.18s ease;
+        user-select: none;
+    }
+    .qty-stepper-btn:hover:not(:disabled) {
+        background: rgba(124, 92, 255, 0.22);
+        color: #ffffff;
+    }
+    .qty-stepper-btn:active:not(:disabled) {
+        background: rgba(124, 92, 255, 0.35);
+    }
+    .qty-stepper-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+    }
+    .qty-stepper-input {
+        width: 54px !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 0 !important;
+        background: rgba(0, 0, 0, 0.18) !important;
+        color: #ffffff !important;
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+        text-align: center !important;
+        box-shadow: none !important;
+        -moz-appearance: textfield;
+    }
+    .qty-stepper-input::-webkit-outer-spin-button,
+    .qty-stepper-input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+</style>
+
 <section class="container section page-top">
     <?php if (!$p): ?>
         <h2>Không tìm thấy sản phẩm đang bán.</h2>
@@ -155,11 +221,17 @@ if (!$p) {
                     </div>
                 <?php endif; ?>
 
+                <?php $initMaxStock = max(1, (int)($defaultVariant ? $defaultVariant['stock'] : $p['stock'])); ?>
                 <?php if ($isPreview): ?>
                     <div class="stack buy-form">
-                        <label>Số lượng
-                            <input type="number" id="buyQtyInput" min="1" max="<?= max(1, (int)($defaultVariant ? $defaultVariant['stock'] : $p['stock'])) ?>" value="1" disabled>
-                        </label>
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+                            <span class="muted" style="font-size:0.95rem;font-weight:600">Số lượng mua</span>
+                            <div class="qty-stepper" style="opacity:0.6">
+                                <button type="button" class="qty-stepper-btn" disabled>−</button>
+                                <input type="number" id="buyQtyInput" class="qty-stepper-input" min="1" max="<?= $initMaxStock ?>" value="1" disabled>
+                                <button type="button" class="qty-stepper-btn" disabled>+</button>
+                            </div>
+                        </div>
                         <button type="button" class="btn btn-outline btn-lg" id="addToCartBtn" disabled>Chế độ xem trước (Chưa mở bán)</button>
                     </div>
                 <?php else: ?>
@@ -168,9 +240,14 @@ if (!$p) {
                         <input type="hidden" name="action" value="cart_add">
                         <input type="hidden" name="product_id" value="<?= $p['id'] ?>">
                         <input type="hidden" name="variant_id" id="selectedVariantId" value="<?= $defaultVariant ? (int)$defaultVariant['id'] : 0 ?>">
-                        <label>Số lượng
-                            <input type="number" name="quantity" id="buyQtyInput" min="1" max="<?= max(1, (int)($defaultVariant ? $defaultVariant['stock'] : $p['stock'])) ?>" value="1" required>
-                        </label>
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+                            <span class="muted" style="font-size:0.95rem;font-weight:600">Số lượng mua</span>
+                            <div class="qty-stepper">
+                                <button type="button" id="qtyMinusBtn" class="qty-stepper-btn" aria-label="Giảm số lượng">−</button>
+                                <input type="number" name="quantity" id="buyQtyInput" class="qty-stepper-input" min="1" max="<?= $initMaxStock ?>" value="1" required>
+                                <button type="button" id="qtyPlusBtn" class="qty-stepper-btn" aria-label="Tăng số lượng">+</button>
+                            </div>
+                        </div>
                         <button class="btn btn-primary btn-lg" id="addToCartBtn" <?= ((int)($defaultVariant ? $defaultVariant['stock'] : $p['stock']) < 1) ? 'disabled' : '' ?>>
                             <?= ((int)($defaultVariant ? $defaultVariant['stock'] : $p['stock']) < 1) ? 'Phân loại này đã hết hàng' : '🛒 Thêm vào giỏ hàng' ?>
                         </button>
@@ -242,129 +319,162 @@ if (!$p) {
     <?php endif; ?>
 </section>
 
-<?php if (!empty($variants)): ?>
-    <script>
-        (function() {
-            const isPreview = <?= $isPreview ? 'true' : 'false' ?>;
-            const defaultProductImg = <?= json_encode($p['image_path'] ?? '', JSON_UNESCAPED_UNICODE) ?>;
-            const variants = <?= json_encode($variants, JSON_UNESCAPED_UNICODE) ?>;
-            const state = {
-                material_name: variants[0].material_name,
-                color: variants[0].color,
-                size_label: variants[0].size_label
-            };
+<script>
+    (function() {
+        const isPreview = <?= $isPreview ? 'true' : 'false' ?>;
+        const qtyInput = document.getElementById('buyQtyInput');
+        const minusBtn = document.getElementById('qtyMinusBtn');
+        const plusBtn = document.getElementById('qtyPlusBtn');
 
-            const priceEl = document.getElementById('variantPriceDisplay');
-            const stockBadge = document.getElementById('variantStockBadge');
-            const noteEl = document.getElementById('variantSelectionNote');
-            const variantInput = document.getElementById('selectedVariantId');
-            const qtyInput = document.getElementById('buyQtyInput');
-            const submitBtn = document.getElementById('addToCartBtn');
-            const visualBox = document.getElementById('productMainVisual');
+        function syncQtyBounds() {
+            if (!qtyInput || isPreview) return;
+            const maxVal = Math.max(1, Number(qtyInput.max) || 1);
+            let cur = parseInt(qtyInput.value, 10);
+            if (isNaN(cur) || cur < 1) cur = 1;
+            if (cur > maxVal) cur = maxVal;
+            qtyInput.value = cur;
+            if (minusBtn) minusBtn.disabled = (cur <= 1);
+            if (plusBtn) plusBtn.disabled = (cur >= maxVal);
+        }
 
-            function formatVND(num) {
-                return Number(num).toLocaleString('vi-VN') + 'đ';
+        if (!isPreview && qtyInput) {
+            minusBtn?.addEventListener('click', () => {
+                qtyInput.value = Math.max(1, (parseInt(qtyInput.value, 10) || 1) - 1);
+                syncQtyBounds();
+            });
+            plusBtn?.addEventListener('click', () => {
+                const maxVal = Math.max(1, Number(qtyInput.max) || 1);
+                qtyInput.value = Math.min(maxVal, (parseInt(qtyInput.value, 10) || 1) + 1);
+                syncQtyBounds();
+            });
+            qtyInput.addEventListener('change', syncQtyBounds);
+            qtyInput.addEventListener('input', syncQtyBounds);
+            syncQtyBounds();
+        }
+
+        <?php if (!empty($variants)): ?>
+        const defaultProductImg = <?= json_encode($p['image_path'] ?? '', JSON_UNESCAPED_UNICODE) ?>;
+        const variants = <?= json_encode($variants, JSON_UNESCAPED_UNICODE) ?>;
+        const state = {
+            material_name: variants[0].material_name,
+            color: variants[0].color,
+            size_label: variants[0].size_label
+        };
+
+        const priceEl = document.getElementById('variantPriceDisplay');
+        const stockBadge = document.getElementById('variantStockBadge');
+        const noteEl = document.getElementById('variantSelectionNote');
+        const variantInput = document.getElementById('selectedVariantId');
+        const submitBtn = document.getElementById('addToCartBtn');
+        const visualBox = document.getElementById('productMainVisual');
+
+        function formatVND(num) {
+            return Number(num).toLocaleString('vi-VN') + 'đ';
+        }
+
+        function setHeroImage(src) {
+            if (!visualBox || !src) return;
+            let img = document.getElementById('mainProductImg');
+            if (!img) {
+                visualBox.innerHTML = `<img id="mainProductImg" src="${src}" alt="">`;
+            } else {
+                img.src = src;
             }
+            document.querySelectorAll('.gallery-thumb-btn').forEach(btn => {
+                btn.style.borderColor = (btn.dataset.src === src) ? '#6ee7ff' : 'rgba(255,255,255,.12)';
+            });
+        }
 
-            function setHeroImage(src) {
-                if (!visualBox || !src) return;
-                let img = document.getElementById('mainProductImg');
-                if (!img) {
-                    visualBox.innerHTML = `<img id="mainProductImg" src="${src}" alt="">`;
-                } else {
-                    img.src = src;
-                }
-                document.querySelectorAll('.gallery-thumb-btn').forEach(btn => {
-                    btn.style.borderColor = (btn.dataset.src === src) ? '#6ee7ff' : 'rgba(255,255,255,.12)';
-                });
-            }
-
-            function updateUI(overrideImgSrc) {
-                document.querySelectorAll('.attr-pill').forEach(btn => {
-                    const attr = btn.dataset.attr;
-                    const val = btn.dataset.val;
-                    if (state[attr] === val) {
-                        btn.classList.remove('btn-outline');
-                        btn.classList.add('btn-primary');
-                    } else {
-                        btn.classList.remove('btn-primary');
-                        btn.classList.add('btn-outline');
-                    }
-                });
-
-                const matched = variants.find(v =>
-                    v.material_name === state.material_name &&
-                    v.color === state.color &&
-                    v.size_label === state.size_label
-                );
-
-                if (!matched) {
-                    priceEl.textContent = 'Không có sẵn tổ hợp này';
-                    stockBadge.textContent = 'Hết hàng';
-                    noteEl.innerHTML = `<span style="color:#ff7b72">Tổ hợp <b>${state.material_name} · ${state.color} · ${state.size_label}</b> hiện không có sẵn. Hãy chọn màu/kích thước khác.</span>`;
-                    if (variantInput) variantInput.value = '0';
-                    if (!isPreview && submitBtn) {
-                        submitBtn.disabled = true;
-                        submitBtn.textContent = 'Không khả dụng';
-                    }
-                    if (overrideImgSrc) setHeroImage(overrideImgSrc);
-                    return;
-                }
-
-                priceEl.textContent = formatVND(matched.price);
-                stockBadge.textContent = `Còn ${matched.stock} sản phẩm`;
-                noteEl.innerHTML = `Đang chọn: <b>${matched.material_name} · ${matched.color} · ${matched.size_label}</b>`;
-                if (variantInput) variantInput.value = matched.id;
-
-                const targetImg = overrideImgSrc || matched.image_path || defaultProductImg;
-                if (targetImg) setHeroImage(targetImg);
-
-                if (!isPreview && submitBtn) {
-                    if (Number(matched.stock) > 0) {
-                        qtyInput.max = matched.stock;
-                        if (Number(qtyInput.value) > Number(matched.stock)) qtyInput.value = matched.stock;
-                        submitBtn.disabled = false;
-                        submitBtn.textContent = '🛒 Thêm vào giỏ hàng';
-                    } else {
-                        submitBtn.disabled = true;
-                        submitBtn.textContent = 'Phân loại này đã hết hàng';
-                    }
-                }
-            }
-
-            // Chiều 1: Bấm chọn nút thuộc tính -> tự nhảy sang ảnh biến thể tương ứng
+        function updateUI(overrideImgSrc) {
             document.querySelectorAll('.attr-pill').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const attr = btn.dataset.attr;
-                    state[attr] = btn.dataset.val;
-
-                    const exact = variants.find(v => v.material_name === state.material_name && v.color === state.color && v.size_label === state.size_label);
-                    if (!exact) {
-                        const fallback = variants.find(v => v[attr] === state[attr]);
-                        if (fallback) {
-                            state.material_name = fallback.material_name;
-                            state.color = fallback.color;
-                            state.size_label = fallback.size_label;
-                        }
-                    }
-                    updateUI();
-                });
+                const attr = btn.dataset.attr;
+                const val = btn.dataset.val;
+                if (state[attr] === val) {
+                    btn.classList.remove('btn-outline');
+                    btn.classList.add('btn-primary');
+                } else {
+                    btn.classList.remove('btn-primary');
+                    btn.classList.add('btn-outline');
+                }
             });
 
-            // Chiều 2: Bấm vào hình ảnh thu nhỏ -> tự động chuyển sang biến thể & thuộc tính của ảnh đó
-            document.querySelectorAll('.gallery-thumb-btn').forEach(thumb => {
-                thumb.addEventListener('click', () => {
-                    const vid = Number(thumb.dataset.variantId || 0);
-                    const src = thumb.dataset.src || '';
-                    const targetVar = variants.find(v => Number(v.id) === vid);
-                    if (targetVar) {
-                        state.material_name = targetVar.material_name;
-                        state.color = targetVar.color;
-                        state.size_label = targetVar.size_label;
+            const matched = variants.find(v =>
+                v.material_name === state.material_name &&
+                v.color === state.color &&
+                v.size_label === state.size_label
+            );
+
+            if (!matched) {
+                priceEl.textContent = 'Không có sẵn tổ hợp này';
+                stockBadge.textContent = 'Hết hàng';
+                noteEl.innerHTML = `<span style="color:#ff7b72">Tổ hợp <b>${state.material_name} · ${state.color} · ${state.size_label}</b> hiện không có sẵn. Hãy chọn màu/kích thước khác.</span>`;
+                if (variantInput) variantInput.value = '0';
+                if (!isPreview && submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Không khả dụng';
+                }
+                if (overrideImgSrc) setHeroImage(overrideImgSrc);
+                return;
+            }
+
+            priceEl.textContent = formatVND(matched.price);
+            stockBadge.textContent = `Còn ${matched.stock} sản phẩm`;
+            noteEl.innerHTML = `Đang chọn: <b>${matched.material_name} · ${matched.color} · ${matched.size_label}</b>`;
+            if (variantInput) variantInput.value = matched.id;
+
+            const targetImg = overrideImgSrc || matched.image_path || defaultProductImg;
+            if (targetImg) setHeroImage(targetImg);
+
+            if (!isPreview && submitBtn) {
+                if (Number(matched.stock) > 0) {
+                    qtyInput.max = matched.stock;
+                    syncQtyBounds();
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = '🛒 Thêm vào giỏ hàng';
+                } else {
+                    qtyInput.max = 1;
+                    qtyInput.value = 1;
+                    if (minusBtn) minusBtn.disabled = true;
+                    if (plusBtn) plusBtn.disabled = true;
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Phân loại này đã hết hàng';
+                }
+            }
+        }
+
+        // Chiều 1: Bấm chọn nút thuộc tính -> tự nhảy sang ảnh biến thể tương ứng
+        document.querySelectorAll('.attr-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const attr = btn.dataset.attr;
+                state[attr] = btn.dataset.val;
+
+                const exact = variants.find(v => v.material_name === state.material_name && v.color === state.color && v.size_label === state.size_label);
+                if (!exact) {
+                    const fallback = variants.find(v => v[attr] === state[attr]);
+                    if (fallback) {
+                        state.material_name = fallback.material_name;
+                        state.color = fallback.color;
+                        state.size_label = fallback.size_label;
                     }
-                    updateUI(src);
-                });
+                }
+                updateUI();
             });
-        })();
-    </script>
-<?php endif; ?>
+        });
+
+        // Chiều 2: Bấm vào hình ảnh thu nhỏ -> tự động chuyển sang biến thể & thuộc tính của ảnh đó
+        document.querySelectorAll('.gallery-thumb-btn').forEach(thumb => {
+            thumb.addEventListener('click', () => {
+                const vid = Number(thumb.dataset.variantId || 0);
+                const src = thumb.dataset.src || '';
+                const targetVar = variants.find(v => Number(v.id) === vid);
+                if (targetVar) {
+                    state.material_name = targetVar.material_name;
+                    state.color = targetVar.color;
+                    state.size_label = targetVar.size_label;
+                }
+                updateUI(src);
+            });
+        });
+        <?php endif; ?>
+    })();
+</script>
