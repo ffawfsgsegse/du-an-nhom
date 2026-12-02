@@ -29,8 +29,13 @@ function checkout_groups(array $cart, bool $lock = false): array
     }
 
     $quantities = [];
-    foreach ($cart as $productId => $quantity) {
-        $quantities[positive_int($productId, 2147483647)] = positive_int($quantity, 100);
+    foreach ($cart as $key => $quantity) {
+        $ids = product_cart_ids($key);
+        if (!$ids) {
+            throw new RuntimeException('Mục giỏ hàng không hợp lệ. Hãy kiểm tra lại giỏ.');
+        }
+        [$productId, $variantId] = $ids;
+        $quantities[$productId][$variantId] = positive_int($quantity, 100);
     }
     ksort($quantities, SORT_NUMERIC);
 
@@ -47,9 +52,21 @@ function checkout_groups(array $cart, bool $lock = false): array
         throw new RuntimeException('Có sản phẩm đã bị gỡ. Hãy kiểm tra lại giỏ.');
     }
 
+    $variants = [];
+    foreach (dball(
+        "SELECT id, product_id, material_name, color, size_label, price, stock FROM product_variants
+         WHERE product_id IN ($placeholders) AND active=1 ORDER BY product_id,id" . ($lock ? ' FOR UPDATE' : ''),
+        array_keys($quantities)
+    ) as $variant) {
+        $variants[(int)$variant['product_id']][(int)$variant['id']] = $variant;
+    }
+
     $groups = [];
     foreach ($rows as $row) {
-        $quantity = $quantities[(int)$row['id']];
+        $productId = (int)$row['id'];
+        $lines = $quantities[$productId];
+        ksort($lines, SORT_NUMERIC);
+        $quantity = array_sum($lines);
         if ($row['status'] !== 'active' || $row['deleted_at'] !== null
             || $row['vendor_status'] !== 'approved' || !(int)$row['seller_status']
             || $quantity > (int)$row['stock']) {
@@ -72,11 +89,21 @@ function checkout_groups(array $cart, bool $lock = false): array
             'subtotal' => 0, 'weight_grams' => 0, 'length_cm' => 0, 'width_cm' => 0, 'height_cm' => 0,
         ];
         $group =& $groups[$vendor];
-        $price = checkout_dong($row['price']);
-        $group['items'][] = [
-            'id' => (int)$row['id'], 'name' => $row['name'], 'quantity' => $quantity, 'price' => $price,
-        ];
-        $group['subtotal'] += $price * $quantity;
+        $options = $variants[$productId] ?? [];
+        foreach ($lines as $variantId => $lineQuantity) {
+            $option = $options[$variantId] ?? null;
+            if (($options && !$variantId) || ($variantId && (!$option || $lineQuantity > (int)$option['stock']))) {
+                throw new RuntimeException('Phân loại của “' . $row['name'] . '” đã đổi hoặc hết hàng. Hãy chọn lại trong giỏ.');
+            }
+            $label = $option ? product_variant_label($option) : null;
+            $price = checkout_dong($option['price'] ?? $row['price']);
+            $group['items'][] = [
+                'id' => $productId, 'variant_id' => $variantId ?: null, 'variant_info' => $label,
+                'name' => $row['name'] . ($label ? ' [' . $label . ']' : ''),
+                'quantity' => $lineQuantity, 'price' => $price,
+            ];
+            $group['subtotal'] += $price * $lineQuantity;
+        }
         $group['weight_grams'] += $package['weight_grams'] * $quantity;
         $group['length_cm'] = max($group['length_cm'], $package['length_cm']);
         $group['width_cm'] = max($group['width_cm'], $package['width_cm']);
@@ -182,12 +209,19 @@ function checkout_action(string $action): void
 
                 foreach ($group['items'] as $item) {
                     execsql(
-                        'INSERT INTO order_items(order_id,product_id,quantity,unit_price) VALUES(?,?,?,?)',
-                        [$orderId, $item['id'], $item['quantity'], $item['price']]
+                        'INSERT INTO order_items(order_id,product_id,variant_id,variant_info,quantity,unit_price)
+                         VALUES(?,?,?,?,?,?)',
+                        [$orderId, $item['id'], $item['variant_id'], $item['variant_info'], $item['quantity'], $item['price']]
                     );
                     if (execsql('UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?',
                         [$item['quantity'], $item['id'], $item['quantity']]) !== 1) {
                         throw new RuntimeException('Tồn kho vừa thay đổi. Hãy kiểm tra lại giỏ.');
+                    }
+                    if ($item['variant_id'] && execsql(
+                        'UPDATE product_variants SET stock=stock-? WHERE id=? AND product_id=? AND active=1 AND stock>=?',
+                        [$item['quantity'], $item['variant_id'], $item['id'], $item['quantity']]
+                    ) !== 1) {
+                        throw new RuntimeException('Tồn kho phân loại vừa thay đổi. Hãy kiểm tra lại giỏ.');
                     }
                 }
 

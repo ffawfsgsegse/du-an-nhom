@@ -1,104 +1,68 @@
 <?php
 defined('APP_BOOTSTRAPPED') || exit;
-$v = approved_vendor();
+$vendor = approved_vendor();
+$vendorId = (int)$vendor['id'];
+$available = array_sum(array_column(payout_available_orders($vendorId), 'available'));
 $summary = dbone(
-    'SELECT 
-        COALESCE(SUM(gross_amount), 0) AS gross_total,
-        COALESCE(SUM(platform_fee), 0) AS fee_total,
-        COALESCE(SUM(CASE WHEN status = "eligible" THEN net_amount ELSE 0 END), 0) AS eligible_total,
-        COALESCE(SUM(CASE WHEN status = "paid" THEN net_amount ELSE 0 END), 0) AS paid_total
-     FROM vendor_earnings WHERE vendor_id = ?',
-    [$v['id']]
+    "SELECT COALESCE(SUM(gross_amount),0) gross_total, COALESCE(SUM(platform_fee),0) fee_total
+     FROM vendor_earnings WHERE vendor_id=?",
+    [$vendorId]
 );
+$paid = dbone("SELECT COALESCE(SUM(transfer_amount),0) total FROM vendor_payouts WHERE vendor_id=? AND status='paid'", [$vendorId]);
 $rows = dball(
-    'SELECT ve.*, o.order_code, o.created_at AS order_date
-     FROM vendor_earnings ve
-     JOIN orders o ON o.id = ve.order_id
-     WHERE ve.vendor_id = ?
-     ORDER BY ve.order_id DESC',
-    [$v['id']]
+    'SELECT e.*,o.order_code,o.created_at AS order_date
+     FROM vendor_earnings e JOIN orders o ON o.id=e.order_id AND o.vendor_id=e.vendor_id
+     WHERE e.vendor_id=? ORDER BY e.order_id DESC',
+    [$vendorId]
 );
+$statuses = ['held' => 'Chờ đối soát', 'pending' => 'Chờ xử lý', 'eligible' => 'Đã đối soát', 'paid' => 'Đã chi trả'];
 ?>
 <section class="container section page-top">
     <div class="dash-layout">
         <?php require __DIR__ . '/../partials/side_nav.php'; ?>
         <div class="dash-main">
-            <div class="eyebrow">REVENUE &amp; PAYOUTS</div>
             <h1 class="page-title">Doanh thu <em>&amp; đối soát</em></h1>
-            <p class="muted">Theo dõi doanh thu từ các đơn hàng hoàn tất, phí dịch vụ sàn (5%) và lịch sử chuyển khoản về ngân hàng.</p>
-
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:20px">
-                <div class="panel" style="margin:0;padding:18px 20px">
-                    <div class="muted" style="font-size:13px;margin-bottom:6px">Tổng doanh thu gộp</div>
-                    <div style="font-size:24px;font-weight:800"><?= money($summary['gross_total']) ?></div>
-                </div>
-                <div class="panel" style="margin:0;padding:18px 20px">
-                    <div class="muted" style="font-size:13px;margin-bottom:6px">Phí nền tảng (5%)</div>
-                    <div style="font-size:24px;font-weight:800;color:#94a3b8"><?= money($summary['fee_total']) ?></div>
-                </div>
-                <div class="panel" style="margin:0;padding:18px 20px;border-color:rgba(139,92,246,0.45);background:linear-gradient(145deg,rgba(139,92,246,0.12),rgba(18,22,38,0.9))">
-                    <div class="muted" style="font-size:13px;margin-bottom:6px">Khả dụng chờ rút</div>
-                    <div style="font-size:24px;font-weight:800;color:#a78bfa"><?= money($summary['eligible_total']) ?></div>
-                </div>
-                <div class="panel" style="margin:0;padding:18px 20px">
-                    <div class="muted" style="font-size:13px;margin-bottom:6px">Đã quyết toán</div>
-                    <div style="font-size:24px;font-weight:800;color:#34d399"><?= money($summary['paid_total']) ?></div>
-                </div>
+            <div class="stat-grid seller-stat">
+                <div class="stat-card">Doanh thu gộp <strong><?= money($summary['gross_total']) ?></strong></div>
+                <div class="stat-card">Phí sàn bán hàng (5%) <strong><?= money($summary['fee_total']) ?></strong></div>
+                <div class="stat-card">Có thể rút <strong><?= money($available) ?></strong></div>
+                <div class="stat-card">Thực nhận qua yêu cầu rút <strong><?= money($paid['total']) ?></strong></div>
             </div>
-
-            <div class="panel" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:20px">
-                <div>
-                    <div class="eyebrow" style="margin:0 0 4px">TÀI KHOẢN NHẬN TIỀN MẶC ĐỊNH</div>
-                    <?php if (!empty($v['bank_name'])): ?>
-                        <strong><?= h($v['bank_name']) ?> · <?= h($v['bank_account']) ?></strong>
-                        <div class="muted" style="font-size:13px">Chủ tài khoản: <?= h($v['bank_account_holder'] ?? '') ?></div>
-                    <?php else: ?>
-                        <span class="muted">Chưa cấu hình tài khoản ngân hàng. <a href="<?= h(url('vendor_profile')) ?>">Cập nhật ngay →</a></span>
-                    <?php endif; ?>
-                </div>
-                <form method="post" action="<?= h(url('vendor_earnings')) ?>" style="margin:0">
-                    <?php csrf_field(); ?>
-                    <input type="hidden" name="action" value="vendor_payout_request">
-                    <button class="btn btn-primary" <?= (float)$summary['eligible_total'] <= 0 ? 'disabled' : '' ?>>
-                        Yêu cầu rút <?= money($summary['eligible_total']) ?> →
-                    </button>
-                </form>
-            </div>
-
             <div class="panel">
-                <h2>Chi tiết quyết toán theo đơn hàng (<?= count($rows) ?>)</h2>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Mã đơn</th>
-                                <th>Ngày đặt</th>
-                                <th>Giá trị đơn</th>
-                                <th>Phí sàn (5%)</th>
-                                <th>Thực nhận</th>
-                                <th>Trạng thái</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php foreach ($rows as $r): ?>
-                                <tr>
-                                    <td><strong><?= h($r['order_code']) ?></strong></td>
-                                    <td><?= date('d/m/Y H:i', strtotime($r['order_date'])) ?></td>
-                                    <td><?= money($r['gross_amount']) ?></td>
-                                    <td class="muted">-<?= money($r['platform_fee']) ?></td>
-                                    <td><strong><?= money($r['net_amount']) ?></strong></td>
-                                    <td>
-                                        <span class="status-pill">
-                                            <?= h(['eligible' => 'Khả dụng', 'paid' => 'Đã chuyển khoản', 'pending' => 'Chờ xử lý'][$r['status']] ?? $r['status']) ?>
-                                        </span>
-                                    </td>
-                                </tr>
-                            <?php endforeach; ?>
-                        </tbody>
-                    </table>
+                <h2>Tài khoản nhận tiền</h2>
+                <?php if (!empty($vendor['bank_name']) && !empty($vendor['bank_account'])): ?>
+                    <p><?= h($vendor['bank_name']) ?> · <?= h($vendor['bank_account']) ?> · <?= h($vendor['bank_account_holder'] ?? '') ?></p>
+                <?php else: ?>
+                    <p class="muted">Chưa có tài khoản nhận tiền.</p>
+                <?php endif; ?>
+                <div class="dashboard-actions">
+                    <a class="btn btn-primary" href="<?= h(url('vendor_payouts')) ?>">Rút doanh thu và xem lịch sử</a>
+                    <a class="btn btn-outline" href="<?= h(url('vendor_profile')) ?>">Cập nhật tài khoản</a>
                 </div>
+                <p class="muted">Phí mỗi yêu cầu rút <?= money(VENDOR_PAYOUT_FEE) ?></p>
+            </div>
+            <div class="panel">
+                <h2>Chi tiết theo đơn hàng</h2>
                 <?php if (!$rows): ?>
-                    <p class="muted">Chưa có dữ liệu doanh thu. Các đơn hàng chuyển sang trạng thái Hoàn tất (completed) sẽ tự động ghi nhận tại đây.</p>
+                    <p class="muted">Chưa có doanh thu từ đơn hoàn tất.</p>
+                <?php else: ?>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Mã đơn</th><th>Ngày đặt</th><th>Giá trị đơn</th><th>Phí sàn</th><th>Sau phí sàn</th><th>Trạng thái</th></tr></thead>
+                            <tbody>
+                                <?php foreach ($rows as $row): ?>
+                                    <tr>
+                                        <td><?= h($row['order_code']) ?></td>
+                                        <td><?= h(date('d/m/Y H:i', strtotime($row['order_date']))) ?></td>
+                                        <td><?= money($row['gross_amount']) ?></td>
+                                        <td><?= money($row['platform_fee']) ?></td>
+                                        <td><?= money($row['net_amount']) ?></td>
+                                        <td><span class="status-pill"><?= h($statuses[$row['status']] ?? $row['status']) ?></span></td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
                 <?php endif; ?>
             </div>
         </div>

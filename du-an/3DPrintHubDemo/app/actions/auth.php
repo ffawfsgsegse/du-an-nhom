@@ -25,14 +25,25 @@ function auth_action(string $action): void {
   if(!$u||!(int)$u['status']||!password_verify($pw,$u['password'])){ $attempts[]=time();$_SESSION['login_attempts']=$attempts;throw new RuntimeException('Email hoặc mật khẩu không chính xác.'); }
   session_regenerate_id(true);unset($_SESSION['login_attempts']);$_SESSION['uid']=(int)$u['id'];
   flash('Đăng nhập thành công, chào '.$u['full_name'].'!');
+  $returnTo=$_POST['redirect']??'';
+  $productId=filter_var($_POST['redirect_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>2147483647]]);
+  if($returnTo==='product'&&$productId!==false)go('product',['id'=>$productId]);
+  if($returnTo==='apply'&&$u['role']==='client')go('apply');
   go($u['role']==='admin'?'admin_dashboard':($u['role']==='vendor'?'vendor_dashboard':'home'));
  }
  if($action==='apply_vendor'){
   $u=need_role('client');
-  if(vendor_of_user())throw new RuntimeException('Bạn đã có hồ sơ đăng ký gian hàng.');
-  $name=trim((string)($_POST['shop_name']??''));$address=trim((string)($_POST['address']??''));$capacity=trim((string)($_POST['capacity']??''));
-  if(strlen($name)<3||strlen($name)>150||strlen($address)<5||strlen($address)>255)throw new RuntimeException('Tên gian hàng hoặc địa chỉ không hợp lệ.');
-  execsql('INSERT INTO vendors(user_id,shop_name,address,printer_capacity,status) VALUES(?,?,?, ?, "pending")',[$u['id'],$name,$address,$capacity]);
+  if(($_POST['agree_terms']??'')!=='1')throw new RuntimeException('Hãy xác nhận điều khoản hoạt động của 3DPrintHub.');
+  $profile=vendor_profile_values();
+  $pdo->beginTransaction();
+  try{
+   dbone('SELECT id FROM users WHERE id=? FOR UPDATE',[$u['id']]);
+   if(vendor_of_user())throw new RuntimeException('Bạn đã có hồ sơ đăng ký gian hàng.');
+   execsql("INSERT INTO vendors
+            (user_id,shop_name,address,contact_phone,printer_capacity,max_build_volume,description,tax_or_cccd,bank_name,bank_account,bank_account_holder,printer_tech,status)
+            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,'pending')",[$u['id'],...array_values($profile)]);
+   $pdo->commit();
+  }catch(Throwable $e){if($pdo->inTransaction())$pdo->rollBack();throw $e;}
   flash('Đã gửi hồ sơ. Admin sẽ duyệt trước khi bạn đăng hàng.');go('apply');
  }
 }

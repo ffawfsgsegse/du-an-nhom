@@ -31,7 +31,7 @@ $selectedTech = array_map('trim', explode(',', (string)($v['printer_tech'] ?? 'F
                             <input name="address" required maxlength="255" value="<?= h($v['address']) ?>">
                         </label>
                         <?php $hasTax = !empty($v['tax_or_cccd']); ?>
-                        <label>CCCD / Mã số thuế <?= $hasTax ? '(Đã xác minh)' : '(*)' ?>
+                        <label>CCCD / Mã số thuế <?= $hasTax ? '(Đã lưu)' : '(*)' ?>
                             <input name="tax_or_cccd" maxlength="30" value="<?= h($v['tax_or_cccd'] ?? '') ?>" placeholder="001099xxxxxx" <?= $hasTax ? 'disabled' : 'required' ?>>
                         </label>
                     </div>
@@ -40,7 +40,7 @@ $selectedTech = array_map('trim', explode(',', (string)($v['printer_tech'] ?? 'F
                     <div>
                         <span style="display:block;font-size:13px;font-weight:600;color:#aeb8cf;margin-bottom:8px">Công nghệ in hỗ trợ (*)</span>
                         <div style="display:flex;gap:12px;flex-wrap:wrap">
-                            <?php foreach (['FDM', 'SLA/DLP Resin', 'SLS', 'MJF'] as $t): ?>
+                            <?php foreach (VENDOR_PRINT_TECHNOLOGIES as $t): ?>
                                 <label class="payment-option" style="display:flex;align-items:center;gap:8px;flex:1;min-width:130px;padding:10px 12px;cursor:pointer">
                                     <input style="width:auto;margin:0" type="checkbox" name="printer_tech[]" value="<?= h($t) ?>" <?= in_array($t, $selectedTech, true) ? 'checked' : '' ?>>
                                     <span><?= h($t) ?></span>
@@ -64,16 +64,10 @@ $selectedTech = array_map('trim', explode(',', (string)($v['printer_tech'] ?? 'F
 
                     <div class="eyebrow" style="margin:12px 0 0">3. TÀI KHOẢN NGÂN HÀNG NHẬN ĐỐI SOÁT</div>
                     <div class="market-form-row">
-                        <label>Ngân hàng (*)
-                            <select name="bank_name" required>
-                                <option value="">-- Chọn ngân hàng --</option>
-                                <?php foreach (['Vietcombank', 'Techcombank', 'MB Bank', 'BIDV', 'VietinBank', 'ACB', 'VPBank', 'TPBank'] as $b): ?>
-                                    <option value="<?= h($b) ?>" <?= ($v['bank_name'] ?? '') === $b ? 'selected' : '' ?>><?= h($b) ?></option>
-                                <?php endforeach; ?>
-                            </select>
-                        </label>
+                        <?php $vendor = ['bank_name' => $v['bank_name'] ?? '']; ?>
+                        <?php require __DIR__ . '/../partials/withdrawal_bank.php'; ?>
                         <label>Số tài khoản (*)
-                            <input name="bank_account" required maxlength="50" value="<?= h($v['bank_account'] ?? '') ?>">
+                            <input name="bank_account" required inputmode="numeric" maxlength="30" value="<?= h($v['bank_account'] ?? '') ?>">
                         </label>
                     </div>
 

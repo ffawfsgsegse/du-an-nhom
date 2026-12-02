@@ -33,8 +33,23 @@ function cancel_locked_order(array $order): void
     $items = order_items($orderId);
     usort($items, static fn (array $a, array $b): int => (int)$a['product_id'] <=> (int)$b['product_id']);
     foreach ($items as $item) {
-        if ($item['product_id']) {
-            execsql('UPDATE products SET stock=stock+? WHERE id=?', [$item['quantity'], $item['product_id']]);
+        if (!$item['product_id']) {
+            continue;
+        }
+        $productId = (int)$item['product_id'];
+        dbone('SELECT id FROM products WHERE id=? FOR UPDATE', [$productId]);
+        $variantId = (int)($item['variant_id'] ?? 0);
+        if ($variantId) {
+            $variant = dbone('SELECT active FROM product_variants WHERE id=? AND product_id=? FOR UPDATE',
+                [$variantId, $productId]);
+            if ($variant) {
+                execsql('UPDATE product_variants SET stock=stock+? WHERE id=?', [$item['quantity'], $variantId]);
+                if ((int)$variant['active'] === 1) {
+                    execsql('UPDATE products SET stock=stock+? WHERE id=?', [$item['quantity'], $productId]);
+                }
+            }
+        } elseif (!dbone('SELECT id FROM product_variants WHERE product_id=? AND active=1 LIMIT 1', [$productId])) {
+            execsql('UPDATE products SET stock=stock+? WHERE id=?', [$item['quantity'], $productId]);
         }
     }
 

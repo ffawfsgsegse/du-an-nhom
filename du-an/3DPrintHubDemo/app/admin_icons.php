@@ -29,7 +29,7 @@ function admin_icon(string $name): string {
  $p = $paths[$name] ?? $paths['layout-dashboard'];
  return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'.$p.'</svg>';
 }
-function admin_product_status(string $status): string { return ['pending'=>'Chờ duyệt','active'=>'Đang bán','hidden'=>'Đã ẩn'][$status] ?? $status; }
+function admin_product_status(string $status): string { return ['pending'=>'Chờ duyệt','active'=>'Đang bán','hidden'=>'Đã ẩn','rejected'=>'Đã từ chối'][$status] ?? $status; }
 function admin_vendor_status(string $status): string { return ['pending'=>'Chờ duyệt','approved'=>'Đã duyệt','rejected'=>'Từ chối'][$status] ?? $status; }
 function admin_role_name(string $role): string { return ['client'=>'Khách hàng','vendor'=>'Người bán','admin'=>'Quản trị viên'][$role] ?? $role; }
 function admin_payment_name(string $value): string { return ['cod'=>'COD','banking'=>'Chuyển khoản','wallet'=>'Ví điện tử'][$value] ?? $value; }

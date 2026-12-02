@@ -7,6 +7,8 @@
     <form method="post" action="<?=h(url('login'))?>" class="stack">
       <?php csrf_field(); ?>
       <input type="hidden" name="action" value="login">
+      <input type="hidden" name="redirect" value="<?= h(is_string($_POST['redirect'] ?? $_GET['redirect'] ?? null) ? ($_POST['redirect'] ?? $_GET['redirect']) : '') ?>">
+      <input type="hidden" name="redirect_id" value="<?= h(filter_var($_POST['redirect_id'] ?? $_GET['id'] ?? null, FILTER_VALIDATE_INT) ?: '') ?>">
       <label for="email">Email
         <input id="email" required type="email" name="email" maxlength="120" placeholder="you@example.com" autocomplete="email" value="<?=h($_POST['email'] ?? '')?>">
       </label>
