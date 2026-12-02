@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3DPrintHub · Sàn sản phẩm in 3D</title>
 <meta name="description" content="3DPrintHub - marketplace sản phẩm in 3D, gian hàng và quản trị">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=<?=filemtime(__DIR__.'/../../assets/style.css')?>">
 </head><body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
 <header class="topbar">

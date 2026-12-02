@@ -2,6 +2,10 @@
 .seller-portal .seller-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
 .seller-portal .seller-heading .page-title{margin-bottom:7px}
 .seller-portal .seller-heading .muted{margin-bottom:0}
+.seller-portal .seller-live-bar{display:flex;align-items:center;gap:8px;margin:18px 0 12px;padding:10px 12px;border:1px solid #2d654f;border-radius:8px;background:#153329;color:#79bca1;font-size:12px}
+.seller-portal .seller-live-bar>span{width:7px;height:7px;border-radius:50%;background:#62d2a3;box-shadow:0 0 10px #62d2a3}
+.seller-portal .seller-live-bar b{color:#a5ebc9}
+.seller-portal .seller-live-bar em{margin-left:auto;font-style:normal;color:#79a995;font-size:11px}
 .seller-portal .seller-owner-stats{margin:22px 0 13px;padding:20px}
 .seller-portal .seller-owner-stats h2{margin:0;font-size:19px;line-height:1.35}
 .seller-portal .seller-owner-stats .seller-panel-title{margin-bottom:16px;gap:12px}
@@ -16,6 +20,8 @@
 .seller-portal .seller-metric small{display:block;color:#9daed0;font-size:11px;margin-top:8px}
 .seller-portal .seller-metric-alert{border-color:#c38f526e}
 .seller-portal .seller-metric-alert strong{color:#ffc993}
+.seller-portal .seller-metric{position:relative}
+.seller-portal .seller-metric-icon{position:absolute;right:14px;top:14px;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;border:1px solid #59668a;background:#252f4e;color:#b7c7ef;font-size:15px}
 .seller-portal .seller-shortcuts{display:flex;gap:10px;flex-wrap:wrap;margin:5px 0 24px}
 .seller-portal .seller-dashboard-columns{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:17px}
 .seller-portal .seller-dashboard-columns+.seller-dashboard-columns{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -23,6 +29,9 @@
 .seller-portal .seller-panel h2{margin:0 0 12px;font-size:18px}
 .seller-portal .seller-panel-title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 .seller-portal .seller-panel-title h2{margin:0}
+.seller-portal .seller-revenue-category{margin-left:auto}
+.seller-portal .seller-revenue-category select{min-width:190px;height:40px;padding:8px 34px 8px 12px;border:1px solid #505978;border-radius:8px;background:#171d34;color:#e8eaf5;font-size:12px;cursor:pointer}
+.seller-portal .seller-revenue-category select:focus{outline:2px solid #8b71ed;outline-offset:1px}
 .seller-portal .seller-panel-title b{color:#cbb2ff}
 .seller-portal .seller-panel-title p,.seller-portal .seller-help{font-size:11px;line-height:1.7;color:#99a8c8;margin:8px 0 16px}
 .seller-portal .seller-text-link{color:#d0b7ff!important;font-size:12px;font-weight:700;text-decoration:none}
@@ -32,6 +41,24 @@
 .seller-portal .seller-bar-track{flex:1;min-height:30px;width:100%;max-width:50px;border-radius:8px 8px 3px 3px;background:#ffffff08;display:flex;align-items:flex-end;overflow:hidden}
 .seller-portal .seller-bar-fill{width:100%;min-height:0;background:linear-gradient(180deg,#9681ff,#584ad9);border-radius:8px 8px 2px 2px}
 .seller-portal .seller-bar-label{font-size:12px;font-weight:700;color:#b1bde0}
+.seller-portal .seller-revenue-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 14px;padding:10px;border:1px solid #ffffff12;border-radius:10px;background:#11172a}
+.seller-portal .seller-revenue-tabs{display:flex!important;width:auto;gap:5px;margin:0;padding:0;border:0;background:transparent;overflow:visible}
+.seller-portal .seller-revenue-tabs a{min-width:58px;display:grid;place-items:center;padding:8px 10px;border:1px solid transparent;border-radius:7px;background:transparent;color:#bac5df!important;font-size:12px;font-weight:700;text-decoration:none;transition:.18s ease}
+.seller-portal .seller-revenue-tabs a:hover{background:#202846;border-color:#7b82a5;color:#fff!important}
+.seller-portal .seller-revenue-tabs a.active{background:linear-gradient(145deg,#7560c5,#5744b3);border-color:#917adb;color:#fff!important;box-shadow:0 7px 18px #4d3da933}
+.seller-portal .seller-revenue-tabs a.active strong{color:#fff}
+.seller-portal .seller-revenue-date{display:flex;align-items:center;gap:6px}
+.seller-portal .seller-revenue-date>a:first-of-type,.seller-portal .seller-revenue-date>a:nth-of-type(2){width:34px;height:34px;display:grid;place-items:center;border:1px solid #465271;border-radius:7px;background:#171f34;color:#d7def1!important;font-size:19px;text-decoration:none}
+.seller-portal .seller-revenue-date input{height:34px;width:145px;padding:7px 9px;border:1px solid #465271;border-radius:7px;background:#171f34;color:#d7def1;font-size:12px;color-scheme:dark}
+.seller-portal .seller-revenue-today{height:34px;display:grid!important;place-items:center;padding:0 10px!important;border:1px solid #465271;border-radius:7px;background:#171f34;color:#d7def1!important;font-size:12px!important;text-decoration:none}
+.seller-portal .seller-revenue-selected{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 2px;padding:14px 15px;border:1px solid #ffffff12;border-radius:10px;background:linear-gradient(145deg,#171f38,#11172a)}
+.seller-portal .seller-revenue-selected div{display:flex;flex-direction:column;gap:5px}
+.seller-portal .seller-revenue-selected span,.seller-portal .seller-revenue-selected small{color:#9daac4;font-size:11px}
+.seller-portal .seller-revenue-selected strong{color:#d8c9ff;font-size:21px}
+.seller-portal .seller-revenue-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.seller-portal .seller-revenue-summary>div{min-width:0;padding:10px;border:1px solid #ffffff12;border-radius:9px;background:#11172a}
+.seller-portal .seller-revenue-summary span{display:block;color:#9daac4;font-size:10px;margin-bottom:5px}
+.seller-portal .seller-revenue-summary strong{display:block;color:#cbb5ff;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .seller-portal .seller-status-list>div,.seller-portal .seller-stock-list>div,.seller-portal .seller-rank-list>div,.seller-portal .seller-recent-list>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff17;min-width:0}
 .seller-portal .seller-status-list strong{color:#cfb9ff}
 .seller-portal .seller-rank-list>div{font-size:12px}
@@ -76,5 +103,6 @@
 @media(max-width:1250px){.seller-portal .seller-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.seller-portal .seller-order-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.seller-portal .seller-cost-tool{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.seller-portal .seller-metric-grid,.seller-portal .seller-mini-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.seller-portal .seller-dashboard-columns,.seller-portal .seller-dashboard-columns+.seller-dashboard-columns{grid-template-columns:1fr}.seller-portal .seller-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.seller-portal .seller-owner-info{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:570px){.seller-portal .seller-filters,.seller-portal .seller-order-filters,.seller-portal .seller-cost-tool{grid-template-columns:1fr}.seller-portal .seller-filters .seller-filter-search{grid-column:span 1}.seller-portal .seller-mini-metrics,.seller-portal .seller-metric-grid{gap:8px}.seller-portal .seller-metric,.seller-portal .seller-mini-metrics>div{padding:13px}.seller-portal .seller-shortcuts .btn{width:100%}.seller-portal .seller-bar-chart{gap:6px}.seller-portal .seller-bar-value{font-size:8px}}
+@media(max-width:570px){.seller-portal .seller-revenue-category{width:100%;margin-left:0}.seller-portal .seller-revenue-category label,.seller-portal .seller-revenue-category select{width:100%}}
+@media(max-width:570px){.seller-portal .seller-filters,.seller-portal .seller-order-filters,.seller-portal .seller-cost-tool{grid-template-columns:1fr}.seller-portal .seller-filters .seller-filter-search{grid-column:span 1}.seller-portal .seller-mini-metrics,.seller-portal .seller-metric-grid{gap:8px}.seller-portal .seller-metric,.seller-portal .seller-mini-metrics>div{padding:13px}.seller-portal .seller-shortcuts .btn{width:100%}.seller-portal .seller-bar-chart{gap:6px}.seller-portal .seller-bar-value{font-size:8px}.seller-portal .seller-revenue-toolbar{align-items:stretch;flex-direction:column}.seller-portal .seller-revenue-tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}.seller-portal .seller-revenue-tabs a{min-width:0;width:100%;padding:8px 3px}.seller-portal .seller-revenue-date{width:100%}.seller-portal .seller-revenue-date input{flex:1;min-width:0}.seller-portal .seller-revenue-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:570px){.seller-portal .seller-owner-info{grid-template-columns:1fr}}
