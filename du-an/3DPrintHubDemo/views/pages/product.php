@@ -59,6 +59,71 @@ if (!$p) {
         : ($p['image_path'] ?? '');
 }
 ?>
+<style>
+    .qty-stepper {
+        display: inline-flex;
+        align-items: center;
+        height: 44px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        overflow: hidden;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .qty-stepper:focus-within,
+    .qty-stepper:hover {
+        border-color: rgba(124, 92, 255, 0.65);
+        box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.14);
+    }
+    .qty-stepper-btn {
+        width: 42px;
+        height: 100%;
+        border: none;
+        background: transparent;
+        color: #e2e8f0;
+        font-size: 1.15rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.18s ease, color 0.18s ease;
+        user-select: none;
+    }
+    .qty-stepper-btn:hover:not(:disabled) {
+        background: rgba(124, 92, 255, 0.22);
+        color: #ffffff;
+    }
+    .qty-stepper-btn:active:not(:disabled) {
+        background: rgba(124, 92, 255, 0.35);
+    }
+    .qty-stepper-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+    }
+    .qty-stepper-input {
+        width: 54px !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 0 !important;
+        background: rgba(0, 0, 0, 0.18) !important;
+        color: #ffffff !important;
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+        text-align: center !important;
+        box-shadow: none !important;
+        -moz-appearance: textfield;
+    }
+    .qty-stepper-input::-webkit-outer-spin-button,
+    .qty-stepper-input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+</style>
 <section class="container section page-top">
     <?php if (!$p): ?>
         <h2>Không tìm thấy sản phẩm đang bán.</h2>
@@ -160,11 +225,17 @@ if (!$p) {
                     </div>
                 <?php endif; ?>
 
+                <?php $initMaxStock = max(1, min(100, (int)($defaultVariant ? $defaultVariant['stock'] : $p['stock']))); ?>
                 <?php if ($isPreview): ?>
                     <div class="stack buy-form">
-                        <label>Số lượng
-                            <input type="number" id="buyQtyInput" min="1" max="<?= max(1, (int)($defaultVariant ? $defaultVariant['stock'] : $p['stock'])) ?>" value="1" disabled>
-                        </label>
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+                            <span class="muted" style="font-size:0.95rem;font-weight:600">Số lượng mua</span>
+                            <div class="qty-stepper" style="opacity:0.6">
+                                <button type="button" class="qty-stepper-btn" disabled>−</button>
+                                <input type="number" id="buyQtyInput" class="qty-stepper-input" min="1" max="<?= $initMaxStock ?>" value="1" disabled>
+                                <button type="button" class="qty-stepper-btn" disabled>+</button>
+                            </div>
+                        </div>
                         <button type="button" class="btn btn-outline btn-lg" id="addToCartBtn" disabled>Chế độ xem trước (Chưa mở bán)</button>
                     </div>
                 <?php else: ?>
@@ -173,9 +244,14 @@ if (!$p) {
                         <input type="hidden" name="action" value="cart_add">
                         <input type="hidden" name="product_id" value="<?= $p['id'] ?>">
                         <input type="hidden" name="variant_id" id="selectedVariantId" value="<?= $defaultVariant ? (int)$defaultVariant['id'] : 0 ?>">
-                        <label>Số lượng
-                            <input type="number" name="quantity" id="buyQtyInput" min="1" max="<?= max(1, min(100, (int)($defaultVariant ? $defaultVariant['stock'] : $p['stock']))) ?>" value="1" required>
-                        </label>
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+                            <span class="muted" style="font-size:0.95rem;font-weight:600">Số lượng mua</span>
+                            <div class="qty-stepper">
+                                <button type="button" id="qtyMinusBtn" class="qty-stepper-btn" aria-label="Giảm số lượng">−</button>
+                                <input type="number" name="quantity" id="buyQtyInput" class="qty-stepper-input" min="1" max="<?= $initMaxStock ?>" value="1" required>
+                                <button type="button" id="qtyPlusBtn" class="qty-stepper-btn" aria-label="Tăng số lượng">+</button>
+                            </div>
+                        </div>
                         <button class="btn btn-primary btn-lg" id="addToCartBtn" <?= ((int)($defaultVariant ? $defaultVariant['stock'] : $p['stock']) < 1) ? 'disabled' : '' ?>>
                             <?= ((int)($defaultVariant ? $defaultVariant['stock'] : $p['stock']) < 1) ? 'Phân loại này đã hết hàng' : '🛒 Thêm vào giỏ hàng' ?>
                         </button>
@@ -247,10 +323,41 @@ if (!$p) {
     <?php endif; ?>
 </section>
 
-<?php if (!empty($variants)): ?>
+<?php if ($p): ?>
     <script>
         (function() {
             const isPreview = <?= $isPreview ? 'true' : 'false' ?>;
+            const qtyInput = document.getElementById('buyQtyInput');
+            const minusBtn = document.getElementById('qtyMinusBtn');
+            const plusBtn = document.getElementById('qtyPlusBtn');
+
+            function syncQtyBounds() {
+                if (!qtyInput || isPreview) return;
+                const maxVal = Math.max(1, Number(qtyInput.max) || 1);
+                let cur = parseInt(qtyInput.value, 10);
+                if (isNaN(cur) || cur < 1) cur = 1;
+                if (cur > maxVal) cur = maxVal;
+                qtyInput.value = cur;
+                if (minusBtn) minusBtn.disabled = (cur <= 1);
+                if (plusBtn) plusBtn.disabled = (cur >= maxVal);
+            }
+
+            if (!isPreview && qtyInput) {
+                minusBtn?.addEventListener('click', () => {
+                    qtyInput.value = Math.max(1, (parseInt(qtyInput.value, 10) || 1) - 1);
+                    syncQtyBounds();
+                });
+                plusBtn?.addEventListener('click', () => {
+                    const maxVal = Math.max(1, Number(qtyInput.max) || 1);
+                    qtyInput.value = Math.min(maxVal, (parseInt(qtyInput.value, 10) || 1) + 1);
+                    syncQtyBounds();
+                });
+                qtyInput.addEventListener('change', syncQtyBounds);
+                qtyInput.addEventListener('input', syncQtyBounds);
+                syncQtyBounds();
+            }
+
+            <?php if (!empty($variants)): ?>
             const defaultProductImg = <?= json_encode($p['image_path'] ?? '', JSON_UNESCAPED_UNICODE) ?>;
             const variants = <?= json_encode($variants, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
             const state = {
@@ -263,7 +370,6 @@ if (!$p) {
             const stockBadge = document.getElementById('variantStockBadge');
             const noteEl = document.getElementById('variantSelectionNote');
             const variantInput = document.getElementById('selectedVariantId');
-            const qtyInput = document.getElementById('buyQtyInput');
             const submitBtn = document.getElementById('addToCartBtn');
             const visualBox = document.getElementById('productMainVisual');
 
@@ -329,10 +435,14 @@ if (!$p) {
                 if (!isPreview && submitBtn) {
                     if (Number(matched.stock) > 0) {
                         qtyInput.max = Math.min(100, Number(matched.stock));
-                        if (Number(qtyInput.value) > Number(qtyInput.max)) qtyInput.value = qtyInput.max;
+                        syncQtyBounds();
                         submitBtn.disabled = false;
                         submitBtn.textContent = '🛒 Thêm vào giỏ hàng';
                     } else {
+                        qtyInput.max = 1;
+                        qtyInput.value = 1;
+                        if (minusBtn) minusBtn.disabled = true;
+                        if (plusBtn) plusBtn.disabled = true;
                         submitBtn.disabled = true;
                         submitBtn.textContent = 'Phân loại này đã hết hàng';
                     }
@@ -372,6 +482,7 @@ if (!$p) {
                     updateUI(src);
                 });
             });
+            <?php endif; ?>
         })();
     </script>
 <?php endif; ?>

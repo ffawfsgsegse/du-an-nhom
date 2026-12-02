@@ -42,7 +42,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
    require __DIR__.'/app/actions/cart.php';cart_action($action);
   }elseif(in_array($action,['place_order','cancel_order','demo_confirm'],true)){
    require __DIR__.'/app/actions/checkout.php';checkout_action($action);
-  }elseif(str_starts_with($action,'vendor_product_')||str_starts_with($action,'admin_product_')){
+  }elseif(str_starts_with($action,'vendor_product_')||str_starts_with($action,'admin_product_')||in_array($action,['vendor_category_delete','admin_category_delete'],true)){
    require __DIR__.'/app/actions/products.php';product_action($action);
   }elseif($action==='review_add'){
    require __DIR__.'/app/actions/reviews.php';review_action($action);
