@@ -135,11 +135,13 @@ function product_action(string $action): void
         go($admin ? 'admin_products' : 'vendor_products');
     }
 
-    if (in_array($action, ['admin_product_approve', 'admin_product_hide', 'vendor_product_hide'], true)) {
+    if (in_array($action, ['admin_product_approve', 'admin_product_hide', 'vendor_product_hide', 'vendor_product_show'], true)) {
         $p = dbone('SELECT * FROM products WHERE id=? AND deleted_at IS NULL', [$id]);
         if (!$p || (!$admin && (int)$p['vendor_id'] !== (int)$seller['id'])) throw new RuntimeException('Không tìm thấy sản phẩm có quyền xử lý.');
         if ($action === 'admin_product_approve') {
             execsql('UPDATE products SET status="active", reject_reason=NULL WHERE id=?', [$id]);
+        } elseif ($action === "vendor_product_show") {
+            execsql("UPDATE products SET status='pending', reject_reason=NULL WHERE id=?", [$id]);
         } else {
             execsql('UPDATE products SET status="hidden" WHERE id=?', [$id]);
         }
@@ -290,7 +292,9 @@ function product_action(string $action): void
                     'UPDATE products SET vendor_id=?,category_id=?,material_id=?,name=?,price=?,stock=?,dimensions=?,weight_gram=?,pkg_length=?,pkg_width=?,pkg_height=?,status=?,reject_reason=? WHERE id=?',
                     [$vendor, $category, $material, $name, $minPrice, $totalStock, $dimensions, $weightGram, $pkgLength, $pkgWidth, $pkgHeight, $nextStatus, $nextRejectReason, $id]
                 );
-            } else {
+            } elseif ($action === "vendor_product_show") {
+            execsql("UPDATE products SET status='pending', reject_reason=NULL WHERE id=?", [$id]);
+        } else {
                 execsql(
                     'INSERT INTO products(vendor_id,category_id,material_id,name,price,stock,dimensions,weight_gram,pkg_length,pkg_width,pkg_height,status,reject_reason) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',
                     [$vendor, $category, $material, $name, $minPrice, $totalStock, $dimensions, $weightGram, $pkgLength, $pkgWidth, $pkgHeight, $nextStatus, null]
@@ -306,7 +310,9 @@ function product_action(string $action): void
                         [$cv['material_name'], $cv['color'], $cv['size_label'], $cv['price'], $cv['stock'], $cv['image_path'], $cv['id'], $id]
                     );
                     $keepIds[] = $cv['id'];
-                } else {
+                } elseif ($action === "vendor_product_show") {
+            execsql("UPDATE products SET status='pending', reject_reason=NULL WHERE id=?", [$id]);
+        } else {
                     execsql(
                         'INSERT INTO product_variants(product_id, material_name, color, size_label, price, stock, image_path) VALUES(?,?,?,?,?,?,?)',
                         [$id, $cv['material_name'], $cv['color'], $cv['size_label'], $cv['price'], $cv['stock'], $cv['image_path']]
@@ -329,7 +335,9 @@ function product_action(string $action): void
                 flash('Đã lưu sản phẩm, thông số vận chuyển & thuộc tính.');
             } elseif ($nextStatus === 'active') {
                 flash('Đã cập nhật tồn kho sản phẩm (có hiệu lực ngay, không cần chờ duyệt lại).');
-            } else {
+            } elseif ($action === "vendor_product_show") {
+            execsql("UPDATE products SET status='pending', reject_reason=NULL WHERE id=?", [$id]);
+        } else {
                 flash('Đã gửi thay đổi sản phẩm chờ Admin duyệt.');
             }
             go($admin ? 'admin_products' : 'vendor_products');
