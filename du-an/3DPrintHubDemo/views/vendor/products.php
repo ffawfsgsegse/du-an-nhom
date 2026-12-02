@@ -38,7 +38,7 @@ $materials = dball('SELECT * FROM materials WHERE vendor_id=? ORDER BY id DESC',
                                     <td><?= $p['stock'] ?></td>
                                     <td>
                                         <?php if ($p['status'] === 'rejected'): ?>
-                                            <span class="status-pill" style="background:rgba(255,107,107,.16);color:#ff7b72;border-color:rgba(255,107,107,.35)">rejected</span>
+                                            <span class="status-pill" style="background:rgba(255,107,107,.16);color:#ff7b72;border-color:rgba(255,107,107,.35)">Đã từ chối</span>
                                         <?php else: ?>
                                             <span class="status-pill"><?= h($p['status']) ?></span>
                                         <?php endif; ?>

@@ -1,261 +1,228 @@
 <?php
-
 declare(strict_types=1);
 defined('APP_BOOTSTRAPPED') || exit;
 
-function upload_variant_image_at(int|string $idx): ?string
+function upload_variant_image_at(int|string $index): ?string
 {
-    if (empty($_FILES['variant_images']['name'][$idx])) {
+    $file = $_FILES['variant_images'] ?? [];
+    $error = $file['error'][$index] ?? UPLOAD_ERR_NO_FILE;
+    if ($error === UPLOAD_ERR_NO_FILE) {
         return null;
     }
-    $err = $_FILES['variant_images']['error'][$idx] ?? UPLOAD_ERR_NO_FILE;
-    if ($err === UPLOAD_ERR_NO_FILE) {
-        return null;
+    if ($error !== UPLOAD_ERR_OK || ($file['size'][$index] ?? 0) < 1 || $file['size'][$index] > 3 * 1024 * 1024) {
+        throw new RuntimeException('Ảnh phân loại phải nhỏ hơn 3 MB.');
     }
-    if ($err !== UPLOAD_ERR_OK) {
-        throw new RuntimeException('Lỗi tải lên ảnh biến thể.');
+
+    $tmp = $file['tmp_name'][$index];
+    $type = is_uploaded_file($tmp) ? (getimagesize($tmp)['mime'] ?? '') : '';
+    $extensions = ['image/jpeg'=>'jpg', 'image/png'=>'png', 'image/webp'=>'webp'];
+    if (!isset($extensions[$type])) {
+        throw new RuntimeException('Ảnh phân loại cần có định dạng JPG, PNG hoặc WEBP.');
     }
-    $size = (int)($_FILES['variant_images']['size'][$idx] ?? 0);
-    if ($size <= 0 || $size > 3 * 1024 * 1024) {
-        throw new RuntimeException('Ảnh biến thể vượt quá 3MB.');
+    $relative = 'uploads/products/var_' . bin2hex(random_bytes(10)) . '.' . $extensions[$type];
+    if (!move_uploaded_file($tmp, __DIR__ . '/../../' . $relative)) {
+        throw new RuntimeException('Không lưu được ảnh phân loại. Hãy kiểm tra quyền ghi thư mục uploads/products.');
     }
-    $tmp = $_FILES['variant_images']['tmp_name'][$idx];
-    $mime = mime_content_type($tmp);
-    $extMap = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
-    if (!isset($extMap[$mime])) {
-        throw new RuntimeException('Ảnh biến thể chỉ hỗ trợ JPG, PNG hoặc WEBP.');
+    return $relative;
+}
+
+function product_text(mixed $value, int $min, int $max): string
+{
+    $text = is_string($value) ? trim($value) : '';
+    if (!preg_match('/\A.{' . $min . ',' . $max . '}\z/us', $text)) {
+        throw new RuntimeException('Tên, mô tả hoặc lý do chưa đúng độ dài.');
     }
-    $dir = __DIR__ . '/../../uploads/products';
-    if (!is_dir($dir)) {
-        mkdir($dir, 0775, true);
+    return $text;
+}
+
+function product_stock(mixed $value): int
+{
+    $stock = filter_var($value, FILTER_VALIDATE_INT);
+    if ($stock === false || $stock < 0 || $stock > 100000) {
+        throw new RuntimeException('Tồn kho phải là số nguyên từ 0 đến 100.000.');
     }
-    $filename = 'var_' . date('Ymd_His') . '_' . bin2hex(random_bytes(4)) . '.' . $extMap[$mime];
-    if (!move_uploaded_file($tmp, $dir . '/' . $filename)) {
-        throw new RuntimeException('Không thể lưu ảnh biến thể.');
-    }
-    return 'uploads/products/' . $filename;
+    return $stock;
 }
 
 function product_action(string $action): void
 {
     global $pdo;
     $admin = str_starts_with($action, 'admin_');
-    $seller = null;
-    if ($admin) need_role('admin');
-    else $seller = approved_vendor();
-
+    $seller = $admin ? null : approved_vendor();
+    if ($admin) {
+        need_role('admin');
+    }
+    $back = $admin ? 'admin_products' : 'vendor_products';
     $id = (int)($_POST['id'] ?? 0);
+    $saving = in_array($action, ['vendor_product_save', 'admin_product_save'], true);
+    $uploaded = [];
 
-    if (in_array($action, ['vendor_product_delete', 'admin_product_delete'], true)) {
-        $p = dbone('SELECT * FROM products WHERE id=? AND deleted_at IS NULL', [$id]);
-        if (!$p || (!$admin && (int)$p['vendor_id'] !== (int)$seller['id'])) throw new RuntimeException('Không tìm thấy sản phẩm có quyền quản lý.');
-        execsql('UPDATE products SET deleted_at=NOW(),status="hidden" WHERE id=?', [$id]);
-        flash('Đã xóa mềm sản phẩm. Dữ liệu đơn hàng được giữ lại.');
-        go($admin ? 'admin_products' : 'vendor_products');
-    }
-
-    if (in_array($action, ['admin_product_approve', 'admin_product_hide', 'vendor_product_hide'], true)) {
-        $p = dbone('SELECT * FROM products WHERE id=? AND deleted_at IS NULL', [$id]);
-        if (!$p || (!$admin && (int)$p['vendor_id'] !== (int)$seller['id'])) throw new RuntimeException('Không tìm thấy sản phẩm có quyền xử lý.');
-        if ($action === 'admin_product_approve') {
-            execsql('UPDATE products SET status="active", reject_reason=NULL WHERE id=?', [$id]);
-        } else {
-            execsql('UPDATE products SET status="hidden" WHERE id=?', [$id]);
-        }
-        flash('Đã cập nhật trạng thái sản phẩm.');
-        go($admin ? 'admin_products' : 'vendor_products');
-    }
-
-    if ($action === 'admin_product_reject') {
-        $p = dbone('SELECT * FROM products WHERE id=? AND deleted_at IS NULL', [$id]);
-        if (!$p) throw new RuntimeException('Không tìm thấy sản phẩm.');
-        $reason = trim((string)($_POST['reject_reason'] ?? ''));
-        if (strlen($reason) < 5 || strlen($reason) > 255) {
-            throw new RuntimeException('Vui lòng nhập lý do từ chối rõ ràng (5–255 ký tự).');
-        }
-        execsql('UPDATE products SET status="rejected", reject_reason=? WHERE id=?', [$reason, $id]);
-        flash('Đã từ chối sản phẩm và gửi lý do cho người bán.');
-        go('admin_products');
-    }
-
-    if (in_array($action, ['vendor_product_save', 'admin_product_save'], true)) {
-        $vendor = $admin ? positive_int($_POST['vendor_id'] ?? 0) : (int)$seller['id'];
-        $name = trim((string)($_POST['name'] ?? ''));
-        $category = positive_int($_POST['category_id'] ?? 0);
-        $material = positive_int($_POST['material_id'] ?? 0);
-        $dimensions = trim((string)($_POST['dimensions'] ?? ''));
-
-        $weightGram = (int)($_POST['weight_gram'] ?? 0);
-        $pkgLength = (float)($_POST['pkg_length'] ?? 0);
-        $pkgWidth = (float)($_POST['pkg_width'] ?? 0);
-        $pkgHeight = (float)($_POST['pkg_height'] ?? 0);
-
-        if (strlen($name) < 3 || strlen($name) > 200 || strlen($dimensions) > 100) {
-            throw new RuntimeException('Tên hoặc kích thước sản phẩm không hợp lệ.');
-        }
-        if ($weightGram < 1 || $weightGram > 50000 || $pkgLength <= 0 || $pkgLength > 200 || $pkgWidth <= 0 || $pkgWidth > 200 || $pkgHeight <= 0 || $pkgHeight > 200) {
-            throw new RuntimeException('Cân nặng (1–50.000g) và kích thước đóng gói Dài × Rộng × Cao (1–200cm) không hợp lệ.');
-        }
-        if (!dbone('SELECT id FROM vendors WHERE id=? AND status="approved"', [$vendor])) throw new RuntimeException('Gian hàng chưa được duyệt.');
-        if (!dbone('SELECT id FROM categories WHERE id=? AND status=1', [$category])) throw new RuntimeException('Danh mục không hợp lệ.');
-        if (!dbone('SELECT id FROM materials WHERE id=? AND vendor_id=? AND status=1', [$material, $vendor])) throw new RuntimeException('Vật liệu không thuộc gian hàng đã chọn.');
-
-        $rawVariants = $_POST['variants'] ?? [];
-        if (!is_array($rawVariants) || count($rawVariants) < 1) {
-            throw new RuntimeException('Sản phẩm phải có ít nhất 1 phân loại thuộc tính.');
+    $pdo->beginTransaction();
+    try {
+        $old = $id ? dbone('SELECT * FROM products WHERE id=? AND deleted_at IS NULL FOR UPDATE', [$id]) : null;
+        if (($id && !$old) || (!$saving && !$old) || ($old && !$admin && (int)$old['vendor_id'] !== (int)$seller['id'])) {
+            throw new RuntimeException('Sản phẩm không tồn tại hoặc bạn không có quyền chỉnh sửa.');
         }
 
-        $cleanVariants = [];
-        $seenCombos = [];
-        $hasNewVariantImage = false;
-        foreach ($rawVariants as $idx => $row) {
-            $vMat = trim((string)($row['material_name'] ?? ''));
-            $vCol = trim((string)($row['color'] ?? ''));
-            $vSize = trim((string)($row['size_label'] ?? 'Tiêu chuẩn'));
-            $vPrice = safe_price($row['price'] ?? 0);
-            $vStock = (int)($row['stock'] ?? -1);
-            $vId = (int)($row['id'] ?? 0);
-            $existingImg = trim((string)($row['existing_image'] ?? ''));
-
-            if (strlen($vMat) < 1 || strlen($vMat) > 80 || strlen($vCol) < 1 || strlen($vCol) > 60 || strlen($vSize) < 1 || strlen($vSize) > 80) {
-                throw new RuntimeException('Vật liệu, màu sắc và kích thước của từng phân loại không được để trống.');
-            }
-            if ($vStock < 0 || $vStock > 100000) {
-                throw new RuntimeException('Tồn kho của phân loại không hợp lệ.');
-            }
-
-            $comboKey = mb_strtolower($vMat . '|' . $vCol . '|' . $vSize);
-            if (isset($seenCombos[$comboKey])) {
-                throw new RuntimeException("Phân loại '{$vMat} - {$vCol} - {$vSize}' bị trùng lặp.");
-            }
-            $seenCombos[$comboKey] = true;
-
-            $uploadedVarImg = upload_variant_image_at($idx);
-            if ($uploadedVarImg) {
-                $hasNewVariantImage = true;
-            }
-            $finalVarImg = $uploadedVarImg ?: ($existingImg !== '' ? $existingImg : null);
-
-            $cleanVariants[] = [
-                'id' => $vId,
-                'material_name' => $vMat,
-                'color' => $vCol,
-                'size_label' => $vSize,
-                'price' => $vPrice,
-                'stock' => $vStock,
-                'image_path' => $finalVarImg,
-            ];
-        }
-
-        $minPrice = min(array_column($cleanVariants, 'price'));
-        $totalStock = array_sum(array_column($cleanVariants, 'stock'));
-
-        $old = null;
-        if ($id) {
-            $old = dbone('SELECT * FROM products WHERE id=? AND deleted_at IS NULL', [$id]);
-            if (!$old || (!$admin && (int)$old['vendor_id'] !== (int)$vendor)) throw new RuntimeException('Không được sửa sản phẩm của gian hàng khác.');
-        }
-
-        $image = upload_image();
-
-        $nextStatus = $admin ? 'active' : 'pending';
-        $nextRejectReason = null;
-
-        if (!$admin && $old && $old['status'] === 'active' && !$image && !$hasNewVariantImage) {
-            $coreUnchanged = (
-                $old['name'] === $name &&
-                (int)$old['category_id'] === $category &&
-                (int)$old['material_id'] === $material &&
-                (float)$old['price'] === (float)$minPrice
-            );
-
-            if ($coreUnchanged) {
-                $oldVariants = dball('SELECT id, material_name, color, size_label, price FROM product_variants WHERE product_id=? ORDER BY id ASC', [$id]);
-                if (count($oldVariants) === count($cleanVariants)) {
-                    $oldMap = [];
-                    foreach ($oldVariants as $ov) {
-                        $oldMap[(int)$ov['id']] = $ov;
+        if (!$saving) {
+            switch ($action) {
+                case 'admin_product_delete':
+                case 'vendor_product_delete':
+                    execsql("UPDATE products SET deleted_at=NOW(),status='hidden' WHERE id=?", [$id]);
+                    break;
+                case 'admin_product_approve':
+                    execsql("UPDATE products SET status='active',reject_reason=NULL WHERE id=?", [$id]);
+                    break;
+                case 'admin_product_hide':
+                case 'vendor_product_hide':
+                    execsql("UPDATE products SET status='hidden' WHERE id=?", [$id]);
+                    break;
+                case 'admin_product_reject':
+                    if ($old['status'] !== 'pending') {
+                        throw new RuntimeException('Chỉ từ chối duyệt sản phẩm đang chờ duyệt.');
                     }
-                    $variantsCoreSame = true;
-                    foreach ($cleanVariants as $cv) {
-                        $vid = $cv['id'];
-                        if ($vid <= 0 || !isset($oldMap[$vid])) {
-                            $variantsCoreSame = false;
-                            break;
-                        }
-                        $ov = $oldMap[$vid];
-                        if (
-                            $ov['material_name'] !== $cv['material_name'] ||
-                            $ov['color'] !== $cv['color'] ||
-                            $ov['size_label'] !== $cv['size_label'] ||
-                            (float)$ov['price'] !== (float)$cv['price']
-                        ) {
-                            $variantsCoreSame = false;
-                            break;
-                        }
-                    }
-                    if ($variantsCoreSame) {
-                        $nextStatus = 'active';
-                    }
-                }
+                    $reason = product_text($_POST['reject_reason'] ?? null, 5, 255);
+                    execsql("UPDATE products SET status='rejected',reject_reason=? WHERE id=?", [$reason, $id]);
+                    break;
+                default:
+                    throw new RuntimeException('Thao tác sản phẩm không hợp lệ.');
             }
-        }
-
-        $pdo->beginTransaction();
-        try {
-            if ($id) {
-                execsql(
-                    'UPDATE products SET vendor_id=?,category_id=?,material_id=?,name=?,price=?,stock=?,dimensions=?,weight_gram=?,pkg_length=?,pkg_width=?,pkg_height=?,status=?,reject_reason=? WHERE id=?',
-                    [$vendor, $category, $material, $name, $minPrice, $totalStock, $dimensions, $weightGram, $pkgLength, $pkgWidth, $pkgHeight, $nextStatus, $nextRejectReason, $id]
-                );
-            } else {
-                execsql(
-                    'INSERT INTO products(vendor_id,category_id,material_id,name,price,stock,dimensions,weight_gram,pkg_length,pkg_width,pkg_height,status,reject_reason) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                    [$vendor, $category, $material, $name, $minPrice, $totalStock, $dimensions, $weightGram, $pkgLength, $pkgWidth, $pkgHeight, $nextStatus, null]
-                );
-                $id = (int)$pdo->lastInsertId();
-            }
-
-            $keepIds = [];
-            foreach ($cleanVariants as $cv) {
-                if ($cv['id'] > 0 && dbone('SELECT id FROM product_variants WHERE id=? AND product_id=?', [$cv['id'], $id])) {
-                    execsql(
-                        'UPDATE product_variants SET material_name=?, color=?, size_label=?, price=?, stock=?, image_path=? WHERE id=? AND product_id=?',
-                        [$cv['material_name'], $cv['color'], $cv['size_label'], $cv['price'], $cv['stock'], $cv['image_path'], $cv['id'], $id]
-                    );
-                    $keepIds[] = $cv['id'];
-                } else {
-                    execsql(
-                        'INSERT INTO product_variants(product_id, material_name, color, size_label, price, stock, image_path) VALUES(?,?,?,?,?,?,?)',
-                        [$id, $cv['material_name'], $cv['color'], $cv['size_label'], $cv['price'], $cv['stock'], $cv['image_path']]
-                    );
-                    $keepIds[] = (int)$pdo->lastInsertId();
-                }
-            }
-
-            if ($keepIds) {
-                $placeholders = implode(',', array_fill(0, count($keepIds), '?'));
-                execsql("DELETE FROM product_variants WHERE product_id=? AND id NOT IN ($placeholders)", array_merge([$id], $keepIds));
-            }
-
-            if ($image) {
-                execsql('INSERT INTO product_images(product_id,image_path) VALUES(?,?) ON DUPLICATE KEY UPDATE image_path=VALUES(image_path)', [$id, $image]);
-            }
-
             $pdo->commit();
-            if ($admin) {
-                flash('Đã lưu sản phẩm, thông số vận chuyển & thuộc tính.');
-            } elseif ($nextStatus === 'active') {
-                flash('Đã cập nhật tồn kho sản phẩm (có hiệu lực ngay, không cần chờ duyệt lại).');
-            } else {
-                flash('Đã gửi thay đổi sản phẩm chờ Admin duyệt.');
-            }
-            go($admin ? 'admin_products' : 'vendor_products');
-        } catch (Throwable $e) {
-            if ($pdo->inTransaction()) $pdo->rollBack();
-            if ($image && is_file(__DIR__ . '/../../' . $image)) unlink(__DIR__ . '/../../' . $image);
-            throw $e;
+            flash('Đã cập nhật trạng thái sản phẩm.');
+            go($back);
         }
+
+        $vendor = $admin ? positive_int($_POST['vendor_id'] ?? 0, 2147483647) : (int)$seller['id'];
+        $category = positive_int($_POST['category_id'] ?? 0, 2147483647);
+        $material = positive_int($_POST['material_id'] ?? 0, 2147483647);
+        if (!dbone("SELECT id FROM vendors WHERE id=? AND status='approved'", [$vendor])
+            || !dbone('SELECT id FROM categories WHERE id=? AND status=1', [$category])
+            || !dbone('SELECT id FROM materials WHERE id=? AND vendor_id=? AND status=1', [$material, $vendor])) {
+            throw new RuntimeException('Hãy chọn gian hàng đã duyệt, danh mục và vật liệu của gian hàng.');
+        }
+        $name = product_text($_POST['name'] ?? null, 3, 200);
+        $dimensions = product_text($_POST['dimensions'] ?? '', 0, 100);
+        $package = [
+            positive_int($_POST['shipping_weight_grams'] ?? ($old['shipping_weight_grams'] ?? 0), 50000),
+            positive_int($_POST['shipping_length_cm'] ?? ($old['shipping_length_cm'] ?? 0), 200),
+            positive_int($_POST['shipping_width_cm'] ?? ($old['shipping_width_cm'] ?? 0), 200),
+            positive_int($_POST['shipping_height_cm'] ?? ($old['shipping_height_cm'] ?? 0), 200),
+        ];
+
+        $oldVariants = $old ? array_column(active_product_variants($id), null, 'id') : [];
+        $simple = ($_POST['simple_product'] ?? '') === '1'
+            || (!isset($_POST['variants']) && isset($_POST['price'], $_POST['stock']) && !$oldVariants);
+        $variants = [];
+        $sameVariants = true;
+        if ($simple) {
+            $price = safe_price($_POST['price'] ?? 0);
+            $stock = product_stock($_POST['stock'] ?? null);
+        } else {
+            $submitted = $_POST['variants'] ?? [];
+            if (!is_array($submitted) || !$submitted) {
+                throw new RuntimeException('Hãy tạo ít nhất một phân loại hoặc chọn một giá cho sản phẩm.');
+            }
+
+            $seen = [];
+            $usedIds = [];
+            foreach ($submitted as $idx => $row) {
+                if (!is_array($row)) {
+                    throw new RuntimeException('Phân loại sản phẩm không hợp lệ.');
+                }
+                $variantId = (int)($row['id'] ?? 0);
+                if ($variantId && (!isset($oldVariants[$variantId]) || isset($usedIds[$variantId]))) {
+                    throw new RuntimeException('Mã phân loại không còn hợp lệ. Hãy tải lại trang chỉnh sửa.');
+                }
+                $prior = $oldVariants[$variantId] ?? null;
+                $vMaterial = product_text($row['material_name'] ?? null, 1, 80);
+                $color = product_text($row['color'] ?? null, 1, 60);
+                $size = product_text($row['size_label'] ?? null, 1, 80);
+                $vPrice = safe_price($row['price'] ?? 0);
+                $vStock = product_stock($row['stock'] ?? null);
+                $combo = json_encode([$vMaterial, $color, $size], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+                $combo = function_exists('mb_strtolower') ? mb_strtolower($combo, 'UTF-8') : strtolower($combo);
+                if (isset($seen[$combo])) {
+                    throw new RuntimeException('Có hai phân loại trùng vật liệu, màu và kích thước.');
+                }
+                $seen[$combo] = true;
+                $usedIds[$variantId] = true;
+
+                $image = upload_variant_image_at($idx);
+                if ($image) {
+                    $uploaded[] = $image;
+                }
+                $variants[] = [
+                    'id'=>$variantId, 'material'=>$vMaterial, 'color'=>$color, 'size'=>$size,
+                    'price'=>$vPrice, 'stock'=>$vStock, 'image'=>$image ?? $prior['image_path'] ?? null,
+                ];
+                $sameVariants = $sameVariants && $prior && !$image
+                    && $prior['material_name'] === $vMaterial && $prior['color'] === $color
+                    && $prior['size_label'] === $size && (float)$prior['price'] === (float)$vPrice;
+            }
+            $price = min(array_column($variants, 'price'));
+            $stock = array_sum(array_column($variants, 'stock'));
+        }
+        if ($stock > 2147483647) {
+            throw new RuntimeException('Tổng tồn kho vượt giới hạn.');
+        }
+
+        $mainImage = upload_image();
+        if ($mainImage) {
+            $uploaded[] = $mainImage;
+        }
+        $stockOnly = $old && $old['status'] === 'active' && !$mainImage && $sameVariants
+            && count($oldVariants) === count($variants)
+            && $old['name'] === $name && (string)$old['dimensions'] === $dimensions
+            && (int)$old['category_id'] === $category && (int)$old['material_id'] === $material
+            && (float)$old['price'] === (float)$price
+            && $package === [(int)$old['shipping_weight_grams'], (int)$old['shipping_length_cm'],
+                (int)$old['shipping_width_cm'], (int)$old['shipping_height_cm']];
+        $status = ($admin || $stockOnly) ? 'active' : 'pending';
+        $values = [$vendor, $category, $material, $name, $price, $stock, $dimensions, ...$package, $status];
+
+        if ($id) {
+            execsql('UPDATE products SET vendor_id=?,category_id=?,material_id=?,name=?,price=?,stock=?,dimensions=?,
+                     shipping_weight_grams=?,shipping_length_cm=?,shipping_width_cm=?,shipping_height_cm=?,
+                     status=?,reject_reason=NULL WHERE id=?', [...$values, $id]);
+        } else {
+            execsql('INSERT INTO products(vendor_id,category_id,material_id,name,price,stock,dimensions,
+                     shipping_weight_grams,shipping_length_cm,shipping_width_cm,shipping_height_cm,status)
+                     VALUES(?,?,?,?,?,?,?,?,?,?,?,?)', $values);
+            $id = (int)$pdo->lastInsertId();
+        }
+
+        $kept = [];
+        foreach ($variants as $variant) {
+            $params = [$variant['material'],$variant['color'],$variant['size'],$variant['price'],$variant['stock'],$variant['image']];
+            if ($variant['id']) {
+                execsql('UPDATE product_variants SET material_name=?,color=?,size_label=?,price=?,stock=?,image_path=?
+                         WHERE id=? AND product_id=?', [...$params, $variant['id'], $id]);
+                $kept[] = $variant['id'];
+            } else {
+                execsql('INSERT INTO product_variants(product_id,material_name,color,size_label,price,stock,image_path)
+                         VALUES(?,?,?,?,?,?,?)', [$id, ...$params]);
+                $kept[] = (int)$pdo->lastInsertId();
+            }
+        }
+        foreach (array_diff(array_keys($oldVariants), $kept) as $removedId) {
+            execsql('UPDATE product_variants SET active=0 WHERE id=? AND product_id=?', [$removedId, $id]);
+        }
+        if ($mainImage) {
+            execsql('INSERT INTO product_images(product_id,image_path) VALUES(?,?)
+                     ON DUPLICATE KEY UPDATE image_path=VALUES(image_path)', [$id, $mainImage]);
+        }
+        $pdo->commit();
+        flash($status === 'pending' ? 'Đã lưu sản phẩm và gửi chờ duyệt.' : 'Đã lưu sản phẩm.');
+    } catch (Throwable $error) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        foreach ($uploaded as $path) {
+            if (is_file(__DIR__ . '/../../' . $path)) {
+                unlink(__DIR__ . '/../../' . $path);
+            }
+        }
+        throw $error;
     }
-    throw new RuntimeException('Thao tác sản phẩm không hợp lệ.');
+    go($back);
 }

@@ -3,37 +3,39 @@ $cart = $_SESSION['cart'] ?? [];
 $items = [];
 $total = 0;
 
+$unavailable = [];
 foreach ($cart as $key => $quantity) {
-    $keyStr = (string)$key;
-    $qty = (int)$quantity;
-    if (str_contains($keyStr, '_')) {
-        [$pid, $vid] = array_map('intval', explode('_', $keyStr, 2));
-        $p = public_product($pid);
-        $vr = dbone('SELECT * FROM product_variants WHERE id=? AND product_id=?', [$vid, $pid]);
-        if ($p && $vr) {
-            $p['cart_key'] = $keyStr;
-            $p['variant_label'] = $vr['material_name'] . ' · ' . $vr['color'] . ' · ' . $vr['size_label'];
-            $p['price'] = $vr['price'];
-            $p['stock'] = $vr['stock'];
-            $p['qty'] = $qty;
-            $items[] = $p;
-            $total += (float)$vr['price'] * $qty;
-        }
-    } else {
-        $p = public_product((int)$keyStr);
-        if ($p) {
-            $p['cart_key'] = $keyStr;
-            $p['variant_label'] = '';
-            $p['qty'] = $qty;
-            $items[] = $p;
-            $total += (float)$p['price'] * $qty;
-        }
+    $ids = product_cart_ids($key);
+    $product = $ids ? public_product($ids[0]) : null;
+    $variants = $product ? active_product_variants($ids[0]) : [];
+    $option = $product ? array_column($variants, null, 'id')[$ids[1]] ?? null : null;
+    if (!$product || ($ids[1] && !$option) || (!$ids[1] && $variants)) {
+        $unavailable[] = $key;
+        continue;
     }
+    $product['cart_key'] = $key;
+    $product['variant_label'] = $option ? product_variant_label($option) : '';
+    $product['price'] = $option['price'] ?? $product['price'];
+    $product['stock'] = min(100, (int)$product['stock'], (int)($option['stock'] ?? $product['stock']));
+    $product['image_path'] = $option['image_path'] ?? $product['image_path'];
+    $product['qty'] = (int)$quantity;
+    $items[] = $product;
+    $total += (float)$product['price'] * $quantity;
 }
 ?>
 <section class="container section page-top">
     <div class="eyebrow">CHECKOUT FLOW</div>
     <h1 class="page-title">Giỏ hàng <em>của bạn</em></h1>
+    <?php foreach ($unavailable as $key): ?>
+        <form method="post" action="<?= h(url('cart')) ?>" class="notice notice-info">
+            <?php csrf_field(); ?>
+            <input type="hidden" name="action" value="cart_update">
+            <input type="hidden" name="cart_key" value="<?= h($key) ?>">
+            <input type="hidden" name="quantity" value="0">
+            Sản phẩm hoặc phân loại trong giỏ đã thay đổi.
+            <button class="btn btn-ghost btn-sm">Bỏ mục này</button>
+        </form>
+    <?php endforeach; ?>
     <?php if (!$items): ?>
         <div class="panel empty-state">Giỏ hàng đang trống. <a href="<?= h(url('catalog')) ?>">Khám phá sản phẩm</a></div>
     <?php else: ?>
@@ -67,7 +69,9 @@ foreach ($cart as $key => $quantity) {
                 <h2>Tổng thanh toán</h2>
                 <div class="summary-total"><span>Thành tiền</span><strong><?= money($total) ?></strong></div>
                 <p class="muted">Nếu có sản phẩm từ nhiều shop, hệ thống tách thành đơn riêng cho từng shop.</p>
-                <a class="btn btn-primary btn-lg" href="<?= h(url('checkout')) ?>">Tiến hành đặt hàng →</a>
+                <?php if (!$unavailable): ?>
+                    <a class="btn btn-primary btn-lg" href="<?= h(url('checkout')) ?>">Tiến hành đặt hàng →</a>
+                <?php endif; ?>
                 <form method="post" action="<?= h(url('cart')) ?>">
                     <?php csrf_field(); ?>
                     <input type="hidden" name="action" value="cart_clear">
