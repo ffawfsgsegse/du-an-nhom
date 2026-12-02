@@ -76,7 +76,7 @@ export const tables: Record<LiveView, Table> = {
       ...(!row ? [select('user_id','Chủ gian hàng',opts(options.eligible,'full_name'))] : []),
       field('shop_name','Tên gian hàng',{required:true,maxLength:120}),
       field('address','Địa chỉ',{required:true,maxLength:255}),
-      field('printer_capacity','Công suất in',{type:'textarea',maxLength:1000}),
+      field('printer_capacity','Công suất in',{type:'textarea',maxLength:255}),
       field('bank_name','Ngân hàng',{maxLength:100}), field('bank_account','Số tài khoản',{maxLength:30}),
       field('bank_account_holder','Chủ tài khoản',{maxLength:120}), select('status','Trạng thái',vendorStatuses),
     ]},

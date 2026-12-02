@@ -15,6 +15,7 @@ $paths = [
     'users' => '/customers', 'user_edit' => '/customers', 'user_detail' => '/customers',
     'vendors' => '/vendors', 'vendor_edit' => '/vendors', 'vendor_detail' => '/vendors',
     'payouts' => '/payouts', 'payout_detail' => '/payouts',
+    'settlements' => '/settlements',
     'wallet_withdrawals' => '/wallet-withdrawals', 'wallet_withdraw_detail' => '/wallet-withdrawals',
     'settings' => '/settings',
 ];

@@ -53,6 +53,13 @@
 .seller-portal .seller-stock-form{display:flex;align-items:center;gap:6px;margin-top:8px}
 .seller-portal .seller-stock-form input{width:65px;min-width:65px;padding:7px;border:1px solid #505978;background:#171d34;color:#fff;border-radius:7px}
 .seller-portal .seller-stock-form .btn{padding:7px 9px;font-size:11px}
+.seller-portal .action-cell{display:flex;align-items:center;gap:6px}
+.seller-portal .action-cell form{margin:0;display:inline-flex}
+.seller-portal .icon-btn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;border:1px solid #3c4668;background:#161e36;color:#c7d2f0;cursor:pointer;text-decoration:none;transition:background-color .16s,border-color .16s,color .16s}
+.seller-portal .icon-edit:hover{color:#c9b4ff;background:#2f2558;border-color:#7862d8}
+.seller-portal .icon-hide:hover{color:#ffd096;background:#443122;border-color:#9e7749}
+.seller-portal .icon-delete{color:#ff8fa8}
+.seller-portal .icon-delete:hover{color:#ffb4c5;background:#4a2335;border-color:#a8496a}
 .seller-portal .seller-status-pill{display:inline-block;padding:6px 10px;border-radius:10px;font-size:11px;font-weight:700;color:#d9cdff;background:#322951;border:1px solid #61569a;white-space:nowrap}
 .seller-portal .seller-status-pill.is-active,.seller-portal .seller-status-pill.is-completed{background:#1a3c3c;border-color:#387d79;color:#a2e8d3}
 .seller-portal .seller-status-pill.is-pending{background:#4d3623;border-color:#916d44;color:#f9d6a5}

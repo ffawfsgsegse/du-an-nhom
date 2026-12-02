@@ -24,7 +24,10 @@ function csrf_field(): void { echo '<input type="hidden" name="csrf" value="'.h(
 function check_csrf(): void { $token=$_POST['csrf']??'';if(!is_string($token)||!hash_equals(csrf_token(),$token))throw new RuntimeException('Phiên xác thực không hợp lệ. Hãy tải lại trang.'); }
 function flash(string $msg,string $type='success'): void { $_SESSION['flash']=['message'=>$msg,'type'=>$type]; }
 function positive_int(mixed $v,int $max=1000000): int { $n=filter_var($v,FILTER_VALIDATE_INT);if($n===false||$n<1||$n>$max)throw new RuntimeException('Giá trị số lượng không hợp lệ.');return (int)$n; }
-function safe_price(mixed $v): int { $n=filter_var($v,FILTER_VALIDATE_INT);if($n===false||$n<1000||$n>1000000000)throw new RuntimeException('Giá phải từ 1.000đ đến 1 tỷ đồng.');return (int)$n; }
+function safe_price(mixed $v): int {
+ if (is_string($v) && preg_match('/\A\s*([0-9]{1,10})(?:\.00)?\s*\z/', $v, $m)) $v = $m[1];
+ $n=filter_var($v,FILTER_VALIDATE_INT);if($n===false||$n<1000||$n>1000000000)throw new RuntimeException('Giá phải từ 1.000đ đến 1 tỷ đồng.');return (int)$n;
+}
 function cart_count(): int { return array_sum(array_map('intval',$_SESSION['cart']??[])); }
 function order_status_label(string $s): string {
  if (function_exists('admin_status_meta')) return admin_status_meta('order', $s)['label'];

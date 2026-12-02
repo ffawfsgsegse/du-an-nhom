@@ -7,7 +7,7 @@ function vendor_action(string $action): void {
  if($action==='vendor_payout_request'){payout_submit($vendor);return;}
  if($action==='vendor_material_add'){
   $name=trim((string)($_POST['name']??''));$price=safe_price($_POST['price_per_cm3']??0);
-  if(strlen($name)<2||strlen($name)>100)throw new RuntimeException('Tên vật liệu không hợp lệ.');
+  if(utf8_len($name)<2||utf8_len($name)>100)throw new RuntimeException('Tên vật liệu không hợp lệ.');
   execsql('INSERT INTO materials(vendor_id,name,price_per_cm3,status) VALUES(?,?,?,1)',[$vendor['id'],$name,$price]);flash('Đã thêm vật liệu.');go('vendor_products');
  }
  if($action==='vendor_order_status'){

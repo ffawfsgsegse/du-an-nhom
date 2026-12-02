@@ -55,14 +55,15 @@ function checkout_groups(array $cart, bool $lock = false): array
             throw new RuntimeException('Sản phẩm “' . $row['name'] . '” hiện không đủ tồn kho hoặc đã ngừng bán.');
         }
 
+        // Dùng thông số gói hàng mặc định cho sản phẩm chưa khai báo kích thước vận chuyển.
         $package = [
-            'weight_grams' => (int)$row['shipping_weight_grams'],
-            'length_cm' => (int)$row['shipping_length_cm'],
-            'width_cm' => (int)$row['shipping_width_cm'],
-            'height_cm' => (int)$row['shipping_height_cm'],
+            'weight_grams' => max(0, (int)$row['shipping_weight_grams']) ?: 500,
+            'length_cm' => max(0, (int)$row['shipping_length_cm']) ?: 20,
+            'width_cm' => max(0, (int)$row['shipping_width_cm']) ?: 15,
+            'height_cm' => max(0, (int)$row['shipping_height_cm']) ?: 10,
         ];
-        if (min($package) < 1 || trim((string)$row['address']) === '') {
-            throw new RuntimeException('Xưởng cần cập nhật địa chỉ gửi và thông số đóng gói của “' . $row['name'] . '”.');
+        if (trim((string)$row['address']) === '') {
+            throw new RuntimeException('Xưởng cần cập nhật địa chỉ gửi của “' . $row['name'] . '”.');
         }
 
         $vendor = (int)$row['vendor_id'];
@@ -94,8 +95,8 @@ function checkout_action(string $action): void
         $phone = checkout_post_text('receiver_phone');
         $address = checkout_post_text('address');
         $method = checkout_post_text('payment_option', 'cod');
-        if (strlen($name) < 2 || strlen($name) > 100 || !preg_match('/^[+0-9 .-]{8,20}$/D', $phone)
-            || strlen($address) < 10 || strlen($address) > 255) {
+        if (utf8_len($name) < 2 || utf8_len($name) > 100 || !preg_match('/^[+0-9 .-]{8,20}$/D', $phone)
+            || utf8_len($address) < 10 || utf8_len($address) > 255) {
             throw new RuntimeException('Hãy nhập đúng tên, số điện thoại và địa chỉ nhận hàng.');
         }
         if (!in_array($method, ['cod', 'wallet'], true)) {

@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { Eye } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { dateLabel, initials, money } from '../../lib/format'
 import type { Order } from '../../types'
@@ -12,8 +12,8 @@ export function OrderTable({ rows, open }: { rows: Order[]; open?: (order: Order
       <td className="order-id">#{row.id}<span className="mobile-order-date">{dateLabel(row.date, { month: '2-digit', day: '2-digit' })}</span></td>
       <td><div className="table-person"><span aria-hidden="true" className={`small-avatar avatar-color-${index % 5}`}>{initials(row.customerName)}</span><span>{row.customerName}</span></div></td>
       <td>{dateLabel(row.date)}</td><td><Badge status={row.status} /></td><td className="numeric primary-text">{money(row.total)}</td>
-      <td>{open ? <button className="row-link" aria-label={`Xem đơn hàng ${row.id}`} type="button" onClick={() => open(row)}><ArrowUpRight size={17} /></button> :
-        <Link className="row-link" aria-label={`Xem đơn hàng ${row.id}`} to={'/orders?order=' + row.id}><ArrowUpRight size={17} /></Link>}</td>
+      <td><div className="table-actions">{open ? <button className="button icon-button action-btn action-view" title="Xem chi tiết" aria-label={`Xem đơn hàng ${row.id}`} type="button" onClick={() => open(row)}><Eye size={16} /></button> :
+        <Link className="button icon-button action-btn action-view" title="Xem chi tiết" aria-label={`Xem đơn hàng ${row.id}`} to={'/orders?order=' + row.id}><Eye size={16} /></Link>}</div></td>
     </tr>)}</tbody></table>
   </div>
 }

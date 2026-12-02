@@ -92,7 +92,11 @@ try {
 
     if ($view === 'dashboard' || $view === 'analytics') {
         $range = admin_date_range();
-        $monthly = revenue_series('month', $range);
+        $group = admin_query('group');
+        if (!in_array($group, ['hour', 'day', 'week', 'month', 'quarter', 'year'], true)) {
+            $group = 'month';
+        }
+        $series = revenue_series($group, $range);
         [$completedFilter, $completedParams] = admin_completed_date_filter($range);
         $categoryRevenue = $view !== 'analytics' ? [] : dball(
             'SELECT c.name,SUM(i.quantity*i.unit_price) AS value FROM order_items i
@@ -102,7 +106,9 @@ try {
         );
         admin_json([
             'stats'=>admin_overview(),
-            'series'=>$monthly,
+            'series'=>$series,
+            'group'=>$group,
+            'today'=>admin_today_sales(),
             'categories'=>array_map(static fn(array $row): array => ['name'=>$row['name'], 'value'=>(float)$row['value']], $categoryRevenue),
             'revenue'=>admin_revenue_summary($range),
             'recent'=>admin_dashboard_orders(1)['rows'],

@@ -55,8 +55,8 @@ export default function Products() {
           <td><div className="table-person"><ProductThumb image={p.image} /><span><strong>{p.name}</strong><small>{p.sku}</small></span></div></td>
           <td>{categories.find(c => c.id === p.categoryId)?.name ?? '—'}</td><td className="primary-text">{money(p.price)}</td>
           <td>{number(p.stock)}</td><td><Badge status={p.status} /></td>
-          <td><div className="table-actions"><Button className="icon-button quiet-button" title="Sửa sản phẩm" aria-label={`Sửa ${p.name}`} onClick={() => setForm(p)}><Pencil size={16} /></Button>
-            <Button className="icon-button quiet-button danger-text" title="Xóa sản phẩm" aria-label={`Xóa ${p.name}`} onClick={() => setDeleting(p)}><Trash2 size={16} /></Button></div></td>
+          <td><div className="table-actions"><Button className="icon-button action-btn action-edit" title="Sửa sản phẩm" aria-label={`Sửa ${p.name}`} onClick={() => setForm(p)}><Pencil size={16} /></Button>
+            <Button className="icon-button action-btn action-delete" title="Xóa sản phẩm" aria-label={`Xóa ${p.name}`} onClick={() => setDeleting(p)}><Trash2 size={16} /></Button></div></td>
         </tr>)}</tbody>
       </table></div> : <Empty title={products.length ? 'Không tìm thấy sản phẩm phù hợp' : 'Chưa có sản phẩm'} text={products.length ? 'Hãy thử đổi từ khóa hoặc bộ lọc.' : 'Thêm sản phẩm đầu tiên để bắt đầu.'} />}
       <Pagination {...list} />

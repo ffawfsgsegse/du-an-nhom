@@ -47,19 +47,58 @@ function admin_completed_date_filter(array $range): array
 function admin_revenue_summary(array $range): array
 {
     [$filter, $params] = admin_completed_date_filter($range);
-    return dbone('SELECT COUNT(*) AS orders_count, COALESCE(SUM(o.total_amount), 0) AS revenue
+    $row = dbone('SELECT COUNT(*) AS orders_count, COALESCE(SUM(o.total_amount), 0) AS revenue
         FROM orders o WHERE o.order_status = "completed"' . $filter, $params);
+    $units = dbone('SELECT COALESCE(SUM(i.quantity), 0) AS units_sold
+        FROM order_items i JOIN orders o ON o.id = i.order_id
+        WHERE o.order_status = "completed"' . $filter, $params);
+    return [
+        'orders_count' => (int)($row['orders_count'] ?? 0),
+        'revenue' => (float)($row['revenue'] ?? 0),
+        'units_sold' => (int)($units['units_sold'] ?? 0),
+    ];
+}
+
+function admin_today_sales(): array
+{
+    $date = 'COALESCE(o.completed_at, o.created_at)';
+    $completed = dbone(
+        "SELECT COUNT(*) AS completed_orders, COALESCE(SUM(o.total_amount), 0) AS revenue
+         FROM orders o
+         WHERE o.order_status = 'completed' AND DATE($date) = CURDATE()"
+    );
+    $units = dbone(
+        "SELECT COALESCE(SUM(i.quantity), 0) AS units_sold
+         FROM order_items i JOIN orders o ON o.id = i.order_id
+         WHERE o.order_status = 'completed' AND DATE($date) = CURDATE()"
+    );
+    $created = dbone(
+        "SELECT COUNT(*) AS new_orders,
+                COALESCE(SUM(CASE WHEN o.order_status IN ('pending','printing','shipping') THEN o.total_amount ELSE 0 END), 0) AS pending_revenue
+         FROM orders o
+         WHERE o.order_status <> 'cancelled' AND DATE(o.created_at) = CURDATE()"
+    );
+    return [
+        'date' => date('Y-m-d'),
+        'revenue' => (float)($completed['revenue'] ?? 0),
+        'completed_orders' => (int)($completed['completed_orders'] ?? 0),
+        'units_sold' => (int)($units['units_sold'] ?? 0),
+        'new_orders' => (int)($created['new_orders'] ?? 0),
+        'pending_revenue' => (float)($created['pending_revenue'] ?? 0),
+        'updated_at' => date('H:i:s'),
+    ];
 }
 
 function revenue_series(string $period, array $range = []): array
 {
     $date = 'COALESCE(o.completed_at, o.created_at)';
     $periods = [
-        'day' => ["DATE($date)", 14],
-        'week' => ["YEARWEEK($date,3)", 12],
-        'month' => ["DATE_FORMAT($date,'%Y-%m')", 12],
-        'quarter' => ["CONCAT(YEAR($date),'-Q',QUARTER($date))", 8],
-        'year' => ["YEAR($date)", 5],
+        'hour' => ["DATE_FORMAT($date,'%H:00')", 24],
+        'day' => ["DATE($date)", 31],
+        'week' => ["YEARWEEK($date,3)", 53],
+        'month' => ["DATE_FORMAT($date,'%Y-%m')", 24],
+        'quarter' => ["CONCAT(YEAR($date),'-Q',QUARTER($date))", 16],
+        'year' => ["YEAR($date)", 10],
     ];
     [$group, $limit] = $periods[$period] ?? $periods['month'];
     [$filter, $params] = admin_completed_date_filter($range);

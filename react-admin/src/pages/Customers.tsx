@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { Eye } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Badge, Button, Empty, Heading, Pagination, SearchField, Select } from '../components/common/ui'
@@ -37,7 +37,7 @@ export default function Customers() {
         <tbody>{list.rows.map((c, i) => <tr key={c.id}>
           <td><div className="table-person"><span aria-hidden="true" className={`small-avatar avatar-color-${i % 5}`}>{initials(c.name)}</span><span><strong>{c.name}</strong><small>{c.email}</small></span></div></td>
           <td>{c.location}</td><td>{dateLabel(c.joinedAt)}</td><td><Badge status={c.status} /></td><td className="numeric primary-text">{money(totals.get(c.id)?.total ?? 0)}</td>
-          <td><Button className="icon-button quiet-button" aria-label={`Xem ${c.name}`} onClick={() => setSelected(c)}><ArrowUpRight size={17} /></Button></td>
+          <td><div className="table-actions"><Button className="icon-button action-btn action-view" title="Xem chi tiết" aria-label={`Xem ${c.name}`} onClick={() => setSelected(c)}><Eye size={16} /></Button></div></td>
         </tr>)}</tbody>
       </table></div> : <Empty />}
       <Pagination {...list} />

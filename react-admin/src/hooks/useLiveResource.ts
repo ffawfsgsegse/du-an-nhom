@@ -15,6 +15,14 @@ export function useLiveResource<T>(url: string) {
     )
     return () => controller.abort()
   }, [url, revision])
-  const current = result?.url === url && result.revision === revision ? result : undefined
-  return { data: current?.data, error: current?.error, loading: Boolean(url) && !current, reload: () => setRevision(n => n + 1) }
+  // Giữ dữ liệu hiện có khi làm mới nền trên cùng URL để tránh nhấp nháy lúc cập nhật thời gian thực.
+  const sameUrl = result?.url === url ? result : undefined
+  const settled = sameUrl && sameUrl.revision === revision
+  return {
+    data: sameUrl?.data,
+    error: sameUrl?.error,
+    loading: Boolean(url) && !sameUrl,
+    refreshing: Boolean(url) && Boolean(sameUrl) && !settled,
+    reload: () => setRevision(n => n + 1),
+  }
 }

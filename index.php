@@ -57,7 +57,8 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  catch(Throwable $e){$errors[]=$e->getMessage();}
 }
 if(in_array($page,['login','register'],true)&&user())go('home');
-if(in_array($page,['cart','checkout','my_orders','demo_payment','wallet_withdrawals'],true))need_login();
+if(in_array($page,['cart','checkout','wallet_withdrawals'],true))need_role('client','vendor');
+if(in_array($page,['my_orders','demo_payment'],true))need_login();
 if(str_starts_with($page,'vendor_'))need_role('vendor');
 $view=$routes[$page]??'pages/not_found.php';
 $viewFile=__DIR__.'/views/'.$view;

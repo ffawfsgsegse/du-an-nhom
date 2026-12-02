@@ -76,7 +76,7 @@ function payout_submit(array $vendor): void
     if ($amount <= VENDOR_PAYOUT_FEE || !preg_match('/\A[a-f0-9]{32}\z/', $key)) {
         throw new RuntimeException('Số tiền yêu cầu phải lớn hơn 5.000 đ.');
     }
-    if ($bank === '' || strlen($bank) > 100 || strlen($holder) < 2 || strlen($holder) > 120
+    if ($bank === '' || utf8_len($bank) > 100 || utf8_len($holder) < 2 || utf8_len($holder) > 120
         || !preg_match('/\A[0-9]{4,30}\z/', $account)) {
         throw new RuntimeException('Hãy điền ngân hàng, số tài khoản và tên chủ tài khoản hợp lệ.');
     }
@@ -134,7 +134,7 @@ function payout_admin(string $action, int $adminId): void
     global $pdo;
     $id = positive_int($_POST['id'] ?? 0, PHP_INT_MAX);
     $reference = payout_text('bank_reference');
-    if (strlen($reference) > 120) {
+    if (utf8_len($reference) > 120) {
         throw new RuntimeException('Mã tham chiếu tối đa 120 ký tự.');
     }
 
@@ -185,7 +185,7 @@ function payout_admin(string $action, int $adminId): void
                 );
             } elseif ($action === 'admin_payout_reject' && ($assigned || $payout['status'] === 'pending')) {
                 $reason = payout_text('reason');
-                if ($reason === '' || strlen($reason) > 255) {
+                if ($reason === '' || utf8_len($reason) > 255) {
                     throw new RuntimeException('Cần nhập lý do từ chối.');
                 }
                 execsql("UPDATE vendor_payouts SET status='rejected',handled_by=?,rejection_reason=?,resolved_at=NOW() WHERE id=?",

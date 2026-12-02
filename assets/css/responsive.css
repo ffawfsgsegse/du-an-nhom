@@ -1,15 +1,6 @@
 /* Điều chỉnh cho máy tính bảng và điện thoại. */
 
 @media (max-width:1000px) {
-  .topbar nav {
-    gap: 12px;
-  }
-  .topbar nav a {
-    font-size: 11px;
-  }
-  .nav-user {
-    display: none;
-  }
   .product-grid {
     grid-template-columns: repeat(3,1fr);
   }
@@ -19,21 +10,6 @@
 }
 
 @media (max-width:760px) {
-  .topbar {
-    height: auto;
-    min-height: 72px;
-    flex-wrap: wrap;
-    padding: 12px 20px;
-  }
-  .topbar nav {
-    order: 3;
-    overflow: auto;
-    width: 100%;
-    padding: 6px 0;
-  }
-  .nav-actions {
-    gap: 7px;
-  }
   .hero {
     grid-template-columns: 1fr;
     padding-top: 60px;
@@ -103,12 +79,6 @@
   .auth-card {
     padding: 25px;
   }
-  .topbar .btn-sm {
-    padding: 7px;
-  }
-  .topbar .logo {
-    font-size: 17px;
-  }
 }
 
 @media (max-width:760px) {
@@ -117,9 +87,6 @@
   }
   .product-grid {
     grid-template-columns: repeat(2,minmax(0,1fr));
-  }
-  .user-pill {
-    display: none;
   }
 }
 

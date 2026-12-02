@@ -93,76 +93,62 @@ $paymentLinkId = $topup['payment_link_id'] ?? '';
 $statusUrl = 'index.php?page=topup&code=' . rawurlencode($paymentLinkId);
 ?>
 
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card shadow-sm">
-                <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0">Nạp tiền vào ví 3DPrintHub</h4>
-                </div>
-                <div class="card-body">
-                    <div class="alert alert-info py-2 small">
-                        Tài khoản <strong><?= htmlspecialchars($currentUser['full_name']) ?></strong> (ID #<?= $userId ?>)
-                        <?php if ($walletBalance !== null): ?>
-                            <br>Số dư ví <strong><?= number_format((float)$walletBalance, 0, ',', '.') ?> đ</strong>
-                        <?php endif; ?>
-                    </div>
-
-                    <?php if ($errorMessage !== ''): ?>
-                        <div class="alert alert-danger"><?= htmlspecialchars($errorMessage) ?></div>
-                    <?php endif; ?>
-
-                    <?php if ($topup !== null): ?>
-                        <div id="sepay-topup-status" data-status="<?= htmlspecialchars($status) ?>">
-                            <?php if ($status === 'paid'): ?>
-                                <div class="alert alert-success">Đã cộng tiền vào ví.</div>
-                            <?php elseif ($status === 'pending' && $qrUrl !== ''): ?>
-                                <div class="text-center my-4">
-                                    <img src="<?= htmlspecialchars($qrUrl) ?>" alt="Mã QR nạp tiền"
-                                         class="img-fluid border rounded p-2" style="max-width: 260px;">
-                                    <p class="mt-3 mb-1">
-                                        Chuyển đúng số tiền <strong><?= number_format((float)$topup['amount'], 0, ',', '.') ?> đ</strong>
-                                    </p>
-                                    <p class="mb-1">Giữ nguyên nội dung chuyển khoản</p>
-                                    <h5 class="text-danger fw-bold bg-light py-2 border rounded"><?= htmlspecialchars($paymentLinkId) ?></h5>
-                                    <p class="text-muted small mt-3">Đang chờ xác nhận từ SePay.</p>
-                                </div>
-                            <?php elseif ($status !== 'pending'): ?>
-                                <div class="alert alert-warning">Lệnh nạp này đã đóng.</div>
-                            <?php endif; ?>
-                        </div>
-                        <div class="d-flex justify-content-center gap-2 mt-3">
-                            <a href="index.php?page=topup" class="btn btn-secondary">Tạo lệnh nạp mới</a>
-                            <?php if ($status === 'pending'): ?>
-                                <a id="sepay-topup-check" href="<?= htmlspecialchars($statusUrl) ?>" class="btn btn-success">Kiểm tra số dư</a>
-                            <?php endif; ?>
-                        </div>
-                    <?php elseif ($_SERVER['REQUEST_METHOD'] !== 'GET' || !isset($_GET['code'])): ?>
-                        <form method="POST" action="index.php?page=topup">
-                            <?= csrf_field() ?>
-                            <div class="mb-3">
-                                <label for="amount" class="form-label">Số tiền nạp (VNĐ)</label>
-                                <input type="number" class="form-control" id="amount" name="amount"
-                                       min="1000" max="99999999999999" step="1000" value="2000" required>
-                            </div>
-                            <div class="mb-3">
-                                <div class="btn-group w-100" role="group">
-                                    <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('amount').value=1000">1.000 đ</button>
-                                    <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('amount').value=2000">2.000 đ</button>
-                                    <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('amount').value=5000">5.000 đ</button>
-                                    <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('amount').value=10000">10.000 đ</button>
-                                </div>
-                            </div>
-                            <button type="submit" class="btn btn-primary w-100 py-2">Tạo mã QR nạp tiền</button>
-                        </form>
-                    <?php else: ?>
-                        <a href="index.php?page=topup" class="btn btn-secondary">Quay lại trang nạp tiền</a>
-                    <?php endif; ?>
-                </div>
+<section class="container section page-top">
+    <div class="topup-wrap">
+        <div class="eyebrow">VÍ 3DPRINTHUB · SEPAY</div>
+        <h1 class="page-title">Nạp tiền <em>vào ví</em></h1>
+        <div class="panel stack">
+            <div class="notice notice-info">
+                Tài khoản <strong><?= h($currentUser['full_name']) ?></strong> (ID #<?= $userId ?>)
+                <?php if ($walletBalance !== null): ?>
+                    <br>Số dư ví hiện tại: <strong><?= h(money($walletBalance)) ?></strong>
+                <?php endif; ?>
             </div>
+
+            <?php if ($errorMessage !== ''): ?>
+                <div class="notice notice-error" role="alert"><?= h($errorMessage) ?></div>
+            <?php endif; ?>
+
+            <?php if ($topup !== null): ?>
+                <div id="sepay-topup-status" class="topup-qr" data-status="<?= h($status) ?>">
+                    <?php if ($status === 'paid'): ?>
+                        <div class="notice status-good">✓ Đã cộng tiền vào ví thành công.</div>
+                    <?php elseif ($status === 'pending' && $qrUrl !== ''): ?>
+                        <img src="<?= h($qrUrl) ?>" alt="Mã QR nạp tiền" class="demo-qr-image">
+                        <p>Chuyển đúng số tiền <strong><?= h(money($topup['amount'])) ?></strong></p>
+                        <p class="muted">Giữ nguyên nội dung chuyển khoản:</p>
+                        <div class="topup-code"><?= h($paymentLinkId) ?></div>
+                        <p class="muted">Đang chờ xác nhận tự động từ SePay…</p>
+                    <?php elseif ($status !== 'pending'): ?>
+                        <div class="notice notice-info">Lệnh nạp này đã đóng.</div>
+                    <?php endif; ?>
+                </div>
+                <div class="topup-actions">
+                    <a href="index.php?page=topup" class="btn btn-outline">Tạo lệnh nạp mới</a>
+                    <?php if ($status === 'pending'): ?>
+                        <a id="sepay-topup-check" href="<?= h($statusUrl) ?>" class="btn btn-primary">Kiểm tra số dư</a>
+                    <?php endif; ?>
+                </div>
+            <?php elseif ($_SERVER['REQUEST_METHOD'] !== 'GET' || !isset($_GET['code'])): ?>
+                <form method="POST" action="index.php?page=topup" class="stack">
+                    <?php csrf_field(); ?>
+                    <label for="amount">Số tiền nạp (VND)
+                        <input type="number" id="amount" name="amount" min="1000" max="99999999999999" step="1000" value="50000" required>
+                    </label>
+                    <div class="topup-presets" role="group" aria-label="Chọn nhanh mệnh giá">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('amount').value=10000">10.000đ</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('amount').value=50000">50.000đ</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('amount').value=100000">100.000đ</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('amount').value=200000">200.000đ</button>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg">Tạo mã QR nạp tiền</button>
+                </form>
+            <?php else: ?>
+                <a href="index.php?page=topup" class="btn btn-outline">Quay lại trang nạp tiền</a>
+            <?php endif; ?>
         </div>
     </div>
-</div>
+</section>
 
 <?php if ($status === 'pending'): ?>
 <script>

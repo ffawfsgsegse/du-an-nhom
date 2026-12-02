@@ -4,7 +4,7 @@
 <?php foreach($rows as $o):$pay=null;$demo=null;?>
 <div class="panel order-panel"><div class="order-head"><div><b><?=h($o['order_code'])?></b><small>Gian hàng: <?=h($o['shop_name'])?> · <?=h($o['created_at'])?></small></div><span class="status-pill"><?=h(order_status_label($o['order_status']))?></span></div>
 <div class="order-items"><?php foreach(order_items((int)$o['id']) as $item):?><div><?=h($item['product_name']??'Đơn in theo yêu cầu')?> · SL <?=$item['quantity']?> <strong><?=money($item['unit_price']*$item['quantity'])?></strong></div><?php endforeach;?></div>
-<div class="order-foot"><strong>Tổng: <?=money($o['total_amount'])?></strong><span><?= $o['payment_method']==='cod'?'COD':'MoMo / QR DEMO' ?></span>
+<div class="order-foot"><strong>Tổng: <?=money($o['total_amount'])?></strong><span><?=h(['cod'=>'COD','wallet'=>'Ví điện tử','banking'=>'MoMo / QR DEMO'][$o['payment_method']]??$o['payment_method'])?></span>
 <?php if($o['payment_method']==='banking'):
  $pay=dbone('SELECT status FROM order_payments WHERE order_id=?',[$o['id']]);$demo=dbone('SELECT * FROM demo_payments WHERE order_id=?',[$o['id']]);?>
 <?php if($pay&&$pay['status']==='confirmed'):?><span class="status-good">✓ Đã thanh toán DEMO</span>

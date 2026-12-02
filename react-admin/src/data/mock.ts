@@ -104,3 +104,4 @@ export const preferences: Preferences = {
   security: { twoFactor: false, passwordUpdatedAt: null },
   theme: 'light',
 }
+

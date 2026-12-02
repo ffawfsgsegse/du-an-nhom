@@ -1,6 +1,15 @@
 <?php
 declare(strict_types=1);
 defined('APP_BOOTSTRAPPED')||exit;
+function product_category_slug(string $name): string {
+ $map = ['a'=>'àáảãạăằắẳẵặâầấẩẫậ','e'=>'èéẻẽẹêềếểễệ','i'=>'ìíỉĩị','o'=>'òóỏõọôồốổỗộơờớởỡợ','u'=>'ùúủũụưừứửữự','y'=>'ỳýỷỹỵ','d'=>'đ'];
+ $s = function_exists('mb_strtolower') ? mb_strtolower($name, 'UTF-8') : strtolower($name);
+ foreach ($map as $ascii => $chars) {
+  $s = preg_replace('/[' . $chars . ']/u', $ascii, $s) ?? $s;
+ }
+ $s = trim((string)preg_replace('/[^a-z0-9]+/', '-', $s), '-');
+ return strlen($s) >= 3 ? substr($s, 0, 140) : 'danh-muc-' . bin2hex(random_bytes(3));
+}
 function product_action(string $action): void {
  global $pdo;
  $admin=str_starts_with($action,'admin_');
@@ -85,7 +94,19 @@ function product_action(string $action): void {
   $rawCategory=$_POST['category_id']??'';
   $rawMaterial=$_POST['material_id']??'';
   if((!is_string($rawCategory)&&!is_int($rawCategory))||(!is_string($rawMaterial)&&!is_int($rawMaterial)))throw new RuntimeException('Danh mục hoặc vật liệu không hợp lệ.');
-  $category=positive_int($rawCategory);
+  $createCategory = trim((string)$rawCategory) === 'new';
+  $newCategoryName = '';
+  if ($createCategory) {
+   $rawNewCat = $_POST['new_category_name'] ?? '';
+   if (!is_string($rawNewCat)) throw new RuntimeException('Tên danh mục mới không hợp lệ.');
+   $newCategoryName = trim($rawNewCat);
+   if (utf8_len($newCategoryName) < 3 || utf8_len($newCategoryName) > 120) {
+    throw new RuntimeException('Tên danh mục mới phải từ 3 đến 120 ký tự.');
+   }
+   $category = 0;
+  } else {
+   $category=positive_int($rawCategory);
+  }
   $material=positive_int($rawMaterial);
   $rawDimensions=$_POST['dimensions']??'';
   if(!is_string($rawDimensions))throw new RuntimeException('Tên, tồn kho hoặc kích thước không hợp lệ.');
@@ -103,7 +124,7 @@ function product_action(string $action): void {
   if(utf8_len($name)<3||utf8_len($name)>200||$stock===false||$stock<0||$stock>100000||utf8_len($dimensions)>100)throw new RuntimeException('Tên, tồn kho hoặc kích thước không hợp lệ.');
   $stock=(int)$stock;
   if(!dbone('SELECT id FROM vendors WHERE id=? AND status="approved"',[$vendor]))throw new RuntimeException('Gian hàng chưa được duyệt.');
-  if(!dbone('SELECT id FROM categories WHERE id=? AND status=1',[$category]))throw new RuntimeException('Danh mục không hợp lệ.');
+  if(!$createCategory && !dbone('SELECT id FROM categories WHERE id=? AND status=1',[$category]))throw new RuntimeException('Danh mục không hợp lệ.');
   if(!dbone('SELECT id FROM materials WHERE id=? AND vendor_id=? AND status=1',[$material,$vendor]))throw new RuntimeException('Vật liệu không thuộc gian hàng đã chọn.');
   $old=null;
   if($id>0){
@@ -125,6 +146,20 @@ function product_action(string $action): void {
   $image=upload_image();
   $pdo->beginTransaction();
   try{
+   if ($createCategory) {
+    $existingCat = dbone('SELECT id FROM categories WHERE LOWER(name)=LOWER(?) AND status=1 LIMIT 1', [$newCategoryName]);
+    if ($existingCat) {
+     $category = (int)$existingCat['id'];
+    } else {
+     $baseSlug = product_category_slug($newCategoryName);
+     $slug = $baseSlug;
+     for ($attempt = 2; dbone('SELECT id FROM categories WHERE slug=?', [$slug]); $attempt++) {
+      $slug = substr($baseSlug, 0, 140) . '-' . $attempt;
+     }
+     execsql('INSERT INTO categories(name,slug,description,status) VALUES(?,?,"",1)', [$newCategoryName, $slug]);
+     $category = (int)$pdo->lastInsertId();
+    }
+   }
    if($id){execsql('UPDATE products SET vendor_id=?,category_id=?,material_id=?,name=?,price=?,stock=?,dimensions=?,shipping_weight_grams=?,shipping_length_cm=?,shipping_width_cm=?,shipping_height_cm=?,status=? WHERE id=?',[$vendor,$category,$material,$name,$price,$stock,$dimensions,$ship['shipping_weight_grams'],$ship['shipping_length_cm'],$ship['shipping_width_cm'],$ship['shipping_height_cm'],$saveStatus,$id]);}
    else{execsql('INSERT INTO products(vendor_id,category_id,material_id,name,price,stock,dimensions,shipping_weight_grams,shipping_length_cm,shipping_width_cm,shipping_height_cm,status) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',[$vendor,$category,$material,$name,$price,$stock,$dimensions,$ship['shipping_weight_grams'],$ship['shipping_length_cm'],$ship['shipping_width_cm'],$ship['shipping_height_cm'],$saveStatus]);$id=(int)$pdo->lastInsertId();}
    if($image){execsql('INSERT INTO product_images(product_id,image_path) VALUES(?,?) ON DUPLICATE KEY UPDATE image_path=VALUES(image_path)',[$id,$image]);}

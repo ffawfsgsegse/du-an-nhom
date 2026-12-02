@@ -52,8 +52,8 @@ export default function Categories() {
         <tbody>{list.rows.map(category => <tr key={category.id}>
           <td><div className="table-person"><span className="product-thumb category-icon"><Layers size={18} /></span><span><strong>{category.name}</strong><small>{category.description}</small></span></div></td>
           <td>{number(products.filter(p => p.categoryId === category.id).length)}</td><td><Badge status={category.status} /></td>
-          <td><div className="table-actions"><Button className="icon-button quiet-button" aria-label={`Sửa ${category.name}`} onClick={() => setForm(category)}><Pencil size={16} /></Button>
-            <Button className="icon-button quiet-button danger-text" aria-label={`Xóa ${category.name}`} onClick={() => setDeleting(category)}><Trash2 size={16} /></Button></div></td>
+          <td><div className="table-actions"><Button className="icon-button action-btn action-edit" title="Sửa danh mục" aria-label={`Sửa ${category.name}`} onClick={() => setForm(category)}><Pencil size={16} /></Button>
+            <Button className="icon-button action-btn action-delete" title="Xóa danh mục" aria-label={`Xóa ${category.name}`} onClick={() => setDeleting(category)}><Trash2 size={16} /></Button></div></td>
         </tr>)}</tbody></table></div> : <Empty />}
       <Pagination {...list} />
     </section>

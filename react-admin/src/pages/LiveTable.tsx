@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { Check, CheckCircle2, Eye, Hand, Pencil, RotateCcw, Trash2, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Button, Confirm, Empty, Heading, Modal, Pagination, SearchField, Select } from '../components/common/ui'
@@ -19,16 +20,56 @@ function EditModal({ view, edit, close, saved }: { view: LiveView; edit: Edit; c
   const needsOptions = edit.action === 'admin_product_save' || (edit.action === 'admin_vendor_save' && !edit.row)
   const options = useLiveResource<ListOptions>(needsOptions ? liveUrl({view:'options'}) : '')
   const [vendor, setVendor] = useState(String(edit.row?.vendor_id ?? ''))
+  const [category, setCategory] = useState(String(edit.row?.category_id ?? ''))
+  const [newCategory, setNewCategory] = useState('')
+  const [pendingCategoryName, setPendingCategoryName] = useState('')
+  const [creatingCat, setCreatingCat] = useState(false)
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const show = useToasts(s => s.show)
   const fields = (!needsOptions || options.data) && edit.action === form?.action ? form.fields(options.data ?? noOptions, edit.row) : []
+
+  useEffect(() => {
+    if (!pendingCategoryName || !options.data) return
+    const match = options.data.categories.find(c => String(c.name).toLowerCase() === pendingCategoryName.toLowerCase())
+    if (match) {
+      setCategory(String(match.id))
+      setPendingCategoryName('')
+    }
+  }, [options.data, pendingCategoryName])
+
+  const createCategory = async () => {
+    const trimmed = newCategory.trim()
+    if (trimmed.length < 3 || trimmed.length > 120) {
+      setError('Tên danh mục mới phải từ 3 đến 120 ký tự.')
+      return
+    }
+    setError(''); setCreatingCat(true)
+    try {
+      const fd = new FormData()
+      fd.set('name', trimmed)
+      fd.set('slug', slug(trimmed) || 'danh-muc-' + Date.now().toString(36))
+      fd.set('status', '1')
+      fd.set('description', '')
+      show(await liveWrite('admin_category_save', fd))
+      setPendingCategoryName(trimmed)
+      setNewCategory('')
+      options.reload()
+    } catch (failure) {
+      setError(liveError(failure))
+    } finally { setCreatingCat(false) }
+  }
+
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (saving) return
+    if (saving || creatingCat) return
     const payload = new FormData(event.currentTarget)
     if (edit.row) payload.set('id', String(edit.row.id))
     if (edit.review) payload.set('status', edit.review)
+    if (edit.action === 'admin_product_save' && category === '__new__') {
+      payload.set('category_id', 'new')
+      payload.set('new_category_name', newCategory.trim())
+    }
     if (edit.action === 'admin_category_save' && !String(payload.get('slug')).trim()) payload.set('slug', slug(String(payload.get('name'))))
     setError(''); setSaving(true)
     try {
@@ -44,12 +85,27 @@ function EditModal({ view, edit, close, saved }: { view: LiveView; edit: Edit; c
     {needsOptions && options.error ? <p className="form-error" role="alert">{options.error}</p> : null}
     <form className="form-stack" onSubmit={submit}>
       {fields.map(({ key, label, type, options: choices, required, min, max, maxLength }) => {
-        const value = String(edit.row?.[key] ?? (key === 'status' ? choices?.[0]?.[0] ?? '' : ''))
+        const raw = edit.row?.[key]
+        const value = key === 'price' && raw != null && raw !== ''
+          ? String(Math.round(Number(raw)))
+          : String(raw ?? (key === 'status' ? choices?.[0]?.[0] ?? '' : ''))
         return <label key={key}>{label}
           {type === 'select' && key === 'vendor_id' ?
             <select name={key} className="control" value={vendor} required={required} onChange={event=>setVendor(event.target.value)}><option value="">Chọn {label.toLowerCase()}</option>
               {choices?.map(([id,name])=><option value={id} key={id}>{name}</option>)}
             </select> :
+          type === 'select' && key === 'category_id' ? <>
+            <select name={key} className="control" value={category} required={required} onChange={event=>setCategory(event.target.value)}>
+              <option value="">Chọn {label.toLowerCase()}</option>
+              {choices?.map(([id,name])=><option value={id} key={id}>{name}</option>)}
+              <option value="__new__">+ Thêm danh mục mới…</option>
+            </select>
+            {category === '__new__' && <div className="inline-add-row">
+              <input className="control" placeholder="Nhập tên danh mục mới (3–120 ký tự)…" minLength={3} maxLength={120}
+                value={newCategory} onChange={e => setNewCategory(e.target.value)} required />
+              <Button onClick={createCategory} disabled={creatingCat}>{creatingCat ? 'Đang tạo…' : 'Tạo'}</Button>
+            </div>}
+          </> :
           type === 'select' ?
             <select key={key === 'material_id' ? vendor : key} name={key} className="control" defaultValue={value} required={required}>
               <option value="">Chọn {label.toLowerCase()}</option>
@@ -169,23 +225,23 @@ export default function LiveTable({ view }: { view: LiveView }) {
       {resource.loading && <div className="empty" role="status">Đang tải dữ liệu…</div>}
       {resource.error && <Empty title="Không thể tải dữ liệu" text={resource.error}><Button onClick={resource.reload}>Thử lại</Button></Empty>}
       {list && (list.rows.length ? <div className="table-scroll" tabIndex={0} role="region" aria-label={config.title}>
-        <table className="data-table"><thead><tr>{config.columns.map(([key,label])=><th scope="col" key={key}>{label}</th>)}<th scope="col">Thao tác</th></tr></thead>
+        <table className="data-table"><thead><tr>{config.columns.map(([key,label])=><th scope="col" key={key}>{label}</th>)}<th scope="col" className="numeric">Thao tác</th></tr></thead>
           <tbody>{list.rows.map(row=><tr key={String(row.id)}>
             {config.columns.map(([key,,format])=><td key={key}>{format ? format(row[key],row) : String(row[key] ?? '—')}</td>)}
             <td><div className="table-actions">
-              {view !== 'settlements' && <Button onClick={()=>set('id',String(row.id))}>Chi tiết</Button>}
-              {config.form && status !== 'trash' && <Button onClick={()=>action(row,'Chỉnh sửa',config.form!.action)}>Sửa</Button>}
-              {config.remove && status !== 'trash' && <Button className="danger-text" onClick={()=>setRemove(row)}>Xóa</Button>}
-              {view === 'products' && status === 'trash' && <Button onClick={()=>action(row,'Khôi phục sản phẩm','admin_product_restore')}>Khôi phục</Button>}
-              {view === 'products' && status !== 'trash' && row.status === 'pending' && <Button onClick={()=>action(row,'Duyệt sản phẩm','admin_product_approve')}>Duyệt</Button>}
+              {view !== 'settlements' && <Button className="icon-button action-btn action-view" title="Xem chi tiết" aria-label="Xem chi tiết" onClick={()=>set('id',String(row.id))}><Eye size={16} /></Button>}
+              {config.form && status !== 'trash' && <Button className="icon-button action-btn action-edit" title="Chỉnh sửa" aria-label="Chỉnh sửa" onClick={()=>action(row,'Chỉnh sửa',config.form!.action)}><Pencil size={16} /></Button>}
+              {config.remove && status !== 'trash' && <Button className="icon-button action-btn action-delete" title="Xóa" aria-label="Xóa" onClick={()=>setRemove(row)}><Trash2 size={16} /></Button>}
+              {view === 'products' && status === 'trash' && <Button className="icon-button action-btn action-approve" title="Khôi phục sản phẩm" aria-label="Khôi phục sản phẩm" onClick={()=>action(row,'Khôi phục sản phẩm','admin_product_restore')}><RotateCcw size={16} /></Button>}
+              {view === 'products' && status !== 'trash' && row.status === 'pending' && <Button className="icon-button action-btn action-approve" title="Duyệt sản phẩm" aria-label="Duyệt sản phẩm" onClick={()=>action(row,'Duyệt sản phẩm','admin_product_approve')}><Check size={16} /></Button>}
               {view === 'vendors' && row.status === 'pending' && <>
-                <Button onClick={()=>action(row,'Duyệt gian hàng','admin_vendor_review',undefined,'approved')}>Duyệt</Button>
-                <Button onClick={()=>action(row,'Từ chối gian hàng','admin_vendor_review',undefined,'rejected')}>Từ chối</Button></>}
-              {view === 'settlements' && <Button onClick={()=>action(row,'Xác nhận đối soát','admin_payout_settle','bank_reference')}>Đối soát</Button>}
+                <Button className="icon-button action-btn action-approve" title="Duyệt gian hàng" aria-label="Duyệt gian hàng" onClick={()=>action(row,'Duyệt gian hàng','admin_vendor_review',undefined,'approved')}><Check size={16} /></Button>
+                <Button className="icon-button action-btn action-delete" title="Từ chối gian hàng" aria-label="Từ chối gian hàng" onClick={()=>action(row,'Từ chối gian hàng','admin_vendor_review',undefined,'rejected')}><X size={16} /></Button></>}
+              {view === 'settlements' && <Button className="icon-button action-btn action-approve" title="Xác nhận đối soát" aria-label="Xác nhận đối soát" onClick={()=>action(row,'Xác nhận đối soát','admin_payout_settle','bank_reference')}><CheckCircle2 size={16} /></Button>}
               {config.actionPrefix && <>
-                {row.status === 'pending' && <Button onClick={()=>action(row,'Nhận xử lý',config.actionPrefix + '_claim')}>Nhận xử lý</Button>}
-                {row.assigned && <Button onClick={()=>action(row,'Xác nhận đã chuyển tiền',config.actionPrefix + '_paid','bank_reference')}>Đã chuyển tiền</Button>}
-                {(row.assigned || row.status === 'pending') && <Button onClick={()=>action(row,'Từ chối yêu cầu',config.actionPrefix + '_reject','reason')}>Từ chối</Button>}
+                {row.status === 'pending' && <Button className="icon-button action-btn action-edit" title="Nhận xử lý" aria-label="Nhận xử lý" onClick={()=>action(row,'Nhận xử lý',config.actionPrefix + '_claim')}><Hand size={16} /></Button>}
+                {row.assigned && <Button className="icon-button action-btn action-approve" title="Xác nhận đã chuyển tiền" aria-label="Xác nhận đã chuyển tiền" onClick={()=>action(row,'Xác nhận đã chuyển tiền',config.actionPrefix + '_paid','bank_reference')}><CheckCircle2 size={16} /></Button>}
+                {(row.assigned || row.status === 'pending') && <Button className="icon-button action-btn action-delete" title="Từ chối yêu cầu" aria-label="Từ chối yêu cầu" onClick={()=>action(row,'Từ chối yêu cầu',config.actionPrefix + '_reject','reason')}><X size={16} /></Button>}
                 {!row.assigned && row.status === 'processing' && <span>Quản trị viên khác đang xử lý</span>}
                 {row.bank_reference && <span>Mã: {row.bank_reference}</span>}
                 {row.rejection_reason && <span>{row.rejection_reason}</span>}

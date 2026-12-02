@@ -61,6 +61,19 @@ function viettelpost_quote(
         throw new RuntimeException('Cần địa chỉ gửi, địa chỉ nhận và khối lượng kiện để tính phí giao hàng.');
     }
 
+    $token = defined('VIETTEL_POST_TOKEN') ? VIETTEL_POST_TOKEN : getenv('VIETTEL_POST_TOKEN');
+    $host = strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? '')[0]);
+    if ((!is_string($token) || trim($token) === '') && in_array($host, ['', 'localhost', '127.0.0.1'], true)) {
+        // Ước tính cước nội bộ khi chạy demo trên localhost chưa gắn VIETTEL_POST_TOKEN.
+        $extraSteps = max(0, (int)ceil(($weightGrams - 500) / 500));
+        return [
+            'fee' => 25000 + $extraSteps * 5000,
+            'service_code' => 'LOCAL_STD',
+            'service_name' => 'Giao hàng tiêu chuẩn (ước tính nội bộ)',
+            'delivery_time' => '2-4 ngày',
+        ];
+    }
+
     $parcel = [
         'SENDER_ADDRESS' => $senderAddress,
         'RECEIVER_ADDRESS' => $receiverAddress,
