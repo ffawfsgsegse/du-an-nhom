@@ -9,7 +9,7 @@ $links = $adminMode ? [
     ['admin_orders', '▤', 'Đơn hàng'],
     ['admin_analytics', '▥', 'Thống kê doanh thu'],
     ['admin_shop_stats', '♛', 'Thống kê chủ shop']
-] : [['vendor_dashboard', '◈', 'Tổng quan'], ['vendor_products', '▣', 'Sản phẩm / vật liệu'], ['vendor_orders', '▤', 'Đơn hàng'], ['vendor_earnings', '₫', 'Doanh thu & Đối soát'], ['vendor_profile', '⚙', 'Hồ sơ gian hàng']];
+] : [['vendor_dashboard', '◈', 'Tổng quan'], ['vendor_products', '▣', 'Sản phẩm / vật liệu'], ['vendor_orders', '▤', 'Đơn hàng'], ['vendor_earnings', '₫', 'Doanh thu & Đối soát'], ['vendor_policies', '§', 'Chính sách gian hàng'], ['vendor_profile', '⚙', 'Hồ sơ gian hàng']];
 ?>
 <aside class="panel dash-sidebar">
     <div class="dash-side-header">✦ <?= $adminMode ? 'ADMIN CONTROL' : 'KÊNH NGƯỜI BÁN' ?></div>

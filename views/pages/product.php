@@ -44,6 +44,32 @@ if (!$p) {
             </div>
         </div>
 
+        <?php
+        $shopPolicies = [
+            'Sản xuất và giao hàng' => $p['production_delivery_policy'],
+            'Hủy đơn và hoàn tiền' => $p['cancellation_refund_policy'],
+            'Đổi trả và bảo hành' => $p['return_warranty_policy'],
+            'Ghi chú chính sách khác' => $p['other_policy'],
+        ];
+        $hasShopPolicies = count(array_filter($shopPolicies, static fn($policy) => trim((string)$policy) !== '')) > 0;
+        ?>
+        <?php if ($hasShopPolicies): ?>
+            <section class="section">
+                <div class="panel">
+                    <div class="eyebrow">CHÍNH SÁCH SHOP</div>
+                    <h2>Thông tin từ <?= h($p['shop_name']) ?></h2>
+                    <?php foreach ($shopPolicies as $title => $policy): ?>
+                        <?php if (trim((string)$policy) !== ''): ?>
+                            <div>
+                                <h3><?= h($title) ?></h3>
+                                <p><?= nl2br(h($policy)) ?></p>
+                            </div>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                </div>
+            </section>
+        <?php endif; ?>
+
         <div class="section">
             <div class="section-head">
                 <div>

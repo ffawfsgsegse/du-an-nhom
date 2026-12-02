@@ -57,6 +57,17 @@ CREATE TABLE IF NOT EXISTS `vendors` (
   CONSTRAINT `fk_vendors_user` FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
+-- Chính sách do từng gian hàng tự quản lý, tách biệt điều khoản chung của nền tảng.
+CREATE TABLE IF NOT EXISTS `vendor_policies` (
+  `vendor_id` INT NOT NULL PRIMARY KEY,
+  `production_delivery_policy` TEXT DEFAULT NULL,
+  `cancellation_refund_policy` TEXT DEFAULT NULL,
+  `return_warranty_policy` TEXT DEFAULT NULL,
+  `other_policy` TEXT DEFAULT NULL,
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT `fk_vendor_policies_vendor` FOREIGN KEY (`vendor_id`) REFERENCES `vendors`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
 -- 3. Bảng CATEGORIES (Danh mục sản phẩm toàn sàn)
 CREATE TABLE IF NOT EXISTS `categories` (
   `id` INT AUTO_INCREMENT PRIMARY KEY,

@@ -94,6 +94,29 @@ function vendor_action(string $action): void
         flash('Đã cập nhật hồ sơ gian hàng.');
         go('vendor_profile');
     }
+    if ($action === 'vendor_policy_save') {
+        $fields = [
+            'production_delivery_policy' => 'điều khoản sản xuất và giao hàng',
+            'cancellation_refund_policy' => 'điều khoản hủy đơn và hoàn tiền',
+            'return_warranty_policy' => 'điều khoản đổi trả và bảo hành',
+            'other_policy' => 'ghi chú chính sách khác',
+        ];
+        $values = [];
+        foreach ($fields as $field => $label) {
+            $value = trim((string)($_POST[$field] ?? ''));
+            if (preg_match('/\A.{0,4000}\z/us', $value) !== 1) {
+                throw new RuntimeException('Nội dung ' . $label . ' không được vượt quá 4.000 ký tự.');
+            }
+            $values[$field] = $value !== '' ? $value : null;
+        }
+
+        execsql(
+            'INSERT INTO vendor_policies (vendor_id, production_delivery_policy, cancellation_refund_policy, return_warranty_policy, other_policy) VALUES (?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE production_delivery_policy=VALUES(production_delivery_policy), cancellation_refund_policy=VALUES(cancellation_refund_policy), return_warranty_policy=VALUES(return_warranty_policy), other_policy=VALUES(other_policy)',
+            [$vendor['id'], $values['production_delivery_policy'], $values['cancellation_refund_policy'], $values['return_warranty_policy'], $values['other_policy']]
+        );
+        flash('Đã lưu chính sách riêng của gian hàng.');
+        go('vendor_policies');
+    }
     if ($action === 'vendor_payout_request') {
         if (empty($vendor['bank_name']) || empty($vendor['bank_account']) || empty($vendor['bank_account_holder'])) {
             throw new RuntimeException('Vui lòng cập nhật đầy đủ tài khoản ngân hàng trong Hồ sơ gian hàng trước khi yêu cầu đối soát.');

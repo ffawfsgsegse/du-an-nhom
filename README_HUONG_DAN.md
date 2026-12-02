@@ -9,11 +9,13 @@
 1. Giải nén, đổi tên thư mục thành `3DPrintHubDemo`, đặt trong `D:\laragon\www\3DPrintHubDemo` (hoặc nơi Laragon của bạn cấu hình).
 2. Mở Laragon > **Start All** để bật Apache và MySQL.
 3. Mở Laragon > **Database** / **HeidiSQL**, kết nối MySQL.
-4. Trong HeidiSQL: **File > Run SQL file...**, chọn `database\3DPrintHub_DATABASE_ALL_IN_ONE.sql` trong dự án. File này tạo database `3dprinthub_db`, 18 bảng, dữ liệu mẫu nếu bảng `users` đang rỗng.
+4. Trong HeidiSQL: **File > Run SQL file...**, chọn `database\3DPrintHub_DATABASE_ALL_IN_ONE.sql` trong dự án. File này tạo database `3dprinthub_db`, 19 bảng, dữ liệu mẫu nếu bảng `users` đang rỗng.
 5. Trong `config.php`, kiểm tra tên database, tài khoản MySQL và mật khẩu. Mặc định Laragon thường là `root` / mật khẩu để trống.
 6. Vào trình duyệt: `http://localhost/3DPrintHubDemo/`.
 
 **QUAN TRỌNG:** Nếu bạn đã có database `3dprinthub_db`, **hãy xuất file SQL sao lưu trước** khi import. File all-in-one không có `DROP TABLE` hay `DELETE`, nhưng có `ALTER TABLE` và các lệnh nâng cấp; tránh chạy đi chạy lại khi không cần. Nếu bảng đã đủ như trong file SQL, bạn chỉ cần chép source mới và dùng database cũ.
+
+**Cập nhật chính sách gian hàng:** Nếu database đã được tạo trước tính năng này, hãy chạy một lần file `database\migrations\2026_12_02_vendor_policies.sql` trong HeidiSQL để tạo bảng chính sách riêng; không cần import lại toàn bộ file all-in-one.
 
 ## 2. Tài khoản mẫu (chỉ có khi cài mới và `users` trống)
 
@@ -78,7 +80,7 @@
 
 1. **Khách:** đăng ký tài khoản mới, đăng nhập, truy cập `?page=apply`, nộp tên và địa chỉ gian hàng.
 2. **Admin:** đăng nhập, mở `?page=admin_vendors`, duyệt shop mới. Lúc này role `users.role` của khách được cập nhật thành `vendor`.
-3. **Người bán:** mở `?page=vendor_products`, thêm vật liệu, sau đó mở `?page=vendor_product_edit` để tạo sản phẩm và tải ảnh JPG/PNG/WEBP. Sản phẩm ở trạng thái `pending`.
+3. **Người bán:** mở `?page=vendor_products`, thêm vật liệu, sau đó mở `?page=vendor_product_edit` để tạo sản phẩm và tải ảnh JPG/PNG/WEBP. Sản phẩm ở trạng thái `pending`. Mục **Chính sách gian hàng** trong Kênh người bán cho phép sửa chính sách riêng; chính sách được hiển thị trên trang sản phẩm sau khi lưu.
 4. **Admin:** vào `?page=admin_products` để duyệt sản phẩm. Sau duyệt, sản phẩm xuất hiện công khai ở `?page=catalog`.
 5. **Khách:** thêm SP vào giỏ rồi đặt đơn **COD** hoặc **MoMo/QR DEMO**. Với DEMO, mở trang giao dịch từ lịch sử đơn và bấm mô phỏng thành công. Không chuyển tiền thật.
 6. **Người bán:** vào `?page=vendor_orders`, chuyển đơn qua các trạng thái `pending → printing → shipping → completed`; với COD, nút hoàn tất hàm ý đã giao hàng và thu tiền trong môi trường demo.
