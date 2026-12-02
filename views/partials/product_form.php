@@ -1,0 +1,21 @@
+<?php defined('APP_BOOTSTRAPPED')||exit;
+$editMode=isset($product)&&$product;
+$priceValue=$editMode?(string)(int)round((float)$product['price']):'';
+$shipLimits=function_exists('admin_shipping_limits')?admin_shipping_limits():['weight_min'=>1,'weight_max'=>100000,'dim_min'=>1,'dim_max'=>300];
+?>
+<form method="post" enctype="multipart/form-data" action="<?=h(url('vendor_product_edit',$editMode?['id'=>$product['id']]:[]))?>" class="stack product-editor-form"><?php csrf_field();?><input type="hidden" name="action" value="vendor_product_save"><input type="hidden" name="id" value="<?=$editMode?(int)$product['id']:0?>">
+<div class="market-form-row"><label>Tên sản phẩm<input name="name" required maxlength="200" minlength="3" value="<?=h($product['name']??'')?>" placeholder="Ví dụ: Cánh tay Robot 4 bậc"></label><label>Giá bán (VNĐ)<input type="number" name="price" min="1000" max="1000000000" step="1000" value="<?=h($priceValue)?>" required></label></div>
+<div class="market-form-row"><label>Danh mục<select name="category_id" required><option value="">-- Chọn danh mục --</option><?php foreach($cats as $c):?><option value="<?=$c['id']?>" <?=($editMode&&(int)$product['category_id']===(int)$c['id'])?'selected':''?>><?=h($c['name'])?></option><?php endforeach;?></select></label><label>Vật liệu<select name="material_id" id="materialSelect" required><option value="">-- Chọn vật liệu --</option><?php foreach($materials as $m):?><option data-vendor="<?=$m['vendor_id']?>" value="<?=$m['id']?>" <?=($editMode&&(int)$product['material_id']===(int)$m['id'])?'selected':''?>><?=h($m['name'])?></option><?php endforeach;?></select></label></div>
+<div class="market-form-row"><label>Số lượng tồn kho<input type="number" name="stock" min="0" max="100000" required value="<?=h($product['stock']??0)?>"></label><label>Kích thước / Quy cách<input name="dimensions" maxlength="100" value="<?=h($product['dimensions']??'')?>" placeholder="180 × 120 × 210 mm"></label></div>
+<fieldset class="admin-form-fieldset"><legend>Thông số đóng gói vận chuyển (Viettel Post)</legend>
+<div class="market-form-row-4">
+<label>Khối lượng (gram)<input type="number" name="shipping_weight_grams" min="<?=$shipLimits['weight_min']?>" max="<?=$shipLimits['weight_max']?>" value="<?=h($product['shipping_weight_grams']??'')?>" placeholder="500"></label>
+<label>Dài (cm)<input type="number" name="shipping_length_cm" min="<?=$shipLimits['dim_min']?>" max="<?=$shipLimits['dim_max']?>" value="<?=h($product['shipping_length_cm']??'')?>" placeholder="20"></label>
+<label>Rộng (cm)<input type="number" name="shipping_width_cm" min="<?=$shipLimits['dim_min']?>" max="<?=$shipLimits['dim_max']?>" value="<?=h($product['shipping_width_cm']??'')?>" placeholder="15"></label>
+<label>Cao (cm)<input type="number" name="shipping_height_cm" min="<?=$shipLimits['dim_min']?>" max="<?=$shipLimits['dim_max']?>" value="<?=h($product['shipping_height_cm']??'')?>" placeholder="10"></label>
+</div>
+</fieldset>
+<label>Ảnh sản phẩm JPG/PNG/WEBP (tối đa 3MB)<input type="file" name="image" accept="image/png,image/jpeg,image/webp"></label>
+<?php if($editMode && !empty($product['image_path'])):?><div class="editor-preview"><img src="<?=h($product['image_path'])?>" alt="Ảnh hiện tại"><span>Ảnh đang sử dụng. Chọn ảnh mới để thay.</span></div><?php endif;?>
+<div class="dashboard-actions"><button class="btn btn-primary btn-lg">Lưu sản phẩm</button><a class="btn btn-outline" href="<?=h(url('vendor_products'))?>">Hủy</a></div>
+</form>

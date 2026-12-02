@@ -1,0 +1,10 @@
+/uploads/products/*
+!/uploads/products/.htaccess
+/.env
+*.log
+.DS_Store
+
+# API key rieng cho chatbot (khong commit)
+/app/chatbot/config.local.php
+
+/node_modules/

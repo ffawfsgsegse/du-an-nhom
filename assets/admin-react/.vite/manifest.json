@@ -1,0 +1,205 @@
+{
+  "_charts-CT-3ze7T.js": {
+    "file": "assets/charts-CT-3ze7T.js",
+    "name": "charts"
+  },
+  "_laptop-n0gYvbeu.js": {
+    "file": "assets/laptop-n0gYvbeu.js",
+    "name": "laptop",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_liveTables-sIk3b85g.js": {
+    "file": "assets/liveTables-sIk3b85g.js",
+    "name": "liveTables",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_trash-2-BhXAJLkd.js": {
+    "file": "assets/trash-2-BhXAJLkd.js",
+    "name": "trash-2",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_useList-Ddykub9G.js": {
+    "file": "assets/useList-Ddykub9G.js",
+    "name": "useList",
+    "imports": [
+      "_charts-CT-3ze7T.js"
+    ]
+  },
+  "index.html": {
+    "file": "assets/index-yDQ5utBB.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "imports": [
+      "_charts-CT-3ze7T.js"
+    ],
+    "dynamicImports": [
+      "src/pages/LiveDashboard.tsx",
+      "src/pages/LiveTable.tsx",
+      "src/pages/LiveSettings.tsx",
+      "src/pages/Products.tsx",
+      "src/pages/Categories.tsx",
+      "src/pages/Orders.tsx",
+      "src/pages/Customers.tsx",
+      "src/pages/Analytics.tsx",
+      "src/pages/Messages.tsx",
+      "src/pages/Settings.tsx"
+    ],
+    "css": [
+      "assets/index-t3qwYCjF.css"
+    ],
+    "assets": [
+      "assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+      "assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+      "assets/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+      "assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+      "assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+      "assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+      "assets/inter-latin-wght-normal-Dx4kXJAl.woff2"
+    ]
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-cyrillic-ext-wght-normal.woff2": {
+    "file": "assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-cyrillic-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2": {
+    "file": "assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-greek-ext-wght-normal.woff2": {
+    "file": "assets/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-greek-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-greek-wght-normal.woff2": {
+    "file": "assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-greek-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2": {
+    "file": "assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2": {
+    "file": "assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2": {
+    "file": "assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2"
+  },
+  "src/pages/Analytics.tsx": {
+    "file": "assets/Analytics-BzoW8Ain.js",
+    "name": "Analytics",
+    "src": "src/pages/Analytics.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_charts-CT-3ze7T.js"
+    ]
+  },
+  "src/pages/Categories.tsx": {
+    "file": "assets/Categories-C5YYmx4I.js",
+    "name": "Categories",
+    "src": "src/pages/Categories.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_charts-CT-3ze7T.js",
+      "_useList-Ddykub9G.js",
+      "_trash-2-BhXAJLkd.js"
+    ]
+  },
+  "src/pages/Customers.tsx": {
+    "file": "assets/Customers-D0BaFNa8.js",
+    "name": "Customers",
+    "src": "src/pages/Customers.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_charts-CT-3ze7T.js",
+      "_useList-Ddykub9G.js"
+    ]
+  },
+  "src/pages/LiveDashboard.tsx": {
+    "file": "assets/LiveDashboard-Bkb0kFlA.js",
+    "name": "LiveDashboard",
+    "src": "src/pages/LiveDashboard.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_charts-CT-3ze7T.js",
+      "_liveTables-sIk3b85g.js"
+    ]
+  },
+  "src/pages/LiveSettings.tsx": {
+    "file": "assets/LiveSettings-CueaJtrG.js",
+    "name": "LiveSettings",
+    "src": "src/pages/LiveSettings.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_laptop-n0gYvbeu.js",
+      "_charts-CT-3ze7T.js"
+    ]
+  },
+  "src/pages/LiveTable.tsx": {
+    "file": "assets/LiveTable-BYDeetkY.js",
+    "name": "LiveTable",
+    "src": "src/pages/LiveTable.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_charts-CT-3ze7T.js",
+      "_liveTables-sIk3b85g.js"
+    ]
+  },
+  "src/pages/Messages.tsx": {
+    "file": "assets/Messages-DqQZK6TF.js",
+    "name": "Messages",
+    "src": "src/pages/Messages.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_charts-CT-3ze7T.js"
+    ]
+  },
+  "src/pages/Orders.tsx": {
+    "file": "assets/Orders-V4LJIAfi.js",
+    "name": "Orders",
+    "src": "src/pages/Orders.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_charts-CT-3ze7T.js",
+      "_useList-Ddykub9G.js"
+    ]
+  },
+  "src/pages/Products.tsx": {
+    "file": "assets/Products-CEAwZyx_.js",
+    "name": "Products",
+    "src": "src/pages/Products.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_charts-CT-3ze7T.js",
+      "_useList-Ddykub9G.js",
+      "_trash-2-BhXAJLkd.js"
+    ]
+  },
+  "src/pages/Settings.tsx": {
+    "file": "assets/Settings-dvyw52KR.js",
+    "name": "Settings",
+    "src": "src/pages/Settings.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_charts-CT-3ze7T.js",
+      "_laptop-n0gYvbeu.js"
+    ]
+  }
+}
