@@ -5,6 +5,19 @@ function vendor_action(string $action): void {
  global $pdo;
  $vendor=approved_vendor();
  if($action==='vendor_payout_request'){payout_submit($vendor);return;}
+ if($action==='vendor_profile_save'){
+  $pdo->beginTransaction();
+  try{
+   $locked=dbone("SELECT * FROM vendors WHERE id=? AND user_id=? AND status='approved' FOR UPDATE",[$vendor['id'],user()['id']]);
+   if(!$locked)throw new RuntimeException('Gian hàng của bạn chưa được duyệt.');
+   $profile=vendor_profile_values($locked);
+   execsql('UPDATE vendors SET shop_name=?,address=?,contact_phone=?,printer_capacity=?,max_build_volume=?,
+            description=?,tax_or_cccd=?,bank_name=?,bank_account=?,bank_account_holder=?,printer_tech=? WHERE id=?',
+           [...array_values($profile),$vendor['id']]);
+   $pdo->commit();
+  }catch(Throwable $e){if($pdo->inTransaction())$pdo->rollBack();throw $e;}
+  flash('Đã cập nhật hồ sơ gian hàng.');go('vendor_profile');
+ }
  if($action==='vendor_material_add'){
   $name=trim((string)($_POST['name']??''));$price=safe_price($_POST['price_per_cm3']??0);
   if(strlen($name)<2||strlen($name)>100)throw new RuntimeException('Tên vật liệu không hợp lệ.');

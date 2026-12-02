@@ -18,13 +18,15 @@ if (!$p && $pid > 0 && user()) {
     if ($raw && ((int)$raw['vendor_user_id'] === (int)$u['id'] || $u['role'] === 'admin')) {
         $p = $raw;
         $isPreview = true;
+        $previewEdit = $u['role'] === 'admin' ? 'admin_product_edit' : 'vendor_product_edit';
+        $previewList = $u['role'] === 'admin' ? 'admin_products' : 'vendor_products';
     }
 }
 
 if (!$p) {
     http_response_code(404);
 } else {
-    $variants = dball('SELECT * FROM product_variants WHERE product_id = ? ORDER BY price ASC, id ASC', [$p['id']]);
+    $variants = active_product_variants((int)$p['id']);
     $reviews = dball('SELECT r.*, u.full_name FROM reviews r JOIN users u ON u.id = r.user_id WHERE r.product_id = ? ORDER BY r.id DESC', [$p['id']]);
     $totalReviews = count($reviews);
     $avgRating = $totalReviews ? round(array_sum(array_column($reviews, 'rating')) / $totalReviews, 1) : 0;
@@ -66,13 +68,13 @@ if (!$p) {
             <div class="notice notice-info" style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
                 <span>👁️ <b>Chế độ xem trước (Preview):</b> Sản phẩm đang ở trạng thái <b><?= h($p['status']) ?></b> — khách hàng chưa nhìn thấy cho đến khi được duyệt.</span>
                 <div style="display:flex;gap:8px">
-                    <a class="btn btn-outline btn-sm" href="<?= h(url('vendor_product_edit', ['id' => $p['id']])) ?>">✎ Tiếp tục chỉnh sửa</a>
-                    <a class="btn btn-ghost btn-sm" href="<?= h(url('vendor_products')) ?>">Danh sách sản phẩm</a>
+                    <a class="btn btn-outline btn-sm" href="<?= h(url($previewEdit, ['id' => $p['id']])) ?>">✎ Tiếp tục chỉnh sửa</a>
+                    <a class="btn btn-ghost btn-sm" href="<?= h(url($previewList)) ?>">Danh sách sản phẩm</a>
                 </div>
             </div>
         <?php endif; ?>
 
-        <a class="back" href="<?= h(url($isPreview ? 'vendor_products' : 'catalog')) ?>">← <?= $isPreview ? 'Quay lại quản lý sản phẩm' : 'Quay lại tất cả sản phẩm' ?></a>
+        <a class="back" href="<?= h(url($isPreview ? $previewList : 'catalog')) ?>">← <?= $isPreview ? 'Quay lại quản lý sản phẩm' : 'Quay lại tất cả sản phẩm' ?></a>
         <div class="detail">
             <div>
                 <div class="detail-visual" id="productMainVisual">
@@ -110,7 +112,10 @@ if (!$p) {
                 <div class="static-tags">
                     <span>Vật liệu gốc: <?= h($p['material_name']) ?></span>
                     <span><?= h($p['dimensions'] ?: 'Kích thước tiêu chuẩn') ?></span>
-                    <span>Đóng gói: <?= (int)($p['weight_gram'] ?? 200) ?>g (<?= (float)($p['pkg_length'] ?? 15) ?>×<?= (float)($p['pkg_width'] ?? 15) ?>×<?= (float)($p['pkg_height'] ?? 10) ?> cm)</span>
+                    <?php if (min((int)$p['shipping_weight_grams'], (int)$p['shipping_length_cm'],
+                        (int)$p['shipping_width_cm'], (int)$p['shipping_height_cm']) > 0): ?>
+                        <span>Đóng gói <?= (int)$p['shipping_weight_grams'] ?> g · <?= (int)$p['shipping_length_cm'] ?> × <?= (int)$p['shipping_width_cm'] ?> × <?= (int)$p['shipping_height_cm'] ?> cm</span>
+                    <?php endif; ?>
                     <span id="variantStockBadge">Còn <?= h((string)($defaultVariant ? $defaultVariant['stock'] : $p['stock'])) ?> sản phẩm</span>
                     <?php if ($totalReviews): ?><span>★ <?= $avgRating ?>/5 (<?= $totalReviews ?> đánh giá)</span><?php endif; ?>
                 </div>
@@ -169,14 +174,14 @@ if (!$p) {
                         <input type="hidden" name="product_id" value="<?= $p['id'] ?>">
                         <input type="hidden" name="variant_id" id="selectedVariantId" value="<?= $defaultVariant ? (int)$defaultVariant['id'] : 0 ?>">
                         <label>Số lượng
-                            <input type="number" name="quantity" id="buyQtyInput" min="1" max="<?= max(1, (int)($defaultVariant ? $defaultVariant['stock'] : $p['stock'])) ?>" value="1" required>
+                            <input type="number" name="quantity" id="buyQtyInput" min="1" max="<?= max(1, min(100, (int)($defaultVariant ? $defaultVariant['stock'] : $p['stock']))) ?>" value="1" required>
                         </label>
                         <button class="btn btn-primary btn-lg" id="addToCartBtn" <?= ((int)($defaultVariant ? $defaultVariant['stock'] : $p['stock']) < 1) ? 'disabled' : '' ?>>
                             <?= ((int)($defaultVariant ? $defaultVariant['stock'] : $p['stock']) < 1) ? 'Phân loại này đã hết hàng' : '🛒 Thêm vào giỏ hàng' ?>
                         </button>
                     </form>
                 <?php endif; ?>
-                <p class="muted">Thanh toán khi nhận hàng (COD) hoặc QR ngân hàng DEMO. Không có giao dịch tiền thật.</p>
+                <p class="muted">Thanh toán khi nhận hàng (COD) hoặc thanh toán bằng Ví 3DPrintHub.</p>
             </div>
         </div>
 
@@ -247,7 +252,7 @@ if (!$p) {
         (function() {
             const isPreview = <?= $isPreview ? 'true' : 'false' ?>;
             const defaultProductImg = <?= json_encode($p['image_path'] ?? '', JSON_UNESCAPED_UNICODE) ?>;
-            const variants = <?= json_encode($variants, JSON_UNESCAPED_UNICODE) ?>;
+            const variants = <?= json_encode($variants, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
             const state = {
                 material_name: variants[0].material_name,
                 color: variants[0].color,
@@ -270,10 +275,12 @@ if (!$p) {
                 if (!visualBox || !src) return;
                 let img = document.getElementById('mainProductImg');
                 if (!img) {
-                    visualBox.innerHTML = `<img id="mainProductImg" src="${src}" alt="">`;
-                } else {
-                    img.src = src;
+                    img = document.createElement('img');
+                    img.id = 'mainProductImg';
+                    img.alt = '';
+                    visualBox.replaceChildren(img);
                 }
+                img.src = src;
                 document.querySelectorAll('.gallery-thumb-btn').forEach(btn => {
                     btn.style.borderColor = (btn.dataset.src === src) ? '#6ee7ff' : 'rgba(255,255,255,.12)';
                 });
@@ -301,7 +308,7 @@ if (!$p) {
                 if (!matched) {
                     priceEl.textContent = 'Không có sẵn tổ hợp này';
                     stockBadge.textContent = 'Hết hàng';
-                    noteEl.innerHTML = `<span style="color:#ff7b72">Tổ hợp <b>${state.material_name} · ${state.color} · ${state.size_label}</b> hiện không có sẵn. Hãy chọn màu/kích thước khác.</span>`;
+                    noteEl.textContent = `Tổ hợp ${state.material_name} · ${state.color} · ${state.size_label} hiện không có sẵn.`;
                     if (variantInput) variantInput.value = '0';
                     if (!isPreview && submitBtn) {
                         submitBtn.disabled = true;
@@ -313,7 +320,7 @@ if (!$p) {
 
                 priceEl.textContent = formatVND(matched.price);
                 stockBadge.textContent = `Còn ${matched.stock} sản phẩm`;
-                noteEl.innerHTML = `Đang chọn: <b>${matched.material_name} · ${matched.color} · ${matched.size_label}</b>`;
+                noteEl.textContent = `Đang chọn ${matched.material_name} · ${matched.color} · ${matched.size_label}`;
                 if (variantInput) variantInput.value = matched.id;
 
                 const targetImg = overrideImgSrc || matched.image_path || defaultProductImg;
@@ -321,8 +328,8 @@ if (!$p) {
 
                 if (!isPreview && submitBtn) {
                     if (Number(matched.stock) > 0) {
-                        qtyInput.max = matched.stock;
-                        if (Number(qtyInput.value) > Number(matched.stock)) qtyInput.value = matched.stock;
+                        qtyInput.max = Math.min(100, Number(matched.stock));
+                        if (Number(qtyInput.value) > Number(qtyInput.max)) qtyInput.value = qtyInput.max;
                         submitBtn.disabled = false;
                         submitBtn.textContent = '🛒 Thêm vào giỏ hàng';
                     } else {

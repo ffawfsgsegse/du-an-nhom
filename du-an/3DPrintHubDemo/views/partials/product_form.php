@@ -10,8 +10,9 @@ $pageName = $adminMode ? 'admin_product_edit' : 'vendor_product_edit';
 $returnPage = $adminMode ? 'admin_products' : 'vendor_products';
 
 $variants = $editMode
-    ? dball('SELECT * FROM product_variants WHERE product_id=? ORDER BY id ASC', [$product['id']])
+    ? active_product_variants((int)$product['id'])
     : [];
+$simple = !$variants;
 if (!$variants) {
     $variants = [[
         'id' => 0,
@@ -83,23 +84,35 @@ if (!$variants) {
         <h3 style="margin:4px 0 12px">Thông số đóng gói &amp; Vận chuyển (Tính phí ship)</h3>
         <div class="market-form-row" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
             <label>Cân nặng sau đóng gói (gram) *
-                <input type="number" name="weight_gram" min="1" max="50000" required value="<?= h((string)($product['weight_gram'] ?? 200)) ?>" placeholder="VD: 250">
+                <input type="number" name="shipping_weight_grams" min="1" max="50000" required value="<?= h((string)($product['shipping_weight_grams'] ?? '')) ?>" placeholder="VD: 250">
             </label>
             <label>Chiều dài gói hàng (cm) *
-                <input type="number" name="pkg_length" min="1" max="200" step="0.1" required value="<?= h((string)($product['pkg_length'] ?? 15)) ?>" placeholder="VD: 20">
+                <input type="number" name="shipping_length_cm" min="1" max="200" step="1" required value="<?= h((string)($product['shipping_length_cm'] ?? '')) ?>" placeholder="VD: 20">
             </label>
             <label>Chiều rộng gói hàng (cm) *
-                <input type="number" name="pkg_width" min="1" max="200" step="0.1" required value="<?= h((string)($product['pkg_width'] ?? 15)) ?>" placeholder="VD: 15">
+                <input type="number" name="shipping_width_cm" min="1" max="200" step="1" required value="<?= h((string)($product['shipping_width_cm'] ?? '')) ?>" placeholder="VD: 15">
             </label>
             <label>Chiều cao gói hàng (cm) *
-                <input type="number" name="pkg_height" min="1" max="200" step="0.1" required value="<?= h((string)($product['pkg_height'] ?? 10)) ?>" placeholder="VD: 10">
+                <input type="number" name="shipping_height_cm" min="1" max="200" step="1" required value="<?= h((string)($product['shipping_height_cm'] ?? '')) ?>" placeholder="VD: 10">
             </label>
         </div>
-        <small class="muted" style="display:block;margin-top:6px">Dùng để đơn vị vận chuyển (ViettelPost / GHN) tính cước phí và khối lượng quy đổi thể tích.</small>
+        <small class="muted" style="display:block;margin-top:6px">Dùng để Viettel Post tính cước phí và khối lượng quy đổi thể tích.</small>
     </div>
 
-    <!-- Bảng đa thuộc tính kèm ảnh từng biến thể -->
-    <div class="panel" style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);padding:16px">
+    <label><input type="checkbox" id="simpleProduct" name="simple_product" value="1" <?= $simple ? 'checked' : '' ?>>
+        Dùng một giá và số lượng tồn kho
+    </label>
+    <fieldset id="simpleFields" <?= $simple ? '' : 'hidden disabled' ?>>
+        <div class="market-form-row">
+        <label>Giá bán (VNĐ)
+            <input type="number" name="price" min="1000" max="1000000000" required value="<?= h(isset($product['price']) ? (int)$product['price'] : '') ?>">
+        </label>
+        <label>Tồn kho
+            <input type="number" name="stock" min="0" max="100000" required value="<?= h($product['stock'] ?? 0) ?>">
+        </label>
+        </div>
+    </fieldset>
+    <fieldset id="variantFields" <?= $simple ? 'hidden disabled' : '' ?> class="panel" style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);padding:16px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px;flex-wrap:wrap">
             <div>
                 <div class="eyebrow">MULTI-ATTRIBUTE VARIANTS</div>
@@ -125,7 +138,6 @@ if (!$variants) {
                         <tr class="variant-row">
                             <td>
                                 <input type="hidden" name="variants[<?= $idx ?>][id]" value="<?= (int)($vr['id'] ?? 0) ?>">
-                                <input type="hidden" name="variants[<?= $idx ?>][existing_image]" value="<?= h($vr['image_path'] ?? '') ?>">
                                 <input name="variants[<?= $idx ?>][material_name]" required maxlength="80" value="<?= h($vr['material_name']) ?>" placeholder="VD: PLA+, PETG">
                             </td>
                             <td>
@@ -135,7 +147,7 @@ if (!$variants) {
                                 <input name="variants[<?= $idx ?>][size_label]" required maxlength="80" value="<?= h($vr['size_label']) ?>" placeholder="VD: 15cm / 0.2mm">
                             </td>
                             <td>
-                                <input type="number" name="variants[<?= $idx ?>][price]" min="1000" max="1000000000" step="1000" required value="<?= h((string)($vr['price'] !== '' ? (int)$vr['price'] : '')) ?>" placeholder="150000">
+                                <input type="number" name="variants[<?= $idx ?>][price]" min="1000" max="1000000000" step="1" required value="<?= h((string)($vr['price'] !== '' ? (int)$vr['price'] : '')) ?>" placeholder="150000">
                             </td>
                             <td>
                                 <input type="number" name="variants[<?= $idx ?>][stock]" min="0" max="100000" required value="<?= h((string)$vr['stock']) ?>">
@@ -157,7 +169,7 @@ if (!$variants) {
             </table>
         </div>
         <small class="muted" style="display:block;margin-top:8px">Khi khách bấm vào ảnh của biến thể nào trên trang sản phẩm, hệ thống sẽ tự động chọn đúng Vật liệu · Màu sắc · Kích thước đó.</small>
-    </div>
+    </fieldset>
 
     <label>Ảnh đại diện chính JPG/PNG/WEBP (tối đa 3MB)
         <input type="file" name="image" accept="image/png,image/jpeg,image/webp">
@@ -179,6 +191,13 @@ if (!$variants) {
     (function() {
         const tbody = document.getElementById('variantsBody');
         const addBtn = document.getElementById('addVariantBtn');
+        const simpleProduct = document.getElementById('simpleProduct');
+        const simpleFields = document.getElementById('simpleFields');
+        const variantFields = document.getElementById('variantFields');
+        simpleProduct.addEventListener('change', () => {
+            simpleFields.hidden = simpleFields.disabled = !simpleProduct.checked;
+            variantFields.hidden = variantFields.disabled = simpleProduct.checked;
+        });
         let nextIdx = tbody.querySelectorAll('tr.variant-row').length;
 
         addBtn?.addEventListener('click', () => {
@@ -187,12 +206,11 @@ if (!$variants) {
             tr.innerHTML = `
             <td>
                 <input type="hidden" name="variants[${nextIdx}][id]" value="0">
-                <input type="hidden" name="variants[${nextIdx}][existing_image]" value="">
                 <input name="variants[${nextIdx}][material_name]" required maxlength="80" placeholder="VD: PETG, Resin 8K">
             </td>
             <td><input name="variants[${nextIdx}][color]" required maxlength="60" placeholder="VD: Trắng sứ"></td>
             <td><input name="variants[${nextIdx}][size_label]" required maxlength="80" value="Tiêu chuẩn"></td>
-            <td><input type="number" name="variants[${nextIdx}][price]" min="1000" max="1000000000" step="1000" required placeholder="200000"></td>
+            <td><input type="number" name="variants[${nextIdx}][price]" min="1000" max="1000000000" step="1" required placeholder="200000"></td>
             <td><input type="number" name="variants[${nextIdx}][stock]" min="0" max="100000" required value="10"></td>
             <td><input type="file" name="variant_images[${nextIdx}]" accept="image/png,image/jpeg,image/webp" style="max-width:175px;font-size:0.8rem"></td>
             <td><button type="button" class="btn btn-ghost btn-sm remove-variant-btn" title="Xóa dòng">✕</button></td>

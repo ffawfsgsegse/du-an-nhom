@@ -9,6 +9,7 @@ require __DIR__.'/app/repositories/products.php';
 require __DIR__.'/app/repositories/orders.php';
 require_once __DIR__.'/app/order_cancellations.php';
 require __DIR__.'/app/vendor_payouts.php';
+require __DIR__.'/app/vendor_profile.php';
 require __DIR__.'/app/wallet_withdrawals.php';
 require __DIR__.'/app/repositories/analytics.php';
 require __DIR__.'/payments.php'; // Nạp tệp chứa hàm tạo mã QR VietQR / SePay
@@ -20,6 +21,7 @@ $routes=[
  'vendor_dashboard'=>'vendor/dashboard.php','vendor_products'=>'vendor/products.php','vendor_product_edit'=>'vendor/product_form.php','vendor_orders'=>'vendor/orders.php',
  'admin_dashboard'=>'admin/dashboard.php','admin_products'=>'admin/products.php','admin_product_edit'=>'admin/product_form.php','admin_categories'=>'admin/categories.php',
  'admin_vendors'=>'admin/vendors.php','admin_users'=>'admin/users.php','admin_orders'=>'admin/orders.php','admin_analytics'=>'admin/analytics.php',
+ 'vendor_profile'=>'vendor/profile.php','vendor_earnings'=>'vendor/earnings.php',
  'topup' => 'pages/topup.php',
  'vendor_payouts'=>'pages/vendor_payouts.php','admin_payouts'=>'pages/admin_payouts.php',
  'wallet_withdrawals'=>'pages/wallet_withdrawals.php','admin_wallet_withdrawals'=>'pages/wallet_withdrawals.php',
@@ -42,7 +44,9 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
    require __DIR__.'/app/actions/checkout.php';checkout_action($action);
   }elseif(str_starts_with($action,'vendor_product_')||str_starts_with($action,'admin_product_')){
    require __DIR__.'/app/actions/products.php';product_action($action);
-  }elseif(in_array($action,['vendor_material_add','vendor_order_status','vendor_payout_request'],true)){
+  }elseif($action==='review_add'){
+   require __DIR__.'/app/actions/reviews.php';review_action($action);
+  }elseif(in_array($action,['vendor_material_add','vendor_order_status','vendor_payout_request','vendor_profile_save'],true)){
    require __DIR__.'/app/actions/vendor.php';vendor_action($action);
   }elseif(str_starts_with($action,'admin_')){
    require __DIR__.'/app/actions/admin.php';admin_action($action);
