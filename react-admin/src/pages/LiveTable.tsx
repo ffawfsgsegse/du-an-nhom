@@ -80,16 +80,19 @@ function EditModal({ view, edit, close, saved }: { view: LiveView; edit: Edit; c
     } finally { setSaving(false) }
   }
 
-  return <Modal title={edit.label} onClose={() => { if (!saving) close() }}>
+  const wide = fields.length > 4
+  return <Modal title={edit.label} className={wide ? 'modal-wide' : ''} onClose={() => { if (!saving) close() }}>
     {needsOptions && options.loading ? <p role="status">Đang tải lựa chọn…</p> : null}
     {needsOptions && options.error ? <p className="form-error" role="alert">{options.error}</p> : null}
     <form className="form-stack" onSubmit={submit}>
+      <div className={wide ? 'form-grid' : 'form-stack'}>
       {fields.map(({ key, label, type, options: choices, required, min, max, maxLength }) => {
         const raw = edit.row?.[key]
         const value = key === 'price' && raw != null && raw !== ''
           ? String(Math.round(Number(raw)))
           : String(raw ?? (key === 'status' ? choices?.[0]?.[0] ?? '' : ''))
-        return <label key={key}>{label}
+        const fullWidth = type === 'textarea' || type === 'file' || ['address', 'name'].includes(key) || (key === 'category_id' && category === '__new__')
+        return <label key={key} className={fullWidth ? 'form-span-2' : undefined}>{label}
           {type === 'select' && key === 'vendor_id' ?
             <select name={key} className="control" value={vendor} required={required} onChange={event=>setVendor(event.target.value)}><option value="">Chọn {label.toLowerCase()}</option>
               {choices?.map(([id,name])=><option value={id} key={id}>{name}</option>)}
@@ -118,6 +121,7 @@ function EditModal({ view, edit, close, saved }: { view: LiveView; edit: Edit; c
               required={required} min={min} max={max} maxLength={maxLength} />}
         </label>
       })}
+      </div>
       {edit.input && <label>{edit.input === 'reason' ? 'Lý do từ chối' : 'Mã giao dịch ngân hàng'}
         <input className="control" name={edit.input} required maxLength={edit.input === 'reason' ? 255 : 120} />
       </label>}

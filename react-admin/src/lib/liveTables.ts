@@ -58,7 +58,7 @@ export const tables: Record<LiveView, Table> = {
   },
   customers: {
     title:'Tài khoản', description:'Quản lý khách hàng, người bán và tài khoản quản trị.',
-    columns:[['full_name','Họ và tên'],['email','Email'],['role','Vai trò',v=>statusName(roleLabels,v)],['order_count','Đơn hàng'],['total_spend','Tổng chi tiêu',dong],statusColumn('status',userStatuses)],
+    columns:[['full_name','Họ và tên'],['email','Email'],['role','Vai trò',v=>statusName(roleLabels,v)],['order_count','Đơn hàng'],statusColumn('status',userStatuses),['created_at','Ngày tạo',liveDate]],
     statuses:[['active','Hoạt động'],['locked','Đã khóa']], remove:'admin_user_delete',
     form:{ action:'admin_user_save', fields: (_options,row) => [
       field('full_name','Họ và tên',{required:true,maxLength:100}),

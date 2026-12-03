@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export function useList<T>(rows: readonly T[], pageSize = 8) {
+export function useList<T>(rows: readonly T[], pageSize = 10) {
   const [requestedPage, setPage] = useState(1)
   const pages = Math.max(1, Math.ceil(rows.length / pageSize))
   const page = Math.min(requestedPage, pages)

@@ -29,11 +29,19 @@ export function Pagination({ page, pages, count, start, pageSize, setPage }: {
   page: number; pages: number; count: number; start: number; pageSize: number; setPage: (page: number) => void
 }) {
   if (!count) return null
+  const visiblePages: number[] = []
+  for (let i = 1; i <= pages; i++) {
+    if (i === 1 || i === pages || Math.abs(i - page) <= 2) visiblePages.push(i)
+  }
   return <nav className="pagination" aria-label="Phân trang">
     <span>Hiển thị {number(start + 1)}–{number(Math.min(start + pageSize, count))} / {number(count)}</span>
-    {pages > 1 && <div className="flex items-center gap-2">
+    {pages > 1 && <div className="flex items-center gap-1.5 flex-wrap">
       <Button className="icon-button" disabled={page === 1} aria-label="Trang trước" onClick={() => setPage(page - 1)}><ChevronLeft size={16} /></Button>
-      <span aria-live="polite">Trang {number(page)} / {number(pages)}</span>
+      {visiblePages.map((n, index) => <span key={n} className="inline-flex items-center gap-1.5">
+        {index > 0 && n > visiblePages[index - 1] + 1 && <span aria-hidden="true">…</span>}
+        <Button className={`icon-button${n === page ? ' button-primary' : ''}`} aria-current={n === page ? 'page' : undefined}
+          onClick={() => n !== page && setPage(n)}>{number(n)}</Button>
+      </span>)}
       <Button className="icon-button" disabled={page === pages} aria-label="Trang sau" onClick={() => setPage(page + 1)}><ChevronRight size={16} /></Button>
     </div>}
   </nav>

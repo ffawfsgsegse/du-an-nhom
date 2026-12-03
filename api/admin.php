@@ -180,11 +180,11 @@ try {
         exit;
     }
     $result = match ($view) {
-        'products'=>admin_products_paginated($filter, $page),
-        'categories'=>admin_categories_paginated($filter, $page),
-        'orders'=>admin_orders_paginated($filter, $page),
-        'customers'=>admin_users_paginated($filter, $page),
-        'vendors'=>admin_vendors_paginated($filter, $page),
+        'products'=>admin_products_paginated($filter, $page, 10),
+        'categories'=>admin_categories_paginated($filter, $page, 10),
+        'orders'=>admin_orders_paginated($filter, $page, 10),
+        'customers'=>admin_users_paginated($filter, $page, 10),
+        'vendors'=>admin_vendors_paginated($filter, $page, 10),
         'payouts'=>admin_mask_financial(admin_payouts_paginated($filter, $page), (int)$admin['id']),
         'wallet-withdrawals'=>admin_mask_financial(admin_wallet_withdrawals_paginated($filter, $page), (int)$admin['id']),
         'settlements'=>admin_pending_settlement_orders_paginated($page),
