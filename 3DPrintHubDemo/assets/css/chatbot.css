@@ -1,0 +1,57 @@
+.chatbot-3d{position:fixed;right:22px;bottom:22px;z-index:9998;font:inherit;color:#153b42}
+.chatbot-3d-trigger{position:relative;display:inline-flex;align-items:center;gap:11px;border:1px solid rgba(255,255,255,.28);cursor:pointer;border-radius:999px;padding:7px 17px 7px 8px;background:linear-gradient(135deg,#7c4dff 0%,#4f6bff 52%,#19c8df 100%);background-size:180% 180%;color:#fff;box-shadow:0 14px 34px rgba(82,66,214,.42),0 4px 14px rgba(25,200,223,.28),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s ease,background-position .45s ease;animation:chatbotFloat 3.6s ease-in-out infinite}
+.chatbot-3d-trigger::before{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid rgba(65,217,237,.55);opacity:0;pointer-events:none;animation:chatbotPulse 2.8s cubic-bezier(.2,0,.2,1) infinite}
+.chatbot-3d-trigger::after{content:"";position:absolute;inset:0;border-radius:999px;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%) no-repeat;background-size:240% 100%;background-position:150% 0;pointer-events:none;animation:chatbotSheen 5s ease-in-out infinite}
+.chatbot-3d-trigger:hover{transform:translateY(-3px) scale(1.03);background-position:100% 50%;box-shadow:0 18px 42px rgba(108,74,255,.52),0 6px 20px rgba(65,217,237,.4),inset 0 1px 0 rgba(255,255,255,.48);animation-play-state:paused}
+.chatbot-3d-trigger:active{transform:translateY(0) scale(.97)}
+.chatbot-3d-trigger:focus-visible{outline:3px solid #41d9ed;outline-offset:3px}
+.chatbot-3d-orb{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.32),rgba(13,18,44,.28));box-shadow:inset 0 1px 2px rgba(255,255,255,.45);flex-shrink:0}
+.chatbot-3d-svg{position:absolute;width:23px;height:23px;transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .22s ease}
+.chatbot-3d-svg-cube{opacity:1;transform:scale(1) rotate(0deg)}
+.chatbot-3d-svg-close{opacity:0;transform:scale(.5) rotate(-90deg)}
+.chatbot-3d-spark{transform-origin:22.2px 5.2px;animation:chatbotTwinkle 2.4s ease-in-out infinite}
+.chatbot-3d-trigger:hover .chatbot-3d-svg-cube{transform:scale(1.1) rotate(-8deg)}
+.chatbot-3d-dot{position:absolute;right:1px;bottom:1px;width:9px;height:9px;border-radius:50%;background:#4ade80;border:2px solid #2b2768;box-shadow:0 0 8px rgba(74,222,128,.9)}
+.chatbot-3d-label{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
+.chatbot-3d-label b{font-size:13.5px;font-weight:800;letter-spacing:.15px;white-space:nowrap}
+.chatbot-3d-label small{font-size:10.5px;font-weight:500;opacity:.88;white-space:nowrap;margin-top:2px}
+.chatbot-3d-trigger[aria-expanded="true"]{animation:none;background-position:100% 50%}
+.chatbot-3d-trigger[aria-expanded="true"]::before,.chatbot-3d-trigger[aria-expanded="true"]::after{animation:none;opacity:0}
+.chatbot-3d-trigger[aria-expanded="true"] .chatbot-3d-svg-cube{opacity:0;transform:scale(.5) rotate(90deg)}
+.chatbot-3d-trigger[aria-expanded="true"] .chatbot-3d-svg-close{opacity:1;transform:scale(1) rotate(0deg)}
+.chatbot-3d-trigger[aria-expanded="true"] .chatbot-3d-dot{opacity:0}
+.chatbot-3d-dialog{position:absolute;right:0;bottom:70px;width:min(390px,calc(100vw - 24px));height:min(560px,calc(100dvh - 110px));background:#f6f8ff;display:flex;flex-direction:column;border:1px solid rgba(124,77,255,.22);border-radius:20px;overflow:hidden;box-shadow:0 24px 70px rgba(10,14,38,.42);transform-origin:bottom right;animation:chatbotPop .26s cubic-bezier(.22,1,.36,1)}
+.chatbot-3d-dialog[hidden]{display:none!important}
+.chatbot-3d-head{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(125deg,#251d5e 0%,#5a44d6 58%,#139ab5 100%);color:#fff;padding:14px 16px}
+.chatbot-3d-head-title{display:flex;align-items:center;gap:10px;min-width:0}
+.chatbot-3d-head-badge{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);flex-shrink:0}
+.chatbot-3d-head-badge svg{width:20px;height:20px}
+.chatbot-3d-head strong{display:block;font-size:15px}.chatbot-3d-head small{display:block;opacity:.88;font-size:11px;margin-top:3px}
+.chatbot-3d-close{cursor:pointer;font-size:24px;line-height:1;background:rgba(255,255,255,.12);border:0;border-radius:10px;color:#fff;width:32px;height:32px;transition:background .18s ease,transform .18s ease}
+.chatbot-3d-close:hover{background:rgba(255,255,255,.24);transform:rotate(90deg)}
+.chatbot-3d-messages{display:flex;flex-direction:column;gap:12px;flex:1;overflow-y:auto;min-height:0;padding:15px;background:linear-gradient(160deg,#f7f9ff,#eef4ff)}
+.chatbot-3d-bubble{margin:0;max-width:90%;width:fit-content;padding:10px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.55;animation:chatbotBubbleIn .2s ease-out}
+.chatbot-3d-bubble.bot{align-self:flex-start;background:#fff;color:#1e2948;border:1px solid #dbe4f5;border-bottom-left-radius:4px;box-shadow:0 2px 8px rgba(34,47,94,.06)}
+.chatbot-3d-bubble.you{align-self:flex-end;background:linear-gradient(135deg,#6c4eff,#3878f5);color:#fff;border-bottom-right-radius:4px}
+.chatbot-3d-products{display:flex;flex-direction:column;gap:8px;width:100%}
+.chatbot-3d-product{display:block;text-decoration:none;background:#fff;border:1px solid #d2dcf2;padding:9px 11px;border-radius:12px;color:#1b2847;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.chatbot-3d-product:hover{border-color:#7c4dff;transform:translateY(-1px);box-shadow:0 6px 16px rgba(108,78,255,.14)}
+.chatbot-3d-product b{font-size:12px;display:block}.chatbot-3d-product small{color:#4e6087;display:block;font-size:11px;margin-top:3px}
+.chatbot-3d-product strong{display:block;font-size:12px;color:#5b42e6;margin-top:5px}
+.chatbot-3d-quick{display:flex;gap:6px;overflow-x:auto;padding:9px 11px;border-top:1px solid #e1e8f7;background:#f7f9ff}
+.chatbot-3d-quick button{white-space:nowrap;font:inherit;cursor:pointer;background:#fff;color:#4a39bf;border:1px solid #cfd9f4;border-radius:30px;padding:6px 10px;font-size:11px;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.chatbot-3d-quick button:hover{background:#efeaff;border-color:#8d5dff;transform:translateY(-1px)}
+.chatbot-3d-form{display:flex;gap:7px;padding:12px;background:#fff;border-top:1px solid #e1e8f7}
+.chatbot-3d-form input{flex:1;min-width:0;border:1px solid #cfd8ed;border-radius:10px;padding:10px;background:#fff;color:#182442;font:inherit;font-size:13px;outline-color:#7c4dff}
+.chatbot-3d-form button{background:linear-gradient(135deg,#7c4dff,#3a7cf6);color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:700;font:inherit;transition:filter .16s ease,transform .16s ease}
+.chatbot-3d-form button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+.chatbot-3d-form button:disabled{opacity:.55;cursor:not-allowed}
+.chatbot-3d-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap;border:0}
+@keyframes chatbotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes chatbotPulse{0%{transform:scale(.98);opacity:.65}70%{transform:scale(1.12);opacity:0}100%{transform:scale(1.12);opacity:0}}
+@keyframes chatbotSheen{0%,68%{background-position:150% 0}100%{background-position:-80% 0}}
+@keyframes chatbotTwinkle{0%,100%{transform:scale(1) rotate(0deg);opacity:.95}50%{transform:scale(1.26) rotate(22deg);opacity:1}}
+@keyframes chatbotPop{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes chatbotBubbleIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.chatbot-3d{right:12px;bottom:12px}.chatbot-3d-trigger{padding:6px 13px 6px 6px;gap:8px}.chatbot-3d-orb{width:36px;height:36px}.chatbot-3d-label small{display:none}.chatbot-3d-dialog{bottom:62px;width:calc(100vw - 24px);height:min(540px,calc(100dvh - 88px))}}
+@media(prefers-reduced-motion:reduce){.chatbot-3d-trigger,.chatbot-3d-trigger::before,.chatbot-3d-trigger::after,.chatbot-3d-spark,.chatbot-3d-dialog,.chatbot-3d-bubble{animation:none!important;transition:none!important}}

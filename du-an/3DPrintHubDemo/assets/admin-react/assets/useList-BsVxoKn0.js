@@ -1,0 +1,1 @@
+import{b as r}from"./charts-CT-3ze7T.js";function h(s,t=10){const[c,o]=r.useState(1),n=Math.max(1,Math.ceil(s.length/t)),a=Math.min(c,n),e=(a-1)*t;return{page:a,pages:n,start:e,count:s.length,pageSize:t,setPage:o,rows:s.slice(e,e+t)}}export{h as u};

@@ -8,14 +8,15 @@ defined('APP_BOOTSTRAPPED') || exit;
  * LEFT JOIN giúp giữ sản phẩm chưa từng bán (0 chiếc) trong nhóm ít nhất.
  * Tiền hàng sử dụng đơn giá tại lúc đặt, không cộng tiền vận chuyển.
  */
-function admin_product_sales_rank(bool $ascending = false, int $limit = 5): array
+function admin_product_sales_rank(bool $ascending = false, int $limit = 5, array $range = []): array
 {
     $direction = $ascending ? 'ASC' : 'DESC';
     $limit = max(1, min(20, $limit));
+    [$filter, $params] = admin_completed_date_filter($range);
     return dball('SELECT p.id, p.name, v.shop_name,
             COALESCE(s.units_sold, 0) AS units_sold,
             COALESCE(s.orders_count, 0) AS orders_count,
-            COALESCE(s.product_revenue, 0) AS product_revenue
+            COALESCE(s.product_revenue, 0) AS product_revenue, COALESCE(s.product_revenue, 0) AS revenue
         FROM products p
         JOIN vendors v ON v.id = p.vendor_id
         LEFT JOIN (
@@ -25,12 +26,12 @@ function admin_product_sales_rank(bool $ascending = false, int $limit = 5): arra
                    SUM(oi.quantity * oi.unit_price) AS product_revenue
             FROM order_items oi
             JOIN orders o ON o.id = oi.order_id AND o.order_status = "completed"
-            WHERE oi.product_id IS NOT NULL
+            WHERE oi.product_id IS NOT NULL' . $filter . '
             GROUP BY oi.product_id
         ) s ON s.product_id = p.id
         WHERE p.deleted_at IS NULL AND p.status = "active"
         ORDER BY units_sold ' . $direction . ', p.name ASC, p.id ASC
-        LIMIT ' . $limit);
+        LIMIT ' . $limit, $params);
 }
 
 /**
@@ -112,18 +113,19 @@ function admin_province_from_shipping_address(string $address): ?string
 }
 
 /** Trả về các tỉnh có đơn hoàn tất; tỉnh chưa xuất hiện không được coi là 0 đơn. */
-function admin_location_sales_rank(int $limit = 5): array
+function admin_location_sales_rank(int $limit = 5, array $range = []): array
 {
     $limit = max(1, min(20, $limit));
     $groups = [];
     $unknownOrders = 0;
     $unknownRevenue = 0.0;
     // Gộp chuỗi địa chỉ trong SQL trước, chỉ chuyển dữ liệu tổng hợp lên PHP.
+    [$filter, $params] = admin_completed_date_filter($range);
     $addresses = dball('SELECT shipping_address, COUNT(*) AS orders_count,
             COALESCE(SUM(total_amount), 0) AS revenue
-        FROM orders
-        WHERE order_status = "completed"
-        GROUP BY shipping_address');
+        FROM orders o
+        WHERE o.order_status = "completed"' . $filter . '
+        GROUP BY shipping_address', $params);
     foreach ($addresses as $row) {
         $orders = (int)$row['orders_count'];
         $revenue = (float)$row['revenue'];
@@ -156,11 +158,11 @@ function admin_location_sales_rank(int $limit = 5): array
 }
 
 /** Dữ liệu chung cho Dashboard, trang Thống kê và API làm mới 30 giây. */
-function admin_sales_insights(): array
+function admin_sales_insights(array $range = []): array
 {
     return [
-        'top_products' => admin_product_sales_rank(false),
-        'bottom_products' => admin_product_sales_rank(true),
-        'locations' => admin_location_sales_rank(),
+        'top_products' => admin_product_sales_rank(false, 5, $range),
+        'bottom_products' => admin_product_sales_rank(true, 5, $range),
+        'locations' => admin_location_sales_rank(5, $range),
     ];
 }

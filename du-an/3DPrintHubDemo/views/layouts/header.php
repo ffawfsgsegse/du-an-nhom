@@ -19,6 +19,7 @@ if (function_exists('user') && user()) {
 <title>3DPrintHub · Sàn sản phẩm in 3D</title>
 <meta name="description" content="3DPrintHub - marketplace sản phẩm in 3D, gian hàng và quản trị">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/css/chatbot.css">
 </head><body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
 <header class="topbar">

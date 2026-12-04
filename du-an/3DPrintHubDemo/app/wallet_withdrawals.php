@@ -45,13 +45,13 @@ function wallet_withdraw_request(int $userId): void
     global $pdo;
     $amount = positive_int($_POST['amount'] ?? '', 99999999999999);
     $key = payout_text('request_key');
-    $bank = withdrawal_bank_name(payout_text('bank_name'));
+    $bank = payout_text('bank_name');
     $account = payout_text('bank_account');
     $holder = payout_text('bank_holder');
     if ($amount <= VENDOR_PAYOUT_FEE || !preg_match('/\A[a-f0-9]{32}\z/', $key)) {
         throw new RuntimeException('Số tiền yêu cầu phải lớn hơn 5.000 đ.');
     }
-    if ($bank === '' || strlen($bank) > 100 || strlen($holder) < 2 || strlen($holder) > 120
+    if ($bank === '' || utf8_len($bank) > 100 || utf8_len($holder) < 2 || utf8_len($holder) > 120
         || !preg_match('/\A[0-9]{4,30}\z/', $account)) {
         throw new RuntimeException('Hãy điền ngân hàng, số tài khoản và tên chủ tài khoản hợp lệ.');
     }
@@ -119,12 +119,12 @@ function wallet_withdraw_admin(string $action, int $adminId): void
 
         if ($action === 'admin_wallet_withdraw_claim' && $row['status'] === 'pending') {
             execsql("UPDATE wallet_withdrawals SET status='processing',handled_by=? WHERE id=?", [$adminId, $id]);
-        } elseif ($action === 'admin_wallet_withdraw_paid' && $assigned && $reference !== '' && strlen($reference) <= 120) {
+        } elseif ($action === 'admin_wallet_withdraw_paid' && $assigned && $reference !== '' && utf8_len($reference) <= 120) {
             execsql("INSERT INTO withdrawal_bank_receipts(bank_reference,source_kind,source_id) VALUES(?,'wallet',?)",
                 [$reference, $id]);
             execsql("UPDATE wallet_withdrawals SET status='paid',bank_reference=?,resolved_at=NOW() WHERE id=?", [$reference, $id]);
         } elseif ($action === 'admin_wallet_withdraw_reject' && ($assigned || $row['status'] === 'pending')
-            && $reason !== '' && strlen($reason) <= 255) {
+            && $reason !== '' && utf8_len($reason) <= 255) {
             if (!$wallet) {
                 throw new RuntimeException('Không tìm thấy ví để hoàn lại tiền.');
             }
