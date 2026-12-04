@@ -57,7 +57,7 @@ CREATE TABLE IF NOT EXISTS `vendors` (
   CONSTRAINT `fk_vendors_user` FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
-<<<<<<< HEAD
+ HEAD
 -- Chính sách do từng gian hàng tự quản lý, tách biệt điều khoản chung của nền tảng.
 CREATE TABLE IF NOT EXISTS `vendor_policies` (
   `vendor_id` INT NOT NULL PRIMARY KEY,
@@ -393,7 +393,7 @@ DEALLOCATE PREPARE stmt;
 UPDATE `orders` SET `completed_at`=`created_at`
 WHERE `order_status`='completed' AND `completed_at` IS NULL;
 
-<<<<<<< HEAD
+ HEAD
 -- Bo sung truong ho so mo gian hang chi tiet
 SET @has_vendor_phone = (SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='vendors' AND COLUMN_NAME='contact_phone');
 SET @sql_v = IF(@has_vendor_phone = 0,
@@ -436,7 +436,7 @@ SET @seed_query = IF(@seed_empty_database = 1,
 'INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `status`) VALUES
 (1, ''Mô hình Cơ khí & Robot'', ''mo-hinh-co-khi'', ''Cánh tay robot, bánh răng, linh kiện kỹ thuật chính xác'', 1),
 (2, ''Tượng Figure & Nghệ thuật'', ''tuong-figure'', ''Mô hình nhân vật Resin 8K độ mịn cao'', 1),
-<<<<<<< HEAD
+ HEAD
 (3, ''Vỏ hộp Điện tử & IoT'', ''vo-hop-dien-tu'', ''Vỏ bảo vệ mạch Arduino, Raspberry Pi, ESP32'', 1),
 (4, ''Phụ kiện Bàn làm việc & Decor'', ''phu-kien-decor'', ''Giá đỡ tai nghe, khay tổ chức cáp, đèn trang trí 3D'', 1),
 (5, ''Linh kiện Drone & RC'', ''linh-kien-drone-rc'', ''Khung bảo vệ cánh quạt, đế gắn camera FPV siêu nhẹ'', 1),
@@ -454,7 +454,7 @@ SET @seed_query = IF(@seed_empty_database = 1,
 'INSERT INTO `materials` (`id`, `vendor_id`, `name`, `price_per_cm3`, `colors`, `status`) VALUES
 (1, 1, ''PLA+ Cao cấp'', 3000.00, ''Trắng sứ, Đen nhám, Cam kỹ thuật'', 1),
 (2, 1, ''ABS Chịu nhiệt'', 3600.00, ''Đen, Xám bạc'', 1),
-<<<<<<< HEAD
+ HEAD
 (3, 2, ''Resin 8K Tiêu chuẩn'', 6500.00, ''Xám khói, Trắng đục'', 1),
 (4, 1, ''PETG Chịu lực'', 3400.00, ''Trong suốt, Xanh dương, Đen'', 1),
 (5, 1, ''TPU 95A Dẻo đàn hồi'', 4200.00, ''Đen nhám, Đỏ tươi'', 1),
@@ -473,7 +473,7 @@ SET @seed_query = IF(@seed_empty_database = 1,
 'INSERT INTO `products` (`id`, `vendor_id`, `category_id`, `material_id`, `name`, `price`, `stock`, `dimensions`, `preview_file`, `status`) VALUES
 (1, 1, 1, 1, ''Cánh tay Robot 4 bậc tự do'', 240000.00, 18, ''180 x 120 x 210 mm'', ''robot_arm.stl'', ''active''),
 (2, 2, 2, 3, ''Tượng mô hình Anime Figure 8K'', 450000.00, 7, ''110 x 110 x 240 mm'', ''anime_figure.obj'', ''active''),
-<<<<<<< HEAD
+ HEAD
 (3, 1, 3, 2, ''Vỏ hộp Raspberry Pi 5 tản nhiệt'', 125000.00, 30, ''95 x 68 x 32 mm'', ''rpi5_case.stl'', ''pending''),
 (4, 1, 1, 4, ''Bộ bánh răng hành tinh cơ khí 3 cấp'', 185000.00, 25, ''110 x 110 x 65 mm'', ''planetary_gear.stl'', ''active''),
 (5, 2, 2, 3, ''Tượng bán thân Chiến binh Cyber Resin'', 520000.00, 5, ''140 x 120 x 260 mm'', ''cyber_bust.obj'', ''active''),
@@ -493,7 +493,7 @@ DEALLOCATE PREPARE seed_stmt_3d;
 -- Du lieu mau: custom_quotes
 SET @seed_query = IF(@seed_empty_database = 1,
 'INSERT INTO `custom_quotes` (`id`, `user_id`, `vendor_id`, `material_id`, `file_path`, `volume_cm3`, `infill_percent`, `layer_height`, `quantity`, `estimated_price`, `status`) VALUES
-<<<<<<< HEAD
+ HEAD
 (1, 5, 1, 1, ''uploads/stl/robot_arm_v2.stl'', 45.8, 20, 0.20, 1, 120000.00, ''ordered''),
 (2, 5, 2, 3, ''uploads/stl/dragon_miniature_8k.stl'', 28.5, 100, 0.05, 2, 370000.00, ''approved''),
 (3, 5, 1, 4, ''uploads/stl/gearbox_housing.obj'', 62.0, 40, 0.16, 1, 215000.00, ''pending_review'');',
@@ -507,7 +507,7 @@ DEALLOCATE PREPARE seed_stmt_3d;
 
 -- Du lieu mau: orders
 SET @seed_query = IF(@seed_empty_database = 1,
-<<<<<<< HEAD
+ HEAD
 'INSERT INTO `orders` (`id`, `order_code`, `user_id`, `vendor_id`, `receiver_name`, `receiver_phone`, `shipping_address`, `total_amount`, `payment_method`, `order_status`, `created_at`, `completed_at`) VALUES
 (1, ''#ORD-202688'', 5, 1, ''Nguyễn Văn An'', ''0988112233'', ''Số 12 Nguyễn Trãi, Thanh Xuân, Hà Nội'', 360000.00, ''cod'', ''printing'', DATE_SUB(NOW(), INTERVAL 2 DAY), NULL),
 (2, ''#ORD-202689'', 5, 2, ''Nguyễn Văn An'', ''0988112233'', ''Số 12 Nguyễn Trãi, Thanh Xuân, Hà Nội'', 450000.00, ''banking'', ''completed'', DATE_SUB(NOW(), INTERVAL 15 DAY), DATE_SUB(NOW(), INTERVAL 12 DAY)),
@@ -526,7 +526,7 @@ DEALLOCATE PREPARE seed_stmt_3d;
 SET @seed_query = IF(@seed_empty_database = 1,
 'INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `custom_quote_id`, `quantity`, `unit_price`) VALUES
 (1, 1, 1, NULL, 1, 240000.00),
-<<<<<<< HEAD
+ HEAD
 (2, 1, NULL, 1, 1, 120000.00),
 (3, 2, 2, NULL, 1, 450000.00),
 (4, 3, 4, NULL, 1, 185000.00),
@@ -543,7 +543,7 @@ DEALLOCATE PREPARE seed_stmt_3d;
 -- Du lieu mau: reviews
 SET @seed_query = IF(@seed_empty_database = 1,
 'INSERT INTO `reviews` (`id`, `user_id`, `product_id`, `rating`, `comment`) VALUES
-<<<<<<< HEAD
+ HEAD
 (1, 5, 1, 5, ''Bản in sắc nét, khớp nối chuyển động mượt mà, giao hàng nhanh.''),
 (2, 5, 2, 5, ''Chi tiết Resin 8K cực kỳ mịn, không lộ vân lớp in, đóng gói chống sốc kỹ.''),
 (3, 5, 4, 4, ''Bánh răng ăn khớp chuẩn, tra thêm chút mỡ bò quay rất êm.''),

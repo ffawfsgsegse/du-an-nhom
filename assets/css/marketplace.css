@@ -5,7 +5,7 @@
 .notice{border:1px solid #4f607d;background:#1d2941;border-radius:12px;padding:14px 16px;line-height:1.7;color:#bfcdf0;font-size:13px}
 .notice-error{background:#401e2d;border-color:#a75676;color:#ffe3e7}.notice-info{background:#192b41;border-color:#466e9b;color:#c1dffb}
 .site-error{max-width:1160px;margin:15px auto}
-<<<<<<< HEAD
+ HEAD
 .cart-link{display:inline-flex;gap:6px;align-items:center}.user-pill{border-radius:18px;background:#302654;color:#f3efff!important;padding:9px 13px;font-size:12px;font-weight:700}
 =======
 >>>>>>> origin/Chi-Bao
@@ -19,7 +19,7 @@
 .buy-form{max-width:310px;margin:25px 0 15px}.buy-form label{font-size:13px;color:#bec6de}.buy-form input{margin-top:8px}
 .cart-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);gap:20px;align-items:start}.cart-item{display:flex;align-items:center;gap:17px;border-top:1px solid #ffffff13;padding:18px 0}.cart-item-name{flex:1;display:flex;flex-direction:column;gap:10px}.cart-item-name small{color:#8f9db7}.cart-item-name span{color:#bfaaff;font-weight:800}.thumb,.mini-thumb{width:82px;height:76px;border-radius:10px;background:#2a2850;display:grid;place-items:center;color:#a68cff;font-size:31px;overflow:hidden;flex-shrink:0}.thumb img,.mini-thumb img{width:100%;height:100%;object-fit:cover}.cart-qty{display:flex;gap:8px;align-items:center}.cart-qty input{width:67px;padding:9px;border:1px solid #414b69;background:#12192c;color:white;border-radius:7px}.cart-summary{display:flex;flex-direction:column;gap:19px}.cart-summary p{line-height:1.7;font-size:13px}.summary-total{display:flex;align-items:center;justify-content:space-between}.summary-total strong{font-size:28px;color:#b9a0ff}
 .checkout-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(310px,1fr);gap:22px;align-items:start}.checkout-grid .stack{display:flex;flex-direction:column;gap:18px}.checkout-grid .stack label{display:grid;gap:10px}.checkout-grid .stack label.payment-option{display:flex;flex-direction:row;align-items:center;padding:14px;background:#18213a;border:1px solid #344161;border-radius:10px;gap:12px;cursor:pointer}.payment-option input{width:auto!important}.flow-tip{background:#1b253f;border-radius:12px;padding:17px;margin-bottom:12px;color:#c7d1e8;font-size:14px}
-<<<<<<< HEAD
+ HEAD
 .purchase-policy{border:1px solid #4d456f;border-radius:12px;background:#1a1831;padding:16px 18px}
 .purchase-policy p{margin:10px 0;color:#c4cce0;font-size:13px;line-height:1.7}
 .purchase-policy ul{margin:8px 0 14px;padding-left:20px;color:#9dabc4;font-size:12px;line-height:1.8}

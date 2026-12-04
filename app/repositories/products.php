@@ -6,7 +6,7 @@ function public_products(int $cat=0,string $keyword='',int $limit=100): array {
  $where='p.status="active" AND p.deleted_at IS NULL AND v.status="approved" AND u.status=1 AND c.status=1';$args=[];
  if($cat>0){$where.=' AND p.category_id=?';$args[]=$cat;}
  if($keyword!==''){$where.=' AND (p.name LIKE ? OR v.shop_name LIKE ?)';$args[]='%'.$keyword.'%';$args[]='%'.$keyword.'%';}
-<<<<<<< HEAD
+ HEAD
  return dball('SELECT p.*,c.name category_name,v.shop_name,m.name material_name,pi.image_path FROM products p JOIN categories c ON c.id=p.category_id JOIN vendors v ON v.id=p.vendor_id JOIN users u ON u.id=v.user_id JOIN materials m ON m.id=p.material_id LEFT JOIN product_images pi ON pi.product_id=p.id WHERE '.$where.' ORDER BY p.id DESC LIMIT '.$limit,$args);
 }
 function public_product(int $id): ?array {

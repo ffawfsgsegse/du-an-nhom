@@ -4,7 +4,7 @@ defined('APP_BOOTSTRAPPED')||exit;
 function admin_action(string $action): void {
  global $pdo;
  need_role('admin');
-<<<<<<< HEAD
+ HEAD
  if($action==='admin_vendor_review'){
   $id=positive_int($_POST['id']??0);$status=(string)($_POST['status']??'');if(!in_array($status,['approved','rejected'],true))throw new RuntimeException('Trạng thái duyệt không hợp lệ.');
   $pdo->beginTransaction();try{

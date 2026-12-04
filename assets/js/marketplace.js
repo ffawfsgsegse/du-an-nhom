@@ -1,5 +1,5 @@
 // Các xử lý giao diện được giữ trong JS riêng; kiểm tra quyền luôn thực hiện ở PHP.
-<<<<<<< HEAD
+ HEAD
 document.querySelectorAll('form[data-confirm]').forEach(form=>form.addEventListener('submit', e=>{
  if(!window.confirm(form.dataset.confirm))e.preventDefault();
 }));
@@ -36,7 +36,7 @@ if(vendorSelect&&materialSelect){
  vendorSelect.addEventListener('change',selectMaterial);selectMaterial();
 }
 
-<<<<<<< HEAD
+// Category Select
 =======
 const categorySelect=document.getElementById('categorySelect');
 const newCategoryField=document.getElementById('newCategoryField');

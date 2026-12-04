@@ -1,5 +1,5 @@
 <?php
-<<<<<<< HEAD
+ HEAD
 
 declare(strict_types=1);
 defined('APP_BOOTSTRAPPED') || exit;

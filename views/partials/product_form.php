@@ -1,6 +1,6 @@
 <?php defined('APP_BOOTSTRAPPED')||exit;
 $editMode=isset($product)&&$product;
-<<<<<<< HEAD
+HEAD
 $actionName=$adminMode?'admin_product_save':'vendor_product_save';
 $pageName=$adminMode?'admin_product_edit':'vendor_product_edit';
 $returnPage=$adminMode?'admin_products':'vendor_products';

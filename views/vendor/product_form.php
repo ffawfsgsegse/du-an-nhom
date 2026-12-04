@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+ HEAD
 <?php defined('APP_BOOTSTRAPPED')||exit;$v=approved_vendor();$adminMode=false;$product=null;$id=(int)($_GET['id']??0);
 =======
 <?php defined('APP_BOOTSTRAPPED')||exit;$v=approved_vendor();$product=null;$id=(int)($_GET['id']??0);

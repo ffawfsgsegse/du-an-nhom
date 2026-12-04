@@ -1,5 +1,5 @@
 /* DASHBOARDS — sửa style chung cho Seller & Admin tại đây. */
-<<<<<<< HEAD
+ HEAD
 .dash-layout {
   display: grid;
   grid-template-columns: 245px minmax(0, 1fr);

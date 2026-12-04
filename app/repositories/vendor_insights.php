@@ -20,7 +20,7 @@ function vendor_dashboard_insights(int $vendorId): array
         COALESCE(SUM(CASE WHEN order_status="printing" THEN 1 ELSE 0 END),0) AS printing_count,
         COALESCE(SUM(CASE WHEN order_status="shipping" THEN 1 ELSE 0 END),0) AS shipping_count,
         COALESCE(SUM(CASE WHEN order_status="completed" THEN 1 ELSE 0 END),0) AS completed_count,
-<<<<<<< HEAD
+ HEAD
         COALESCE(SUM(CASE WHEN order_status="cancelled" THEN 1 ELSE 0 END),0) AS cancelled_count,
 =======
 >>>>>>> origin/Chi-Bao
@@ -30,7 +30,7 @@ function vendor_dashboard_insights(int $vendorId): array
             THEN total_amount ELSE 0 END),0) AS revenue_month
         FROM orders WHERE vendor_id=?', [$vendorId]) ?: [];
 
-<<<<<<< HEAD
+ HEAD
 =======
     // Điền tháng không có doanh thu bằng 0, để biểu đồ luôn đủ 6 tháng.
     $firstMonth = new DateTimeImmutable('first day of this month');
@@ -62,7 +62,7 @@ function vendor_dashboard_insights(int $vendorId): array
     return [
         'products' => $products,
         'orders' => $orders,
-<<<<<<< HEAD
+ HEAD
 =======
         'months' => array_values($months),
 >>>>>>> origin/Chi-Bao
@@ -73,7 +73,7 @@ function vendor_dashboard_insights(int $vendorId): array
     ];
 }
 
-<<<<<<< HEAD
+ HEAD
 function vendor_revenue_period_totals(int $vendorId, int $categoryId = 0): array
 {
     $categoryFilter = $categoryId > 0

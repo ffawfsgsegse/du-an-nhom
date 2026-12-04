@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-<<<<<<< HEAD
+ HEAD
 /* Sửa thông tin MySQL ở đây. Demo mặc định Laragon: root / mật khẩu rỗng. */
 const DB_HOST='127.0.0.1';
 const DB_NAME='3dprinthub_db';

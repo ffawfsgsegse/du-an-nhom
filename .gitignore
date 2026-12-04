@@ -3,7 +3,7 @@
 /.env
 *.log
 .DS_Store
-<<<<<<< HEAD
+HEAD
 =======
 
 # API key rieng cho chatbot (khong commit)

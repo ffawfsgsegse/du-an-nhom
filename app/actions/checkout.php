@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-<<<<<<< HEAD
+ HEAD
 defined('APP_BOOTSTRAPPED')||exit;
 function checkout_action(string $action): void {
  global $pdo;

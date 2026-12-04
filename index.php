@@ -1,5 +1,5 @@
 <?php
-<<<<<<< HEAD
+ HEAD
 
 declare(strict_types=1);
 /* Router: chỉ chọn controller xử lý POST và file giao diện. */

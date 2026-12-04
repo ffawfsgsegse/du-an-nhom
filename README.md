@@ -1,5 +1,4 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
+
 # 3DPrintHub Marketplace — PHP / MySQL / Laragon
 
 Demo marketplace nhiều gian hàng, gồm Client, Vendor, Admin. Có phân quyền, đăng sản phẩm, duyệt shop, duyệt sản phẩm, giỏ hàng, COD, thanh toán MoMo/QR mô phỏng, quản lý đơn và biểu đồ doanh thu.

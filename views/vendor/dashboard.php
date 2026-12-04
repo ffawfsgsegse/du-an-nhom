@@ -10,7 +10,7 @@
  $insights = $approved ? vendor_dashboard_insights((int)$v['id']) : null;
  $pstat = $insights['products'] ?? [];
  $ostat = $insights['orders'] ?? [];
-<<<<<<< HEAD
+ HEAD
  $revenuePeriod = (string)($_GET['revenue_period'] ?? 'month');
  if (!in_array($revenuePeriod, ['day','week','month','quarter','year'], true)) $revenuePeriod = 'month';
  $revenueDate = (string)($_GET['revenue_date'] ?? date('Y-m-d'));
@@ -46,7 +46,7 @@
    <?php if (!$approved): ?>
     <div class="notice notice-info">Gian hàng đang chờ duyệt hoặc chưa được phê duyệt. Các chức năng bán hàng sẽ mở sau khi Admin xác nhận.</div>
    <?php else: ?>
-<<<<<<< HEAD
+ HEAD
     <div class="seller-live-bar"><span></span><b>Trực tiếp</b><small>Hôm nay · <?=date('d/m/Y')?></small><em>Cập nhật lúc <?=date('H:i:s')?></em></div>
      <section class="panel seller-owner-stats">
       <div class="seller-panel-title">

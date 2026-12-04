@@ -46,7 +46,7 @@
       </form>
      </td>
      <td><span class="seller-status-pill is-<?=h($p['status'])?>"><?=h($statusNames[$p['status']]??$p['status'])?></span></td>
-<<<<<<< HEAD
+ HEAD
      <td class="action-cell"><a class="btn btn-outline btn-sm" href="<?=h(url('vendor_product_edit',['id'=>$id]))?>">Sửa</a>
       <?php if ($p['status']!=='hidden'): ?><form method="post" action="<?=h(url('vendor_products'))?>"><?php csrf_field();?><input type="hidden" name="action" value="vendor_product_hide"><input type="hidden" name="id" value="<?=$id?>"><button class="btn btn-ghost btn-sm" type="submit">Ẩn</button></form><?php endif; ?>
       <form method="post" action="<?=h(url('vendor_products'))?>" data-confirm="Xóa mềm sản phẩm này? Lịch sử đơn hàng sẽ được giữ lại."><?php csrf_field();?><input type="hidden" name="action" value="vendor_product_delete"><input type="hidden" name="id" value="<?=$id?>"><button class="btn btn-ghost btn-sm" type="submit">Xóa</button></form>
@@ -59,7 +59,7 @@
     </tr>
     <?php endforeach; ?>
     </tbody></table></div>
-<<<<<<< HEAD
+ HEAD
 =======
     <div data-product-pager></div>
 >>>>>>> origin/Chi-Bao

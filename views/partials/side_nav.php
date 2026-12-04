@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+ HEAD
 <?php defined('APP_BOOTSTRAPPED') || exit;
 $adminMode = str_starts_with($page, 'admin_');
 $links = $adminMode ? [

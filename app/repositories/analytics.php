@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 defined('APP_BOOTSTRAPPED')||exit;
-<<<<<<< HEAD
+ HEAD
 function admin_overview(): array {
  return ['users'=>(int)dbone('SELECT COUNT(*) n FROM users')['n'],'shops'=>(int)dbone('SELECT COUNT(*) n FROM vendors')['n'],'products'=>(int)dbone('SELECT COUNT(*) n FROM products WHERE deleted_at IS NULL')['n'],'orders'=>(int)dbone('SELECT COUNT(*) n FROM orders')['n'],'revenue'=>(float)dbone('SELECT COALESCE(SUM(total_amount),0) n FROM orders WHERE order_status="completed"')['n'],'pending_shops'=>(int)dbone('SELECT COUNT(*) n FROM vendors WHERE status="pending"')['n'],'pending_products'=>(int)dbone('SELECT COUNT(*) n FROM products WHERE status="pending" AND deleted_at IS NULL')['n']];
 }

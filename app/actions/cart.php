@@ -2,7 +2,7 @@
 declare(strict_types=1);
 defined('APP_BOOTSTRAPPED')||exit;
 function cart_action(string $action): void {
-<<<<<<< HEAD
+     HEAD
 =======
  need_role('client','vendor');
 >>>>>>> origin/Chi-Bao

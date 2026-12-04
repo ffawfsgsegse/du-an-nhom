@@ -32,7 +32,7 @@
          $pay = $o['payment_method']==='banking' ? dbone('SELECT status FROM order_payments WHERE order_id=?',[$o['id']]) : null;
          $canMove = $o['payment_method']!=='banking' || ($pay && $pay['status']==='confirmed');
        ?>
-<<<<<<< HEAD
+ HEAD
       <?php if ($canMove): ?>
         <form method="post" action="<?=h(url('vendor_orders'))?>" class="seller-order-status-form" data-confirm="Cập nhật trạng thái đơn hàng này?">
          <?php csrf_field();?>
@@ -61,7 +61,7 @@
     </article>
    <?php endforeach; ?>
    </div>
-<<<<<<< HEAD
+ HEAD
 =======
    <div data-order-pager></div>
 >>>>>>> origin/Chi-Bao

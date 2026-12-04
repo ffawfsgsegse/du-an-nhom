@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+ HEAD
 <?php defined('APP_BOOTSTRAPPED') || exit;
 $p = public_product((int)($_GET['id'] ?? 0));
 if (!$p) {

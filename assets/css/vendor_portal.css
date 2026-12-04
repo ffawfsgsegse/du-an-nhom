@@ -2,7 +2,7 @@
 .seller-portal .seller-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
 .seller-portal .seller-heading .page-title{margin-bottom:7px}
 .seller-portal .seller-heading .muted{margin-bottom:0}
-<<<<<<< HEAD
+ HEAD
 .seller-portal .seller-live-bar{display:flex;align-items:center;gap:8px;margin:18px 0 12px;padding:10px 12px;border:1px solid #2d654f;border-radius:8px;background:#153329;color:#79bca1;font-size:12px}
 .seller-portal .seller-live-bar>span{width:7px;height:7px;border-radius:50%;background:#62d2a3;box-shadow:0 0 10px #62d2a3}
 .seller-portal .seller-live-bar b{color:#a5ebc9}
@@ -23,7 +23,7 @@
 .seller-portal .seller-metric small{display:block;color:#9daed0;font-size:11px;margin-top:8px}
 .seller-portal .seller-metric-alert{border-color:#c38f526e}
 .seller-portal .seller-metric-alert strong{color:#ffc993}
-<<<<<<< HEAD
+ HEAD
 .seller-portal .seller-metric{position:relative}
 .seller-portal .seller-metric-icon{position:absolute;right:14px;top:14px;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;border:1px solid #59668a;background:#252f4e;color:#b7c7ef;font-size:15px}
 =======
@@ -35,7 +35,7 @@
 .seller-portal .seller-panel h2{margin:0 0 12px;font-size:18px}
 .seller-portal .seller-panel-title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 .seller-portal .seller-panel-title h2{margin:0}
-<<<<<<< HEAD
+ HEAD
 .seller-portal .seller-revenue-category{margin-left:auto}
 .seller-portal .seller-revenue-category select{min-width:190px;height:40px;padding:8px 34px 8px 12px;border:1px solid #505978;border-radius:8px;background:#171d34;color:#e8eaf5;font-size:12px;cursor:pointer}
 .seller-portal .seller-revenue-category select:focus{outline:2px solid #8b71ed;outline-offset:1px}
@@ -50,7 +50,7 @@
 .seller-portal .seller-bar-track{flex:1;min-height:30px;width:100%;max-width:50px;border-radius:8px 8px 3px 3px;background:#ffffff08;display:flex;align-items:flex-end;overflow:hidden}
 .seller-portal .seller-bar-fill{width:100%;min-height:0;background:linear-gradient(180deg,#9681ff,#584ad9);border-radius:8px 8px 2px 2px}
 .seller-portal .seller-bar-label{font-size:12px;font-weight:700;color:#b1bde0}
-<<<<<<< HEAD
+ HEAD
 .seller-portal .seller-revenue-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 14px;padding:10px;border:1px solid #ffffff12;border-radius:10px;background:#11172a}
 .seller-portal .seller-revenue-tabs{display:flex!important;width:auto;gap:5px;margin:0;padding:0;border:0;background:transparent;overflow:visible}
 .seller-portal .seller-revenue-tabs a{min-width:58px;display:grid;place-items:center;padding:8px 10px;border:1px solid transparent;border-radius:7px;background:transparent;color:#bac5df!important;font-size:12px;font-weight:700;text-decoration:none;transition:.18s ease}
@@ -99,7 +99,7 @@
 .seller-portal .seller-stock-form{display:flex;align-items:center;gap:6px;margin-top:8px}
 .seller-portal .seller-stock-form input{width:65px;min-width:65px;padding:7px;border:1px solid #505978;background:#171d34;color:#fff;border-radius:7px}
 .seller-portal .seller-stock-form .btn{padding:7px 9px;font-size:11px}
-<<<<<<< HEAD
+ HEAD
 =======
 .seller-portal .action-cell{display:flex;align-items:center;gap:6px}
 .seller-portal .action-cell form{margin:0;display:inline-flex}
@@ -113,7 +113,7 @@
 .seller-portal .seller-status-pill.is-active,.seller-portal .seller-status-pill.is-completed{background:#1a3c3c;border-color:#387d79;color:#a2e8d3}
 .seller-portal .seller-status-pill.is-pending{background:#4d3623;border-color:#916d44;color:#f9d6a5}
 .seller-portal .seller-status-pill.is-hidden,.seller-portal .seller-status-pill.is-cancelled{background:#4b2a3a;border-color:#82516a;color:#f3afc7}
-<<<<<<< HEAD
+ HEAD
 .seller-portal .seller-order-status-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .seller-portal .seller-order-status-form select{min-width:170px;padding:9px 11px;border:1px solid #505978;border-radius:9px;background:#171d34;color:#fff;font-size:12px}
 =======
@@ -127,7 +127,7 @@
 .seller-visually-hidden{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 @media(max-width:1250px){.seller-portal .seller-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.seller-portal .seller-order-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.seller-portal .seller-cost-tool{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.seller-portal .seller-metric-grid,.seller-portal .seller-mini-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.seller-portal .seller-dashboard-columns,.seller-portal .seller-dashboard-columns+.seller-dashboard-columns{grid-template-columns:1fr}.seller-portal .seller-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
-<<<<<<< HEAD
+ HEAD
 @media(max-width:900px){.seller-portal .seller-owner-info{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:570px){.seller-portal .seller-revenue-category{width:100%;margin-left:0}.seller-portal .seller-revenue-category label,.seller-portal .seller-revenue-category select{width:100%}}
 @media(max-width:570px){.seller-portal .seller-filters,.seller-portal .seller-order-filters,.seller-portal .seller-cost-tool{grid-template-columns:1fr}.seller-portal .seller-filters .seller-filter-search{grid-column:span 1}.seller-portal .seller-mini-metrics,.seller-portal .seller-metric-grid{gap:8px}.seller-portal .seller-metric,.seller-portal .seller-mini-metrics>div{padding:13px}.seller-portal .seller-shortcuts .btn{width:100%}.seller-portal .seller-bar-chart{gap:6px}.seller-portal .seller-bar-value{font-size:8px}.seller-portal .seller-revenue-toolbar{align-items:stretch;flex-direction:column}.seller-portal .seller-revenue-tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}.seller-portal .seller-revenue-tabs a{min-width:0;width:100%;padding:8px 3px}.seller-portal .seller-revenue-date{width:100%}.seller-portal .seller-revenue-date input{flex:1;min-width:0}.seller-portal .seller-revenue-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}

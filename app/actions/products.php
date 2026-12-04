@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 defined('APP_BOOTSTRAPPED')||exit;
-<<<<<<< HEAD
+ HEAD
 =======
 function product_category_slug(string $name): string {
  $map = ['a'=>'àáảãạăằắẳẵặâầấẩẫậ','e'=>'èéẻẽẹêềếểễệ','i'=>'ìíỉĩị','o'=>'òóỏõọôồốổỗộơờớởỡợ','u'=>'ùúủũụưừứửữự','y'=>'ỳýỷỹỵ','d'=>'đ'];
@@ -17,7 +17,7 @@ function product_action(string $action): void {
  global $pdo;
  $admin=str_starts_with($action,'admin_');
  if($admin)need_role('admin');else $seller=approved_vendor();
-<<<<<<< HEAD
+ HEAD
  $id=(int)($_POST['id']??0);
  // Sửa nhanh tồn kho của shop, không thay đổi trạng thái duyệt sản phẩm.
  if($action==='vendor_product_stock'){
@@ -44,7 +44,7 @@ function product_action(string $action): void {
   }catch(Throwable $e){if($pdo->inTransaction())$pdo->rollBack();throw $e;}
  }
  if(in_array($action,['vendor_product_delete','admin_product_delete'],true)){
-<<<<<<< HEAD
+ HEAD
   $p=dbone('SELECT * FROM products WHERE id=? AND deleted_at IS NULL',[$id]);
   if(!$p||(!$admin && (int)$p['vendor_id']!==(int)$seller['id']))throw new RuntimeException('Không tìm thấy sản phẩm có quyền quản lý.');
   execsql('UPDATE products SET deleted_at=NOW(),status="hidden" WHERE id=?',[$id]);flash('Đã xóa mềm sản phẩm. Dữ liệu đơn hàng được giữ lại.');go($admin?'admin_products':'vendor_products');
