@@ -229,6 +229,17 @@ try {
     $stmt->execute([$userId, $amount, $balance, $topup['id'], $description]);
 
     $pdo->commit();
+    try {
+        $stmtNotif = $pdo->prepare('INSERT INTO notifications(user_id, title, body, link) VALUES(?, ?, ?, ?)');
+        $stmtNotif->execute([
+            (int)$userId,
+            'Nạp ví thành công +' . number_format((float)$amount, 0, ',', '.') . 'đ',
+            'Giao dịch SePay ' . $topup['payment_link_id'] . ' đã được cộng vào ví của bạn.',
+            'index.php?page=account&tab=wallet',
+        ]);
+    } catch (Throwable $ignore) {
+        error_log('SePay notify skipped: ' . $ignore->getMessage());
+    }
     sepayResponse(200, true, 'Top-up credited');
 } catch (Throwable $e) {
     if (isset($pdo) && $pdo instanceof PDO && $pdo->inTransaction()) {

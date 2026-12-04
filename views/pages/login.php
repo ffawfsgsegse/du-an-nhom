@@ -15,6 +15,9 @@
       </label>
       <button class="btn btn-primary btn-lg" type="submit">Đăng nhập →</button>
     </form>
-    <p class="muted auth-links">Chưa có tài khoản? <a href="<?=h(url('register'))?>">Đăng ký ngay</a></p>
+    <p class="muted auth-links">
+      <a href="<?=h(url('forgot_password'))?>">Quên mật khẩu?</a> ·
+      Chưa có tài khoản? <a href="<?=h(url('register'))?>">Đăng ký ngay</a>
+    </p>
   </div>
 </section>

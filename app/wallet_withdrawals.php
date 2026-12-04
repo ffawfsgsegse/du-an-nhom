@@ -142,6 +142,13 @@ function wallet_withdraw_admin(string $action, int $adminId): void
         }
 
         $pdo->commit();
+        if (function_exists('notify_user')) {
+            if ($action === 'admin_wallet_withdraw_paid') {
+                notify_user($userId, 'Yêu cầu rút ví #' . $id . ' đã chuyển khoản', 'Số tiền ' . money($row['amount']) . ' đã chuyển (Mã GD: ' . $reference . ').', 'index.php?page=wallet_withdrawals');
+            } elseif ($action === 'admin_wallet_withdraw_reject') {
+                notify_user($userId, 'Yêu cầu rút ví #' . $id . ' bị từ chối', 'Đã hoàn ' . money($row['amount']) . ' vào ví. Lý do: ' . $reason, 'index.php?page=account&tab=wallet');
+            }
+        }
         flash('Đã cập nhật yêu cầu rút ví.');
         go('admin_wallet_withdrawals');
     } catch (Throwable $error) {

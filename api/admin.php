@@ -7,7 +7,7 @@ require $root . '/config.php';
 require $root . '/app/helpers.php';
 require $root . '/app/authorization.php';
 require $root . '/app/admin_registry.php';
-foreach (['analytics','sales_insights','categories','products','orders','users','vendors','payouts'] as $repository) {
+foreach (['analytics','sales_insights','categories','products','orders','users','vendors','payouts','storefront'] as $repository) {
     require $root . '/app/repositories/' . $repository . '.php';
 }
 require $root . '/app/vendor_payouts.php';

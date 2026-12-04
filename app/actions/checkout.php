@@ -199,6 +199,33 @@ function checkout_action(string $action): void
             }
 
             $pdo->commit();
+            if (!empty($_POST['save_address'])) {
+                try {
+                    $dup = dbone('SELECT id FROM user_addresses WHERE user_id=? AND address=? AND receiver_phone=? LIMIT 1', [$userId, $address, $phone]);
+                    $cnt = (int)(dbone('SELECT COUNT(*) AS c FROM user_addresses WHERE user_id=?', [$userId])['c'] ?? 0);
+                    if (!$dup && $cnt < 10) {
+                        execsql(
+                            'INSERT INTO user_addresses(user_id, label, receiver_name, receiver_phone, address, is_default) VALUES(?, ?, ?, ?, ?, ?)',
+                            [$userId, 'Địa chỉ giao hàng', $name, $phone, $address, $cnt === 0 ? 1 : 0]
+                        );
+                    }
+                } catch (Throwable $e) {
+                    error_log('3DPrintHub save_address: ' . $e->getMessage());
+                }
+            }
+            if (function_exists('notify_user')) {
+                foreach ($groups as $vendorId => $group) {
+                    $vRow = dbone('SELECT user_id FROM vendors WHERE id=?', [(int)$vendorId]);
+                    if ($vRow) {
+                        notify_user(
+                            (int)$vRow['user_id'],
+                            'Đơn hàng mới từ ' . $name,
+                            'Có đơn hàng mới trị giá ' . money($group['subtotal'] + $quote['rates'][$vendorId]['fee']) . ' đang chờ xác nhận.',
+                            url('vendor_orders')
+                        );
+                    }
+                }
+            }
             unset($_SESSION['cart'], $_SESSION['checkout_quote']);
             $message = $method === 'wallet'
                 ? 'Đã thanh toán ' . money($quote['total']) . ' bằng ví.'

@@ -19,12 +19,27 @@ function vendor_action(string $action): void {
    if($o['payment_method']==='banking'){
     $pay=dbone('SELECT status FROM order_payments WHERE order_id=?',[$oid]);if(!$pay||$pay['status']!=='confirmed')throw new RuntimeException('Đơn QR DEMO chưa được xác nhận.');
    }
-   execsql('UPDATE orders SET order_status=?,completed_at=IF(?="completed",NOW(),completed_at) WHERE id=?',[$next,$next,$oid]);
+   $tracking=is_string($_POST['tracking_code']??null)?trim($_POST['tracking_code']):'';
+   if(utf8_len($tracking)>80)throw new RuntimeException('Mã vận đơn tối đa 80 ký tự.');
+   if($next==='shipping' && $tracking!==''){
+    execsql('UPDATE orders SET order_status=?,tracking_code=? WHERE id=?',[$next,$tracking,$oid]);
+   }else{
+    execsql('UPDATE orders SET order_status=?,completed_at=IF(?="completed",NOW(),completed_at) WHERE id=?',[$next,$next,$oid]);
+   }
    if($next==='completed'){
     if($o['payment_method']==='cod')execsql('INSERT IGNORE INTO cod_collections(order_id,collected_by,note) VALUES(?,?,?)',[$oid,user()['id'],'Xưởng xác nhận đã giao. Chờ đối soát COD.']);
     payout_record_completed_order($o);
    }
-   $pdo->commit();flash('Đã chuyển đơn sang '.order_status_label($next).'.');go('vendor_orders');
+   $pdo->commit();
+   if(function_exists('notify_user')){
+    notify_user(
+     (int)$o['user_id'],
+     'Đơn hàng '.$o['order_code'].': '.order_status_label($next),
+     'Xưởng '.$vendor['shop_name'].' vừa cập nhật trạng thái đơn hàng'.($next==='shipping'&&$tracking!==''?' (Mã vận đơn: '.$tracking.')':'').'.',
+     url('order_detail',['id'=>$oid])
+    );
+   }
+   flash('Đã chuyển đơn sang '.order_status_label($next).'.');go('vendor_orders');
   }catch(Throwable $e){if($pdo->inTransaction())$pdo->rollBack();throw $e;}
  }
 }

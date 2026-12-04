@@ -16,13 +16,16 @@ require __DIR__.'/app/vendor_payouts.php';
 require __DIR__.'/app/wallet_withdrawals.php';
 require __DIR__.'/app/repositories/analytics.php';
 require __DIR__.'/app/repositories/sales_insights.php';
+require_once __DIR__.'/app/repositories/storefront.php';
 require __DIR__.'/payments.php'; // Nạp tệp chứa hàm tạo mã QR VietQR / SePay
 
 $routes=[
  'home'=>'pages/home.php','catalog'=>'pages/catalog.php','product'=>'pages/product.php',
- 'login'=>'pages/login.php','register'=>'pages/register.php','apply'=>'pages/apply.php',
+ 'shop'=>'pages/shop.php','custom_quote'=>'pages/custom_quote.php','messages'=>'pages/messages.php',
+ 'account'=>'pages/account.php','order_detail'=>'pages/order_detail.php',
+ 'login'=>'pages/login.php','register'=>'pages/register.php','forgot_password'=>'pages/forgot_password.php','reset_password'=>'pages/reset_password.php','apply'=>'pages/apply.php',
  'cart'=>'pages/cart.php','checkout'=>'pages/checkout.php','my_orders'=>'pages/orders.php','demo_payment'=>'pages/demo_payment.php',
- 'vendor_dashboard'=>'vendor/dashboard.php','vendor_products'=>'vendor/products.php','vendor_product_edit'=>'vendor/product_form.php','vendor_orders'=>'vendor/orders.php',
+ 'vendor_dashboard'=>'vendor/dashboard.php','vendor_products'=>'vendor/products.php','vendor_product_edit'=>'vendor/product_form.php','vendor_orders'=>'vendor/orders.php','vendor_quotes'=>'vendor/quotes.php',
  'topup' => 'pages/topup.php',
  'vendor_payouts'=>'pages/vendor_payouts.php',
  'wallet_withdrawals'=>'pages/wallet_withdrawals.php',
@@ -48,6 +51,8 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
    require __DIR__.'/app/actions/products.php';product_action($action);
   }elseif(in_array($action,['vendor_material_add','vendor_order_status','vendor_payout_request'],true)){
    require __DIR__.'/app/actions/vendor.php';vendor_action($action);
+  }elseif(in_array($action,['forgot_password','reset_password','profile_update','password_change','address_save','address_default','address_delete','review_save','wishlist_toggle','notification_read','notifications_read_all','order_confirm_received','order_dispute_create','order_reorder','quote_create','vendor_quote_update','quote_order','shop_message_send'],true)){
+   require __DIR__.'/app/actions/storefront.php';storefront_action($action);
   }elseif(str_starts_with($action,'admin_')){
    require __DIR__.'/app/actions/admin.php';admin_action($action);
   }elseif($action === 'topup' || $page === 'topup'){
@@ -56,9 +61,9 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  }catch(PDOException $e){error_log('3DPrintHub SQL: '.$e->getMessage());$errors[]=$e->getCode()==='23000'?'Dữ liệu đã tồn tại hoặc bị ràng buộc.':'Lỗi cơ sở dữ liệu, kiểm tra cấu trúc bảng và thử lại.';}
  catch(Throwable $e){$errors[]=$e->getMessage();}
 }
-if(in_array($page,['login','register'],true)&&user())go('home');
-if(in_array($page,['cart','checkout','wallet_withdrawals'],true))need_role('client','vendor');
-if(in_array($page,['my_orders','demo_payment'],true))need_login();
+if(in_array($page,['login','register','forgot_password','reset_password'],true)&&user())go('home');
+if(in_array($page,['cart','checkout','wallet_withdrawals','custom_quote'],true))need_role('client','vendor');
+if(in_array($page,['my_orders','demo_payment','account','order_detail','messages'],true))need_login();
 if(str_starts_with($page,'vendor_'))need_role('vendor');
 $view=$routes[$page]??'pages/not_found.php';
 $viewFile=__DIR__.'/views/'.$view;

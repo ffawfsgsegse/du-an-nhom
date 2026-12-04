@@ -2,9 +2,33 @@
 declare(strict_types=1);
 defined('APP_BOOTSTRAPPED')||exit;
 function customer_orders(int $uid): array {return dball('SELECT o.*,v.shop_name FROM orders o JOIN vendors v ON v.id=o.vendor_id WHERE o.user_id=? ORDER BY o.id DESC',[$uid]);}
-function customer_orders_paginated(int $uid, int $page = 1, int $perPage = 10): array {
- $from = 'FROM orders o JOIN vendors v ON v.id=o.vendor_id WHERE o.user_id=?';
- return admin_paginate("SELECT COUNT(*) $from", "SELECT o.*,v.shop_name $from ORDER BY o.id DESC", [$uid], $page, $perPage);
+function customer_orders_paginated(int $uid, int $page = 1, int $perPage = 10, array $filters = []): array {
+ $where = 'o.user_id=?';
+ $params = [$uid];
+ $status = trim((string)($filters['status'] ?? ''));
+ if (in_array($status, ['pending', 'printing', 'shipping', 'completed', 'cancelled'], true)) {
+  $where .= ' AND o.order_status=?';
+  $params[] = $status;
+ }
+ $q = trim((string)($filters['q'] ?? ''));
+ if ($q !== '') {
+  $like = admin_like_escape($q);
+  $where .= " AND (o.order_code LIKE ? ESCAPE '!' OR v.shop_name LIKE ? ESCAPE '!')";
+  $params[] = $like;
+  $params[] = $like;
+ }
+ $from = "FROM orders o JOIN vendors v ON v.id=o.vendor_id WHERE $where";
+ return admin_paginate("SELECT COUNT(*) $from", "SELECT o.*,v.shop_name $from ORDER BY o.id DESC", $params, $page, $perPage);
+}
+function customer_order_status_counts(int $uid): array {
+ $counts = ['all' => 0, 'pending' => 0, 'printing' => 0, 'shipping' => 0, 'completed' => 0, 'cancelled' => 0];
+ foreach (dball('SELECT order_status, COUNT(*) AS n FROM orders WHERE user_id=? GROUP BY order_status', [$uid]) as $row) {
+  $st = (string)$row['order_status'];
+  $n = (int)$row['n'];
+  if (isset($counts[$st])) $counts[$st] = $n;
+  $counts['all'] += $n;
+ }
+ return $counts;
 }
 function vendor_orders(int $vendor): array {return dball('SELECT o.*,u.full_name customer_name FROM orders o JOIN users u ON u.id=o.user_id WHERE o.vendor_id=? ORDER BY o.id DESC',[$vendor]);}
 function order_items(int $order): array {return dball('SELECT oi.*,p.name product_name FROM order_items oi LEFT JOIN products p ON p.id=oi.product_id WHERE oi.order_id=? ORDER BY oi.id',[$order]);}

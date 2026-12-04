@@ -6,21 +6,40 @@ function public_products(int $cat=0,string $keyword='',int $limit=100): array {
  $where='p.status="active" AND p.deleted_at IS NULL AND v.status="approved" AND u.status=1 AND c.status=1';$args=[];
  if($cat>0){$where.=' AND p.category_id=?';$args[]=$cat;}
  if($keyword!==''){$where.=' AND (p.name LIKE ? OR v.shop_name LIKE ?)';$args[]='%'.$keyword.'%';$args[]='%'.$keyword.'%';}
- return dball('SELECT p.*,c.name category_name,v.shop_name,m.name material_name,pi.image_path FROM products p JOIN categories c ON c.id=p.category_id JOIN vendors v ON v.id=p.vendor_id JOIN users u ON u.id=v.user_id JOIN materials m ON m.id=p.material_id LEFT JOIN product_images pi ON pi.product_id=p.id WHERE '.$where.' ORDER BY p.id DESC LIMIT '.$limit,$args);
+ return dball('SELECT p.*,c.name category_name,v.shop_name,m.name material_name,pi.image_path,(SELECT ROUND(AVG(r.rating),1) FROM reviews r WHERE r.product_id=p.id) avg_rating,(SELECT COUNT(*) FROM reviews r WHERE r.product_id=p.id) review_count FROM products p JOIN categories c ON c.id=p.category_id JOIN vendors v ON v.id=p.vendor_id JOIN users u ON u.id=v.user_id JOIN materials m ON m.id=p.material_id LEFT JOIN product_images pi ON pi.product_id=p.id WHERE '.$where.' ORDER BY p.id DESC LIMIT '.$limit,$args);
 }
-function public_products_paginated(int $cat=0,string $keyword='',int $page=1,int $perPage=12): array {
+function public_products_paginated(int $cat=0,string $keyword='',int $page=1,int $perPage=12,array $filters=[]): array {
  $where='p.status="active" AND p.deleted_at IS NULL AND v.status="approved" AND u.status=1 AND c.status=1';$args=[];
  if($cat>0){$where.=' AND p.category_id=?';$args[]=$cat;}
  if($keyword!==''){$where.=' AND (p.name LIKE ? OR v.shop_name LIKE ?)';$args[]='%'.$keyword.'%';$args[]='%'.$keyword.'%';}
+ $material=trim((string)($filters['material']??''));
+ if($material!==''){$where.=' AND m.name=?';$args[]=$material;}
+ $vendor=(int)($filters['vendor']??0);
+ if($vendor>0){$where.=' AND p.vendor_id=?';$args[]=$vendor;}
+ $minPrice=filter_var($filters['min_price']??null,FILTER_VALIDATE_INT);
+ if($minPrice!==false&&$minPrice>=0){$where.=' AND p.price>=?';$args[]=(int)$minPrice;}
+ $maxPrice=filter_var($filters['max_price']??null,FILTER_VALIDATE_INT);
+ if($maxPrice!==false&&$maxPrice>0){$where.=' AND p.price<=?';$args[]=(int)$maxPrice;}
+ $sort=trim((string)($filters['sort']??'newest'));
+ $orderSql=match($sort){
+  'price_asc'=>'p.price ASC, p.id DESC',
+  'price_desc'=>'p.price DESC, p.id DESC',
+  'bestselling'=>'sold_qty DESC, p.id DESC',
+  default=>'p.id DESC',
+ };
  $from='FROM products p JOIN categories c ON c.id=p.category_id JOIN vendors v ON v.id=p.vendor_id JOIN users u ON u.id=v.user_id JOIN materials m ON m.id=p.material_id';
  return admin_paginate(
   'SELECT COUNT(*) '.$from.' WHERE '.$where,
-  'SELECT p.*,c.name category_name,v.shop_name,m.name material_name,pi.image_path '.$from.' LEFT JOIN product_images pi ON pi.product_id=p.id WHERE '.$where.' ORDER BY p.id DESC',
+  'SELECT p.*,c.name category_name,v.shop_name,m.name material_name,pi.image_path,
+          (SELECT COALESCE(SUM(oi.quantity),0) FROM order_items oi JOIN orders o ON o.id=oi.order_id WHERE oi.product_id=p.id AND o.order_status<>"cancelled") AS sold_qty,
+          (SELECT ROUND(AVG(r.rating),1) FROM reviews r WHERE r.product_id=p.id) AS avg_rating,
+          (SELECT COUNT(*) FROM reviews r WHERE r.product_id=p.id) AS review_count
+   '.$from.' LEFT JOIN product_images pi ON pi.product_id=p.id WHERE '.$where.' ORDER BY '.$orderSql,
   $args, $page, $perPage
  );
 }
 function public_product(int $id): ?array {
- return dbone('SELECT p.*,c.name category_name,v.shop_name,v.address shop_address,m.name material_name,pi.image_path FROM products p JOIN categories c ON c.id=p.category_id JOIN vendors v ON v.id=p.vendor_id JOIN users u ON u.id=v.user_id JOIN materials m ON m.id=p.material_id LEFT JOIN product_images pi ON pi.product_id=p.id WHERE p.id=? AND p.status="active" AND p.deleted_at IS NULL AND v.status="approved" AND u.status=1',[$id]);
+ return dbone('SELECT p.*,c.name category_name,v.shop_name,v.address shop_address,v.printer_capacity shop_capacity,m.name material_name,pi.image_path,(SELECT ROUND(AVG(r.rating),1) FROM reviews r WHERE r.product_id=p.id) avg_rating,(SELECT COUNT(*) FROM reviews r WHERE r.product_id=p.id) review_count FROM products p JOIN categories c ON c.id=p.category_id JOIN vendors v ON v.id=p.vendor_id JOIN users u ON u.id=v.user_id JOIN materials m ON m.id=p.material_id LEFT JOIN product_images pi ON pi.product_id=p.id WHERE p.id=? AND p.status="active" AND p.deleted_at IS NULL AND v.status="approved" AND u.status=1',[$id]);
 }
 function vendor_products(int $vendor): array {return dball('SELECT p.*,c.name category_name,m.name material_name,pi.image_path FROM products p JOIN categories c ON c.id=p.category_id JOIN materials m ON m.id=p.material_id LEFT JOIN product_images pi ON pi.product_id=p.id WHERE p.vendor_id=? AND p.deleted_at IS NULL ORDER BY p.id DESC',[$vendor]);}
 function all_products_admin(): array { return admin_products_paginated([], 1, 100)['rows']; }

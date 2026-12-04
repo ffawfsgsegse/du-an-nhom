@@ -43,6 +43,14 @@ function admin_vendor_action(string $action): void
             throw $e;
         }
 
+        if (function_exists('notify_user')) {
+            notify_user(
+                (int)$vendor['user_id'],
+                $status === 'approved' ? 'Gian hàng "' . $vendor['shop_name'] . '" đã được duyệt' : 'Hồ sơ gian hàng "' . $vendor['shop_name'] . '" bị từ chối',
+                $status === 'approved' ? 'Bạn đã có thể truy cập Kênh bán hàng để đăng sản phẩm và nhận báo giá in 3D.' : 'Vui lòng kiểm tra lại thông tin hồ sơ hoặc liên hệ quản trị viên.',
+                $status === 'approved' ? 'index.php?page=vendor_dashboard' : 'index.php?page=apply'
+            );
+        }
         flash($status === 'approved' ? 'Đã phê duyệt gian hàng.' : 'Đã từ chối gian hàng.');
         if ($returnDetail) {
             go('admin_vendor_detail', ['id' => $id]);

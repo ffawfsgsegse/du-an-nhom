@@ -111,6 +111,10 @@ function product_action(string $action): void {
   $rawDimensions=$_POST['dimensions']??'';
   if(!is_string($rawDimensions))throw new RuntimeException('Tên, tồn kho hoặc kích thước không hợp lệ.');
   $dimensions=trim($rawDimensions);
+  $rawDescription=$_POST['description']??null;
+  $hasDescription=is_string($rawDescription);
+  $description=$hasDescription?trim($rawDescription):null;
+  if($hasDescription && utf8_len((string)$description)>5000)throw new RuntimeException('Mô tả sản phẩm tối đa 5.000 ký tự.');
   $limits=function_exists('admin_shipping_limits')?admin_shipping_limits():['weight_min'=>1,'weight_max'=>100000,'dim_min'=>1,'dim_max'=>300];
   $shipFields=['shipping_weight_grams'=>$limits['weight_max'],'shipping_length_cm'=>$limits['dim_max'],'shipping_width_cm'=>$limits['dim_max'],'shipping_height_cm'=>$limits['dim_max']];
   $ship=[];
@@ -144,6 +148,22 @@ function product_action(string $action): void {
    $saveStatus='pending';
   }
   $image=upload_image();
+  $galleryPaths=[];
+  if(!empty($_FILES['gallery_images']) && is_array($_FILES['gallery_images']['name'] ?? null)){
+   $gFiles=$_FILES['gallery_images'];
+   $gCount=min(6, count($gFiles['name']));
+   $finfo=new finfo(FILEINFO_MIME_TYPE);
+   for($gi=0;$gi<$gCount;$gi++){
+    if(($gFiles['error'][$gi] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) continue;
+    if($gFiles['error'][$gi]!==UPLOAD_ERR_OK || $gFiles['size'][$gi]<1 || $gFiles['size'][$gi]>3*1024*1024) throw new RuntimeException('Mỗi ảnh phụ phải nhỏ hơn 3MB.');
+    $gMime=$finfo->file($gFiles['tmp_name'][$gi]);
+    $gExt=['image/jpeg'=>'jpg','image/png'=>'png','image/webp'=>'webp'][$gMime]??null;
+    if(!$gExt || !getimagesize($gFiles['tmp_name'][$gi])) throw new RuntimeException('Ảnh phụ phải là JPG/PNG/WEBP hợp lệ.');
+    $gRel='uploads/products/'.bin2hex(random_bytes(16)).'.'.$gExt;
+    if(!move_uploaded_file($gFiles['tmp_name'][$gi],__DIR__.'/../../'.$gRel)) throw new RuntimeException('Không lưu được ảnh phụ.');
+    $galleryPaths[]=$gRel;
+   }
+  }
   $pdo->beginTransaction();
   try{
    if ($createCategory) {
@@ -160,11 +180,15 @@ function product_action(string $action): void {
      $category = (int)$pdo->lastInsertId();
     }
    }
-   if($id){execsql('UPDATE products SET vendor_id=?,category_id=?,material_id=?,name=?,price=?,stock=?,dimensions=?,shipping_weight_grams=?,shipping_length_cm=?,shipping_width_cm=?,shipping_height_cm=?,status=? WHERE id=?',[$vendor,$category,$material,$name,$price,$stock,$dimensions,$ship['shipping_weight_grams'],$ship['shipping_length_cm'],$ship['shipping_width_cm'],$ship['shipping_height_cm'],$saveStatus,$id]);}
-   else{execsql('INSERT INTO products(vendor_id,category_id,material_id,name,price,stock,dimensions,shipping_weight_grams,shipping_length_cm,shipping_width_cm,shipping_height_cm,status) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',[$vendor,$category,$material,$name,$price,$stock,$dimensions,$ship['shipping_weight_grams'],$ship['shipping_length_cm'],$ship['shipping_width_cm'],$ship['shipping_height_cm'],$saveStatus]);$id=(int)$pdo->lastInsertId();}
+   $saveDesc=$hasDescription?($description!==''?$description:null):($old['description']??null);
+   if($id){execsql('UPDATE products SET vendor_id=?,category_id=?,material_id=?,name=?,price=?,stock=?,dimensions=?,description=?,shipping_weight_grams=?,shipping_length_cm=?,shipping_width_cm=?,shipping_height_cm=?,status=? WHERE id=?',[$vendor,$category,$material,$name,$price,$stock,$dimensions,$saveDesc,$ship['shipping_weight_grams'],$ship['shipping_length_cm'],$ship['shipping_width_cm'],$ship['shipping_height_cm'],$saveStatus,$id]);}
+   else{execsql('INSERT INTO products(vendor_id,category_id,material_id,name,price,stock,dimensions,description,shipping_weight_grams,shipping_length_cm,shipping_width_cm,shipping_height_cm,status) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',[$vendor,$category,$material,$name,$price,$stock,$dimensions,$saveDesc,$ship['shipping_weight_grams'],$ship['shipping_length_cm'],$ship['shipping_width_cm'],$ship['shipping_height_cm'],$saveStatus]);$id=(int)$pdo->lastInsertId();}
    if($image){execsql('INSERT INTO product_images(product_id,image_path) VALUES(?,?) ON DUPLICATE KEY UPDATE image_path=VALUES(image_path)',[$id,$image]);}
+   foreach($galleryPaths as $idx=>$gPath){
+    execsql('INSERT INTO product_gallery_images(product_id,image_path,sort_order) VALUES(?,?,?)',[$id,$gPath,$idx]);
+   }
    $pdo->commit();flash($admin?'Đã lưu sản phẩm.':'Đã gửi sản phẩm chờ Admin duyệt.');go($admin?'admin_products':'vendor_products');
-  }catch(Throwable $e){if($pdo->inTransaction())$pdo->rollBack();if($image && is_file(__DIR__.'/../../'.$image))unlink(__DIR__.'/../../'.$image);throw $e;}
+  }catch(Throwable $e){if($pdo->inTransaction())$pdo->rollBack();if($image && is_file(__DIR__.'/../../'.$image))unlink(__DIR__.'/../../'.$image);foreach($galleryPaths as $gPath){if(is_file(__DIR__.'/../../'.$gPath))@unlink(__DIR__.'/../../'.$gPath);}throw $e;}
  }
  throw new RuntimeException('Thao tác sản phẩm không hợp lệ.');
 }
