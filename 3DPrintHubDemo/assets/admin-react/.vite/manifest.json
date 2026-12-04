@@ -1,0 +1,224 @@
+{
+  "_AnalyticsControls-CZx8Dmui.js": {
+    "file": "assets/AnalyticsControls-CZx8Dmui.js",
+    "name": "AnalyticsControls",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_charts-CT-3ze7T.js": {
+    "file": "assets/charts-CT-3ze7T.js",
+    "name": "charts"
+  },
+  "_laptop-DPCUMFVn.js": {
+    "file": "assets/laptop-DPCUMFVn.js",
+    "name": "laptop",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_liveTables-DQu_pmRS.js": {
+    "file": "assets/liveTables-DQu_pmRS.js",
+    "name": "liveTables",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_plus-IZypTvqx.js": {
+    "file": "assets/plus-IZypTvqx.js",
+    "name": "plus",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_trash-2-4ltSiTUF.js": {
+    "file": "assets/trash-2-4ltSiTUF.js",
+    "name": "trash-2",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_useList-BsVxoKn0.js": {
+    "file": "assets/useList-BsVxoKn0.js",
+    "name": "useList",
+    "imports": [
+      "_charts-CT-3ze7T.js"
+    ]
+  },
+  "index.html": {
+    "file": "assets/index-CX1IrZPf.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "imports": [
+      "_charts-CT-3ze7T.js"
+    ],
+    "dynamicImports": [
+      "src/pages/LiveDashboard.tsx",
+      "src/pages/LiveTable.tsx",
+      "src/pages/LiveSettings.tsx",
+      "src/pages/Products.tsx",
+      "src/pages/Categories.tsx",
+      "src/pages/Orders.tsx",
+      "src/pages/Customers.tsx",
+      "src/pages/Analytics.tsx",
+      "src/pages/Messages.tsx",
+      "src/pages/Settings.tsx"
+    ],
+    "css": [
+      "assets/index-CLKyJANZ.css"
+    ],
+    "assets": [
+      "assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+      "assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+      "assets/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+      "assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+      "assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+      "assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+      "assets/inter-latin-wght-normal-Dx4kXJAl.woff2"
+    ]
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-cyrillic-ext-wght-normal.woff2": {
+    "file": "assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-cyrillic-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2": {
+    "file": "assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-greek-ext-wght-normal.woff2": {
+    "file": "assets/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-greek-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-greek-wght-normal.woff2": {
+    "file": "assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-greek-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2": {
+    "file": "assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2": {
+    "file": "assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2": {
+    "file": "assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2"
+  },
+  "src/pages/Analytics.tsx": {
+    "file": "assets/Analytics-Cjh1Rn8m.js",
+    "name": "Analytics",
+    "src": "src/pages/Analytics.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_charts-CT-3ze7T.js",
+      "_AnalyticsControls-CZx8Dmui.js"
+    ]
+  },
+  "src/pages/Categories.tsx": {
+    "file": "assets/Categories-BEfSBd5k.js",
+    "name": "Categories",
+    "src": "src/pages/Categories.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_charts-CT-3ze7T.js",
+      "_useList-BsVxoKn0.js",
+      "_plus-IZypTvqx.js",
+      "_trash-2-4ltSiTUF.js"
+    ]
+  },
+  "src/pages/Customers.tsx": {
+    "file": "assets/Customers-Du3LmdfZ.js",
+    "name": "Customers",
+    "src": "src/pages/Customers.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_charts-CT-3ze7T.js",
+      "_useList-BsVxoKn0.js"
+    ]
+  },
+  "src/pages/LiveDashboard.tsx": {
+    "file": "assets/LiveDashboard-BO9gZ8W6.js",
+    "name": "LiveDashboard",
+    "src": "src/pages/LiveDashboard.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_charts-CT-3ze7T.js",
+      "_AnalyticsControls-CZx8Dmui.js",
+      "_liveTables-DQu_pmRS.js"
+    ]
+  },
+  "src/pages/LiveSettings.tsx": {
+    "file": "assets/LiveSettings-AItiyIJw.js",
+    "name": "LiveSettings",
+    "src": "src/pages/LiveSettings.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_laptop-DPCUMFVn.js",
+      "_charts-CT-3ze7T.js"
+    ]
+  },
+  "src/pages/LiveTable.tsx": {
+    "file": "assets/LiveTable-D4rz0xyu.js",
+    "name": "LiveTable",
+    "src": "src/pages/LiveTable.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_charts-CT-3ze7T.js",
+      "_liveTables-DQu_pmRS.js",
+      "_trash-2-4ltSiTUF.js"
+    ]
+  },
+  "src/pages/Messages.tsx": {
+    "file": "assets/Messages-tU3IL_3D.js",
+    "name": "Messages",
+    "src": "src/pages/Messages.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_charts-CT-3ze7T.js"
+    ]
+  },
+  "src/pages/Orders.tsx": {
+    "file": "assets/Orders-B-LSvsEz.js",
+    "name": "Orders",
+    "src": "src/pages/Orders.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_charts-CT-3ze7T.js",
+      "_useList-BsVxoKn0.js"
+    ]
+  },
+  "src/pages/Products.tsx": {
+    "file": "assets/Products-Do5wlv0J.js",
+    "name": "Products",
+    "src": "src/pages/Products.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_charts-CT-3ze7T.js",
+      "_useList-BsVxoKn0.js",
+      "_plus-IZypTvqx.js",
+      "_trash-2-4ltSiTUF.js"
+    ]
+  },
+  "src/pages/Settings.tsx": {
+    "file": "assets/Settings-wkubeCu5.js",
+    "name": "Settings",
+    "src": "src/pages/Settings.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_charts-CT-3ze7T.js",
+      "_laptop-DPCUMFVn.js"
+    ]
+  }
+}
