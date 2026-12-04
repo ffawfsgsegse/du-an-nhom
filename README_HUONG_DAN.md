@@ -9,14 +9,21 @@
 1. Giải nén, đổi tên thư mục thành `3DPrintHubDemo`, đặt trong `D:\laragon\www\3DPrintHubDemo` (hoặc nơi Laragon của bạn cấu hình).
 2. Mở Laragon > **Start All** để bật Apache và MySQL.
 3. Mở Laragon > **Database** / **HeidiSQL**, kết nối MySQL.
+<<<<<<< HEAD
 4. Trong HeidiSQL: **File > Run SQL file...**, chọn `database\3DPrintHub_DATABASE_ALL_IN_ONE.sql` trong dự án. File này tạo database `3dprinthub_db`, 19 bảng, dữ liệu mẫu nếu bảng `users` đang rỗng.
+=======
+4. Trong HeidiSQL: **File > Run SQL file...**, chọn `database\3DPrintHub_DATABASE_ALL_IN_ONE.sql` trong dự án. File này tạo database `3dprinthub_db`, 18 bảng, dữ liệu mẫu nếu bảng `users` đang rỗng.
+>>>>>>> origin/Chi-Bao
 5. Trong `config.php`, kiểm tra tên database, tài khoản MySQL và mật khẩu. Mặc định Laragon thường là `root` / mật khẩu để trống.
 6. Vào trình duyệt: `http://localhost/3DPrintHubDemo/`.
 
 **QUAN TRỌNG:** Nếu bạn đã có database `3dprinthub_db`, **hãy xuất file SQL sao lưu trước** khi import. File all-in-one không có `DROP TABLE` hay `DELETE`, nhưng có `ALTER TABLE` và các lệnh nâng cấp; tránh chạy đi chạy lại khi không cần. Nếu bảng đã đủ như trong file SQL, bạn chỉ cần chép source mới và dùng database cũ.
 
+<<<<<<< HEAD
 **Cập nhật chính sách gian hàng:** Nếu database đã được tạo trước tính năng này, hãy chạy một lần file `database\migrations\2026_12_02_vendor_policies.sql` trong HeidiSQL để tạo bảng chính sách riêng; không cần import lại toàn bộ file all-in-one.
 
+=======
+>>>>>>> origin/Chi-Bao
 ## 2. Tài khoản mẫu (chỉ có khi cài mới và `users` trống)
 
 | Vai trò | Email | Mật khẩu |
@@ -61,6 +68,7 @@
 | Mẫu thêm/sửa SP dùng chung | `views/partials/product_form.php` |
 | Đơn hàng người bán | `views/vendor/orders.php`, `app/actions/vendor.php` |
 | CRUD sản phẩm / soft delete | `app/actions/products.php` |
+<<<<<<< HEAD
 | Dashboard Admin | `views/admin/dashboard.php` |
 | Quản lý SP Admin | `views/admin/products.php`, `views/admin/product_form.php` |
 | Quản lý danh mục | `views/admin/categories.php`, `app/actions/admin.php` |
@@ -68,6 +76,15 @@
 | Khóa/mở người dùng | `views/admin/users.php`, `app/actions/admin.php` |
 | Đơn hàng toàn sàn | `views/admin/orders.php` |
 | Biểu đồ / top shop/khách | `views/admin/analytics.php`, `app/repositories/analytics.php`, `assets/js/admin_charts.js` |
+=======
+| Dashboard Admin | `react-admin/src/pages/LiveDashboard.tsx` |
+| Quản lý SP Admin | `react-admin/src/pages/LiveTable.tsx`, `app/actions/products.php` |
+| Quản lý danh mục | `react-admin/src/pages/LiveTable.tsx`, `app/actions/admin.php` |
+| Duyệt gian hàng | `react-admin/src/pages/LiveTable.tsx`, `app/actions/admin.php` |
+| Khóa/mở người dùng | `react-admin/src/pages/LiveTable.tsx`, `app/actions/admin.php` |
+| Đơn hàng toàn sàn | `react-admin/src/pages/LiveTable.tsx` |
+| Biểu đồ / top shop/khách | `react-admin/src/pages/LiveDashboard.tsx`, `app/repositories/analytics.php` |
+>>>>>>> origin/Chi-Bao
 | SQL sản phẩm | `app/repositories/products.php` |
 | SQL đơn hàng | `app/repositories/orders.php` |
 | CSS của phần sàn bán hàng | `assets/css/marketplace.css` |
@@ -80,7 +97,11 @@
 
 1. **Khách:** đăng ký tài khoản mới, đăng nhập, truy cập `?page=apply`, nộp tên và địa chỉ gian hàng.
 2. **Admin:** đăng nhập, mở `?page=admin_vendors`, duyệt shop mới. Lúc này role `users.role` của khách được cập nhật thành `vendor`.
+<<<<<<< HEAD
 3. **Người bán:** mở `?page=vendor_products`, thêm vật liệu, sau đó mở `?page=vendor_product_edit` để tạo sản phẩm và tải ảnh JPG/PNG/WEBP. Sản phẩm ở trạng thái `pending`. Mục **Chính sách gian hàng** trong Kênh người bán cho phép sửa chính sách riêng; chính sách được hiển thị trên trang sản phẩm sau khi lưu.
+=======
+3. **Người bán:** mở `?page=vendor_products`, thêm vật liệu, sau đó mở `?page=vendor_product_edit` để tạo sản phẩm và tải ảnh JPG/PNG/WEBP. Sản phẩm ở trạng thái `pending`.
+>>>>>>> origin/Chi-Bao
 4. **Admin:** vào `?page=admin_products` để duyệt sản phẩm. Sau duyệt, sản phẩm xuất hiện công khai ở `?page=catalog`.
 5. **Khách:** thêm SP vào giỏ rồi đặt đơn **COD** hoặc **MoMo/QR DEMO**. Với DEMO, mở trang giao dịch từ lịch sử đơn và bấm mô phỏng thành công. Không chuyển tiền thật.
 6. **Người bán:** vào `?page=vendor_orders`, chuyển đơn qua các trạng thái `pending → printing → shipping → completed`; với COD, nút hoàn tất hàm ý đã giao hàng và thu tiền trong môi trường demo.
@@ -110,3 +131,10 @@ Không được dùng mã nguồn này trực tiếp để mở sàn thương m�
 - MySQL 8.0+/MariaDB tương thích cấu trúc SQL; PHP server Apache/Laragon.
 - Cần bật MySQL, Apache, đường dẫn quyền ghi `uploads/products`.
 - Hình minh họa QR được cung cấp sẵn trong `assets/`; không cần kết nối ngân hàng.
+<<<<<<< HEAD
+=======
+
+## Giao diện Admin riêng (theo video)
+
+Truy cập `admin.php` sau khi đăng nhập Admin. Hướng dẫn chạy và xây dựng giao diện React nằm trong `README.md`. Giao diện Admin được tách khỏi trang chủ và người bán để dễ sửa.
+>>>>>>> origin/Chi-Bao

@@ -10,6 +10,7 @@
  $insights = $approved ? vendor_dashboard_insights((int)$v['id']) : null;
  $pstat = $insights['products'] ?? [];
  $ostat = $insights['orders'] ?? [];
+<<<<<<< HEAD
  $revenuePeriod = (string)($_GET['revenue_period'] ?? 'month');
  if (!in_array($revenuePeriod, ['day','week','month','quarter','year'], true)) $revenuePeriod = 'month';
  $revenueDate = (string)($_GET['revenue_date'] ?? date('Y-m-d'));
@@ -29,6 +30,10 @@
  $revenueSeries = $approved ? vendor_revenue_series((int)$v['id'], $revenuePeriod, $categoryId, $revenueDate) : [];
  $revenueTotals = $approved ? vendor_revenue_period_totals((int)$v['id'], $categoryId) : ['day'=>0,'week'=>0,'month'=>0,'quarter'=>0,'year'=>0];
  $maxRevenue = max([1, ...array_column($revenueSeries, 'total')]);
+=======
+ $months = $insights['months'] ?? [];
+ $maxRevenue = max([1, ...array_column($months, 'total')]);
+>>>>>>> origin/Chi-Bao
 ?>
 <section class="container section page-top seller-portal">
  <div class="dash-layout">
@@ -41,6 +46,7 @@
    <?php if (!$approved): ?>
     <div class="notice notice-info">Gian hàng đang chờ duyệt hoặc chưa được phê duyệt. Các chức năng bán hàng sẽ mở sau khi Admin xác nhận.</div>
    <?php else: ?>
+<<<<<<< HEAD
     <div class="seller-live-bar"><span></span><b>Trực tiếp</b><small>Hôm nay · <?=date('d/m/Y')?></small><em>Cập nhật lúc <?=date('H:i:s')?></em></div>
      <section class="panel seller-owner-stats">
       <div class="seller-panel-title">
@@ -101,6 +107,19 @@
      </div>
      <div class="seller-bar-chart" role="img" aria-label="Biểu đồ doanh thu theo <?=h(['day'=>'ngày','week'=>'tuần','month'=>'tháng','quarter'=>'quý','year'=>'năm'][$revenuePeriod])?>">
       <?php foreach ($revenueSeries as $m): $percent = $maxRevenue > 0 ? (float)$m['total'] / $maxRevenue * 100 : 0; ?>
+=======
+   <div class="seller-metric-grid" aria-label="Thống kê gian hàng">
+    <div class="seller-metric"><span>Doanh thu tháng này</span><strong><?=money($ostat['revenue_month']??0)?></strong><small>Giá trị đơn hoàn tất, gồm phí giao</small></div>
+    <div class="seller-metric"><span>Tổng đơn hàng</span><strong><?= (int)($ostat['total']??0) ?></strong><small><?= (int)($ostat['pending_count']??0) ?> đơn chờ xác nhận</small></div>
+    <div class="seller-metric"><span>Sản phẩm đang bán</span><strong><?= (int)($pstat['active_count']??0) ?></strong><small><?= (int)($pstat['pending_count']??0) ?> sản phẩm chờ duyệt</small></div>
+    <div class="seller-metric seller-metric-alert"><span>Cảnh báo tồn kho</span><strong><?= (int)($pstat['low_count']??0) + (int)($pstat['out_count']??0) ?></strong><small>Hết hàng hoặc còn ≤ 5 sản phẩm</small></div>
+   </div>
+   <div class="seller-shortcuts"><a class="btn btn-outline" href="<?=h(url('vendor_products'))?>">Quản lý tồn kho</a><a class="btn btn-outline" href="<?=h(url('vendor_orders'))?>">Xử lý đơn hàng</a><a class="btn btn-outline" href="<?=h(url('vendor_payouts'))?>">Doanh thu &amp; rút tiền</a></div>
+   <div class="seller-dashboard-columns">
+    <section class="panel seller-panel"><div class="seller-panel-title"><div><h2>Doanh thu 6 tháng</h2><p>Đơn đã hoàn tất · tính theo thời điểm hoàn tất</p></div><b><?=money($ostat['revenue_total']??0)?></b></div>
+     <div class="seller-bar-chart" role="img" aria-label="Biểu đồ doanh thu 6 tháng gần nhất">
+      <?php foreach ($months as $m): $percent = $maxRevenue > 0 ? (float)$m['total'] / $maxRevenue * 100 : 0; ?>
+>>>>>>> origin/Chi-Bao
        <div class="seller-bar-group" title="<?=h($m['key'].': '.money($m['total']))?>"><span class="seller-bar-value"><?=h(money($m['total']))?></span><div class="seller-bar-track"><div class="seller-bar-fill" style="height:<?=max(0,min(100,$percent))?>%"></div></div><span class="seller-bar-label"><?=h($m['label'])?></span></div>
       <?php endforeach; ?>
      </div>

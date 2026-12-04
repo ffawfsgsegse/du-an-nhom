@@ -20,13 +20,38 @@ function vendor_dashboard_insights(int $vendorId): array
         COALESCE(SUM(CASE WHEN order_status="printing" THEN 1 ELSE 0 END),0) AS printing_count,
         COALESCE(SUM(CASE WHEN order_status="shipping" THEN 1 ELSE 0 END),0) AS shipping_count,
         COALESCE(SUM(CASE WHEN order_status="completed" THEN 1 ELSE 0 END),0) AS completed_count,
+<<<<<<< HEAD
         COALESCE(SUM(CASE WHEN order_status="cancelled" THEN 1 ELSE 0 END),0) AS cancelled_count,
+=======
+>>>>>>> origin/Chi-Bao
         COALESCE(SUM(CASE WHEN order_status="completed" THEN total_amount ELSE 0 END),0) AS revenue_total,
         COALESCE(SUM(CASE WHEN order_status="completed" AND
             COALESCE(completed_at,created_at)>=DATE_FORMAT(CURRENT_DATE(),"%Y-%m-01")
             THEN total_amount ELSE 0 END),0) AS revenue_month
         FROM orders WHERE vendor_id=?', [$vendorId]) ?: [];
 
+<<<<<<< HEAD
+=======
+    // Điền tháng không có doanh thu bằng 0, để biểu đồ luôn đủ 6 tháng.
+    $firstMonth = new DateTimeImmutable('first day of this month');
+    $months = [];
+    for ($i = 5; $i >= 0; --$i) {
+        $date = $firstMonth->modify('-'.$i.' months');
+        $months[$date->format('Y-m')] = [
+            'key' => $date->format('Y-m'), 'label' => 'T'.$date->format('n'), 'total' => 0,
+        ];
+    }
+    $rawMonths = dball('SELECT DATE_FORMAT(COALESCE(completed_at,created_at),"%Y-%m") AS period,
+        COALESCE(SUM(total_amount),0) AS total FROM orders
+        WHERE vendor_id=? AND order_status="completed"
+          AND COALESCE(completed_at,created_at)>=?
+        GROUP BY period ORDER BY period ASC', [$vendorId, array_key_first($months).'-01']);
+    foreach ($rawMonths as $row) {
+        $period = (string) $row['period'];
+        if (isset($months[$period])) $months[$period]['total'] = (float) $row['total'];
+    }
+
+>>>>>>> origin/Chi-Bao
     $lowStock = dball('SELECT id,name,stock,status FROM products
         WHERE vendor_id=? AND deleted_at IS NULL AND status="active" AND stock<=5
         ORDER BY stock ASC,id DESC LIMIT 6', [$vendorId]);
@@ -37,6 +62,10 @@ function vendor_dashboard_insights(int $vendorId): array
     return [
         'products' => $products,
         'orders' => $orders,
+<<<<<<< HEAD
+=======
+        'months' => array_values($months),
+>>>>>>> origin/Chi-Bao
         'best' => vendor_ranked_products($vendorId, false),
         'slow' => vendor_ranked_products($vendorId, true),
         'low_stock' => $lowStock,
@@ -44,6 +73,7 @@ function vendor_dashboard_insights(int $vendorId): array
     ];
 }
 
+<<<<<<< HEAD
 function vendor_revenue_period_totals(int $vendorId, int $categoryId = 0): array
 {
     $categoryFilter = $categoryId > 0
@@ -166,6 +196,8 @@ function vendor_revenue_categories(int $vendorId): array
     ');
 }
 
+=======
+>>>>>>> origin/Chi-Bao
 /** Chỉ xếp hạng sản phẩm đang bán, theo số lượng ở các đơn hoàn tất. */
 function vendor_ranked_products(int $vendorId, bool $ascending = false): array
 {

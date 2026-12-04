@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /* Các chuyển động CSS: levitate, spin, marquee và toast. */
 
 @keyframes levitate{50%{translate:0 -20px}}
@@ -7,3 +8,297 @@
 @keyframes marquee{to{transform:translateX(-30%)}}
 
 @keyframes slidein{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}
+=======
+/* Các chuyển động CSS & hiệu ứng vào web 3D chuyên nghiệp. */
+
+@keyframes levitate { 50% { translate: 0 -20px; } }
+@keyframes spin { to { transform: rotateX(65deg) rotateZ(390deg); } }
+@keyframes marquee { to { transform: translateX(-30%); } }
+@keyframes slidein { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+
+/* ===== 3D HOLOGRAPHIC ENTRANCE SPLASH ===== */
+html:not(.js-3d) .intro-3d,
+.intro-skip .intro-3d { display: none !important; }
+
+.intro-3d {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 34px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #1a1540 0%, #090d1c 52%, #050711 100%);
+  perspective: 1200px;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
+}
+
+.intro-3d.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-3d.is-leaving .intro-stage {
+  transform: translateZ(260px) scale(1.55) rotateX(14deg);
+  opacity: 0;
+}
+
+.intro-3d.is-leaving .intro-brand {
+  transform: translateY(18px) scale(0.96);
+  opacity: 0;
+}
+
+.intro-grid {
+  position: absolute;
+  inset: 42% -40% -50%;
+  background-image:
+    linear-gradient(rgba(141, 93, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(65, 217, 237, 0.16) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: rotateX(74deg);
+  transform-origin: center top;
+  mask-image: radial-gradient(ellipse 68% 62% at 50% 20%, #000 18%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 62% at 50% 20%, #000 18%, transparent 80%);
+  animation: introGridFlow 3s linear infinite;
+}
+
+.intro-stage {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+}
+
+.intro-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.intro-ring-a {
+  width: 210px;
+  height: 210px;
+  border: 1.5px solid rgba(169, 135, 255, 0.52);
+  box-shadow: 0 0 26px rgba(141, 93, 255, 0.32), inset 0 0 18px rgba(141, 93, 255, 0.16);
+  animation: introRingA 4.2s linear infinite;
+}
+
+.intro-ring-b {
+  width: 168px;
+  height: 168px;
+  border: 1.5px dashed rgba(65, 217, 237, 0.58);
+  animation: introRingB 3.4s linear infinite;
+}
+
+.intro-cube {
+  --size: 96px;
+  --half: 48px;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  transform-style: preserve-3d;
+  animation: introCubeSpin 2.6s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+.cube-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: #f4f3ff;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(141, 93, 255, 0.34), rgba(22, 30, 62, 0.72));
+  border: 1.5px solid rgba(182, 152, 255, 0.65);
+  box-shadow: inset 0 0 24px rgba(65, 217, 237, 0.22), 0 0 28px rgba(141, 93, 255, 0.28);
+  backface-visibility: visible;
+}
+
+.face-front  { transform: translateZ(var(--half)); font-size: 28px; color: #fff; text-shadow: 0 0 16px rgba(65, 217, 237, 0.8); }
+.face-back   { transform: rotateY(180deg) translateZ(var(--half)); font-size: 32px; color: #9beeff; }
+.face-right  { transform: rotateY(90deg) translateZ(var(--half)); font-size: 15px; letter-spacing: 2px; }
+.face-left   { transform: rotateY(-90deg) translateZ(var(--half)); font-size: 16px; letter-spacing: 2px; }
+.face-top    { transform: rotateX(90deg) translateZ(var(--half)); border-color: rgba(65, 217, 237, 0.7); }
+.face-bottom { transform: rotateX(-90deg) translateZ(var(--half)); border-color: rgba(65, 217, 237, 0.5); }
+
+.intro-scan {
+  position: absolute;
+  width: 150px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #41d9ed, #c09dff, transparent);
+  box-shadow: 0 0 18px #41d9ed;
+  animation: introScan 1.4s ease-in-out infinite;
+}
+
+.intro-brand {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  transition: transform 0.55s ease, opacity 0.45s ease;
+}
+
+.intro-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3.4px;
+  color: #9ba8d0;
+  animation: introFadeUp 0.6s ease both;
+}
+
+.intro-brand strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(28px, 4.6vw, 44px);
+  letter-spacing: -1.2px;
+  color: #fff;
+  animation: introFadeUp 0.65s 0.08s ease both;
+}
+
+.intro-bar {
+  width: 190px;
+  height: 3px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.intro-bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8d5dff, #41d9ed);
+  transform-origin: left;
+  animation: introProgress 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-skip-btn {
+  margin-top: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #9fb0d8;
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.intro-skip-btn:hover {
+  color: #fff;
+  border-color: rgba(169, 135, 255, 0.6);
+  background: rgba(141, 93, 255, 0.2);
+}
+
+@keyframes introGridFlow {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 56px, 0 56px; }
+}
+
+@keyframes introRingA {
+  from { transform: rotateX(68deg) rotateY(18deg) rotateZ(0deg); }
+  to { transform: rotateX(68deg) rotateY(18deg) rotateZ(360deg); }
+}
+
+@keyframes introRingB {
+  from { transform: rotateX(64deg) rotateY(-28deg) rotateZ(360deg); }
+  to { transform: rotateX(64deg) rotateY(-28deg) rotateZ(0deg); }
+}
+
+@keyframes introCubeSpin {
+  0% { transform: scale(0.45) rotateX(-38deg) rotateY(-120deg); opacity: 0; }
+  35% { transform: scale(1.06) rotateX(22deg) rotateY(65deg); opacity: 1; }
+  100% { transform: scale(1) rotateX(-18deg) rotateY(335deg); opacity: 1; }
+}
+
+@keyframes introScan {
+  0%, 100% { transform: translateY(-58px); opacity: 0.25; }
+  50% { transform: translateY(58px); opacity: 1; }
+}
+
+@keyframes introFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes introProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ===== 3D HERO ENTRANCE & INTERACTIVE PARALLAX ===== */
+body.intro-lock {
+  overflow: hidden;
+}
+
+.js-3d body.is-home .hero-content > * {
+  opacity: 0;
+  transform: perspective(1000px) translateY(28px) rotateX(10deg);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-3d body.is-home .hero-art {
+  opacity: 0;
+  transform: perspective(1100px) scale(0.86) rotateY(-16deg);
+  transform-style: preserve-3d;
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-3d body.is-home.site-entered .hero-content > * {
+  opacity: 1;
+  transform: none;
+}
+
+.js-3d body.is-home.site-entered .hero-content > :nth-child(2) { transition-delay: 0.07s; }
+.js-3d body.is-home.site-entered .hero-content > :nth-child(3) { transition-delay: 0.14s; }
+.js-3d body.is-home.site-entered .hero-content > :nth-child(4) { transition-delay: 0.21s; }
+.js-3d body.is-home.site-entered .hero-content > :nth-child(5) { transition-delay: 0.28s; }
+
+.js-3d body.is-home.site-entered .hero-art {
+  opacity: 1;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+.js-3d body.is-home.site-entered .hero-art.is-tilting {
+  transition: transform 0.12s ease-out;
+}
+
+/* 3D Scroll Reveal & Specular Card Tilt */
+.reveal-3d {
+  opacity: 0;
+  transform: perspective(900px) translateY(30px) rotateX(8deg) scale(0.98);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.reveal-3d.is-visible {
+  opacity: 1;
+  transform: perspective(900px) rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg)) translateY(var(--card-ty, 0px));
+}
+
+.reveal-3d.is-tilting {
+  transition: transform 0.1s ease-out, border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.42), 0 0 24px rgba(141, 93, 255, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-3d { display: none !important; }
+  body.is-home .hero-content > *,
+  body.is-home .hero-art,
+  .reveal-3d {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+>>>>>>> origin/Chi-Bao

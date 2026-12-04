@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 <?php defined('APP_BOOTSTRAPPED')||exit;$v=approved_vendor();$adminMode=false;$product=null;$id=(int)($_GET['id']??0);
+=======
+<?php defined('APP_BOOTSTRAPPED')||exit;$v=approved_vendor();$product=null;$id=(int)($_GET['id']??0);
+>>>>>>> origin/Chi-Bao
 if($id){$product=dbone('SELECT p.*,pi.image_path FROM products p LEFT JOIN product_images pi ON pi.product_id=p.id WHERE p.id=? AND p.vendor_id=? AND p.deleted_at IS NULL',[$id,$v['id']]);if(!$product){http_response_code(404);}}
 $cats=categories();$materials=dball('SELECT * FROM materials WHERE vendor_id=? AND status=1',[$v['id']]);
 ?>

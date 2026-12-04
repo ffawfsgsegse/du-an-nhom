@@ -46,13 +46,23 @@
       </form>
      </td>
      <td><span class="seller-status-pill is-<?=h($p['status'])?>"><?=h($statusNames[$p['status']]??$p['status'])?></span></td>
+<<<<<<< HEAD
      <td class="action-cell"><a class="btn btn-outline btn-sm" href="<?=h(url('vendor_product_edit',['id'=>$id]))?>">Sửa</a>
       <?php if ($p['status']!=='hidden'): ?><form method="post" action="<?=h(url('vendor_products'))?>"><?php csrf_field();?><input type="hidden" name="action" value="vendor_product_hide"><input type="hidden" name="id" value="<?=$id?>"><button class="btn btn-ghost btn-sm" type="submit">Ẩn</button></form><?php endif; ?>
       <form method="post" action="<?=h(url('vendor_products'))?>" data-confirm="Xóa mềm sản phẩm này? Lịch sử đơn hàng sẽ được giữ lại."><?php csrf_field();?><input type="hidden" name="action" value="vendor_product_delete"><input type="hidden" name="id" value="<?=$id?>"><button class="btn btn-ghost btn-sm" type="submit">Xóa</button></form>
+=======
+     <td class="action-cell"><a class="icon-btn icon-edit" href="<?=h(url('vendor_product_edit',['id'=>$id]))?>" title="Sửa sản phẩm" aria-label="Sửa <?=h($p['name'])?>"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></a>
+      <?php if ($p['status']!=='hidden'): ?><form method="post" action="<?=h(url('vendor_products'))?>"><?php csrf_field();?><input type="hidden" name="action" value="vendor_product_hide"><input type="hidden" name="id" value="<?=$id?>"><button class="icon-btn icon-hide" type="submit" title="Ẩn sản phẩm" aria-label="Ẩn <?=h($p['name'])?>"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg></button></form><?php endif; ?>
+      <form method="post" action="<?=h(url('vendor_products'))?>" data-confirm="Xóa mềm sản phẩm này? Lịch sử đơn hàng sẽ được giữ lại."><?php csrf_field();?><input type="hidden" name="action" value="vendor_product_delete"><input type="hidden" name="id" value="<?=$id?>"><button class="icon-btn icon-delete" type="submit" title="Xóa sản phẩm" aria-label="Xóa <?=h($p['name'])?>"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button></form>
+>>>>>>> origin/Chi-Bao
      </td>
     </tr>
     <?php endforeach; ?>
     </tbody></table></div>
+<<<<<<< HEAD
+=======
+    <div data-product-pager></div>
+>>>>>>> origin/Chi-Bao
     <p class="muted" data-product-no-results hidden>Không có sản phẩm khớp với bộ lọc. Hãy thử thay đổi điều kiện tìm kiếm.</p>
     <?php if (!$rows): ?><p class="muted">Chưa có sản phẩm. Hãy bấm “Đăng sản phẩm mới” để bắt đầu.</p><?php endif; ?>
   </section>

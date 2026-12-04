@@ -13,7 +13,15 @@
 @import url('./css/footer.css');
 @import url('./css/animations.css');
 @import url('./css/marketplace.css');
+<<<<<<< HEAD
 @import url('./css/dashboard.css');
 @import url('./css/responsive.css');
 @import url('./css/responsive_marketplace.css');
 @import url('./css/vendor_portal.css?v=20261202');
+=======
+@import url('./css/storefront_extra.css');
+@import url('./css/dashboard.css');
+@import url('./css/responsive.css');
+@import url('./css/responsive_marketplace.css');
+@import url('./css/vendor_portal.css');
+>>>>>>> origin/Chi-Bao
