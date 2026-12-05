@@ -1,0 +1,126 @@
+{
+  "projectRoot": "D:\\laragon\\www\\3DPrintHubDemo",
+  "batchFiles": [
+    {
+      "path": "views/pages/home.php",
+      "language": "php",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/login.php",
+      "language": "php",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/not_found.php",
+      "language": "php",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/orders.php",
+      "language": "php",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/product.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/register.php",
+      "language": "php",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/topup.php",
+      "language": "php",
+      "sizeLines": 182,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/vendor_payouts.php",
+      "language": "php",
+      "sizeLines": 75,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/wallet_withdrawals.php",
+      "language": "php",
+      "sizeLines": 65,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/partials/chatbot.php",
+      "language": "php",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/partials/product_card.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/partials/product_form.php",
+      "language": "php",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/partials/side_nav.php",
+      "language": "php",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/vendor/dashboard.php",
+      "language": "php",
+      "sizeLines": 80,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/vendor/orders.php",
+      "language": "php",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/vendor/product_form.php",
+      "language": "php",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/vendor/products.php",
+      "language": "php",
+      "sizeLines": 72,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "views/pages/home.php": [],
+    "views/pages/login.php": [],
+    "views/pages/not_found.php": [],
+    "views/pages/orders.php": [],
+    "views/pages/product.php": [],
+    "views/pages/register.php": [],
+    "views/pages/topup.php": [],
+    "views/pages/vendor_payouts.php": [],
+    "views/pages/wallet_withdrawals.php": [],
+    "views/partials/chatbot.php": [],
+    "views/partials/product_card.php": [],
+    "views/partials/product_form.php": [],
+    "views/partials/side_nav.php": [],
+    "views/vendor/dashboard.php": [],
+    "views/vendor/orders.php": [],
+    "views/vendor/product_form.php": [],
+    "views/vendor/products.php": []
+  }
+}

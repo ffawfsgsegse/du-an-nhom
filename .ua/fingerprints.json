@@ -1,0 +1,7281 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "a89aee7a21ebc7a600c606c533dcfa026671faac",
+  "generatedAt": "2026-12-03T08:19:34.636Z",
+  "files": {
+    "HUONG_DAN_CHATBOT_3DPRINTHUB.md": {
+      "filePath": "HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "contentHash": "ff169d3283e03cd8f76c1d48fad7d369aec3b6fbbf338cd52d41fc48a15f6254",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 130,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "d0b7b46a7741f430fd072364296205b902c75f834b9e1b49738fa140e9a7799c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    "README_HUONG_DAN.md": {
+      "filePath": "README_HUONG_DAN.md",
+      "contentHash": "f1009cbea74288b18cae28a6ac555e7f40b583061e59c53e8c8d4230c695f258",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 115,
+      "hasStructuralAnalysis": false
+    },
+    "admin.php": {
+      "filePath": "admin.php",
+      "contentHash": "de2742f3a165ed3031b516ab65257d53c1ea143bf23aeef95b54274c2c1cfe4f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "api/admin.php": {
+      "filePath": "api/admin.php",
+      "contentHash": "fc14962f7a70dcf4b4fd025bea69405d01213cde6a4766c22229725abe802453",
+      "functions": [
+        {
+          "name": "admin_json",
+          "params": [
+            "$data",
+            "$code"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "admin_query",
+          "params": [
+            "$key"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "admin_date_range",
+          "params": [],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "admin_mask_financial",
+          "params": [
+            "$result",
+            "$adminId"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "admin_json",
+        "admin_query",
+        "admin_date_range",
+        "admin_mask_financial"
+      ],
+      "totalLines": 206,
+      "hasStructuralAnalysis": true
+    },
+    "api/sepay-webhook.php": {
+      "filePath": "api/sepay-webhook.php",
+      "contentHash": "9958bec0f40886baa154df06ddd4cd262e4e040f990970661bfb581306dccdb6",
+      "functions": [
+        {
+          "name": "sepayResponse",
+          "params": [
+            "$status",
+            "$success",
+            "$message"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "sepayResponse"
+      ],
+      "totalLines": 240,
+      "hasStructuralAnalysis": true
+    },
+    "app/actions/admin.php": {
+      "filePath": "app/actions/admin.php",
+      "contentHash": "1f06c948d3c7427a56a59e6b2c30d3935dd5a91d1a4867319fb3592fe87934da",
+      "functions": [
+        {
+          "name": "admin_action",
+          "params": [
+            "$action"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "admin_action"
+      ],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "app/actions/admin_categories.php": {
+      "filePath": "app/actions/admin_categories.php",
+      "contentHash": "11b3f68e055458936d7c41ffac04b90e467a839607e6293d9d5ecc00200d8375",
+      "functions": [
+        {
+          "name": "admin_category_action",
+          "params": [
+            "$action"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 165
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "admin_category_action"
+      ],
+      "totalLines": 170,
+      "hasStructuralAnalysis": true
+    },
+    "app/actions/admin_users.php": {
+      "filePath": "app/actions/admin_users.php",
+      "contentHash": "662edc0699e9b234bfc1e075f627719b5c716fa03257a5d4acf1bcd9a0e80c2f",
+      "functions": [
+        {
+          "name": "admin_user_action",
+          "params": [
+            "$action"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 239
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "admin_user_action"
+      ],
+      "totalLines": 244,
+      "hasStructuralAnalysis": true
+    },
+    "app/actions/admin_vendors.php": {
+      "filePath": "app/actions/admin_vendors.php",
+      "contentHash": "3320cb77074e797d97af131da8d694ac183889557790ebee675426e72220abe8",
+      "functions": [
+        {
+          "name": "admin_vendor_action",
+          "params": [
+            "$action"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 259
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "admin_vendor_action"
+      ],
+      "totalLines": 264,
+      "hasStructuralAnalysis": true
+    },
+    "app/actions/auth.php": {
+      "filePath": "app/actions/auth.php",
+      "contentHash": "d92d19346c6062f8791e414af3e9a908f334b1d14b9cb30f5386131e3522ca8a",
+      "functions": [
+        {
+          "name": "auth_action",
+          "params": [
+            "$action"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 35
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "auth_action"
+      ],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "app/actions/cart.php": {
+      "filePath": "app/actions/cart.php",
+      "contentHash": "20a00477da9e36a87d89193a70e56d9713a503ca43b7ad6ea6aa7c1e3807fbd2",
+      "functions": [
+        {
+          "name": "cart_action",
+          "params": [
+            "$action"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "cart_action"
+      ],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "app/actions/checkout.php": {
+      "filePath": "app/actions/checkout.php",
+      "contentHash": "2c45846726f66ae531bbb3c59dd1ba7d04cb72d4f83e90bef733f404ffb2d236",
+      "functions": [
+        {
+          "name": "checkout_dong",
+          "params": [
+            "$value"
+          ],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "checkout_post_text",
+          "params": [
+            "$key",
+            "$default"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "checkout_groups",
+          "params": [
+            "$cart",
+            "$lock"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 64
+        },
+        {
+          "name": "checkout_action",
+          "params": [
+            "$action"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 212
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "checkout_dong",
+        "checkout_post_text",
+        "checkout_groups",
+        "checkout_action"
+      ],
+      "totalLines": 301,
+      "hasStructuralAnalysis": true
+    },
+    "app/actions/products.php": {
+      "filePath": "app/actions/products.php",
+      "contentHash": "b927d669efa62d79bf5309bf9d3e1579fbc82b433a0cb7cb822c124e98ef3751",
+      "functions": [
+        {
+          "name": "product_category_slug",
+          "params": [
+            "$name"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "product_action",
+          "params": [
+            "$action"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 158
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "product_category_slug",
+        "product_action"
+      ],
+      "totalLines": 171,
+      "hasStructuralAnalysis": true
+    },
+    "app/actions/vendor.php": {
+      "filePath": "app/actions/vendor.php",
+      "contentHash": "c618486ce669af1c88215e4e8661ec31090abca191823b8811bc9c9473f25fec",
+      "functions": [
+        {
+          "name": "vendor_action",
+          "params": [
+            "$action"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 27
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "vendor_action"
+      ],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "app/admin_registry.php": {
+      "filePath": "app/admin_registry.php",
+      "contentHash": "2e677c88e9c1d6f32db4c2973806c265aee66e4824924f743d5c6109e7239df2",
+      "functions": [
+        {
+          "name": "admin_status_catalog",
+          "params": [],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 46
+        },
+        {
+          "name": "admin_status_meta",
+          "params": [
+            "$domain",
+            "$status"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "admin_status_options",
+          "params": [
+            "$domain"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "admin_shipping_limits",
+          "params": [],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "admin_pagination_limit",
+          "params": [],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "admin_status_catalog",
+        "admin_status_meta",
+        "admin_status_options",
+        "admin_shipping_limits",
+        "admin_pagination_limit"
+      ],
+      "totalLines": 84,
+      "hasStructuralAnalysis": true
+    },
+    "app/authorization.php": {
+      "filePath": "app/authorization.php",
+      "contentHash": "1f0b19487bbcc0c10add862bb83b32dc4a048e49d06e75d74a151714894d16a1",
+      "functions": [
+        {
+          "name": "user",
+          "params": [],
+          "returnType": "?array",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "need_login",
+          "params": [],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "need_role",
+          "params": [],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "vendor_of_user",
+          "params": [],
+          "returnType": "?array",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "approved_vendor",
+          "params": [],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "user",
+        "need_login",
+        "need_role",
+        "vendor_of_user",
+        "approved_vendor"
+      ],
+      "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "app/chatbot/config.example.php": {
+      "filePath": "app/chatbot/config.example.php",
+      "contentHash": "53e50e1fd99ec9ec51d8315b36ee2d5a8189225ca12d862a3c82ed62a981fc0f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "app/chatbot/engine.php": {
+      "filePath": "app/chatbot/engine.php",
+      "contentHash": "c040bf48c7a668ea5f40c4882701e344cade583ed44ec850268b6c754d50abeb",
+      "functions": [
+        {
+          "name": "chat_lc",
+          "params": [
+            "$value"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "chat_contains",
+          "params": [
+            "$haystack",
+            "$needle"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "chat_like",
+          "params": [
+            "$term"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "chat_money",
+          "params": [
+            "$amount"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "chat_is_product_intent",
+          "params": [
+            "$message"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "chat_is_category_intent",
+          "params": [
+            "$message"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "chat_is_vendor_intent",
+          "params": [
+            "$message"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "chat_is_material_price_intent",
+          "params": [
+            "$message"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "chat_is_3d_topic",
+          "params": [
+            "$message"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "chat_keywords",
+          "params": [
+            "$message"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "chat_parse_money_value",
+          "params": [
+            "$rawNumber",
+            "$rawUnit"
+          ],
+          "returnType": "?float",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "chat_budget_range",
+          "params": [
+            "$message"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "chat_budget_max",
+          "params": [
+            "$message"
+          ],
+          "returnType": "?float",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "chat_extract_volume_cm3",
+          "params": [
+            "$message"
+          ],
+          "returnType": "?float",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "chat_extract_quantity",
+          "params": [
+            "$message"
+          ],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "chat_public_product",
+          "params": [
+            "$id"
+          ],
+          "returnType": "?array",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "chat_public_categories",
+          "params": [
+            "$limit"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "chat_public_vendors",
+          "params": [
+            "$message",
+            "$limit"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 34
+        },
+        {
+          "name": "chat_public_materials",
+          "params": [
+            "$message",
+            "$limit"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "chat_build_cost_estimate",
+          "params": [
+            "$message",
+            "$materials"
+          ],
+          "returnType": "?array",
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "chat_search_products",
+          "params": [
+            "$message",
+            "$limit",
+            "$priorQuery"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 61
+        },
+        {
+          "name": "chat_format_products",
+          "params": [
+            "$rows"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "chat_faq_reply",
+          "params": [
+            "$message"
+          ],
+          "returnType": "?string",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "chat_prior_catalog_query",
+          "params": [
+            "$history"
+          ],
+          "returnType": "?string",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "chat_is_catalog_followup",
+          "params": [
+            "$message"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "chat_ai_state",
+          "params": [
+            "$new"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "chat_valid_key",
+          "params": [
+            "$key"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "chat_ai_settings",
+          "params": [],
+          "returnType": "?array",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "chat_system_instructions",
+          "params": [],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "chat_extract_gemini_text",
+          "params": [
+            "$obj"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "chat_call_gemini",
+          "params": [
+            "$settings",
+            "$history",
+            "$userPrompt"
+          ],
+          "returnType": "?string",
+          "exported": true,
+          "lineCount": 67
+        },
+        {
+          "name": "chat_ai_answer",
+          "params": [
+            "$message",
+            "$history",
+            "$projectContext"
+          ],
+          "returnType": "?string",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "chat_local_project_reply",
+          "params": [
+            "$ctx",
+            "$currentProduct",
+            "$budgetRange"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 60
+        },
+        {
+          "name": "chat_reply",
+          "params": [
+            "$message",
+            "$pageProductId",
+            "$history"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 95
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "chat_lc",
+        "chat_contains",
+        "chat_like",
+        "chat_money",
+        "chat_is_product_intent",
+        "chat_is_category_intent",
+        "chat_is_vendor_intent",
+        "chat_is_material_price_intent",
+        "chat_is_3d_topic",
+        "chat_keywords",
+        "chat_parse_money_value",
+        "chat_budget_range",
+        "chat_budget_max",
+        "chat_extract_volume_cm3",
+        "chat_extract_quantity",
+        "chat_public_product",
+        "chat_public_categories",
+        "chat_public_vendors",
+        "chat_public_materials",
+        "chat_build_cost_estimate",
+        "chat_search_products",
+        "chat_format_products",
+        "chat_faq_reply",
+        "chat_prior_catalog_query",
+        "chat_is_catalog_followup",
+        "chat_ai_state",
+        "chat_valid_key",
+        "chat_ai_settings",
+        "chat_system_instructions",
+        "chat_extract_gemini_text",
+        "chat_call_gemini",
+        "chat_ai_answer",
+        "chat_local_project_reply",
+        "chat_reply"
+      ],
+      "totalLines": 714,
+      "hasStructuralAnalysis": true
+    },
+    "app/helpers.php": {
+      "filePath": "app/helpers.php",
+      "contentHash": "009f8ba154f903c31bd978340e61846634e4506c96b67f3329b29dd366d31639",
+      "functions": [
+        {
+          "name": "h",
+          "params": [
+            "$v"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "url",
+          "params": [
+            "$page",
+            "$params"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "go",
+          "params": [
+            "$page",
+            "$params"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "money",
+          "params": [
+            "$n"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "dball",
+          "params": [
+            "$sql",
+            "$args"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "dbone",
+          "params": [
+            "$sql",
+            "$args"
+          ],
+          "returnType": "?array",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "execsql",
+          "params": [
+            "$sql",
+            "$args"
+          ],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "csrf_token",
+          "params": [],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "csrf_field",
+          "params": [],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "check_csrf",
+          "params": [],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "flash",
+          "params": [
+            "$msg",
+            "$type"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "positive_int",
+          "params": [
+            "$v",
+            "$max"
+          ],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "safe_price",
+          "params": [
+            "$v"
+          ],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "cart_count",
+          "params": [],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "order_status_label",
+          "params": [
+            "$s"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "utf8_len",
+          "params": [
+            "$s"
+          ],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "admin_like_escape",
+          "params": [
+            "$term"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "admin_paginate",
+          "params": [
+            "$countSql",
+            "$dataSql",
+            "$params",
+            "$page",
+            "$perPage"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "render_pagination",
+          "params": [
+            "$route",
+            "$pager",
+            "$params",
+            "$param"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "upload_image",
+          "params": [
+            "$name"
+          ],
+          "returnType": "?string",
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "h",
+        "url",
+        "go",
+        "money",
+        "dball",
+        "dbone",
+        "execsql",
+        "csrf_token",
+        "csrf_field",
+        "check_csrf",
+        "flash",
+        "positive_int",
+        "safe_price",
+        "cart_count",
+        "order_status_label",
+        "utf8_len",
+        "admin_like_escape",
+        "admin_paginate",
+        "render_pagination",
+        "upload_image"
+      ],
+      "totalLines": 104,
+      "hasStructuralAnalysis": true
+    },
+    "app/repositories/analytics.php": {
+      "filePath": "app/repositories/analytics.php",
+      "contentHash": "c97e0aff9c83167db1c384b940a47788b8b1977b21c45058ff9171cda50b1fa1",
+      "functions": [
+        {
+          "name": "admin_safe_count",
+          "params": [
+            "$sql"
+          ],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "admin_pending_counts",
+          "params": [],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "admin_overview",
+          "params": [],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "admin_completed_date_filter",
+          "params": [
+            "$range"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "admin_revenue_summary",
+          "params": [
+            "$range"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "admin_today_sales",
+          "params": [],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "revenue_series",
+          "params": [
+            "$period",
+            "$range"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "rank_shops",
+          "params": [
+            "$sort",
+            "$lowest",
+            "$range"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "rank_customers",
+          "params": [
+            "$range"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "admin_dashboard_revenue",
+          "params": [
+            "$now",
+            "$months"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "admin_safe_count",
+        "admin_pending_counts",
+        "admin_overview",
+        "admin_completed_date_filter",
+        "admin_revenue_summary",
+        "admin_today_sales",
+        "revenue_series",
+        "rank_shops",
+        "rank_customers",
+        "admin_dashboard_revenue"
+      ],
+      "totalLines": 162,
+      "hasStructuralAnalysis": true
+    },
+    "app/repositories/categories.php": {
+      "filePath": "app/repositories/categories.php",
+      "contentHash": "73b83038f111e717f003f6d4231e484b6419253460e1299d57b192fd93b99ee0",
+      "functions": [
+        {
+          "name": "admin_categories_paginated",
+          "params": [
+            "$filters",
+            "$page",
+            "$perPage"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 35
+        },
+        {
+          "name": "admin_category_find",
+          "params": [
+            "$id"
+          ],
+          "returnType": "?array",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "admin_category_products",
+          "params": [
+            "$categoryId",
+            "$limit"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "admin_category_detail",
+          "params": [
+            "$id"
+          ],
+          "returnType": "?array",
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "admin_categories_paginated",
+        "admin_category_find",
+        "admin_category_products",
+        "admin_category_detail"
+      ],
+      "totalLines": 88,
+      "hasStructuralAnalysis": true
+    },
+    "app/repositories/orders.php": {
+      "filePath": "app/repositories/orders.php",
+      "contentHash": "642c5b58188839e5d04515869e42e14db4ff5171d8314d21912305238ff881f3",
+      "functions": [
+        {
+          "name": "customer_orders",
+          "params": [
+            "$uid"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "customer_orders_paginated",
+          "params": [
+            "$uid",
+            "$page",
+            "$perPage"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "vendor_orders",
+          "params": [
+            "$vendor"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "order_items",
+          "params": [
+            "$order"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "admin_orders_paginated",
+          "params": [
+            "$filters",
+            "$page",
+            "$perPage"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 41
+        },
+        {
+          "name": "admin_dashboard_orders",
+          "params": [
+            "$page"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "admin_order_filter_shops",
+          "params": [],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "admin_order_find",
+          "params": [
+            "$id"
+          ],
+          "returnType": "?array",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "admin_recent_orders",
+          "params": [
+            "$limit"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "admin_order_status_counts",
+          "params": [],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "customer_orders",
+        "customer_orders_paginated",
+        "vendor_orders",
+        "order_items",
+        "admin_orders_paginated",
+        "admin_dashboard_orders",
+        "admin_order_filter_shops",
+        "admin_order_find",
+        "admin_recent_orders",
+        "admin_order_status_counts"
+      ],
+      "totalLines": 81,
+      "hasStructuralAnalysis": true
+    },
+    "app/repositories/payouts.php": {
+      "filePath": "app/repositories/payouts.php",
+      "contentHash": "841adfadd6b2c1a5641daf82d78a65c3e8250d5ac1ea9f58c25d261d053cdec0",
+      "functions": [
+        {
+          "name": "admin_pending_settlement_orders",
+          "params": [
+            "$limit"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "admin_pending_settlement_orders_paginated",
+          "params": [
+            "$page",
+            "$perPage"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "admin_payouts_paginated",
+          "params": [
+            "$filters",
+            "$page",
+            "$perPage"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "admin_wallet_withdrawals_paginated",
+          "params": [
+            "$filters",
+            "$page",
+            "$perPage"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "admin_payout_find",
+          "params": [
+            "$id"
+          ],
+          "returnType": "?array",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "admin_wallet_withdrawal_find",
+          "params": [
+            "$id"
+          ],
+          "returnType": "?array",
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "admin_pending_settlement_orders",
+        "admin_pending_settlement_orders_paginated",
+        "admin_payouts_paginated",
+        "admin_wallet_withdrawals_paginated",
+        "admin_payout_find",
+        "admin_wallet_withdrawal_find"
+      ],
+      "totalLines": 112,
+      "hasStructuralAnalysis": true
+    },
+    "app/repositories/products.php": {
+      "filePath": "app/repositories/products.php",
+      "contentHash": "4f194e66861dd49132001945ef9e5086ebae3d032021b158ec9e59a2b047a8ba",
+      "functions": [
+        {
+          "name": "categories",
+          "params": [
+            "$active"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "public_products",
+          "params": [
+            "$cat",
+            "$keyword",
+            "$limit"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "public_products_paginated",
+          "params": [
+            "$cat",
+            "$keyword",
+            "$page",
+            "$perPage"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "public_product",
+          "params": [
+            "$id"
+          ],
+          "returnType": "?array",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "vendor_products",
+          "params": [
+            "$vendor"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "all_products_admin",
+          "params": [],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "all_vendor_materials",
+          "params": [],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "admin_products_paginated",
+          "params": [
+            "$filters",
+            "$page",
+            "$perPage"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 43
+        },
+        {
+          "name": "admin_product_trash_count",
+          "params": [],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "admin_product_find",
+          "params": [
+            "$id",
+            "$includeDeleted"
+          ],
+          "returnType": "?array",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "admin_product_filter_shops",
+          "params": [],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "admin_product_filter_categories",
+          "params": [],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "admin_pending_products_preview",
+          "params": [
+            "$limit"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "admin_product_detail",
+          "params": [
+            "$id"
+          ],
+          "returnType": "?array",
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "categories",
+        "public_products",
+        "public_products_paginated",
+        "public_product",
+        "vendor_products",
+        "all_products_admin",
+        "all_vendor_materials",
+        "admin_products_paginated",
+        "admin_product_trash_count",
+        "admin_product_find",
+        "admin_product_filter_shops",
+        "admin_product_filter_categories",
+        "admin_pending_products_preview",
+        "admin_product_detail"
+      ],
+      "totalLines": 116,
+      "hasStructuralAnalysis": true
+    },
+    "app/repositories/sales_insights.php": {
+      "filePath": "app/repositories/sales_insights.php",
+      "contentHash": "3b344a7b923976756fc965c5b9d65c272df529939d79994e8f8f545c39a586f1",
+      "functions": [
+        {
+          "name": "admin_product_sales_rank",
+          "params": [
+            "$ascending",
+            "$limit",
+            "$range"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "admin_normalize_place",
+          "params": [
+            "$value"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "admin_province_from_shipping_address",
+          "params": [
+            "$address"
+          ],
+          "returnType": "?string",
+          "exported": true,
+          "lineCount": 51
+        },
+        {
+          "name": "admin_location_sales_rank",
+          "params": [
+            "$limit",
+            "$range"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 43
+        },
+        {
+          "name": "admin_sales_insights",
+          "params": [
+            "$range"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "admin_product_sales_rank",
+        "admin_normalize_place",
+        "admin_province_from_shipping_address",
+        "admin_location_sales_rank",
+        "admin_sales_insights"
+      ],
+      "totalLines": 169,
+      "hasStructuralAnalysis": true
+    },
+    "app/repositories/users.php": {
+      "filePath": "app/repositories/users.php",
+      "contentHash": "ac08dab175d821f3f3eb16ce7bcf179c00599135acf044e4b79d6dae02d7a369",
+      "functions": [
+        {
+          "name": "admin_users_paginated",
+          "params": [
+            "$filters",
+            "$page",
+            "$perPage"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 49
+        },
+        {
+          "name": "admin_user_find",
+          "params": [
+            "$id"
+          ],
+          "returnType": "?array",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "admin_user_reference_counts",
+          "params": [
+            "$id"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 37
+        },
+        {
+          "name": "admin_user_detail",
+          "params": [
+            "$id"
+          ],
+          "returnType": "?array",
+          "exported": true,
+          "lineCount": 42
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "admin_users_paginated",
+        "admin_user_find",
+        "admin_user_reference_counts",
+        "admin_user_detail"
+      ],
+      "totalLines": 143,
+      "hasStructuralAnalysis": true
+    },
+    "app/repositories/vendor_insights.php": {
+      "filePath": "app/repositories/vendor_insights.php",
+      "contentHash": "bfb4377616f0d31fb3548270433956ebe2bbf0164c8e00847cfdec0cbbdfe0ce",
+      "functions": [
+        {
+          "name": "vendor_dashboard_insights",
+          "params": [
+            "$vendorId"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 56
+        },
+        {
+          "name": "vendor_ranked_products",
+          "params": [
+            "$vendorId",
+            "$ascending"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "vendor_dashboard_insights",
+        "vendor_ranked_products"
+      ],
+      "totalLines": 82,
+      "hasStructuralAnalysis": true
+    },
+    "app/repositories/vendors.php": {
+      "filePath": "app/repositories/vendors.php",
+      "contentHash": "6b42d208ce1292d1c9dacf378d0549b34afe62470884a911d07e1c81d8f7699f",
+      "functions": [
+        {
+          "name": "admin_vendors_paginated",
+          "params": [
+            "$filters",
+            "$page",
+            "$perPage"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 35
+        },
+        {
+          "name": "admin_vendors_approved",
+          "params": [],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "admin_vendor_find",
+          "params": [
+            "$id"
+          ],
+          "returnType": "?array",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "admin_vendor_eligible_users",
+          "params": [],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "admin_pending_vendors_preview",
+          "params": [
+            "$limit"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "admin_vendor_ref_counts",
+          "params": [
+            "$id"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 50
+        },
+        {
+          "name": "admin_vendor_detail",
+          "params": [
+            "$id"
+          ],
+          "returnType": "?array",
+          "exported": true,
+          "lineCount": 69
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "admin_vendors_paginated",
+        "admin_vendors_approved",
+        "admin_vendor_find",
+        "admin_vendor_eligible_users",
+        "admin_pending_vendors_preview",
+        "admin_vendor_ref_counts",
+        "admin_vendor_detail"
+      ],
+      "totalLines": 194,
+      "hasStructuralAnalysis": true
+    },
+    "app/vendor_payouts.php": {
+      "filePath": "app/vendor_payouts.php",
+      "contentHash": "0dd411309a981c80703c337dc622a3af785f4b0686bfaf9bfd1ca5e9867ae656",
+      "functions": [
+        {
+          "name": "payout_text",
+          "params": [
+            "$key"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "payout_has_wallet_payment",
+          "params": [
+            "$order"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "payout_record_completed_order",
+          "params": [
+            "$order"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "payout_available_orders",
+          "params": [
+            "$vendorId"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "payout_submit",
+          "params": [
+            "$vendor"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 64
+        },
+        {
+          "name": "payout_admin",
+          "params": [
+            "$action",
+            "$adminId"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 76
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "payout_text",
+        "payout_has_wallet_payment",
+        "payout_record_completed_order",
+        "payout_available_orders",
+        "payout_submit",
+        "payout_admin"
+      ],
+      "totalLines": 208,
+      "hasStructuralAnalysis": true
+    },
+    "app/viettelpost.php": {
+      "filePath": "app/viettelpost.php",
+      "contentHash": "c847978ee2c65535e5e3a112187fc929e63445c9b310e39b462a440bc4f62f6f",
+      "functions": [
+        {
+          "name": "viettelpost_request",
+          "params": [
+            "$path",
+            "$payload"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "viettelpost_quote",
+          "params": [
+            "$senderAddress",
+            "$receiverAddress",
+            "$weightGrams",
+            "$goodsValue",
+            "$cashOnDelivery",
+            "$dimensions"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 90
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "viettelpost_request",
+        "viettelpost_quote"
+      ],
+      "totalLines": 140,
+      "hasStructuralAnalysis": true
+    },
+    "app/wallet_withdrawals.php": {
+      "filePath": "app/wallet_withdrawals.php",
+      "contentHash": "75cdde4eca56cb9216ff31b722ebd38a2c3422d0efd67eb4468f895993d106ad",
+      "functions": [
+        {
+          "name": "wallet_withdrawable",
+          "params": [
+            "$userId",
+            "$balance"
+          ],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 35
+        },
+        {
+          "name": "wallet_withdraw_request",
+          "params": [
+            "$userId"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 50
+        },
+        {
+          "name": "wallet_withdraw_admin",
+          "params": [
+            "$action",
+            "$adminId"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 58
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "wallet_withdrawable",
+        "wallet_withdraw_request",
+        "wallet_withdraw_admin"
+      ],
+      "totalLines": 152,
+      "hasStructuralAnalysis": true
+    },
+    "assets/css/animations.css": {
+      "filePath": "assets/css/animations.css",
+      "contentHash": "87b75364a2bdd507a2eb0cdaf76c34761fa7bdddd713a8dcee608d733a27da44",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 293,
+      "hasStructuralAnalysis": false
+    },
+    "assets/css/auth.css": {
+      "filePath": "assets/css/auth.css",
+      "contentHash": "ab1ca39d49834ebf625e381d4c1d97e18201186b6847fece9939317fe5796d9a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 73,
+      "hasStructuralAnalysis": false
+    },
+    "assets/css/base.css": {
+      "filePath": "assets/css/base.css",
+      "contentHash": "ac6213cc9781e9a21b944841633c249dad95bed0a15f5107cf39ad6d851cc478",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 140,
+      "hasStructuralAnalysis": false
+    },
+    "assets/css/catalog.css": {
+      "filePath": "assets/css/catalog.css",
+      "contentHash": "b9051c01032112f0c43fdeda948bb796cc088f6ebe1b7e38d24cef32ba41d232",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": false
+    },
+    "assets/css/chatbot.css": {
+      "filePath": "assets/css/chatbot.css",
+      "contentHash": "2a6abd898b5ed95f8a67d9ef9556d11205ebe2b26ca635dc22ea512bcebc1d44",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 58,
+      "hasStructuralAnalysis": false
+    },
+    "assets/css/components.css": {
+      "filePath": "assets/css/components.css",
+      "contentHash": "415ab9f7903408e4afe841a2ac52256ab812bfafbd921a474c6d80da0c68e5bc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 162,
+      "hasStructuralAnalysis": false
+    },
+    "assets/css/dashboard.css": {
+      "filePath": "assets/css/dashboard.css",
+      "contentHash": "471dc47d2da0bcd8df2eb5a62332b8d8fe08496f4ecaa580bba1bac800e36b45",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "assets/css/footer.css": {
+      "filePath": "assets/css/footer.css",
+      "contentHash": "f0ee748a7dba559b386fe5a3b9bbe36d4f4cf27767caeba60771ec5a6987b06d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": false
+    },
+    "assets/css/header.css": {
+      "filePath": "assets/css/header.css",
+      "contentHash": "87855820311ec29bdce08a4f225b386c847b6c85ded5b539f0f048609fae4496",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 434,
+      "hasStructuralAnalysis": false
+    },
+    "assets/css/home.css": {
+      "filePath": "assets/css/home.css",
+      "contentHash": "024e049fd2b4f61b54d0a63e92995900f004afcb119c77fbca6ec7ec90c40c09",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 260,
+      "hasStructuralAnalysis": false
+    },
+    "assets/css/marketplace.css": {
+      "filePath": "assets/css/marketplace.css",
+      "contentHash": "1f54f2aa223e2a6940c3b7f6d96b2bcbc2311b576dbb554d667a27126f99b0a4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": false
+    },
+    "assets/css/product.css": {
+      "filePath": "assets/css/product.css",
+      "contentHash": "68cf2e17da770dc2895db3dd9969240c590f04068d21f139ea0285b3ee8aefae",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 61,
+      "hasStructuralAnalysis": false
+    },
+    "assets/css/responsive.css": {
+      "filePath": "assets/css/responsive.css",
+      "contentHash": "dfddc416a10d5ec49553994c38c40bbfd8ccf92174f9618347a0374a48684914",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 101,
+      "hasStructuralAnalysis": false
+    },
+    "assets/css/responsive_marketplace.css": {
+      "filePath": "assets/css/responsive_marketplace.css",
+      "contentHash": "54cc8470c4c14390cb3cca781e8aef969c86de2bb2515475f9364fae8f3a08a7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "assets/css/vendor_portal.css": {
+      "filePath": "assets/css/vendor_portal.css",
+      "contentHash": "6003e59bb8475fa1bf37b3bf0001319385342d2f2aaebbbc57580513d5200f43",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 77,
+      "hasStructuralAnalysis": false
+    },
+    "assets/js/animations.js": {
+      "filePath": "assets/js/animations.js",
+      "contentHash": "52d789a87242f4c56365413a294b7d5988349109bb61bc0b931ee235f10aa518",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 93,
+      "hasStructuralAnalysis": true
+    },
+    "assets/js/chatbot.js": {
+      "filePath": "assets/js/chatbot.js",
+      "contentHash": "b25dc63d84670517b2b7b8ac2c505620c78398a40c1ee79688bfe428f5aee4b9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 92,
+      "hasStructuralAnalysis": true
+    },
+    "assets/js/marketplace.js": {
+      "filePath": "assets/js/marketplace.js",
+      "contentHash": "f8db8c145f33b79311b3c0534b19fc563d4987ffcd26700f988ab1ddc2af67a0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 62,
+      "hasStructuralAnalysis": true
+    },
+    "assets/js/toast.js": {
+      "filePath": "assets/js/toast.js",
+      "contentHash": "771829ed7d3a9288d984851173974ba804bc21b22a7085db5d30e51fc89b4135",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": true
+    },
+    "assets/js/vendor_portal.js": {
+      "filePath": "assets/js/vendor_portal.js",
+      "contentHash": "afea90ad295685e04d177544d2cf1442dd361343cdadd8e3937231cfbe41fd6d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 180,
+      "hasStructuralAnalysis": true
+    },
+    "assets/style.css": {
+      "filePath": "assets/style.css",
+      "contentHash": "4df181fdba16ba7c6e517faf1aa171acad6d41568475b523eced471c35ec9df4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "chatbot.php": {
+      "filePath": "chatbot.php",
+      "contentHash": "fbe74e07e6acfd7912aa70d925be48ebaa75168dd4d6083f15a3a8ad74f39dc7",
+      "functions": [
+        {
+          "name": "chatbot_json",
+          "params": [
+            "$code",
+            "$payload"
+          ],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "chatbot_json"
+      ],
+      "totalLines": 57,
+      "hasStructuralAnalysis": true
+    },
+    "config.php": {
+      "filePath": "config.php",
+      "contentHash": "aa1c29146a878685b3fc6711d72a135d48cb7fe77076fb19fe763602173b56c5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql": {
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "contentHash": "4d9c7fd04aecda68dced76b541542c212f30445e203ce2bc68ea429f0f5ab7e2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 481,
+      "hasStructuralAnalysis": false
+    },
+    "database/admin_analytics_demo.sql": {
+      "filePath": "database/admin_analytics_demo.sql",
+      "contentHash": "7e62eb72fc06f7de49b9589ca97aa72bb92e9ad2b3c40a181600f34e934a14f5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 147,
+      "hasStructuralAnalysis": false
+    },
+    "database/vendor_payouts.sql": {
+      "filePath": "database/vendor_payouts.sql",
+      "contentHash": "591efbc66aedd8bdaee9a563dea30fba88d873a4373c90a5d5620e63f695b860",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 44,
+      "hasStructuralAnalysis": false
+    },
+    "database/viettelpost_shipping.sql": {
+      "filePath": "database/viettelpost_shipping.sql",
+      "contentHash": "639cb1b8516537a723c66ad17c3250cc52f7e3085dcfb264bcf4884ee5a9800a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": false
+    },
+    "database/wallet_withdrawals.sql": {
+      "filePath": "database/wallet_withdrawals.sql",
+      "contentHash": "fa454a56c3a465f5859191b50fd13b08ab96729994d2c4dcc49c6690e5632016",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 49,
+      "hasStructuralAnalysis": false
+    },
+    "index.php": {
+      "filePath": "index.php",
+      "contentHash": "8dd4091a75b6b179ac275a88104780069aba09b4801dea63f2dd1d7fb1e1fd48",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 75,
+      "hasStructuralAnalysis": true
+    },
+    "payments.php": {
+      "filePath": "payments.php",
+      "contentHash": "7885da073b9ecdc137678977c595a7a7a4a731f3545a9c98936dcf1912a84626",
+      "functions": [
+        {
+          "name": "vietqr_image",
+          "params": [
+            "$bankName",
+            "$accountNo",
+            "$amount",
+            "$addInfo",
+            "$accountName"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "vietqr_image"
+      ],
+      "totalLines": 14,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/.env.example": {
+      "filePath": "react-admin/.env.example",
+      "contentHash": "8f649d847fa73aed0418cec1ff44cdd792413831661c81497e2848b66a9b7837",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "react-admin/.htaccess": {
+      "filePath": "react-admin/.htaccess",
+      "contentHash": "fa28d421a28ed9b6f4b997d5119c2b8adbacff6e2dd119a179b71230f9664934",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "react-admin/README.md": {
+      "filePath": "react-admin/README.md",
+      "contentHash": "e36bdd267d6dbd5c533f1126ed25f24810b8bd555b13a7822ce8355768cc274f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": false
+    },
+    "react-admin/index.html": {
+      "filePath": "react-admin/index.html",
+      "contentHash": "01d195d200a670007327db94133ba2842f57c7afee7955d327bf0b60346e43ff",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "react-admin/package.json": {
+      "filePath": "react-admin/package.json",
+      "contentHash": "be1855e19a611f0b4a7b02f85e58cdfb1955c505e6ee8bf37e60437c956d1e8e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": false
+    },
+    "react-admin/public/_redirects": {
+      "filePath": "react-admin/public/_redirects",
+      "contentHash": "6036983e5fc00f0169c9e939b1816ed771eee00e27f2fcc517b819041460b9ef",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "react-admin/public/product-1.webp": {
+      "filePath": "react-admin/public/product-1.webp",
+      "contentHash": "b117aba848304c032a8b8d9a124c8c23769cfb40db5dcdc1fa98acdc537459f5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": false
+    },
+    "react-admin/public/product-2.webp": {
+      "filePath": "react-admin/public/product-2.webp",
+      "contentHash": "8192d0bfd128e31ca06427572960913881b31ed1a1856843b491cb95acfa9708",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "react-admin/public/product-3.webp": {
+      "filePath": "react-admin/public/product-3.webp",
+      "contentHash": "a28a63c6a73416df748dbf900da329745319815ac310bb55348ca86bcf205028",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": false
+    },
+    "react-admin/public/product-4.webp": {
+      "filePath": "react-admin/public/product-4.webp",
+      "contentHash": "af9ad23a73e2d8c15b5ce38bf1bd37f622a4bbb994697b095b028cbd5a5e4477",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": false
+    },
+    "react-admin/scripts/prepare-php.mjs": {
+      "filePath": "react-admin/scripts/prepare-php.mjs",
+      "contentHash": "97a109d8ae5a1a089824eec47121fb857c04cee77dcfce6d4881a6beec3b995b",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "access",
+            "rm"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/App.tsx": {
+      "filePath": "react-admin/src/App.tsx",
+      "contentHash": "34bc17bc94d5a45ad06d21bd40ee2576a0e5d63b86d3ff12cb8d96133f711737",
+      "functions": [
+        {
+          "name": "App",
+          "params": [],
+          "exported": true,
+          "lineCount": 23
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "lazy",
+            "Suspense"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "Navigate",
+            "Route",
+            "Routes"
+          ]
+        },
+        {
+          "source": "./components/layout/AdminLayout",
+          "specifiers": [
+            "AdminLayout"
+          ]
+        },
+        {
+          "source": "./components/common/ui",
+          "specifiers": [
+            "Empty"
+          ]
+        },
+        {
+          "source": "./pages/Dashboard",
+          "specifiers": [
+            "Dashboard"
+          ]
+        },
+        {
+          "source": "./lib/phpHost",
+          "specifiers": [
+            "liveAdmin",
+            "phpHost"
+          ]
+        },
+        {
+          "source": "./lib/liveTables",
+          "specifiers": [
+            "LiveView"
+          ]
+        }
+      ],
+      "exports": [
+        "App"
+      ],
+      "totalLines": 45,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/components/common/ui.tsx": {
+      "filePath": "react-admin/src/components/common/ui.tsx",
+      "contentHash": "7961bf231f4546c34707bc9de6c55fd91eee9752eae2252ff117342df7761bc8",
+      "functions": [
+        {
+          "name": "Button",
+          "params": [
+            "{ className = '', ...props }"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "Heading",
+          "params": [
+            "{ title, description, actions }"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "Badge",
+          "params": [
+            "{ status }"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "Empty",
+          "params": [
+            "{ title = 'Không tìm thấy kết quả', text = 'Hãy thử đổi từ khóa hoặc bộ lọc.', children }"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "SearchField",
+          "params": [
+            "{ label, value, onChange }"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "Select",
+          "params": [
+            "{ label, value, onChange, children }"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "Pagination",
+          "params": [
+            "{ page, pages, count, start, pageSize, setPage }"
+          ],
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "Modal",
+          "params": [
+            "{ title, description, children, onClose, className = '' }"
+          ],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "Confirm",
+          "params": [
+            "{ title, text, onCancel, onConfirm }"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "Toasts",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "CheckCircle2",
+            "ChevronLeft",
+            "ChevronRight",
+            "CircleAlert",
+            "Inbox",
+            "Search",
+            "X"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useId",
+            "useRef"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "ButtonHTMLAttributes",
+            "ReactNode"
+          ]
+        },
+        {
+          "source": "../../lib/format",
+          "specifiers": [
+            "number"
+          ]
+        },
+        {
+          "source": "../../lib/status",
+          "specifiers": [
+            "statusLabels"
+          ]
+        },
+        {
+          "source": "../../store/useAdmin",
+          "specifiers": [
+            "useToasts"
+          ]
+        }
+      ],
+      "exports": [
+        "Button",
+        "Heading",
+        "Badge",
+        "Empty",
+        "SearchField",
+        "Select",
+        "Pagination",
+        "Modal",
+        "Confirm",
+        "Toasts"
+      ],
+      "totalLines": 89,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/components/customers/CustomerDetail.tsx": {
+      "filePath": "react-admin/src/components/customers/CustomerDetail.tsx",
+      "contentHash": "a424021cc74ae304ca45bec37691e13408cb7d12626a006915dbc51d7c1ae20a",
+      "functions": [
+        {
+          "name": "CustomerDetail",
+          "params": [
+            "{ customer, orders, close }"
+          ],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "../../lib/format",
+          "specifiers": [
+            "dateLabel",
+            "initials",
+            "number"
+          ]
+        },
+        {
+          "source": "../../types",
+          "specifiers": [
+            "Customer"
+          ]
+        },
+        {
+          "source": "../common/ui",
+          "specifiers": [
+            "Badge",
+            "Modal"
+          ]
+        }
+      ],
+      "exports": [
+        "CustomerDetail"
+      ],
+      "totalLines": 14,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/components/dashboard/AnalyticsControls.tsx": {
+      "filePath": "react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "contentHash": "1dc26e902e65b35df6de979c020e6ecb134eb2834618c417d550c53019b62c87",
+      "functions": [
+        {
+          "name": "TodaySalesBar",
+          "params": [
+            "{\n  today,\n  live,\n  refreshing,\n  onToggleLive,\n  onRefresh,\n  modeNote,\n}"
+          ],
+          "exported": true,
+          "lineCount": 45
+        },
+        {
+          "name": "AnalyticsToolbar",
+          "params": [
+            "{\n  value,\n  onChange,\n  rangeLabel,\n}"
+          ],
+          "exported": true,
+          "lineCount": 64
+        },
+        {
+          "name": "SeriesBreakdownTable",
+          "params": [
+            "{\n  title,\n  columnLabel,\n  rows,\n}"
+          ],
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "ChevronLeft",
+            "ChevronRight",
+            "RefreshCw"
+          ]
+        },
+        {
+          "source": "../../lib/format",
+          "specifiers": [
+            "money",
+            "number"
+          ]
+        },
+        {
+          "source": "../../lib/analyticsRange",
+          "specifiers": [
+            "defaultSelection",
+            "stepSelection"
+          ]
+        },
+        {
+          "source": "../../lib/analyticsRange",
+          "specifiers": [
+            "AnalyticsSelection",
+            "Granularity"
+          ]
+        },
+        {
+          "source": "../common/ui",
+          "specifiers": [
+            "Button"
+          ]
+        }
+      ],
+      "exports": [
+        "TodaySalesBar",
+        "AnalyticsToolbar",
+        "SeriesBreakdownTable"
+      ],
+      "totalLines": 165,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/components/dashboard/Charts.tsx": {
+      "filePath": "react-admin/src/components/dashboard/Charts.tsx",
+      "contentHash": "56e69aa2a669f35b99de6f17d589da1438a06cfb29cbdc03c33de0c2443f5ef3",
+      "functions": [
+        {
+          "name": "ChartFrame",
+          "params": [
+            "{ children, className = '' }"
+          ],
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "RevenueChart",
+          "params": [
+            "{ series, showPrevious = true }"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "CustomerChart",
+          "params": [
+            "{ series }"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "Breakdown",
+          "params": [
+            "{ data, currency, label }"
+          ],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useRef",
+            "useState"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "ReactNode"
+          ]
+        },
+        {
+          "source": "recharts",
+          "specifiers": [
+            "Area",
+            "AreaChart",
+            "CartesianGrid",
+            "Cell",
+            "Pie",
+            "PieChart",
+            "Tooltip",
+            "XAxis",
+            "YAxis"
+          ]
+        },
+        {
+          "source": "../../lib/format",
+          "specifiers": [
+            "compactMoney",
+            "money",
+            "number"
+          ]
+        },
+        {
+          "source": "../common/ui",
+          "specifiers": [
+            "Empty"
+          ]
+        }
+      ],
+      "exports": [
+        "RevenueChart",
+        "CustomerChart",
+        "Breakdown"
+      ],
+      "totalLines": 75,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/components/dashboard/OverviewParts.tsx": {
+      "filePath": "react-admin/src/components/dashboard/OverviewParts.tsx",
+      "contentHash": "9efc066cd04898f4a0c88e9829cf79b4b067d4e3fcd3b787caf057197f20811c",
+      "functions": [
+        {
+          "name": "PeriodPicker",
+          "params": [
+            "{ value, onChange }"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "StatCard",
+          "params": [
+            "{ label, value, details, icon: Icon, variant, trend }"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "TopProducts",
+          "params": [
+            "{ rows, includeLink = true }"
+          ],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "ArrowDownRight",
+            "ArrowUpRight",
+            "CalendarDays",
+            "ChevronDown",
+            "Minus"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "LucideIcon"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "../../lib/format",
+          "specifiers": [
+            "money",
+            "number",
+            "percent"
+          ]
+        },
+        {
+          "source": "../../lib/metrics",
+          "specifiers": [
+            "periods"
+          ]
+        },
+        {
+          "source": "../../types",
+          "specifiers": [
+            "Period"
+          ]
+        },
+        {
+          "source": "../common/ui",
+          "specifiers": [
+            "Empty"
+          ]
+        },
+        {
+          "source": "../products/ProductThumb",
+          "specifiers": [
+            "ProductThumb"
+          ]
+        }
+      ],
+      "exports": [
+        "PeriodPicker",
+        "StatCard",
+        "TopProducts"
+      ],
+      "totalLines": 40,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/components/layout/AdminLayout.tsx": {
+      "filePath": "react-admin/src/components/layout/AdminLayout.tsx",
+      "contentHash": "b23523a46a7b5cf13d4dd408df292d0c3243ea463eba9b2610b57a0b0830d8cf",
+      "functions": [
+        {
+          "name": "Sidebar",
+          "params": [
+            "{ close, collapsed = false }"
+          ],
+          "exported": false,
+          "lineCount": 25
+        },
+        {
+          "name": "SidebarToggle",
+          "params": [
+            "{ collapsed }"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "Header",
+          "params": [
+            "{ openDrawer, openSearch, dark }"
+          ],
+          "exported": false,
+          "lineCount": 61
+        },
+        {
+          "name": "LiveAlerts",
+          "params": [
+            "{ close }"
+          ],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "AdminLayout",
+          "params": [],
+          "exported": true,
+          "lineCount": 58
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Bell",
+            "Box",
+            "ChevronDown",
+            "ChevronRight",
+            "Command",
+            "Database",
+            "FlaskConical",
+            "LogOut",
+            "Menu",
+            "Moon",
+            "PanelLeftClose",
+            "PanelLeftOpen",
+            "Search",
+            "Settings",
+            "Store",
+            "Sun"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useRef",
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "NavLink",
+            "Outlet",
+            "useLocation"
+          ]
+        },
+        {
+          "source": "../../lib/format",
+          "specifiers": [
+            "initials",
+            "number"
+          ]
+        },
+        {
+          "source": "../../lib/validation",
+          "specifiers": [
+            "clearValidation",
+            "localizeValidation"
+          ]
+        },
+        {
+          "source": "../../lib/navigation",
+          "specifiers": [
+            "liveNavigation",
+            "navigation"
+          ]
+        },
+        {
+          "source": "../../lib/liveAdmin",
+          "specifiers": [
+            "liveUrl"
+          ]
+        },
+        {
+          "source": "../../hooks/useLiveResource",
+          "specifiers": [
+            "useLiveResource"
+          ]
+        },
+        {
+          "source": "../../lib/phpHost",
+          "specifiers": [
+            "liveAdmin",
+            "phpHost"
+          ]
+        },
+        {
+          "source": "../../store/useAdmin",
+          "specifiers": [
+            "useAdmin"
+          ]
+        },
+        {
+          "source": "../common/ui",
+          "specifiers": [
+            "Button",
+            "Modal",
+            "Toasts"
+          ]
+        },
+        {
+          "source": "./SearchDialog",
+          "specifiers": [
+            "SearchDialog"
+          ]
+        }
+      ],
+      "exports": [
+        "AdminLayout"
+      ],
+      "totalLines": 177,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/components/layout/SearchDialog.tsx": {
+      "filePath": "react-admin/src/components/layout/SearchDialog.tsx",
+      "contentHash": "0ffa95cbc967b58d87858f9b5f22bbfde152c6895f5515a96633997ecdeab4b0",
+      "functions": [
+        {
+          "name": "SearchDialog",
+          "params": [
+            "{ close }"
+          ],
+          "exported": true,
+          "lineCount": 34
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "ArrowUpRight",
+            "Box",
+            "Search",
+            "ShoppingBag",
+            "UsersRound"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "../../data/mock",
+          "specifiers": [
+            "customers"
+          ]
+        },
+        {
+          "source": "../../lib/format",
+          "specifiers": [
+            "matchText"
+          ]
+        },
+        {
+          "source": "../../lib/phpHost",
+          "specifiers": [
+            "liveAdmin"
+          ]
+        },
+        {
+          "source": "../../lib/navigation",
+          "specifiers": [
+            "liveNavigation",
+            "navigation"
+          ]
+        },
+        {
+          "source": "../../store/useAdmin",
+          "specifiers": [
+            "useAdmin"
+          ]
+        },
+        {
+          "source": "../common/ui",
+          "specifiers": [
+            "Empty",
+            "Modal"
+          ]
+        }
+      ],
+      "exports": [
+        "SearchDialog"
+      ],
+      "totalLines": 45,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/components/orders/OrderDetail.tsx": {
+      "filePath": "react-admin/src/components/orders/OrderDetail.tsx",
+      "contentHash": "dde087bf5988dfb3b9d9e1de589e428d2ad56d71805f83dc9ad3863b64a6a5c0",
+      "functions": [
+        {
+          "name": "OrderDetail",
+          "params": [
+            "{ order, close }"
+          ],
+          "exported": true,
+          "lineCount": 18
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "../../lib/format",
+          "specifiers": [
+            "dateLabel",
+            "money",
+            "number"
+          ]
+        },
+        {
+          "source": "../../lib/status",
+          "specifiers": [
+            "statusLabels"
+          ]
+        },
+        {
+          "source": "../../lib/metrics",
+          "specifiers": [
+            "orderStatuses"
+          ]
+        },
+        {
+          "source": "../../store/useAdmin",
+          "specifiers": [
+            "useAdmin",
+            "useToasts"
+          ]
+        },
+        {
+          "source": "../../types",
+          "specifiers": [
+            "Order",
+            "OrderStatus"
+          ]
+        },
+        {
+          "source": "../common/ui",
+          "specifiers": [
+            "Badge",
+            "Button",
+            "Modal",
+            "Select"
+          ]
+        }
+      ],
+      "exports": [
+        "OrderDetail"
+      ],
+      "totalLines": 27,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/components/orders/OrderTable.tsx": {
+      "filePath": "react-admin/src/components/orders/OrderTable.tsx",
+      "contentHash": "dcfdad81c4c59433d3066a133ed1be9156d7c752d3f7eac015468315bedbdee5",
+      "functions": [
+        {
+          "name": "OrderTable",
+          "params": [
+            "{ rows, open }"
+          ],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Eye"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "../../lib/format",
+          "specifiers": [
+            "dateLabel",
+            "initials",
+            "money"
+          ]
+        },
+        {
+          "source": "../../types",
+          "specifiers": [
+            "Order"
+          ]
+        },
+        {
+          "source": "../common/ui",
+          "specifiers": [
+            "Badge"
+          ]
+        }
+      ],
+      "exports": [
+        "OrderTable"
+      ],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/components/products/ProductForm.tsx": {
+      "filePath": "react-admin/src/components/products/ProductForm.tsx",
+      "contentHash": "22142d0b61e38631763918372b37855c04df2b2f52ae1d07bcfe25d656293b5f",
+      "functions": [
+        {
+          "name": "ProductForm",
+          "params": [
+            "{ product, close }"
+          ],
+          "exported": true,
+          "lineCount": 90
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "FormEvent"
+          ]
+        },
+        {
+          "source": "../common/ui",
+          "specifiers": [
+            "Button",
+            "Modal"
+          ]
+        },
+        {
+          "source": "../../store/useAdmin",
+          "specifiers": [
+            "useAdmin",
+            "useToasts"
+          ]
+        },
+        {
+          "source": "../../types",
+          "specifiers": [
+            "Product",
+            "ProductStatus"
+          ]
+        }
+      ],
+      "exports": [
+        "ProductForm"
+      ],
+      "totalLines": 97,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/components/products/ProductThumb.tsx": {
+      "filePath": "react-admin/src/components/products/ProductThumb.tsx",
+      "contentHash": "a368b6603421db82f5553a1cf9d79a2b3be3a59eaa7fb25cc2e30dbc238fe573",
+      "functions": [
+        {
+          "name": "ProductThumb",
+          "params": [
+            "{ image, size = 38 }"
+          ],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Package"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "../../lib/phpHost",
+          "specifiers": [
+            "demoImageUrl"
+          ]
+        }
+      ],
+      "exports": [
+        "ProductThumb"
+      ],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/data/legacyDemo.ts": {
+      "filePath": "react-admin/src/data/legacyDemo.ts",
+      "contentHash": "b1fac90297d4f0548967b8eb52760a3a4a5f80aba84d98c2eebb4dd60dd74845",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "legacyProductNames",
+        "legacyCategoryText",
+        "legacyThreadSubjects",
+        "legacyMessageBodies"
+      ],
+      "totalLines": 44,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/data/migrateVietnamese.ts": {
+      "filePath": "react-admin/src/data/migrateVietnamese.ts",
+      "contentHash": "8516f8e836e96bbbbce24d9f95f1ccc2201f942dfc9d22b63ee63e71904953b2",
+      "functions": [
+        {
+          "name": "localizeProductName",
+          "params": [
+            "id",
+            "name"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "migrateVietnamese",
+          "params": [
+            "data"
+          ],
+          "returnType": "DemoContent",
+          "exported": true,
+          "lineCount": 27
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./legacyDemo",
+          "specifiers": [
+            "legacyCategoryText",
+            "legacyMessageBodies",
+            "legacyProductNames",
+            "legacyThreadSubjects"
+          ]
+        },
+        {
+          "source": "./mock",
+          "specifiers": [
+            "* as mock"
+          ]
+        },
+        {
+          "source": "../types",
+          "specifiers": [
+            "Category",
+            "Order",
+            "Product",
+            "Thread"
+          ]
+        }
+      ],
+      "exports": [
+        "migrateVietnamese"
+      ],
+      "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/data/mock.ts": {
+      "filePath": "react-admin/src/data/mock.ts",
+      "contentHash": "a34486e78a80534ac4493e4ac109d419f2027546eb83446f7956d3424de5483e",
+      "functions": [
+        {
+          "name": "ago",
+          "params": [
+            "days"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "demoTraffic",
+          "params": [
+            "day"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "orderFor",
+          "params": [
+            "day",
+            "index",
+            "status",
+            "pinned"
+          ],
+          "returnType": "Omit<Order, 'id'>",
+          "exported": false,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "isoDay",
+            "shiftDays"
+          ]
+        },
+        {
+          "source": "../types",
+          "specifiers": [
+            "Category",
+            "Customer",
+            "Order",
+            "OrderStatus",
+            "Preferences",
+            "Product",
+            "Thread"
+          ]
+        }
+      ],
+      "exports": [
+        "categories",
+        "products",
+        "customers",
+        "demoTraffic",
+        "orders",
+        "threads",
+        "preferences"
+      ],
+      "totalLines": 108,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/hooks/useList.ts": {
+      "filePath": "react-admin/src/hooks/useList.ts",
+      "contentHash": "b608a8cf025169fc124baf927d9f449545c28ca8a333a6d23d0d6ef92c6cc048",
+      "functions": [
+        {
+          "name": "useList",
+          "params": [
+            "rows",
+            "pageSize"
+          ],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        }
+      ],
+      "exports": [
+        "useList"
+      ],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/hooks/useLiveResource.ts": {
+      "filePath": "react-admin/src/hooks/useLiveResource.ts",
+      "contentHash": "463046d6c52d1a951bb3df758fc61de6876299b69ffde40b2941b173bbd8c823",
+      "functions": [
+        {
+          "name": "useLiveResource",
+          "params": [
+            "url"
+          ],
+          "exported": true,
+          "lineCount": 23
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "../lib/liveAdmin",
+          "specifiers": [
+            "liveError",
+            "liveRead"
+          ]
+        }
+      ],
+      "exports": [
+        "useLiveResource"
+      ],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/lib/analyticsRange.ts": {
+      "filePath": "react-admin/src/lib/analyticsRange.ts",
+      "contentHash": "25b5d14f73aa876993c5676f8602d459b61ed3b334dc3fcc0f21181879431953",
+      "functions": [
+        {
+          "name": "pad2",
+          "params": [
+            "n"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "parseIso",
+          "params": [
+            "iso"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "vnDate",
+          "params": [
+            "iso"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "lastDayOfMonth",
+          "params": [
+            "year",
+            "month"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "isoWeekString",
+          "params": [
+            "date"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "isoWeekMonday",
+          "params": [
+            "weekStr"
+          ],
+          "returnType": "Date",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "defaultSelection",
+          "params": [
+            "now"
+          ],
+          "returnType": "AnalyticsSelection",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "stepSelection",
+          "params": [
+            "sel",
+            "delta"
+          ],
+          "returnType": "AnalyticsSelection",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "resolveRange",
+          "params": [
+            "sel"
+          ],
+          "returnType": "ResolvedRange",
+          "exported": true,
+          "lineCount": 69
+        },
+        {
+          "name": "formatSeriesLabel",
+          "params": [
+            "raw",
+            "group"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./format",
+          "specifiers": [
+            "isoDay",
+            "shiftDays"
+          ]
+        }
+      ],
+      "exports": [
+        "isoWeekString",
+        "defaultSelection",
+        "stepSelection",
+        "resolveRange",
+        "formatSeriesLabel"
+      ],
+      "totalLines": 175,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/lib/api.ts": {
+      "filePath": "react-admin/src/lib/api.ts",
+      "contentHash": "fa44d53ab4b8b3ce2a439d08ef6748273598e1bd2a324c9db8e3e7f96d506579",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "axios",
+          "specifiers": [
+            "axios"
+          ]
+        }
+      ],
+      "exports": [
+        "api"
+      ],
+      "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/lib/export.ts": {
+      "filePath": "react-admin/src/lib/export.ts",
+      "contentHash": "53e50d48a316f785833248685b7e2fb3cde5b77f33f2ffc74b4c1de3ab00c8a6",
+      "functions": [
+        {
+          "name": "csvField",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "exportCsv",
+          "params": [
+            "name",
+            "rows"
+          ],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "exportCsv"
+      ],
+      "totalLines": 17,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/lib/format.ts": {
+      "filePath": "react-admin/src/lib/format.ts",
+      "contentHash": "55f9b4b9d40ec6394c0d665eedfd954bb46e301298f5722d30cf0f63f8fd7c1b",
+      "functions": [
+        {
+          "name": "number",
+          "params": [
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "money",
+          "params": [
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "compactMoney",
+          "params": [
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "percent",
+          "params": [
+            "value",
+            "digits"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "initials",
+          "params": [
+            "name"
+          ],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "dateLabel",
+          "params": [
+            "value",
+            "options"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "isoDay",
+          "params": [
+            "date"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "shiftDays",
+          "params": [
+            "date",
+            "days"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "forSearch",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "matchText",
+          "params": [
+            "value",
+            "query"
+          ],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "locale",
+        "number",
+        "money",
+        "compactMoney",
+        "percent",
+        "initials",
+        "dateLabel",
+        "isoDay",
+        "shiftDays",
+        "matchText"
+      ],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/lib/liveAdmin.ts": {
+      "filePath": "react-admin/src/lib/liveAdmin.ts",
+      "contentHash": "365ec488b47fb4033a0472e7f73ce193cb8ea245e3ea16167bd48b2dee99b2d4",
+      "functions": [
+        {
+          "name": "dong",
+          "params": [
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "liveDate",
+          "params": [
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "liveUrl",
+          "params": [
+            "params"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "liveRead",
+          "params": [
+            "url",
+            "signal"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "liveWrite",
+          "params": [
+            "action",
+            "form"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "liveError",
+          "params": [
+            "error"
+          ],
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "axios",
+          "specifiers": [
+            "axios"
+          ]
+        },
+        {
+          "source": "./api",
+          "specifiers": [
+            "api"
+          ]
+        },
+        {
+          "source": "./phpHost",
+          "specifiers": [
+            "phpHost"
+          ]
+        }
+      ],
+      "exports": [
+        "dong",
+        "liveDate",
+        "liveUrl",
+        "liveRead",
+        "liveWrite",
+        "liveError"
+      ],
+      "totalLines": 40,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/lib/liveTables.ts": {
+      "filePath": "react-admin/src/lib/liveTables.ts",
+      "contentHash": "13876bc47d6e309ee9f5da7f663d2edfd68ff2d4847a1bcb8d6f0a563d26c0ab",
+      "functions": [
+        {
+          "name": "statusName",
+          "params": [
+            "options",
+            "key"
+          ],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "statusColumn",
+          "params": [
+            "key",
+            "options"
+          ],
+          "returnType": "Column",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "opts",
+          "params": [
+            "rows",
+            "key"
+          ],
+          "returnType": "Option[]",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "field",
+          "params": [
+            "key",
+            "label",
+            "rest"
+          ],
+          "returnType": "Field",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "select",
+          "params": [
+            "key",
+            "label",
+            "options"
+          ],
+          "returnType": "Field",
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./liveAdmin",
+          "specifiers": [
+            "Cell",
+            "DataRow",
+            "ListOptions"
+          ]
+        },
+        {
+          "source": "./liveAdmin",
+          "specifiers": [
+            "dong",
+            "liveDate"
+          ]
+        }
+      ],
+      "exports": [
+        "orderStatusesLive",
+        "roleLabels",
+        "payLabels",
+        "statusName",
+        "tables"
+      ],
+      "totalLines": 101,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/lib/metrics.ts": {
+      "filePath": "react-admin/src/lib/metrics.ts",
+      "contentHash": "1091adb9d80059673b115736f12c272daa12b94bd093a1d60b6beb043185f26e",
+      "functions": [
+        {
+          "name": "revenue",
+          "params": [
+            "orders"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "between",
+          "params": [
+            "date",
+            "start",
+            "end"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "percentChange",
+          "params": [
+            "current",
+            "previous"
+          ],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "getSummary",
+          "params": [
+            "orders",
+            "products",
+            "categories",
+            "period",
+            "today"
+          ],
+          "exported": true,
+          "lineCount": 49
+        },
+        {
+          "name": "getTodayDemoSales",
+          "params": [
+            "orders",
+            "now"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "getAnalyticsRangeSummary",
+          "params": [
+            "orders",
+            "products",
+            "categories",
+            "range"
+          ],
+          "exported": true,
+          "lineCount": 75
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "../data/mock",
+          "specifiers": [
+            "customers",
+            "demoTraffic"
+          ]
+        },
+        {
+          "source": "./analyticsRange",
+          "specifiers": [
+            "formatSeriesLabel"
+          ]
+        },
+        {
+          "source": "./analyticsRange",
+          "specifiers": [
+            "ResolvedRange"
+          ]
+        },
+        {
+          "source": "./format",
+          "specifiers": [
+            "dateLabel",
+            "isoDay",
+            "shiftDays"
+          ]
+        },
+        {
+          "source": "./status",
+          "specifiers": [
+            "statusLabels"
+          ]
+        },
+        {
+          "source": "../types",
+          "specifiers": [
+            "Category",
+            "Order",
+            "Period",
+            "Product"
+          ]
+        }
+      ],
+      "exports": [
+        "periods",
+        "orderStatuses",
+        "percentChange",
+        "getSummary",
+        "getTodayDemoSales",
+        "getAnalyticsRangeSummary"
+      ],
+      "totalLines": 161,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/lib/navigation.ts": {
+      "filePath": "react-admin/src/lib/navigation.ts",
+      "contentHash": "5e3f7237ab092b0dfe10c50fc8443067cf0c70c0a46bf7e4a1b35c2520028eb5",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Boxes",
+            "ChartNoAxesCombined",
+            "LayoutDashboard",
+            "MessageSquare",
+            "Package",
+            "Settings",
+            "ShoppingBag",
+            "Store",
+            "Wallet",
+            "CreditCard",
+            "UsersRound"
+          ]
+        }
+      ],
+      "exports": [
+        "navigation",
+        "liveNavigation"
+      ],
+      "totalLines": 22,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/lib/phpHost.ts": {
+      "filePath": "react-admin/src/lib/phpHost.ts",
+      "contentHash": "0fd3f51c39d51fac306b4d2cb485013a718ca036f6ec8bf9e40ef2f6a8967670",
+      "functions": [
+        {
+          "name": "demoImageUrl",
+          "params": [
+            "source"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "phpHost",
+        "liveAdmin",
+        "demoImageUrl"
+      ],
+      "totalLines": 22,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/lib/status.ts": {
+      "filePath": "react-admin/src/lib/status.ts",
+      "contentHash": "3963b694ce83ab3cec179085edadbd9ac2394fd6aef995df275d592a81eca5e9",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "../types",
+          "specifiers": [
+            "Category",
+            "CustomerStatus",
+            "OrderStatus",
+            "ProductStatus"
+          ]
+        }
+      ],
+      "exports": [
+        "statusLabels"
+      ],
+      "totalLines": 14,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/lib/validation.ts": {
+      "filePath": "react-admin/src/lib/validation.ts",
+      "contentHash": "56c5c0568d656c02d31e66055bc290d1140636e963f917150c5a548d254a0bae",
+      "functions": [
+        {
+          "name": "fieldFrom",
+          "params": [
+            "event"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "localizeValidation",
+          "params": [
+            "event"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "clearValidation",
+          "params": [
+            "event"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "FormEvent"
+          ]
+        },
+        {
+          "source": "./format",
+          "specifiers": [
+            "number"
+          ]
+        }
+      ],
+      "exports": [
+        "localizeValidation",
+        "clearValidation"
+      ],
+      "totalLines": 32,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/main.tsx": {
+      "filePath": "react-admin/src/main.tsx",
+      "contentHash": "623a8af71883a5f870b0709ca5c61b42bd97259ad23a38122071229725ce4d81",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "StrictMode"
+          ]
+        },
+        {
+          "source": "react-dom/client",
+          "specifiers": [
+            "createRoot"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "BrowserRouter",
+            "HashRouter"
+          ]
+        },
+        {
+          "source": "./App",
+          "specifiers": [
+            "App"
+          ]
+        },
+        {
+          "source": "./lib/phpHost",
+          "specifiers": [
+            "phpHost"
+          ]
+        },
+        {
+          "source": "@fontsource-variable/inter",
+          "specifiers": []
+        },
+        {
+          "source": "./styles.css",
+          "specifiers": []
+        }
+      ],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/pages/Analytics.tsx": {
+      "filePath": "react-admin/src/pages/Analytics.tsx",
+      "contentHash": "6312fe8114bcf54dbb20b19f1bd2d6160cf55888935523516efe5cb49246ef76",
+      "functions": [
+        {
+          "name": "Analytics",
+          "params": [],
+          "exported": true,
+          "lineCount": 58
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Package",
+            "ShoppingBag",
+            "UsersRound",
+            "Wallet"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "../components/common/ui",
+          "specifiers": [
+            "Empty",
+            "Heading"
+          ]
+        },
+        {
+          "source": "../components/dashboard/AnalyticsControls",
+          "specifiers": [
+            "AnalyticsToolbar",
+            "SeriesBreakdownTable",
+            "TodaySalesBar"
+          ]
+        },
+        {
+          "source": "../components/dashboard/Charts",
+          "specifiers": [
+            "Breakdown",
+            "CustomerChart",
+            "RevenueChart"
+          ]
+        },
+        {
+          "source": "../components/dashboard/OverviewParts",
+          "specifiers": [
+            "StatCard",
+            "TopProducts"
+          ]
+        },
+        {
+          "source": "../lib/analyticsRange",
+          "specifiers": [
+            "defaultSelection",
+            "resolveRange"
+          ]
+        },
+        {
+          "source": "../lib/analyticsRange",
+          "specifiers": [
+            "AnalyticsSelection"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "money",
+            "number"
+          ]
+        },
+        {
+          "source": "../lib/metrics",
+          "specifiers": [
+            "getAnalyticsRangeSummary",
+            "getTodayDemoSales",
+            "percentChange"
+          ]
+        },
+        {
+          "source": "../store/useAdmin",
+          "specifiers": [
+            "useAdmin"
+          ]
+        }
+      ],
+      "exports": [
+        "Analytics"
+      ],
+      "totalLines": 71,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/pages/Categories.tsx": {
+      "filePath": "react-admin/src/pages/Categories.tsx",
+      "contentHash": "67020f26eb67b9fd826710fcb1a84b5a83d3ad2946178816a247795b8b58e21a",
+      "functions": [
+        {
+          "name": "CategoryForm",
+          "params": [
+            "{ category, close }"
+          ],
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "Categories",
+          "params": [],
+          "exported": true,
+          "lineCount": 36
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Layers",
+            "Pencil",
+            "Plus",
+            "Trash2"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "FormEvent"
+          ]
+        },
+        {
+          "source": "../components/common/ui",
+          "specifiers": [
+            "Badge",
+            "Button",
+            "Confirm",
+            "Empty",
+            "Heading",
+            "Modal",
+            "Pagination",
+            "SearchField",
+            "Select"
+          ]
+        },
+        {
+          "source": "../hooks/useList",
+          "specifiers": [
+            "useList"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "matchText",
+            "number"
+          ]
+        },
+        {
+          "source": "../store/useAdmin",
+          "specifiers": [
+            "useAdmin",
+            "useToasts"
+          ]
+        },
+        {
+          "source": "../types",
+          "specifiers": [
+            "Category"
+          ]
+        }
+      ],
+      "exports": [
+        "Categories"
+      ],
+      "totalLines": 70,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/pages/Customers.tsx": {
+      "filePath": "react-admin/src/pages/Customers.tsx",
+      "contentHash": "40a78434dbcbd536cfee249e667472178a5a261a3f3daafebf55934361ae0bab",
+      "functions": [
+        {
+          "name": "Customers",
+          "params": [],
+          "exported": true,
+          "lineCount": 33
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Eye"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "useSearchParams"
+          ]
+        },
+        {
+          "source": "../components/common/ui",
+          "specifiers": [
+            "Badge",
+            "Button",
+            "Empty",
+            "Heading",
+            "Pagination",
+            "SearchField",
+            "Select"
+          ]
+        },
+        {
+          "source": "../components/customers/CustomerDetail",
+          "specifiers": [
+            "CustomerDetail"
+          ]
+        },
+        {
+          "source": "../data/mock",
+          "specifiers": [
+            "customers"
+          ]
+        },
+        {
+          "source": "../hooks/useList",
+          "specifiers": [
+            "useList"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "dateLabel",
+            "initials",
+            "matchText"
+          ]
+        },
+        {
+          "source": "../store/useAdmin",
+          "specifiers": [
+            "useAdmin"
+          ]
+        },
+        {
+          "source": "../types",
+          "specifiers": [
+            "Customer"
+          ]
+        }
+      ],
+      "exports": [
+        "Customers"
+      ],
+      "totalLines": 45,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/pages/Dashboard.tsx": {
+      "filePath": "react-admin/src/pages/Dashboard.tsx",
+      "contentHash": "53da72ff6e55d3fbbbb91b46f0b9ca7e19829a8bed4d2bb3d519b921b8e6e1ba",
+      "functions": [
+        {
+          "name": "Dashboard",
+          "params": [],
+          "exported": true,
+          "lineCount": 44
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "ArrowUpRight",
+            "Download",
+            "Package",
+            "ShoppingBag",
+            "UsersRound",
+            "Wallet"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "../components/common/ui",
+          "specifiers": [
+            "Button",
+            "Empty",
+            "Heading"
+          ]
+        },
+        {
+          "source": "../components/dashboard/Charts",
+          "specifiers": [
+            "RevenueChart"
+          ]
+        },
+        {
+          "source": "../components/dashboard/OverviewParts",
+          "specifiers": [
+            "PeriodPicker",
+            "StatCard",
+            "TopProducts"
+          ]
+        },
+        {
+          "source": "../components/orders/OrderTable",
+          "specifiers": [
+            "OrderTable"
+          ]
+        },
+        {
+          "source": "../lib/export",
+          "specifiers": [
+            "exportCsv"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "money",
+            "number"
+          ]
+        },
+        {
+          "source": "../lib/metrics",
+          "specifiers": [
+            "getSummary",
+            "percentChange"
+          ]
+        },
+        {
+          "source": "../store/useAdmin",
+          "specifiers": [
+            "useAdmin",
+            "useToasts"
+          ]
+        },
+        {
+          "source": "../types",
+          "specifiers": [
+            "Period"
+          ]
+        }
+      ],
+      "exports": [
+        "Dashboard"
+      ],
+      "totalLines": 58,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/pages/LiveDashboard.tsx": {
+      "filePath": "react-admin/src/pages/LiveDashboard.tsx",
+      "contentHash": "fa65f432e757419741624dea7615a46eb38b4db355cfbb30db9febf3949fdce8",
+      "functions": [
+        {
+          "name": "Ranking",
+          "params": [
+            "{ title, rows, field }"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "LiveDashboard",
+          "params": [
+            "{ analytics = false }"
+          ],
+          "exported": true,
+          "lineCount": 113
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Package",
+            "ShoppingBag",
+            "TrendingUp",
+            "UsersRound",
+            "Wallet"
+          ]
+        },
+        {
+          "source": "../components/common/ui",
+          "specifiers": [
+            "Badge",
+            "Button",
+            "Empty",
+            "Heading"
+          ]
+        },
+        {
+          "source": "../components/dashboard/AnalyticsControls",
+          "specifiers": [
+            "AnalyticsToolbar",
+            "SeriesBreakdownTable",
+            "TodaySalesBar"
+          ]
+        },
+        {
+          "source": "../components/dashboard/AnalyticsControls",
+          "specifiers": [
+            "TodaySales"
+          ]
+        },
+        {
+          "source": "../components/dashboard/Charts",
+          "specifiers": [
+            "Breakdown",
+            "RevenueChart"
+          ]
+        },
+        {
+          "source": "../components/dashboard/OverviewParts",
+          "specifiers": [
+            "PeriodPicker",
+            "StatCard",
+            "TopProducts"
+          ]
+        },
+        {
+          "source": "../hooks/useLiveResource",
+          "specifiers": [
+            "useLiveResource"
+          ]
+        },
+        {
+          "source": "../lib/analyticsRange",
+          "specifiers": [
+            "defaultSelection",
+            "formatSeriesLabel",
+            "resolveRange"
+          ]
+        },
+        {
+          "source": "../lib/analyticsRange",
+          "specifiers": [
+            "AnalyticsSelection",
+            "SeriesGroup"
+          ]
+        },
+        {
+          "source": "../lib/liveAdmin",
+          "specifiers": [
+            "liveUrl",
+            "dong",
+            "liveDate"
+          ]
+        },
+        {
+          "source": "../lib/liveAdmin",
+          "specifiers": [
+            "DataRow"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "isoDay",
+            "number",
+            "shiftDays"
+          ]
+        },
+        {
+          "source": "../lib/metrics",
+          "specifiers": [
+            "periods"
+          ]
+        },
+        {
+          "source": "../lib/liveTables",
+          "specifiers": [
+            "orderStatusesLive",
+            "statusName"
+          ]
+        },
+        {
+          "source": "../types",
+          "specifiers": [
+            "Period"
+          ]
+        }
+      ],
+      "exports": [
+        "LiveDashboard"
+      ],
+      "totalLines": 159,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/pages/LiveSettings.tsx": {
+      "filePath": "react-admin/src/pages/LiveSettings.tsx",
+      "contentHash": "73e10d141688275237bc446b45c4f4e56b088d8d5dbe8c542d8c53bab0e5c9cd",
+      "functions": [
+        {
+          "name": "LiveSettings",
+          "params": [],
+          "exported": true,
+          "lineCount": 18
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Laptop",
+            "Moon",
+            "Sun"
+          ]
+        },
+        {
+          "source": "../components/common/ui",
+          "specifiers": [
+            "Heading"
+          ]
+        },
+        {
+          "source": "../store/useAdmin",
+          "specifiers": [
+            "useAdmin",
+            "useToasts"
+          ]
+        }
+      ],
+      "exports": [
+        "LiveSettings"
+      ],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/pages/LiveTable.tsx": {
+      "filePath": "react-admin/src/pages/LiveTable.tsx",
+      "contentHash": "d030f9ded0fec166b3e6d3efffb3fee4679e236e5933082508b7a75f54161df0",
+      "functions": [
+        {
+          "name": "slug",
+          "params": [
+            "text"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "EditModal",
+          "params": [
+            "{ view, edit, close, saved }"
+          ],
+          "exported": false,
+          "lineCount": 117
+        },
+        {
+          "name": "OrderDetail",
+          "params": [
+            "{ id, close }"
+          ],
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "RecordDetail",
+          "params": [
+            "{ view, id, close }"
+          ],
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "LiveTable",
+          "params": [
+            "{ view }"
+          ],
+          "exported": true,
+          "lineCount": 104
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Check",
+            "CheckCircle2",
+            "Eye",
+            "Hand",
+            "Pencil",
+            "RotateCcw",
+            "Trash2",
+            "X"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "FormEvent"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useSearchParams"
+          ]
+        },
+        {
+          "source": "../components/common/ui",
+          "specifiers": [
+            "Button",
+            "Confirm",
+            "Empty",
+            "Heading",
+            "Modal",
+            "Pagination",
+            "SearchField",
+            "Select"
+          ]
+        },
+        {
+          "source": "../hooks/useLiveResource",
+          "specifiers": [
+            "useLiveResource"
+          ]
+        },
+        {
+          "source": "../lib/liveAdmin",
+          "specifiers": [
+            "dong",
+            "liveDate",
+            "liveError",
+            "liveUrl",
+            "liveWrite"
+          ]
+        },
+        {
+          "source": "../lib/liveAdmin",
+          "specifiers": [
+            "DataRow",
+            "ListOptions",
+            "ListResponse"
+          ]
+        },
+        {
+          "source": "../lib/liveTables",
+          "specifiers": [
+            "orderStatusesLive",
+            "payLabels",
+            "statusName",
+            "tables"
+          ]
+        },
+        {
+          "source": "../lib/liveTables",
+          "specifiers": [
+            "LiveView"
+          ]
+        },
+        {
+          "source": "../store/useAdmin",
+          "specifiers": [
+            "useToasts"
+          ]
+        }
+      ],
+      "exports": [
+        "LiveTable"
+      ],
+      "totalLines": 275,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/pages/Messages.tsx": {
+      "filePath": "react-admin/src/pages/Messages.tsx",
+      "contentHash": "b21cdc1a73ef8cd9465e20447c1c3dd41c7cb811b89ef167f0b48393de75ada2",
+      "functions": [
+        {
+          "name": "Messages",
+          "params": [],
+          "exported": true,
+          "lineCount": 73
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Mail",
+            "MailOpen",
+            "Send"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useRef",
+            "useState"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "FormEvent"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "useSearchParams"
+          ]
+        },
+        {
+          "source": "../components/common/ui",
+          "specifiers": [
+            "Button",
+            "Empty",
+            "Heading",
+            "SearchField"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "dateLabel",
+            "initials",
+            "matchText"
+          ]
+        },
+        {
+          "source": "../store/useAdmin",
+          "specifiers": [
+            "useAdmin",
+            "useToasts"
+          ]
+        }
+      ],
+      "exports": [
+        "Messages"
+      ],
+      "totalLines": 82,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/pages/Orders.tsx": {
+      "filePath": "react-admin/src/pages/Orders.tsx",
+      "contentHash": "fe99e89d7a41e5bdd4efa92c093d3156347d47cf1e4c44a64a8af5ccb4509939",
+      "functions": [
+        {
+          "name": "Orders",
+          "params": [],
+          "exported": true,
+          "lineCount": 49
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Download"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "useSearchParams"
+          ]
+        },
+        {
+          "source": "../components/common/ui",
+          "specifiers": [
+            "Button",
+            "Empty",
+            "Heading",
+            "Pagination",
+            "SearchField",
+            "Select"
+          ]
+        },
+        {
+          "source": "../components/orders/OrderDetail",
+          "specifiers": [
+            "OrderDetail"
+          ]
+        },
+        {
+          "source": "../components/orders/OrderTable",
+          "specifiers": [
+            "OrderTable"
+          ]
+        },
+        {
+          "source": "../hooks/useList",
+          "specifiers": [
+            "useList"
+          ]
+        },
+        {
+          "source": "../lib/export",
+          "specifiers": [
+            "exportCsv"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "matchText"
+          ]
+        },
+        {
+          "source": "../lib/status",
+          "specifiers": [
+            "statusLabels"
+          ]
+        },
+        {
+          "source": "../lib/metrics",
+          "specifiers": [
+            "orderStatuses"
+          ]
+        },
+        {
+          "source": "../store/useAdmin",
+          "specifiers": [
+            "useAdmin",
+            "useToasts"
+          ]
+        }
+      ],
+      "exports": [
+        "Orders"
+      ],
+      "totalLines": 62,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/pages/Products.tsx": {
+      "filePath": "react-admin/src/pages/Products.tsx",
+      "contentHash": "bb69b206f68838b5182f5cbeff296d554213674fddc90d5b7eb6db82b130e0cc",
+      "functions": [
+        {
+          "name": "Products",
+          "params": [],
+          "exported": true,
+          "lineCount": 50
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Pencil",
+            "Plus",
+            "Trash2"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "useSearchParams"
+          ]
+        },
+        {
+          "source": "../components/common/ui",
+          "specifiers": [
+            "Badge",
+            "Button",
+            "Confirm",
+            "Empty",
+            "Heading",
+            "Pagination",
+            "SearchField",
+            "Select"
+          ]
+        },
+        {
+          "source": "../components/products/ProductForm",
+          "specifiers": [
+            "ProductForm"
+          ]
+        },
+        {
+          "source": "../components/products/ProductThumb",
+          "specifiers": [
+            "ProductThumb"
+          ]
+        },
+        {
+          "source": "../hooks/useList",
+          "specifiers": [
+            "useList"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "locale",
+            "matchText",
+            "money",
+            "number"
+          ]
+        },
+        {
+          "source": "../store/useAdmin",
+          "specifiers": [
+            "useAdmin",
+            "useToasts"
+          ]
+        },
+        {
+          "source": "../types",
+          "specifiers": [
+            "Product"
+          ]
+        }
+      ],
+      "exports": [
+        "Products"
+      ],
+      "totalLines": 70,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/pages/Settings.tsx": {
+      "filePath": "react-admin/src/pages/Settings.tsx",
+      "contentHash": "92ad8a398f510b7d20da3462a9d6ba6c5e0d59240812656f0fbf0e4a3268b0b0",
+      "functions": [
+        {
+          "name": "SettingsPanel",
+          "params": [
+            "{ tab }"
+          ],
+          "exported": false,
+          "lineCount": 89
+        },
+        {
+          "name": "Settings",
+          "params": [],
+          "exported": true,
+          "lineCount": 26
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Bell",
+            "Laptop",
+            "LockKeyhole",
+            "Moon",
+            "Settings2",
+            "Sun",
+            "UserRound"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useId",
+            "useState"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "FormEvent"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "useSearchParams"
+          ]
+        },
+        {
+          "source": "../components/common/ui",
+          "specifiers": [
+            "Button",
+            "Heading"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "dateLabel",
+            "initials"
+          ]
+        },
+        {
+          "source": "../store/useAdmin",
+          "specifiers": [
+            "useAdmin",
+            "useToasts"
+          ]
+        }
+      ],
+      "exports": [
+        "Settings"
+      ],
+      "totalLines": 138,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/store/useAdmin.ts": {
+      "filePath": "react-admin/src/store/useAdmin.ts",
+      "contentHash": "0f651266ab2e00e5a5e283acc168b330a090e334f5bc9eddf70257e890fc740b",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "zustand",
+          "specifiers": [
+            "create"
+          ]
+        },
+        {
+          "source": "zustand/middleware",
+          "specifiers": [
+            "persist"
+          ]
+        },
+        {
+          "source": "../data/mock",
+          "specifiers": [
+            "* as mock"
+          ]
+        },
+        {
+          "source": "../data/migrateVietnamese",
+          "specifiers": [
+            "migrateVietnamese"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "isoDay"
+          ]
+        },
+        {
+          "source": "../lib/phpHost",
+          "specifiers": [
+            "phpHost"
+          ]
+        },
+        {
+          "source": "../types",
+          "specifiers": [
+            "Category",
+            "CategoryInput",
+            "Order",
+            "OrderStatus",
+            "Preferences",
+            "Product",
+            "ProductInput",
+            "Thread"
+          ]
+        }
+      ],
+      "exports": [
+        "useAdmin",
+        "useToasts"
+      ],
+      "totalLines": 108,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/src/styles.css": {
+      "filePath": "react-admin/src/styles.css",
+      "contentHash": "144f1929cfde76d427a30b7b4914e7ac6f6b575b6651663f9e0b7669b611fe4f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 472,
+      "hasStructuralAnalysis": false
+    },
+    "react-admin/src/types/index.ts": {
+      "filePath": "react-admin/src/types/index.ts",
+      "contentHash": "aa709ecea0c310229579db4aecfe1a092c9847324186a4cff64a93fa2001f3bc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 79,
+      "hasStructuralAnalysis": true
+    },
+    "react-admin/tsconfig.json": {
+      "filePath": "react-admin/tsconfig.json",
+      "contentHash": "5c36bfec4f321e1288ef58bac1037252079af2531bb75fdb3f039526904564ff",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": false
+    },
+    "react-admin/vite.config.ts": {
+      "filePath": "react-admin/vite.config.ts",
+      "contentHash": "4c434720ae9a37de69d8d4114469bcb3c8cc488f38147067bf67f2865d69d335",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vite",
+          "specifiers": [
+            "defineConfig"
+          ]
+        },
+        {
+          "source": "@vitejs/plugin-react",
+          "specifiers": [
+            "react"
+          ]
+        },
+        {
+          "source": "@tailwindcss/vite",
+          "specifiers": [
+            "tailwindcss"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "test_gemini.php": {
+      "filePath": "test_gemini.php",
+      "contentHash": "918fda13e577b7a8c96c6945cb1c439dc535db5bc204c9341c8b79b15fb0ee5f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "tests/e2e/lib/Assertions.php": {
+      "filePath": "tests/e2e/lib/Assertions.php",
+      "contentHash": "1d2a4dd58fe8b2a7d893bef51fdd936f969d4fcd8d41987a53df7e0352af2e8f",
+      "functions": [
+        {
+          "name": "fail",
+          "params": [
+            "$message"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "assertTrue",
+          "params": [
+            "$condition",
+            "$message"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "assertFalse",
+          "params": [
+            "$condition",
+            "$message"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "assertSame",
+          "params": [
+            "$expected",
+            "$actual",
+            "$message"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "assertEquals",
+          "params": [
+            "$expected",
+            "$actual",
+            "$message"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "assertContains",
+          "params": [
+            "$needle",
+            "$haystack",
+            "$message"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "assertNotContains",
+          "params": [
+            "$needle",
+            "$haystack",
+            "$message"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "assertMatchesRegex",
+          "params": [
+            "$pattern",
+            "$subject",
+            "$message"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "assertHttpStatus",
+          "params": [
+            "$expected",
+            "$response",
+            "$message"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "assertRedirectTo",
+          "params": [
+            "$expectedSubstring",
+            "$response",
+            "$message"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "assertFlashSuccess",
+          "params": [
+            "$response",
+            "$expectedSubstring",
+            "$message"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "assertErrorBanner",
+          "params": [
+            "$response",
+            "$expectedSubstring",
+            "$message"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "assertJsonHasKeys",
+          "params": [
+            "$json",
+            "$keys",
+            "$message"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "assertJsonKey",
+          "params": [
+            "$json",
+            "$key",
+            "$message"
+          ],
+          "returnType": "mixed",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "assertDbRow",
+          "params": [
+            "$pdo",
+            "$sql",
+            "$params",
+            "$message"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "assertDbMissing",
+          "params": [
+            "$pdo",
+            "$sql",
+            "$params",
+            "$message"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "queryBannerTexts",
+          "params": [
+            "$html",
+            "$xpathQuery"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 28
+        },
+        {
+          "name": "excerpt",
+          "params": [
+            "$htmlOrText",
+            "$max"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "formatValue",
+          "params": [
+            "$value"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 17
+        }
+      ],
+      "classes": [
+        {
+          "name": "AssertionFailedException",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "Assertions",
+          "methods": [
+            "fail",
+            "assertTrue",
+            "assertFalse",
+            "assertSame",
+            "assertEquals",
+            "assertContains",
+            "assertNotContains",
+            "assertMatchesRegex",
+            "assertHttpStatus",
+            "assertRedirectTo",
+            "assertFlashSuccess",
+            "assertErrorBanner",
+            "assertJsonHasKeys",
+            "assertJsonKey",
+            "assertDbRow",
+            "assertDbMissing",
+            "queryBannerTexts",
+            "excerpt",
+            "formatValue"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 218
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "AssertionFailedException",
+        "Assertions"
+      ],
+      "totalLines": 226,
+      "hasStructuralAnalysis": true
+    },
+    "tests/e2e/lib/CgiClient.php": {
+      "filePath": "tests/e2e/lib/CgiClient.php",
+      "contentHash": "89e660fb16fdadc971b0e1e29da45ddda6d7c9f688a80367bb5b521125e41de7",
+      "functions": [
+        {
+          "name": "__construct",
+          "params": [
+            "$projectRoot",
+            "$phpCgiPath",
+            "$tmpDir"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "request",
+          "params": [
+            "$method",
+            "$uri",
+            "$body",
+            "$headers",
+            "$files"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 147
+        },
+        {
+          "name": "get",
+          "params": [
+            "$uri",
+            "$query",
+            "$headers"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "postForm",
+          "params": [
+            "$uri",
+            "$fields",
+            "$headers"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "postMultipart",
+          "params": [
+            "$uri",
+            "$fields",
+            "$files",
+            "$headers"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "followRedirects",
+          "params": [
+            "$response",
+            "$maxHops"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "extractForms",
+          "params": [
+            "$html"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 116
+        },
+        {
+          "name": "findForm",
+          "params": [
+            "$html",
+            "$actionName",
+            "$matchFields"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 32
+        },
+        {
+          "name": "findFormByFields",
+          "params": [
+            "$html",
+            "$requiredFields",
+            "$matchFields"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 27
+        },
+        {
+          "name": "extractCsrf",
+          "params": [
+            "$html",
+            "$actionName",
+            "$matchFields"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "submitForm",
+          "params": [
+            "$html",
+            "$actionName",
+            "$overrides",
+            "$files",
+            "$followRedirects",
+            "$matchFields"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "submitParsedForm",
+          "params": [
+            "$form",
+            "$actionName",
+            "$overrides",
+            "$files",
+            "$followRedirects"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 44
+        },
+        {
+          "name": "extractPaginationLinks",
+          "params": [
+            "$html"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 28
+        },
+        {
+          "name": "resolvePaginationPage2",
+          "params": [
+            "$html",
+            "$context"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 41
+        },
+        {
+          "name": "parseJson",
+          "params": [
+            "$response"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "login",
+          "params": [
+            "$email",
+            "$password"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "loginAndFollow",
+          "params": [
+            "$email",
+            "$password"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "logout",
+          "params": [],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "resetSession",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "cookie",
+          "params": [
+            "$name"
+          ],
+          "returnType": "?string",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "makePngBytes",
+          "params": [
+            "$w",
+            "$h"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "makeJpegBytes",
+          "params": [
+            "$w",
+            "$h"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "makeWebpBytes",
+          "params": [
+            "$w",
+            "$h"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "makeInvalidBytes",
+          "params": [],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "buildMultipartBody",
+          "params": [
+            "$boundary",
+            "$fields",
+            "$files"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 22
+        },
+        {
+          "name": "flattenFields",
+          "params": [
+            "$input",
+            "$prefix",
+            "$out"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "parseCgiResponse",
+          "params": [
+            "$raw",
+            "$stderr"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 56
+        },
+        {
+          "name": "applySetCookie",
+          "params": [
+            "$headerValue"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 29
+        }
+      ],
+      "classes": [
+        {
+          "name": "CgiClient",
+          "methods": [
+            "__construct",
+            "request",
+            "get",
+            "postForm",
+            "postMultipart",
+            "followRedirects",
+            "extractForms",
+            "findForm",
+            "findFormByFields",
+            "extractCsrf",
+            "submitForm",
+            "submitParsedForm",
+            "extractPaginationLinks",
+            "resolvePaginationPage2",
+            "parseJson",
+            "login",
+            "loginAndFollow",
+            "logout",
+            "resetSession",
+            "cookie",
+            "makePngBytes",
+            "makeJpegBytes",
+            "makeWebpBytes",
+            "makeInvalidBytes",
+            "buildMultipartBody",
+            "flattenFields",
+            "parseCgiResponse",
+            "applySetCookie"
+          ],
+          "properties": [
+            "projectRoot",
+            "realRoot",
+            "phpCgiPath",
+            "tmpDir",
+            "cookies",
+            "lastUri"
+          ],
+          "exported": true,
+          "lineCount": 820
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "CgiClient"
+      ],
+      "totalLines": 824,
+      "hasStructuralAnalysis": true
+    },
+    "tests/e2e/lib/DbFixture.php": {
+      "filePath": "tests/e2e/lib/DbFixture.php",
+      "contentHash": "93624e37860816f02492d67f7cc8e3c8565e1672900aa40ccc478cac1404d541",
+      "functions": [
+        {
+          "name": "__construct",
+          "params": [
+            "$projectRoot",
+            "$runId"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "fromConfig",
+          "params": [
+            "$projectRoot",
+            "$runId"
+          ],
+          "returnType": "self",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "runId",
+          "params": [],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "prefix",
+          "params": [],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "uniq",
+          "params": [
+            "$label"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "slug",
+          "params": [
+            "$label"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "pdo",
+          "params": [],
+          "returnType": "\\PDO",
+          "exported": false,
+          "lineCount": 22
+        },
+        {
+          "name": "probeConnection",
+          "params": [],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 21
+        },
+        {
+          "name": "verifySchema",
+          "params": [],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 61
+        },
+        {
+          "name": "row",
+          "params": [
+            "$sql",
+            "$params"
+          ],
+          "returnType": "?array",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "rows",
+          "params": [
+            "$sql",
+            "$params"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "scalar",
+          "params": [
+            "$sql",
+            "$params"
+          ],
+          "returnType": "mixed",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "exec",
+          "params": [
+            "$sql",
+            "$params"
+          ],
+          "returnType": "int",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "trackUser",
+          "params": [
+            "$id"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "trackVendor",
+          "params": [
+            "$id"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "trackCategory",
+          "params": [
+            "$id"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "trackMaterial",
+          "params": [
+            "$id"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "trackProduct",
+          "params": [
+            "$id"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "trackQuote",
+          "params": [
+            "$id"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "trackOrder",
+          "params": [
+            "$id"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "trackReview",
+          "params": [
+            "$id"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "trackTopup",
+          "params": [
+            "$id"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "trackWalletTx",
+          "params": [
+            "$id"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "trackPayout",
+          "params": [
+            "$id"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "trackWithdrawal",
+          "params": [
+            "$id"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "trackBankRef",
+          "params": [
+            "$ref"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "trackUpload",
+          "params": [
+            "$relPath"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "createUser",
+          "params": [
+            "$overrides"
+          ],
+          "returnType": "int",
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "createVendor",
+          "params": [
+            "$userId",
+            "$overrides"
+          ],
+          "returnType": "int",
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "createCategory",
+          "params": [
+            "$overrides"
+          ],
+          "returnType": "int",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "createMaterial",
+          "params": [
+            "$vendorId",
+            "$overrides"
+          ],
+          "returnType": "int",
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "createProduct",
+          "params": [
+            "$vendorId",
+            "$categoryId",
+            "$materialId",
+            "$overrides"
+          ],
+          "returnType": "int",
+          "exported": false,
+          "lineCount": 26
+        },
+        {
+          "name": "createProductImage",
+          "params": [
+            "$productId",
+            "$imagePath"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "createOrder",
+          "params": [
+            "$userId",
+            "$vendorId",
+            "$overrides"
+          ],
+          "returnType": "int",
+          "exported": false,
+          "lineCount": 26
+        },
+        {
+          "name": "createOrderItem",
+          "params": [
+            "$orderId",
+            "$productId",
+            "$overrides"
+          ],
+          "returnType": "int",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "createOrderPayment",
+          "params": [
+            "$orderId",
+            "$overrides"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "createVendorEarning",
+          "params": [
+            "$orderId",
+            "$vendorId",
+            "$grossAmount",
+            "$overrides"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 22
+        },
+        {
+          "name": "createVendorOrderSettlement",
+          "params": [
+            "$orderId",
+            "$amount",
+            "$adminId",
+            "$bankReference"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "createVendorPayout",
+          "params": [
+            "$vendorId",
+            "$amount",
+            "$overrides"
+          ],
+          "returnType": "int",
+          "exported": false,
+          "lineCount": 31
+        },
+        {
+          "name": "createVendorPayoutLine",
+          "params": [
+            "$payoutId",
+            "$orderId",
+            "$amount"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "createWalletAccount",
+          "params": [
+            "$userId",
+            "$balance"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "createWalletTopup",
+          "params": [
+            "$userId",
+            "$amount",
+            "$overrides"
+          ],
+          "returnType": "int",
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "createWalletTransaction",
+          "params": [
+            "$userId",
+            "$direction",
+            "$amount",
+            "$balanceAfter",
+            "$type",
+            "$refType",
+            "$refId",
+            "$desc"
+          ],
+          "returnType": "int",
+          "exported": false,
+          "lineCount": 19
+        },
+        {
+          "name": "createWalletWithdrawal",
+          "params": [
+            "$userId",
+            "$amount",
+            "$overrides"
+          ],
+          "returnType": "int",
+          "exported": false,
+          "lineCount": 46
+        },
+        {
+          "name": "createWithdrawalBankReceipt",
+          "params": [
+            "$bankReference",
+            "$sourceKind",
+            "$sourceId"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "createCodCollection",
+          "params": [
+            "$orderId",
+            "$collectedBy",
+            "$note"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "createDemoPayment",
+          "params": [
+            "$overrides"
+          ],
+          "returnType": "int",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "createReview",
+          "params": [
+            "$userId",
+            "$productId",
+            "$rating",
+            "$comment"
+          ],
+          "returnType": "int",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "cleanup",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 194
+        },
+        {
+          "name": "resolveDbConfig",
+          "params": [],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 78
+        },
+        {
+          "name": "nextSignificant",
+          "params": [
+            "$tokens",
+            "$start"
+          ],
+          "returnType": "?int",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "unquote",
+          "params": [
+            "$literal"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "escapeLike",
+          "params": [
+            "$s"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "mergeIds",
+          "params": [
+            "$a",
+            "$b"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "fetchIds",
+          "params": [
+            "$pdo",
+            "$sql",
+            "$params"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "fetchIdsIn",
+          "params": [
+            "$pdo",
+            "$sqlPrefix",
+            "$ids"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "deleteIn",
+          "params": [
+            "$pdo",
+            "$sqlPrefix",
+            "$values"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "placeholders",
+          "params": [
+            "$values"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 4
+        }
+      ],
+      "classes": [
+        {
+          "name": "DbFixture",
+          "methods": [
+            "__construct",
+            "fromConfig",
+            "runId",
+            "prefix",
+            "uniq",
+            "slug",
+            "pdo",
+            "probeConnection",
+            "verifySchema",
+            "row",
+            "rows",
+            "scalar",
+            "exec",
+            "trackUser",
+            "trackVendor",
+            "trackCategory",
+            "trackMaterial",
+            "trackProduct",
+            "trackQuote",
+            "trackOrder",
+            "trackReview",
+            "trackTopup",
+            "trackWalletTx",
+            "trackPayout",
+            "trackWithdrawal",
+            "trackBankRef",
+            "trackUpload",
+            "createUser",
+            "createVendor",
+            "createCategory",
+            "createMaterial",
+            "createProduct",
+            "createProductImage",
+            "createOrder",
+            "createOrderItem",
+            "createOrderPayment",
+            "createVendorEarning",
+            "createVendorOrderSettlement",
+            "createVendorPayout",
+            "createVendorPayoutLine",
+            "createWalletAccount",
+            "createWalletTopup",
+            "createWalletTransaction",
+            "createWalletWithdrawal",
+            "createWithdrawalBankReceipt",
+            "createCodCollection",
+            "createDemoPayment",
+            "createReview",
+            "cleanup",
+            "resolveDbConfig",
+            "nextSignificant",
+            "unquote",
+            "escapeLike",
+            "mergeIds",
+            "fetchIds",
+            "fetchIdsIn",
+            "deleteIn",
+            "placeholders"
+          ],
+          "properties": [
+            "projectRoot",
+            "runId",
+            "prefix",
+            "seq",
+            "dbConfig",
+            "pdo",
+            "users",
+            "vendors",
+            "categories",
+            "materials",
+            "products",
+            "quotes",
+            "orders",
+            "reviews",
+            "topups",
+            "walletTxIds",
+            "payouts",
+            "withdrawals",
+            "bankRefs",
+            "uploads"
+          ],
+          "exported": true,
+          "lineCount": 1020
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "DbFixture"
+      ],
+      "totalLines": 1024,
+      "hasStructuralAnalysis": true
+    },
+    "tests/e2e/lib/TestRegistry.php": {
+      "filePath": "tests/e2e/lib/TestRegistry.php",
+      "contentHash": "f2af7ee83974eee22c411e2b535f641582d7546bca23ab5337d928dc6f6b1a36",
+      "functions": [
+        {
+          "name": "register",
+          "params": [
+            "$id",
+            "$tier",
+            "$feature",
+            "$title",
+            "$requirements",
+            "$fn"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 30
+        },
+        {
+          "name": "all",
+          "params": [],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "filter",
+          "params": [
+            "$tier",
+            "$feature",
+            "$substr"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "counts",
+          "params": [],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 21
+        },
+        {
+          "name": "validateThresholds",
+          "params": [
+            "$tiers"
+          ],
+          "returnType": "array",
+          "exported": false,
+          "lineCount": 27
+        }
+      ],
+      "classes": [
+        {
+          "name": "TestRegistry",
+          "methods": [
+            "register",
+            "all",
+            "filter",
+            "counts",
+            "validateThresholds"
+          ],
+          "properties": [
+            "tests"
+          ],
+          "exported": true,
+          "lineCount": 145
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "TestRegistry"
+      ],
+      "totalLines": 149,
+      "hasStructuralAnalysis": true
+    },
+    "tests/e2e/run.php": {
+      "filePath": "tests/e2e/run.php",
+      "contentHash": "81345a1c9785e8147f05951f2b53ff395823ad739b08222de1cc83658dd99896",
+      "functions": [
+        {
+          "name": "parseCliOptions",
+          "params": [
+            "$argv"
+          ],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 81
+        },
+        {
+          "name": "discoverAndLoadSuites",
+          "params": [],
+          "returnType": "array",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "lintPhpFile",
+          "params": [
+            "$file"
+          ],
+          "returnType": "?string",
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "removeDirRecursive",
+          "params": [
+            "$dir"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "createWritableTempDir",
+          "params": [
+            "$baseDir"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "parseCliOptions",
+        "discoverAndLoadSuites",
+        "lintPhpFile",
+        "removeDirRecursive",
+        "createWritableTempDir"
+      ],
+      "totalLines": 358,
+      "hasStructuralAnalysis": true
+    },
+    "tests/e2e/suites/tier1/Tier1_AccountsOrdersSuite.php": {
+      "filePath": "tests/e2e/suites/tier1/Tier1_AccountsOrdersSuite.php",
+      "contentHash": "ea9007f3d23906c8dd56c56b0f43784f788959124ab08d57dfa1e10d9acec43c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 991,
+      "hasStructuralAnalysis": true
+    },
+    "tests/e2e/suites/tier1/Tier1_AuthNavSuite.php": {
+      "filePath": "tests/e2e/suites/tier1/Tier1_AuthNavSuite.php",
+      "contentHash": "51bfe09df8952ed135b79a1b557c6a5746304a0224198096dae7543c460ae888",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 489,
+      "hasStructuralAnalysis": true
+    },
+    "tests/e2e/suites/tier1/Tier1_CatalogSuite.php": {
+      "filePath": "tests/e2e/suites/tier1/Tier1_CatalogSuite.php",
+      "contentHash": "42f919eb919cd45e5bfbe9e8f1bd1cd04e713db45d2e0de462f424b9b5e886dc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 581,
+      "hasStructuralAnalysis": true
+    },
+    "tests/e2e/suites/tier1/Tier1_FinanceSuite.php": {
+      "filePath": "tests/e2e/suites/tier1/Tier1_FinanceSuite.php",
+      "contentHash": "6897f23c3860881a14a9ad3830111c267b809936599cd11a67c39a514bb395be",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 703,
+      "hasStructuralAnalysis": true
+    },
+    "tests/e2e/suites/tier2/Tier2_AccountsOrdersBoundsSuite.php": {
+      "filePath": "tests/e2e/suites/tier2/Tier2_AccountsOrdersBoundsSuite.php",
+      "contentHash": "22a143dd4d673c29d0a57bf3e22e9a7b1bbad1facb03798a0698aed93e6a1201",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 975,
+      "hasStructuralAnalysis": true
+    },
+    "tests/e2e/suites/tier2/Tier2_AuthNavBoundsSuite.php": {
+      "filePath": "tests/e2e/suites/tier2/Tier2_AuthNavBoundsSuite.php",
+      "contentHash": "82b2058594423390c6871d6e5c0393abb8f3ee693fd1569340cd686cd5fad634",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 474,
+      "hasStructuralAnalysis": true
+    },
+    "tests/e2e/suites/tier2/Tier2_CatalogBoundsSuite.php": {
+      "filePath": "tests/e2e/suites/tier2/Tier2_CatalogBoundsSuite.php",
+      "contentHash": "1929ff7e03f9f3413ccde54a4f69670c02448256b53e24fdb844f54100443a07",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 743,
+      "hasStructuralAnalysis": true
+    },
+    "tests/e2e/suites/tier2/Tier2_FinanceBoundsSuite.php": {
+      "filePath": "tests/e2e/suites/tier2/Tier2_FinanceBoundsSuite.php",
+      "contentHash": "f652bbba4dc2d5e7ee29673185f77802e994f4e6a1243436eeedb6acf2890891",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 653,
+      "hasStructuralAnalysis": true
+    },
+    "tests/e2e/suites/tier3/Tier3_CrossFeatureSuite.php": {
+      "filePath": "tests/e2e/suites/tier3/Tier3_CrossFeatureSuite.php",
+      "contentHash": "01cfbb4c00853eecd58e38c8b19b121515ebd4a8d6d85ca1aeca6fa92495ab1e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 985,
+      "hasStructuralAnalysis": true
+    },
+    "tests/e2e/suites/tier4/Tier4_OperationalScenariosSuite.php": {
+      "filePath": "tests/e2e/suites/tier4/Tier4_OperationalScenariosSuite.php",
+      "contentHash": "dc2e9785c5ecafcfd398321d8a257890ab8f0ae34ec4c710c8e3fa7ee6987e34",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 937,
+      "hasStructuralAnalysis": true
+    },
+    "tools/create_admin.php": {
+      "filePath": "tools/create_admin.php",
+      "contentHash": "50afa5b74ec28eaa62435ab04e03ca4a9c48d51ea7331800aa0c9a3268a6fe5e",
+      "functions": [
+        {
+          "name": "ask",
+          "params": [
+            "$question"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "ask"
+      ],
+      "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "uploads/.htaccess": {
+      "filePath": "uploads/.htaccess",
+      "contentHash": "a186cca0ec06ec5645065aa0119b9f04446e51d6853cca0634c23bd52ec00c12",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": false
+    },
+    "uploads/products/.htaccess": {
+      "filePath": "uploads/products/.htaccess",
+      "contentHash": "a186cca0ec06ec5645065aa0119b9f04446e51d6853cca0634c23bd52ec00c12",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": false
+    },
+    "views/admin/react.php": {
+      "filePath": "views/admin/react.php",
+      "contentHash": "0f8e4cdf5946e458767669969bf2b889ed237ff7cfac30e0867ab677449c05f6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 65,
+      "hasStructuralAnalysis": true
+    },
+    "views/layouts/footer.php": {
+      "filePath": "views/layouts/footer.php",
+      "contentHash": "b7a2b250a52a76ab295fb5cf491d4a57945b94ec946035de6c96fc1353971680",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "views/layouts/header.php": {
+      "filePath": "views/layouts/header.php",
+      "contentHash": "22658923833ddc5cc275114b0ec9e703ef6c528382e55342f28315afc8a3491b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 99,
+      "hasStructuralAnalysis": true
+    },
+    "views/pages/apply.php": {
+      "filePath": "views/pages/apply.php",
+      "contentHash": "06b33ed6891acff9fbf9d56a629b613d6debfe5fa920692a75b8b5578863970a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "views/pages/cart.php": {
+      "filePath": "views/pages/cart.php",
+      "contentHash": "5334a367da526fed8b5d8e9a3b7a7b3591237f36f406b36eea2d1f7eaf63e080",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "views/pages/catalog.php": {
+      "filePath": "views/pages/catalog.php",
+      "contentHash": "1362ea024576acbaf35979f1ffc2b19c3ce673650dfb899595c080af25da863b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": true
+    },
+    "views/pages/checkout.php": {
+      "filePath": "views/pages/checkout.php",
+      "contentHash": "bff069ec64201385bade2cc3df8d9fc4b5d2ed7708debca9553c23fb738f6eaf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 99,
+      "hasStructuralAnalysis": true
+    },
+    "views/pages/demo_payment.php": {
+      "filePath": "views/pages/demo_payment.php",
+      "contentHash": "5a768d940d55f90063fa9d2676dff406f669b035df1c98a6440e815c3cb56383",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "views/pages/home.php": {
+      "filePath": "views/pages/home.php",
+      "contentHash": "fdce955d7b3cc13e239d53c02332bba6255023ab8f55171ad08dd3d4d22e5f09",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "views/pages/login.php": {
+      "filePath": "views/pages/login.php",
+      "contentHash": "743f6a9b110426fcc6123b05d5ca566cc99e148c4bc8f3f1f023a9e6b6437d26",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "views/pages/not_found.php": {
+      "filePath": "views/pages/not_found.php",
+      "contentHash": "afe13065b0d5022bb1e66124bf5ec98b846e4b2d99af7bd48639265222d02cc0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": true
+    },
+    "views/pages/orders.php": {
+      "filePath": "views/pages/orders.php",
+      "contentHash": "65931adf14aa4c0a5d483d5b070672f53d8456af4bb0e36932b4d1e7221b3f69",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 17,
+      "hasStructuralAnalysis": true
+    },
+    "views/pages/product.php": {
+      "filePath": "views/pages/product.php",
+      "contentHash": "def8430b3c5d7b158eeb22044c71563249ae6e1e68dd01f80667c344b028f9f7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "views/pages/register.php": {
+      "filePath": "views/pages/register.php",
+      "contentHash": "da2e3a0cf810f0389ac723f5a0f1644ed90a72ff3c60ef239da6dd4d84fd8ef5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": true
+    },
+    "views/pages/topup.php": {
+      "filePath": "views/pages/topup.php",
+      "contentHash": "341dc8979de97b0524ed8e11fe15a71e5175e1d829ccef98bcfdf20dccece4a9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 183,
+      "hasStructuralAnalysis": true
+    },
+    "views/pages/vendor_payouts.php": {
+      "filePath": "views/pages/vendor_payouts.php",
+      "contentHash": "50abc55714434a9bc3149ac4bad0ce32fbd5a7f5e24cc0377a521a49f9bc10b2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 76,
+      "hasStructuralAnalysis": true
+    },
+    "views/pages/wallet_withdrawals.php": {
+      "filePath": "views/pages/wallet_withdrawals.php",
+      "contentHash": "4cbdbc8eb2ea7140dcdd35499894409e9b5c2ee6881e3d12d4902d0a06dadc5d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 66,
+      "hasStructuralAnalysis": true
+    },
+    "views/partials/chatbot.php": {
+      "filePath": "views/partials/chatbot.php",
+      "contentHash": "5db1ba2383c86630127b959b6ee0664806600c419138ee291c0ce6bf38ce71c2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 52,
+      "hasStructuralAnalysis": true
+    },
+    "views/partials/product_card.php": {
+      "filePath": "views/partials/product_card.php",
+      "contentHash": "5e6ca9fee1b5f691cdaacec4f7414d64785c185ecd0d2ba3fbc00ba40356a658",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "views/partials/product_form.php": {
+      "filePath": "views/partials/product_form.php",
+      "contentHash": "ff1317e4dc0ca53049cdb9f5a8af31c83b95128ba90c65cf746f009c0f26bf19",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "views/partials/side_nav.php": {
+      "filePath": "views/partials/side_nav.php",
+      "contentHash": "655443cfc59a10e7d075d153aa77726e938c6cf02e5fb514d1fb23285b9ca4cd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "views/vendor/dashboard.php": {
+      "filePath": "views/vendor/dashboard.php",
+      "contentHash": "cb6d6f3b0f1afcb4cac3d6ccb1681b7215589fecf4bf6394bc205f2ce71ad8a3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 81,
+      "hasStructuralAnalysis": true
+    },
+    "views/vendor/orders.php": {
+      "filePath": "views/vendor/orders.php",
+      "contentHash": "4473448f41090081a950826ff52bc4e30a5d89e0172533c8ab0aa5bf57d10b24",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "views/vendor/product_form.php": {
+      "filePath": "views/vendor/product_form.php",
+      "contentHash": "ff89b799a29af37ca39706fbb90d04d16c65963f9ada983da3b7d88371fe12c1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": true
+    },
+    "views/vendor/products.php": {
+      "filePath": "views/vendor/products.php",
+      "contentHash": "77c60b3689f21701bc40b09de0cc945ef33f84f1e190bd6ba982f9d239482f3e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 73,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

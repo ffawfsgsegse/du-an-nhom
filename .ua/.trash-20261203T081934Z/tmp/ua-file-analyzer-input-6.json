@@ -1,0 +1,112 @@
+{
+  "projectRoot": "D:\\laragon\\www\\3DPrintHubDemo",
+  "batchFiles": [
+    {
+      "path": "assets/css/animations.css",
+      "language": "css",
+      "sizeLines": 292,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/auth.css",
+      "language": "css",
+      "sizeLines": 72,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/base.css",
+      "language": "css",
+      "sizeLines": 139,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/catalog.css",
+      "language": "css",
+      "sizeLines": 30,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/chatbot.css",
+      "language": "css",
+      "sizeLines": 57,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/components.css",
+      "language": "css",
+      "sizeLines": 161,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/dashboard.css",
+      "language": "css",
+      "sizeLines": 5,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/footer.css",
+      "language": "css",
+      "sizeLines": 35,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/header.css",
+      "language": "css",
+      "sizeLines": 433,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/home.css",
+      "language": "css",
+      "sizeLines": 259,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/marketplace.css",
+      "language": "css",
+      "sizeLines": 22,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/product.css",
+      "language": "css",
+      "sizeLines": 60,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/responsive.css",
+      "language": "css",
+      "sizeLines": 100,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/responsive_marketplace.css",
+      "language": "css",
+      "sizeLines": 2,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/vendor_portal.css",
+      "language": "css",
+      "sizeLines": 76,
+      "fileCategory": "markup"
+    }
+  ],
+  "batchImportData": {
+    "assets/css/animations.css": [],
+    "assets/css/auth.css": [],
+    "assets/css/base.css": [],
+    "assets/css/catalog.css": [],
+    "assets/css/chatbot.css": [],
+    "assets/css/components.css": [],
+    "assets/css/dashboard.css": [],
+    "assets/css/footer.css": [],
+    "assets/css/header.css": [],
+    "assets/css/home.css": [],
+    "assets/css/marketplace.css": [],
+    "assets/css/product.css": [],
+    "assets/css/responsive.css": [],
+    "assets/css/responsive_marketplace.css": [],
+    "assets/css/vendor_portal.css": []
+  }
+}

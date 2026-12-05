@@ -1,0 +1,4368 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 23,
+  "filesSkipped": [
+    "uploads/.htaccess",
+    "uploads/products/.htaccess"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 23,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 23,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "tests/e2e/lib/CgiClient.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 823,
+      "nonEmptyLines": 763,
+      "functions": [
+        {
+          "name": "__construct",
+          "startLine": 15,
+          "endLine": 25,
+          "params": [
+            "$projectRoot",
+            "$phpCgiPath",
+            "$tmpDir"
+          ]
+        },
+        {
+          "name": "request",
+          "startLine": 33,
+          "endLine": 179,
+          "params": [
+            "$method",
+            "$uri",
+            "$body",
+            "$headers",
+            "$files"
+          ]
+        },
+        {
+          "name": "get",
+          "startLine": 185,
+          "endLine": 192,
+          "params": [
+            "$uri",
+            "$query",
+            "$headers"
+          ]
+        },
+        {
+          "name": "postForm",
+          "startLine": 198,
+          "endLine": 201,
+          "params": [
+            "$uri",
+            "$fields",
+            "$headers"
+          ]
+        },
+        {
+          "name": "postMultipart",
+          "startLine": 208,
+          "endLine": 211,
+          "params": [
+            "$uri",
+            "$fields",
+            "$files",
+            "$headers"
+          ]
+        },
+        {
+          "name": "followRedirects",
+          "startLine": 213,
+          "endLine": 236,
+          "params": [
+            "$response",
+            "$maxHops"
+          ]
+        },
+        {
+          "name": "extractForms",
+          "startLine": 250,
+          "endLine": 365,
+          "params": [
+            "$html"
+          ]
+        },
+        {
+          "name": "findForm",
+          "startLine": 370,
+          "endLine": 401,
+          "params": [
+            "$html",
+            "$actionName",
+            "$matchFields"
+          ]
+        },
+        {
+          "name": "findFormByFields",
+          "startLine": 407,
+          "endLine": 433,
+          "params": [
+            "$html",
+            "$requiredFields",
+            "$matchFields"
+          ]
+        },
+        {
+          "name": "extractCsrf",
+          "startLine": 438,
+          "endLine": 453,
+          "params": [
+            "$html",
+            "$actionName",
+            "$matchFields"
+          ]
+        },
+        {
+          "name": "submitForm",
+          "startLine": 460,
+          "endLine": 470,
+          "params": [
+            "$html",
+            "$actionName",
+            "$overrides",
+            "$files",
+            "$followRedirects",
+            "$matchFields"
+          ]
+        },
+        {
+          "name": "submitParsedForm",
+          "startLine": 476,
+          "endLine": 519,
+          "params": [
+            "$form",
+            "$actionName",
+            "$overrides",
+            "$files",
+            "$followRedirects"
+          ]
+        },
+        {
+          "name": "extractPaginationLinks",
+          "startLine": 524,
+          "endLine": 551,
+          "params": [
+            "$html"
+          ]
+        },
+        {
+          "name": "resolvePaginationPage2",
+          "startLine": 556,
+          "endLine": 596,
+          "params": [
+            "$html",
+            "$context"
+          ]
+        },
+        {
+          "name": "parseJson",
+          "startLine": 598,
+          "endLine": 605,
+          "params": [
+            "$response"
+          ]
+        },
+        {
+          "name": "login",
+          "startLine": 607,
+          "endLine": 615,
+          "params": [
+            "$email",
+            "$password"
+          ]
+        },
+        {
+          "name": "loginAndFollow",
+          "startLine": 617,
+          "endLine": 622,
+          "params": [
+            "$email",
+            "$password"
+          ]
+        },
+        {
+          "name": "logout",
+          "startLine": 624,
+          "endLine": 628,
+          "params": []
+        },
+        {
+          "name": "resetSession",
+          "startLine": 630,
+          "endLine": 634,
+          "params": []
+        },
+        {
+          "name": "cookie",
+          "startLine": 636,
+          "endLine": 639,
+          "params": [
+            "$name"
+          ]
+        },
+        {
+          "name": "makePngBytes",
+          "startLine": 641,
+          "endLine": 654,
+          "params": [
+            "$w",
+            "$h"
+          ]
+        },
+        {
+          "name": "makeJpegBytes",
+          "startLine": 656,
+          "endLine": 669,
+          "params": [
+            "$w",
+            "$h"
+          ]
+        },
+        {
+          "name": "makeWebpBytes",
+          "startLine": 671,
+          "endLine": 684,
+          "params": [
+            "$w",
+            "$h"
+          ]
+        },
+        {
+          "name": "makeInvalidBytes",
+          "startLine": 686,
+          "endLine": 689,
+          "params": []
+        },
+        {
+          "name": "buildMultipartBody",
+          "startLine": 695,
+          "endLine": 716,
+          "params": [
+            "$boundary",
+            "$fields",
+            "$files"
+          ]
+        },
+        {
+          "name": "flattenFields",
+          "startLine": 722,
+          "endLine": 732,
+          "params": [
+            "$input",
+            "$prefix",
+            "$out"
+          ]
+        },
+        {
+          "name": "parseCgiResponse",
+          "startLine": 737,
+          "endLine": 792,
+          "params": [
+            "$raw",
+            "$stderr"
+          ]
+        },
+        {
+          "name": "applySetCookie",
+          "startLine": 794,
+          "endLine": 822,
+          "params": [
+            "$headerValue"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "CgiClient",
+          "startLine": 4,
+          "endLine": 823,
+          "methods": [
+            "__construct",
+            "request",
+            "get",
+            "postForm",
+            "postMultipart",
+            "followRedirects",
+            "extractForms",
+            "findForm",
+            "findFormByFields",
+            "extractCsrf",
+            "submitForm",
+            "submitParsedForm",
+            "extractPaginationLinks",
+            "resolvePaginationPage2",
+            "parseJson",
+            "login",
+            "loginAndFollow",
+            "logout",
+            "resetSession",
+            "cookie",
+            "makePngBytes",
+            "makeJpegBytes",
+            "makeWebpBytes",
+            "makeInvalidBytes",
+            "buildMultipartBody",
+            "flattenFields",
+            "parseCgiResponse",
+            "applySetCookie"
+          ],
+          "properties": [
+            "projectRoot",
+            "realRoot",
+            "phpCgiPath",
+            "tmpDir",
+            "cookies",
+            "lastUri"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CgiClient",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__construct",
+          "callee": "rtrim",
+          "lineNumber": 17
+        },
+        {
+          "caller": "__construct",
+          "callee": "realpath",
+          "lineNumber": 18
+        },
+        {
+          "caller": "__construct",
+          "callee": "rtrim",
+          "lineNumber": 24
+        },
+        {
+          "caller": "request",
+          "callee": "parse_url",
+          "lineNumber": 35
+        },
+        {
+          "caller": "request",
+          "callee": "ltrim",
+          "lineNumber": 39
+        },
+        {
+          "caller": "request",
+          "callee": "str_replace",
+          "lineNumber": 45
+        },
+        {
+          "caller": "request",
+          "callee": "realpath",
+          "lineNumber": 46
+        },
+        {
+          "caller": "request",
+          "callee": "is_file",
+          "lineNumber": 47
+        },
+        {
+          "caller": "request",
+          "callee": "str_starts_with",
+          "lineNumber": 47
+        },
+        {
+          "caller": "request",
+          "callee": "strtolower",
+          "lineNumber": 47
+        },
+        {
+          "caller": "request",
+          "callee": "strtolower",
+          "lineNumber": 47
+        },
+        {
+          "caller": "request",
+          "callee": "str_replace",
+          "lineNumber": 51
+        },
+        {
+          "caller": "request",
+          "callee": "strtoupper",
+          "lineNumber": 53
+        },
+        {
+          "caller": "request",
+          "callee": "getenv",
+          "lineNumber": 55
+        },
+        {
+          "caller": "request",
+          "callee": "is_array",
+          "lineNumber": 56
+        },
+        {
+          "caller": "request",
+          "callee": "implode",
+          "lineNumber": 94
+        },
+        {
+          "caller": "request",
+          "callee": "bin2hex",
+          "lineNumber": 100
+        },
+        {
+          "caller": "request",
+          "callee": "random_bytes",
+          "lineNumber": 100
+        },
+        {
+          "caller": "request",
+          "callee": "is_array",
+          "lineNumber": 101
+        },
+        {
+          "caller": "request",
+          "callee": "$this->buildMultipartBody",
+          "lineNumber": 102
+        },
+        {
+          "caller": "request",
+          "callee": "is_array",
+          "lineNumber": 104
+        },
+        {
+          "caller": "request",
+          "callee": "http_build_query",
+          "lineNumber": 105
+        },
+        {
+          "caller": "request",
+          "callee": "is_string",
+          "lineNumber": 107
+        },
+        {
+          "caller": "request",
+          "callee": "in_array",
+          "lineNumber": 115
+        },
+        {
+          "caller": "request",
+          "callee": "strlen",
+          "lineNumber": 116
+        },
+        {
+          "caller": "request",
+          "callee": "strtolower",
+          "lineNumber": 120
+        },
+        {
+          "caller": "request",
+          "callee": "strtoupper",
+          "lineNumber": 124
+        },
+        {
+          "caller": "request",
+          "callee": "str_replace",
+          "lineNumber": 124
+        },
+        {
+          "caller": "request",
+          "callee": "proc_open",
+          "lineNumber": 142
+        },
+        {
+          "caller": "request",
+          "callee": "is_resource",
+          "lineNumber": 143
+        },
+        {
+          "caller": "request",
+          "callee": "strlen",
+          "lineNumber": 148
+        },
+        {
+          "caller": "request",
+          "callee": "fwrite",
+          "lineNumber": 150
+        },
+        {
+          "caller": "request",
+          "callee": "substr",
+          "lineNumber": 150
+        },
+        {
+          "caller": "request",
+          "callee": "fclose",
+          "lineNumber": 156
+        },
+        {
+          "caller": "request",
+          "callee": "stream_get_contents",
+          "lineNumber": 158
+        },
+        {
+          "caller": "request",
+          "callee": "fclose",
+          "lineNumber": 159
+        },
+        {
+          "caller": "request",
+          "callee": "stream_get_contents",
+          "lineNumber": 160
+        },
+        {
+          "caller": "request",
+          "callee": "fclose",
+          "lineNumber": 161
+        },
+        {
+          "caller": "request",
+          "callee": "proc_close",
+          "lineNumber": 162
+        },
+        {
+          "caller": "request",
+          "callee": "is_string",
+          "lineNumber": 164
+        },
+        {
+          "caller": "request",
+          "callee": "is_string",
+          "lineNumber": 167
+        },
+        {
+          "caller": "request",
+          "callee": "trim",
+          "lineNumber": 170
+        },
+        {
+          "caller": "request",
+          "callee": "trim",
+          "lineNumber": 171
+        },
+        {
+          "caller": "request",
+          "callee": "trim",
+          "lineNumber": 171
+        },
+        {
+          "caller": "request",
+          "callee": "$this->parseCgiResponse",
+          "lineNumber": 178
+        },
+        {
+          "caller": "get",
+          "callee": "str_contains",
+          "lineNumber": 188
+        },
+        {
+          "caller": "get",
+          "callee": "http_build_query",
+          "lineNumber": 189
+        },
+        {
+          "caller": "get",
+          "callee": "$this->request",
+          "lineNumber": 191
+        },
+        {
+          "caller": "postForm",
+          "callee": "$this->request",
+          "lineNumber": 200
+        },
+        {
+          "caller": "postMultipart",
+          "callee": "$this->request",
+          "lineNumber": 210
+        },
+        {
+          "caller": "followRedirects",
+          "callee": "in_array",
+          "lineNumber": 216
+        },
+        {
+          "caller": "followRedirects",
+          "callee": "Assertions::fail",
+          "lineNumber": 218
+        },
+        {
+          "caller": "followRedirects",
+          "callee": "Assertions::fail",
+          "lineNumber": 222
+        },
+        {
+          "caller": "followRedirects",
+          "callee": "parse_url",
+          "lineNumber": 224
+        },
+        {
+          "caller": "followRedirects",
+          "callee": "ltrim",
+          "lineNumber": 225
+        },
+        {
+          "caller": "followRedirects",
+          "callee": "isset",
+          "lineNumber": 229
+        },
+        {
+          "caller": "followRedirects",
+          "callee": "$this->get",
+          "lineNumber": 232
+        },
+        {
+          "caller": "extractForms",
+          "callee": "trim",
+          "lineNumber": 252
+        },
+        {
+          "caller": "extractForms",
+          "callee": "libxml_use_internal_errors",
+          "lineNumber": 255
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$dom->loadHTML",
+          "lineNumber": 258
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$xpath->query",
+          "lineNumber": 260
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$xpath->query",
+          "lineNumber": 274
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$ctrl->hasAttribute",
+          "lineNumber": 277
+        },
+        {
+          "caller": "extractForms",
+          "callee": "strtolower",
+          "lineNumber": 280
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$ctrl->getAttribute",
+          "lineNumber": 281
+        },
+        {
+          "caller": "extractForms",
+          "callee": "strtolower",
+          "lineNumber": 284
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$ctrl->getAttribute",
+          "lineNumber": 284
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$ctrl->getAttribute",
+          "lineNumber": 287
+        },
+        {
+          "caller": "extractForms",
+          "callee": "trim",
+          "lineNumber": 289
+        },
+        {
+          "caller": "extractForms",
+          "callee": "strtolower",
+          "lineNumber": 303
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$ctrl->getAttribute",
+          "lineNumber": 303
+        },
+        {
+          "caller": "extractForms",
+          "callee": "in_array",
+          "lineNumber": 304
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$ctrl->getAttribute",
+          "lineNumber": 307
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$ctrl->getAttribute",
+          "lineNumber": 309
+        },
+        {
+          "caller": "extractForms",
+          "callee": "in_array",
+          "lineNumber": 316
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$ctrl->hasAttribute",
+          "lineNumber": 317
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$ctrl->hasAttribute",
+          "lineNumber": 318
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$ctrl->getAttribute",
+          "lineNumber": 318
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$ctrl->getAttribute",
+          "lineNumber": 322
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$xpath->query",
+          "lineNumber": 328
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$opt->hasAttribute",
+          "lineNumber": 331
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$opt->hasAttribute",
+          "lineNumber": 334
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$opt->getAttribute",
+          "lineNumber": 334
+        },
+        {
+          "caller": "extractForms",
+          "callee": "trim",
+          "lineNumber": 334
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$opt->hasAttribute",
+          "lineNumber": 338
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$formEl->getAttribute",
+          "lineNumber": 350
+        },
+        {
+          "caller": "extractForms",
+          "callee": "strtoupper",
+          "lineNumber": 351
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$formEl->getAttribute",
+          "lineNumber": 351
+        },
+        {
+          "caller": "extractForms",
+          "callee": "strtolower",
+          "lineNumber": 352
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$formEl->getAttribute",
+          "lineNumber": 352
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$formEl->getAttribute",
+          "lineNumber": 353
+        },
+        {
+          "caller": "extractForms",
+          "callee": "$formEl->getAttribute",
+          "lineNumber": 354
+        },
+        {
+          "caller": "extractForms",
+          "callee": "array_values",
+          "lineNumber": 356
+        },
+        {
+          "caller": "extractForms",
+          "callee": "array_unique",
+          "lineNumber": 356
+        },
+        {
+          "caller": "extractForms",
+          "callee": "libxml_clear_errors",
+          "lineNumber": 362
+        },
+        {
+          "caller": "extractForms",
+          "callee": "libxml_use_internal_errors",
+          "lineNumber": 363
+        },
+        {
+          "caller": "findForm",
+          "callee": "$this->extractForms",
+          "lineNumber": 372
+        },
+        {
+          "caller": "findForm",
+          "callee": "array_key_exists",
+          "lineNumber": 390
+        },
+        {
+          "caller": "findForm",
+          "callee": "json_encode",
+          "lineNumber": 399
+        },
+        {
+          "caller": "findForm",
+          "callee": "Assertions::fail",
+          "lineNumber": 400
+        },
+        {
+          "caller": "findFormByFields",
+          "callee": "$this->extractForms",
+          "lineNumber": 409
+        },
+        {
+          "caller": "findFormByFields",
+          "callee": "in_array",
+          "lineNumber": 413
+        },
+        {
+          "caller": "findFormByFields",
+          "callee": "array_key_exists",
+          "lineNumber": 423
+        },
+        {
+          "caller": "findFormByFields",
+          "callee": "Assertions::fail",
+          "lineNumber": 432
+        },
+        {
+          "caller": "findFormByFields",
+          "callee": "implode",
+          "lineNumber": 432
+        },
+        {
+          "caller": "extractCsrf",
+          "callee": "$this->findForm",
+          "lineNumber": 441
+        },
+        {
+          "caller": "extractCsrf",
+          "callee": "isset",
+          "lineNumber": 442
+        },
+        {
+          "caller": "extractCsrf",
+          "callee": "Assertions::fail",
+          "lineNumber": 443
+        },
+        {
+          "caller": "extractCsrf",
+          "callee": "$this->extractForms",
+          "lineNumber": 447
+        },
+        {
+          "caller": "extractCsrf",
+          "callee": "isset",
+          "lineNumber": 448
+        },
+        {
+          "caller": "extractCsrf",
+          "callee": "Assertions::fail",
+          "lineNumber": 452
+        },
+        {
+          "caller": "submitForm",
+          "callee": "$this->findForm",
+          "lineNumber": 468
+        },
+        {
+          "caller": "submitForm",
+          "callee": "$this->submitParsedForm",
+          "lineNumber": 469
+        },
+        {
+          "caller": "submitParsedForm",
+          "callee": "array_key_exists",
+          "lineNumber": 484
+        },
+        {
+          "caller": "submitParsedForm",
+          "callee": "array_key_exists",
+          "lineNumber": 486
+        },
+        {
+          "caller": "submitParsedForm",
+          "callee": "count",
+          "lineNumber": 493
+        },
+        {
+          "caller": "submitParsedForm",
+          "callee": "$this->get",
+          "lineNumber": 511
+        },
+        {
+          "caller": "submitParsedForm",
+          "callee": "str_contains",
+          "lineNumber": 512
+        },
+        {
+          "caller": "submitParsedForm",
+          "callee": "$this->postMultipart",
+          "lineNumber": 513
+        },
+        {
+          "caller": "submitParsedForm",
+          "callee": "$this->postForm",
+          "lineNumber": 515
+        },
+        {
+          "caller": "submitParsedForm",
+          "callee": "$this->followRedirects",
+          "lineNumber": 518
+        },
+        {
+          "caller": "extractPaginationLinks",
+          "callee": "trim",
+          "lineNumber": 526
+        },
+        {
+          "caller": "extractPaginationLinks",
+          "callee": "libxml_use_internal_errors",
+          "lineNumber": 529
+        },
+        {
+          "caller": "extractPaginationLinks",
+          "callee": "$dom->loadHTML",
+          "lineNumber": 532
+        },
+        {
+          "caller": "extractPaginationLinks",
+          "callee": "$xpath->query",
+          "lineNumber": 534
+        },
+        {
+          "caller": "extractPaginationLinks",
+          "callee": "trim",
+          "lineNumber": 540
+        },
+        {
+          "caller": "extractPaginationLinks",
+          "callee": "$a->getAttribute",
+          "lineNumber": 541
+        },
+        {
+          "caller": "extractPaginationLinks",
+          "callee": "libxml_clear_errors",
+          "lineNumber": 548
+        },
+        {
+          "caller": "extractPaginationLinks",
+          "callee": "libxml_use_internal_errors",
+          "lineNumber": 549
+        },
+        {
+          "caller": "resolvePaginationPage2",
+          "callee": "$this->extractPaginationLinks",
+          "lineNumber": 558
+        },
+        {
+          "caller": "resolvePaginationPage2",
+          "callee": "Assertions::assertTrue",
+          "lineNumber": 566
+        },
+        {
+          "caller": "resolvePaginationPage2",
+          "callee": "is_string",
+          "lineNumber": 567
+        },
+        {
+          "caller": "resolvePaginationPage2",
+          "callee": "parse_url",
+          "lineNumber": 570
+        },
+        {
+          "caller": "resolvePaginationPage2",
+          "callee": "parse_str",
+          "lineNumber": 571
+        },
+        {
+          "caller": "resolvePaginationPage2",
+          "callee": "array_key_exists",
+          "lineNumber": 575
+        },
+        {
+          "caller": "resolvePaginationPage2",
+          "callee": "in_array",
+          "lineNumber": 583
+        },
+        {
+          "caller": "resolvePaginationPage2",
+          "callee": "Assertions::assertTrue",
+          "lineNumber": 589
+        },
+        {
+          "caller": "resolvePaginationPage2",
+          "callee": "Assertions::assertTrue",
+          "lineNumber": 590
+        },
+        {
+          "caller": "parseJson",
+          "callee": "json_decode",
+          "lineNumber": 600
+        },
+        {
+          "caller": "parseJson",
+          "callee": "is_array",
+          "lineNumber": 601
+        },
+        {
+          "caller": "parseJson",
+          "callee": "Assertions::fail",
+          "lineNumber": 602
+        },
+        {
+          "caller": "login",
+          "callee": "$this->get",
+          "lineNumber": 609
+        },
+        {
+          "caller": "login",
+          "callee": "Assertions::assertHttpStatus",
+          "lineNumber": 610
+        },
+        {
+          "caller": "login",
+          "callee": "$this->submitForm",
+          "lineNumber": 611
+        },
+        {
+          "caller": "loginAndFollow",
+          "callee": "$this->login",
+          "lineNumber": 619
+        },
+        {
+          "caller": "loginAndFollow",
+          "callee": "Assertions::assertHttpStatus",
+          "lineNumber": 620
+        },
+        {
+          "caller": "loginAndFollow",
+          "callee": "$this->followRedirects",
+          "lineNumber": 621
+        },
+        {
+          "caller": "logout",
+          "callee": "$this->get",
+          "lineNumber": 626
+        },
+        {
+          "caller": "logout",
+          "callee": "$this->submitForm",
+          "lineNumber": 627
+        },
+        {
+          "caller": "makePngBytes",
+          "callee": "imagecreatetruecolor",
+          "lineNumber": 643
+        },
+        {
+          "caller": "makePngBytes",
+          "callee": "imagecolorallocate",
+          "lineNumber": 647
+        },
+        {
+          "caller": "makePngBytes",
+          "callee": "imagefilledrectangle",
+          "lineNumber": 648
+        },
+        {
+          "caller": "makePngBytes",
+          "callee": "ob_start",
+          "lineNumber": 649
+        },
+        {
+          "caller": "makePngBytes",
+          "callee": "imagepng",
+          "lineNumber": 650
+        },
+        {
+          "caller": "makePngBytes",
+          "callee": "ob_get_clean",
+          "lineNumber": 651
+        },
+        {
+          "caller": "makePngBytes",
+          "callee": "imagedestroy",
+          "lineNumber": 652
+        },
+        {
+          "caller": "makeJpegBytes",
+          "callee": "imagecreatetruecolor",
+          "lineNumber": 658
+        },
+        {
+          "caller": "makeJpegBytes",
+          "callee": "imagecolorallocate",
+          "lineNumber": 662
+        },
+        {
+          "caller": "makeJpegBytes",
+          "callee": "imagefilledrectangle",
+          "lineNumber": 663
+        },
+        {
+          "caller": "makeJpegBytes",
+          "callee": "ob_start",
+          "lineNumber": 664
+        },
+        {
+          "caller": "makeJpegBytes",
+          "callee": "imagejpeg",
+          "lineNumber": 665
+        },
+        {
+          "caller": "makeJpegBytes",
+          "callee": "ob_get_clean",
+          "lineNumber": 666
+        },
+        {
+          "caller": "makeJpegBytes",
+          "callee": "imagedestroy",
+          "lineNumber": 667
+        },
+        {
+          "caller": "makeWebpBytes",
+          "callee": "imagecreatetruecolor",
+          "lineNumber": 673
+        },
+        {
+          "caller": "makeWebpBytes",
+          "callee": "imagecolorallocate",
+          "lineNumber": 677
+        },
+        {
+          "caller": "makeWebpBytes",
+          "callee": "imagefilledrectangle",
+          "lineNumber": 678
+        },
+        {
+          "caller": "makeWebpBytes",
+          "callee": "ob_start",
+          "lineNumber": 679
+        },
+        {
+          "caller": "makeWebpBytes",
+          "callee": "imagewebp",
+          "lineNumber": 680
+        },
+        {
+          "caller": "makeWebpBytes",
+          "callee": "ob_get_clean",
+          "lineNumber": 681
+        },
+        {
+          "caller": "makeWebpBytes",
+          "callee": "imagedestroy",
+          "lineNumber": 682
+        },
+        {
+          "caller": "makeInvalidBytes",
+          "callee": "str_repeat",
+          "lineNumber": 688
+        },
+        {
+          "caller": "buildMultipartBody",
+          "callee": "$this->flattenFields",
+          "lineNumber": 699
+        },
+        {
+          "caller": "buildMultipartBody",
+          "callee": "str_replace",
+          "lineNumber": 706
+        },
+        {
+          "caller": "buildMultipartBody",
+          "callee": "str_replace",
+          "lineNumber": 707
+        },
+        {
+          "caller": "buildMultipartBody",
+          "callee": "implode",
+          "lineNumber": 715
+        },
+        {
+          "caller": "flattenFields",
+          "callee": "is_array",
+          "lineNumber": 726
+        },
+        {
+          "caller": "flattenFields",
+          "callee": "$this->flattenFields",
+          "lineNumber": 727
+        },
+        {
+          "caller": "parseCgiResponse",
+          "callee": "strpos",
+          "lineNumber": 739
+        },
+        {
+          "caller": "parseCgiResponse",
+          "callee": "strpos",
+          "lineNumber": 742
+        },
+        {
+          "caller": "parseCgiResponse",
+          "callee": "substr",
+          "lineNumber": 756
+        },
+        {
+          "caller": "parseCgiResponse",
+          "callee": "substr",
+          "lineNumber": 757
+        },
+        {
+          "caller": "parseCgiResponse",
+          "callee": "preg_split",
+          "lineNumber": 758
+        },
+        {
+          "caller": "parseCgiResponse",
+          "callee": "strpos",
+          "lineNumber": 763
+        },
+        {
+          "caller": "parseCgiResponse",
+          "callee": "trim",
+          "lineNumber": 767
+        },
+        {
+          "caller": "parseCgiResponse",
+          "callee": "substr",
+          "lineNumber": 767
+        },
+        {
+          "caller": "parseCgiResponse",
+          "callee": "trim",
+          "lineNumber": 768
+        },
+        {
+          "caller": "parseCgiResponse",
+          "callee": "substr",
+          "lineNumber": 768
+        },
+        {
+          "caller": "parseCgiResponse",
+          "callee": "strtolower",
+          "lineNumber": 769
+        },
+        {
+          "caller": "parseCgiResponse",
+          "callee": "preg_match",
+          "lineNumber": 772
+        },
+        {
+          "caller": "parseCgiResponse",
+          "callee": "$this->applySetCookie",
+          "lineNumber": 775
+        },
+        {
+          "caller": "parseCgiResponse",
+          "callee": "empty",
+          "lineNumber": 780
+        },
+        {
+          "caller": "parseCgiResponse",
+          "callee": "end",
+          "lineNumber": 781
+        },
+        {
+          "caller": "applySetCookie",
+          "callee": "explode",
+          "lineNumber": 796
+        },
+        {
+          "caller": "applySetCookie",
+          "callee": "trim",
+          "lineNumber": 797
+        },
+        {
+          "caller": "applySetCookie",
+          "callee": "strpos",
+          "lineNumber": 798
+        },
+        {
+          "caller": "applySetCookie",
+          "callee": "trim",
+          "lineNumber": 802
+        },
+        {
+          "caller": "applySetCookie",
+          "callee": "substr",
+          "lineNumber": 802
+        },
+        {
+          "caller": "applySetCookie",
+          "callee": "trim",
+          "lineNumber": 803
+        },
+        {
+          "caller": "applySetCookie",
+          "callee": "substr",
+          "lineNumber": 803
+        },
+        {
+          "caller": "applySetCookie",
+          "callee": "strtolower",
+          "lineNumber": 807
+        },
+        {
+          "caller": "applySetCookie",
+          "callee": "array_slice",
+          "lineNumber": 809
+        },
+        {
+          "caller": "applySetCookie",
+          "callee": "trim",
+          "lineNumber": 810
+        },
+        {
+          "caller": "applySetCookie",
+          "callee": "stripos",
+          "lineNumber": 811
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 28,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "tests/e2e/lib/DbFixture.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 1023,
+      "nonEmptyLines": 939,
+      "functions": [
+        {
+          "name": "__construct",
+          "startLine": 70,
+          "endLine": 76,
+          "params": [
+            "$projectRoot",
+            "$runId"
+          ]
+        },
+        {
+          "name": "fromConfig",
+          "startLine": 78,
+          "endLine": 81,
+          "params": [
+            "$projectRoot",
+            "$runId"
+          ]
+        },
+        {
+          "name": "runId",
+          "startLine": 83,
+          "endLine": 86,
+          "params": []
+        },
+        {
+          "name": "prefix",
+          "startLine": 88,
+          "endLine": 91,
+          "params": []
+        },
+        {
+          "name": "uniq",
+          "startLine": 93,
+          "endLine": 97,
+          "params": [
+            "$label"
+          ]
+        },
+        {
+          "name": "slug",
+          "startLine": 99,
+          "endLine": 105,
+          "params": [
+            "$label"
+          ]
+        },
+        {
+          "name": "pdo",
+          "startLine": 107,
+          "endLine": 128,
+          "params": []
+        },
+        {
+          "name": "probeConnection",
+          "startLine": 133,
+          "endLine": 153,
+          "params": []
+        },
+        {
+          "name": "verifySchema",
+          "startLine": 158,
+          "endLine": 218,
+          "params": []
+        },
+        {
+          "name": "row",
+          "startLine": 220,
+          "endLine": 226,
+          "params": [
+            "$sql",
+            "$params"
+          ]
+        },
+        {
+          "name": "rows",
+          "startLine": 228,
+          "endLine": 233,
+          "params": [
+            "$sql",
+            "$params"
+          ]
+        },
+        {
+          "name": "scalar",
+          "startLine": 235,
+          "endLine": 240,
+          "params": [
+            "$sql",
+            "$params"
+          ]
+        },
+        {
+          "name": "exec",
+          "startLine": 242,
+          "endLine": 247,
+          "params": [
+            "$sql",
+            "$params"
+          ]
+        },
+        {
+          "name": "trackUser",
+          "startLine": 249,
+          "endLine": 249,
+          "params": [
+            "$id"
+          ]
+        },
+        {
+          "name": "trackVendor",
+          "startLine": 250,
+          "endLine": 250,
+          "params": [
+            "$id"
+          ]
+        },
+        {
+          "name": "trackCategory",
+          "startLine": 251,
+          "endLine": 251,
+          "params": [
+            "$id"
+          ]
+        },
+        {
+          "name": "trackMaterial",
+          "startLine": 252,
+          "endLine": 252,
+          "params": [
+            "$id"
+          ]
+        },
+        {
+          "name": "trackProduct",
+          "startLine": 253,
+          "endLine": 253,
+          "params": [
+            "$id"
+          ]
+        },
+        {
+          "name": "trackQuote",
+          "startLine": 254,
+          "endLine": 254,
+          "params": [
+            "$id"
+          ]
+        },
+        {
+          "name": "trackOrder",
+          "startLine": 255,
+          "endLine": 255,
+          "params": [
+            "$id"
+          ]
+        },
+        {
+          "name": "trackReview",
+          "startLine": 256,
+          "endLine": 256,
+          "params": [
+            "$id"
+          ]
+        },
+        {
+          "name": "trackTopup",
+          "startLine": 257,
+          "endLine": 257,
+          "params": [
+            "$id"
+          ]
+        },
+        {
+          "name": "trackWalletTx",
+          "startLine": 258,
+          "endLine": 258,
+          "params": [
+            "$id"
+          ]
+        },
+        {
+          "name": "trackPayout",
+          "startLine": 259,
+          "endLine": 259,
+          "params": [
+            "$id"
+          ]
+        },
+        {
+          "name": "trackWithdrawal",
+          "startLine": 260,
+          "endLine": 260,
+          "params": [
+            "$id"
+          ]
+        },
+        {
+          "name": "trackBankRef",
+          "startLine": 261,
+          "endLine": 261,
+          "params": [
+            "$ref"
+          ]
+        },
+        {
+          "name": "trackUpload",
+          "startLine": 262,
+          "endLine": 262,
+          "params": [
+            "$relPath"
+          ]
+        },
+        {
+          "name": "createUser",
+          "startLine": 264,
+          "endLine": 281,
+          "params": [
+            "$overrides"
+          ]
+        },
+        {
+          "name": "createVendor",
+          "startLine": 283,
+          "endLine": 302,
+          "params": [
+            "$userId",
+            "$overrides"
+          ]
+        },
+        {
+          "name": "createCategory",
+          "startLine": 304,
+          "endLine": 318,
+          "params": [
+            "$overrides"
+          ]
+        },
+        {
+          "name": "createMaterial",
+          "startLine": 320,
+          "endLine": 335,
+          "params": [
+            "$vendorId",
+            "$overrides"
+          ]
+        },
+        {
+          "name": "createProduct",
+          "startLine": 337,
+          "endLine": 362,
+          "params": [
+            "$vendorId",
+            "$categoryId",
+            "$materialId",
+            "$overrides"
+          ]
+        },
+        {
+          "name": "createProductImage",
+          "startLine": 364,
+          "endLine": 375,
+          "params": [
+            "$productId",
+            "$imagePath"
+          ]
+        },
+        {
+          "name": "createOrder",
+          "startLine": 377,
+          "endLine": 402,
+          "params": [
+            "$userId",
+            "$vendorId",
+            "$overrides"
+          ]
+        },
+        {
+          "name": "createOrderItem",
+          "startLine": 404,
+          "endLine": 418,
+          "params": [
+            "$orderId",
+            "$productId",
+            "$overrides"
+          ]
+        },
+        {
+          "name": "createOrderPayment",
+          "startLine": 420,
+          "endLine": 439,
+          "params": [
+            "$orderId",
+            "$overrides"
+          ]
+        },
+        {
+          "name": "createVendorEarning",
+          "startLine": 441,
+          "endLine": 462,
+          "params": [
+            "$orderId",
+            "$vendorId",
+            "$grossAmount",
+            "$overrides"
+          ]
+        },
+        {
+          "name": "createVendorOrderSettlement",
+          "startLine": 464,
+          "endLine": 473,
+          "params": [
+            "$orderId",
+            "$amount",
+            "$adminId",
+            "$bankReference"
+          ]
+        },
+        {
+          "name": "createVendorPayout",
+          "startLine": 475,
+          "endLine": 505,
+          "params": [
+            "$vendorId",
+            "$amount",
+            "$overrides"
+          ]
+        },
+        {
+          "name": "createVendorPayoutLine",
+          "startLine": 507,
+          "endLine": 515,
+          "params": [
+            "$payoutId",
+            "$orderId",
+            "$amount"
+          ]
+        },
+        {
+          "name": "createWalletAccount",
+          "startLine": 517,
+          "endLine": 525,
+          "params": [
+            "$userId",
+            "$balance"
+          ]
+        },
+        {
+          "name": "createWalletTopup",
+          "startLine": 527,
+          "endLine": 546,
+          "params": [
+            "$userId",
+            "$amount",
+            "$overrides"
+          ]
+        },
+        {
+          "name": "createWalletTransaction",
+          "startLine": 548,
+          "endLine": 566,
+          "params": [
+            "$userId",
+            "$direction",
+            "$amount",
+            "$balanceAfter",
+            "$type",
+            "$refType",
+            "$refId",
+            "$desc"
+          ]
+        },
+        {
+          "name": "createWalletWithdrawal",
+          "startLine": 568,
+          "endLine": 613,
+          "params": [
+            "$userId",
+            "$amount",
+            "$overrides"
+          ]
+        },
+        {
+          "name": "createWithdrawalBankReceipt",
+          "startLine": 615,
+          "endLine": 622,
+          "params": [
+            "$bankReference",
+            "$sourceKind",
+            "$sourceId"
+          ]
+        },
+        {
+          "name": "createCodCollection",
+          "startLine": 624,
+          "endLine": 632,
+          "params": [
+            "$orderId",
+            "$collectedBy",
+            "$note"
+          ]
+        },
+        {
+          "name": "createDemoPayment",
+          "startLine": 634,
+          "endLine": 647,
+          "params": [
+            "$overrides"
+          ]
+        },
+        {
+          "name": "createReview",
+          "startLine": 649,
+          "endLine": 658,
+          "params": [
+            "$userId",
+            "$productId",
+            "$rating",
+            "$comment"
+          ]
+        },
+        {
+          "name": "cleanup",
+          "startLine": 660,
+          "endLine": 853,
+          "params": []
+        },
+        {
+          "name": "resolveDbConfig",
+          "startLine": 858,
+          "endLine": 935,
+          "params": []
+        },
+        {
+          "name": "nextSignificant",
+          "startLine": 937,
+          "endLine": 947,
+          "params": [
+            "$tokens",
+            "$start"
+          ]
+        },
+        {
+          "name": "unquote",
+          "startLine": 949,
+          "endLine": 960,
+          "params": [
+            "$literal"
+          ]
+        },
+        {
+          "name": "escapeLike",
+          "startLine": 962,
+          "endLine": 965,
+          "params": [
+            "$s"
+          ]
+        },
+        {
+          "name": "mergeIds",
+          "startLine": 972,
+          "endLine": 975,
+          "params": [
+            "$a",
+            "$b"
+          ]
+        },
+        {
+          "name": "fetchIds",
+          "startLine": 980,
+          "endLine": 985,
+          "params": [
+            "$pdo",
+            "$sql",
+            "$params"
+          ]
+        },
+        {
+          "name": "fetchIdsIn",
+          "startLine": 991,
+          "endLine": 1000,
+          "params": [
+            "$pdo",
+            "$sqlPrefix",
+            "$ids"
+          ]
+        },
+        {
+          "name": "deleteIn",
+          "startLine": 1005,
+          "endLine": 1014,
+          "params": [
+            "$pdo",
+            "$sqlPrefix",
+            "$values"
+          ]
+        },
+        {
+          "name": "placeholders",
+          "startLine": 1019,
+          "endLine": 1022,
+          "params": [
+            "$values"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "DbFixture",
+          "startLine": 4,
+          "endLine": 1023,
+          "methods": [
+            "__construct",
+            "fromConfig",
+            "runId",
+            "prefix",
+            "uniq",
+            "slug",
+            "pdo",
+            "probeConnection",
+            "verifySchema",
+            "row",
+            "rows",
+            "scalar",
+            "exec",
+            "trackUser",
+            "trackVendor",
+            "trackCategory",
+            "trackMaterial",
+            "trackProduct",
+            "trackQuote",
+            "trackOrder",
+            "trackReview",
+            "trackTopup",
+            "trackWalletTx",
+            "trackPayout",
+            "trackWithdrawal",
+            "trackBankRef",
+            "trackUpload",
+            "createUser",
+            "createVendor",
+            "createCategory",
+            "createMaterial",
+            "createProduct",
+            "createProductImage",
+            "createOrder",
+            "createOrderItem",
+            "createOrderPayment",
+            "createVendorEarning",
+            "createVendorOrderSettlement",
+            "createVendorPayout",
+            "createVendorPayoutLine",
+            "createWalletAccount",
+            "createWalletTopup",
+            "createWalletTransaction",
+            "createWalletWithdrawal",
+            "createWithdrawalBankReceipt",
+            "createCodCollection",
+            "createDemoPayment",
+            "createReview",
+            "cleanup",
+            "resolveDbConfig",
+            "nextSignificant",
+            "unquote",
+            "escapeLike",
+            "mergeIds",
+            "fetchIds",
+            "fetchIdsIn",
+            "deleteIn",
+            "placeholders"
+          ],
+          "properties": [
+            "projectRoot",
+            "runId",
+            "prefix",
+            "seq",
+            "dbConfig",
+            "pdo",
+            "users",
+            "vendors",
+            "categories",
+            "materials",
+            "products",
+            "quotes",
+            "orders",
+            "reviews",
+            "topups",
+            "walletTxIds",
+            "payouts",
+            "withdrawals",
+            "bankRefs",
+            "uploads"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "DbFixture",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__construct",
+          "callee": "rtrim",
+          "lineNumber": 72
+        },
+        {
+          "caller": "__construct",
+          "callee": "bin2hex",
+          "lineNumber": 73
+        },
+        {
+          "caller": "__construct",
+          "callee": "random_bytes",
+          "lineNumber": 73
+        },
+        {
+          "caller": "__construct",
+          "callee": "$this->resolveDbConfig",
+          "lineNumber": 75
+        },
+        {
+          "caller": "slug",
+          "callee": "strtolower",
+          "lineNumber": 102
+        },
+        {
+          "caller": "slug",
+          "callee": "preg_replace",
+          "lineNumber": 102
+        },
+        {
+          "caller": "slug",
+          "callee": "trim",
+          "lineNumber": 103
+        },
+        {
+          "caller": "pdo",
+          "callee": "sprintf",
+          "lineNumber": 110
+        },
+        {
+          "caller": "probeConnection",
+          "callee": "$this->pdo()->query",
+          "lineNumber": 136
+        },
+        {
+          "caller": "probeConnection",
+          "callee": "$this->pdo",
+          "lineNumber": 136
+        },
+        {
+          "caller": "probeConnection",
+          "callee": "$e->getMessage",
+          "lineNumber": 150
+        },
+        {
+          "caller": "verifySchema",
+          "callee": "$this->pdo",
+          "lineNumber": 160
+        },
+        {
+          "caller": "verifySchema",
+          "callee": "$pdo->query",
+          "lineNumber": 161
+        },
+        {
+          "caller": "verifySchema",
+          "callee": "$stmt->fetchAll",
+          "lineNumber": 163
+        },
+        {
+          "caller": "verifySchema",
+          "callee": "isset",
+          "lineNumber": 169
+        },
+        {
+          "caller": "verifySchema",
+          "callee": "$pdo->query",
+          "lineNumber": 174
+        },
+        {
+          "caller": "verifySchema",
+          "callee": "$colStmt->fetchAll",
+          "lineNumber": 178
+        },
+        {
+          "caller": "verifySchema",
+          "callee": "isset",
+          "lineNumber": 199
+        },
+        {
+          "caller": "verifySchema",
+          "callee": "str_contains",
+          "lineNumber": 206
+        },
+        {
+          "caller": "row",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 222
+        },
+        {
+          "caller": "row",
+          "callee": "$this->pdo",
+          "lineNumber": 222
+        },
+        {
+          "caller": "row",
+          "callee": "$stmt->execute",
+          "lineNumber": 223
+        },
+        {
+          "caller": "row",
+          "callee": "$stmt->fetch",
+          "lineNumber": 224
+        },
+        {
+          "caller": "rows",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 230
+        },
+        {
+          "caller": "rows",
+          "callee": "$this->pdo",
+          "lineNumber": 230
+        },
+        {
+          "caller": "rows",
+          "callee": "$stmt->execute",
+          "lineNumber": 231
+        },
+        {
+          "caller": "rows",
+          "callee": "$stmt->fetchAll",
+          "lineNumber": 232
+        },
+        {
+          "caller": "scalar",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 237
+        },
+        {
+          "caller": "scalar",
+          "callee": "$this->pdo",
+          "lineNumber": 237
+        },
+        {
+          "caller": "scalar",
+          "callee": "$stmt->execute",
+          "lineNumber": 238
+        },
+        {
+          "caller": "scalar",
+          "callee": "$stmt->fetchColumn",
+          "lineNumber": 239
+        },
+        {
+          "caller": "exec",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 244
+        },
+        {
+          "caller": "exec",
+          "callee": "$this->pdo",
+          "lineNumber": 244
+        },
+        {
+          "caller": "exec",
+          "callee": "$stmt->execute",
+          "lineNumber": 245
+        },
+        {
+          "caller": "exec",
+          "callee": "$stmt->rowCount",
+          "lineNumber": 246
+        },
+        {
+          "caller": "createUser",
+          "callee": "password_hash",
+          "lineNumber": 267
+        },
+        {
+          "caller": "createUser",
+          "callee": "$this->uniq",
+          "lineNumber": 268
+        },
+        {
+          "caller": "createUser",
+          "callee": "strtolower",
+          "lineNumber": 269
+        },
+        {
+          "caller": "createUser",
+          "callee": "$this->uniq",
+          "lineNumber": 269
+        },
+        {
+          "caller": "createUser",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 274
+        },
+        {
+          "caller": "createUser",
+          "callee": "$this->pdo",
+          "lineNumber": 274
+        },
+        {
+          "caller": "createUser",
+          "callee": "$stmt->execute",
+          "lineNumber": 277
+        },
+        {
+          "caller": "createUser",
+          "callee": "$this->pdo()->lastInsertId",
+          "lineNumber": 278
+        },
+        {
+          "caller": "createUser",
+          "callee": "$this->pdo",
+          "lineNumber": 278
+        },
+        {
+          "caller": "createVendor",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 285
+        },
+        {
+          "caller": "createVendor",
+          "callee": "$this->pdo",
+          "lineNumber": 285
+        },
+        {
+          "caller": "createVendor",
+          "callee": "$stmt->execute",
+          "lineNumber": 289
+        },
+        {
+          "caller": "createVendor",
+          "callee": "$this->uniq",
+          "lineNumber": 291
+        },
+        {
+          "caller": "createVendor",
+          "callee": "$this->pdo()->lastInsertId",
+          "lineNumber": 299
+        },
+        {
+          "caller": "createVendor",
+          "callee": "$this->pdo",
+          "lineNumber": 299
+        },
+        {
+          "caller": "createCategory",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 306
+        },
+        {
+          "caller": "createCategory",
+          "callee": "$this->pdo",
+          "lineNumber": 306
+        },
+        {
+          "caller": "createCategory",
+          "callee": "$stmt->execute",
+          "lineNumber": 309
+        },
+        {
+          "caller": "createCategory",
+          "callee": "$this->uniq",
+          "lineNumber": 310
+        },
+        {
+          "caller": "createCategory",
+          "callee": "$this->slug",
+          "lineNumber": 311
+        },
+        {
+          "caller": "createCategory",
+          "callee": "$this->pdo()->lastInsertId",
+          "lineNumber": 315
+        },
+        {
+          "caller": "createCategory",
+          "callee": "$this->pdo",
+          "lineNumber": 315
+        },
+        {
+          "caller": "createMaterial",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 322
+        },
+        {
+          "caller": "createMaterial",
+          "callee": "$this->pdo",
+          "lineNumber": 322
+        },
+        {
+          "caller": "createMaterial",
+          "callee": "$stmt->execute",
+          "lineNumber": 325
+        },
+        {
+          "caller": "createMaterial",
+          "callee": "$this->uniq",
+          "lineNumber": 327
+        },
+        {
+          "caller": "createMaterial",
+          "callee": "$this->pdo()->lastInsertId",
+          "lineNumber": 332
+        },
+        {
+          "caller": "createMaterial",
+          "callee": "$this->pdo",
+          "lineNumber": 332
+        },
+        {
+          "caller": "createProduct",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 339
+        },
+        {
+          "caller": "createProduct",
+          "callee": "$this->pdo",
+          "lineNumber": 339
+        },
+        {
+          "caller": "createProduct",
+          "callee": "$stmt->execute",
+          "lineNumber": 343
+        },
+        {
+          "caller": "createProduct",
+          "callee": "$this->uniq",
+          "lineNumber": 347
+        },
+        {
+          "caller": "createProduct",
+          "callee": "array_key_exists",
+          "lineNumber": 354
+        },
+        {
+          "caller": "createProduct",
+          "callee": "array_key_exists",
+          "lineNumber": 355
+        },
+        {
+          "caller": "createProduct",
+          "callee": "array_key_exists",
+          "lineNumber": 356
+        },
+        {
+          "caller": "createProduct",
+          "callee": "array_key_exists",
+          "lineNumber": 357
+        },
+        {
+          "caller": "createProduct",
+          "callee": "$this->pdo()->lastInsertId",
+          "lineNumber": 359
+        },
+        {
+          "caller": "createProduct",
+          "callee": "$this->pdo",
+          "lineNumber": 359
+        },
+        {
+          "caller": "createProductImage",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 366
+        },
+        {
+          "caller": "createProductImage",
+          "callee": "$this->pdo",
+          "lineNumber": 366
+        },
+        {
+          "caller": "createProductImage",
+          "callee": "$stmt->execute",
+          "lineNumber": 370
+        },
+        {
+          "caller": "createProductImage",
+          "callee": "$this->trackProduct",
+          "lineNumber": 371
+        },
+        {
+          "caller": "createProductImage",
+          "callee": "str_starts_with",
+          "lineNumber": 372
+        },
+        {
+          "caller": "createOrder",
+          "callee": "strtoupper",
+          "lineNumber": 380
+        },
+        {
+          "caller": "createOrder",
+          "callee": "substr",
+          "lineNumber": 380
+        },
+        {
+          "caller": "createOrder",
+          "callee": "bin2hex",
+          "lineNumber": 380
+        },
+        {
+          "caller": "createOrder",
+          "callee": "random_bytes",
+          "lineNumber": 380
+        },
+        {
+          "caller": "createOrder",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 381
+        },
+        {
+          "caller": "createOrder",
+          "callee": "$this->pdo",
+          "lineNumber": 381
+        },
+        {
+          "caller": "createOrder",
+          "callee": "$stmt->execute",
+          "lineNumber": 385
+        },
+        {
+          "caller": "createOrder",
+          "callee": "$this->pdo()->lastInsertId",
+          "lineNumber": 399
+        },
+        {
+          "caller": "createOrder",
+          "callee": "$this->pdo",
+          "lineNumber": 399
+        },
+        {
+          "caller": "createOrderItem",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 406
+        },
+        {
+          "caller": "createOrderItem",
+          "callee": "$this->pdo",
+          "lineNumber": 406
+        },
+        {
+          "caller": "createOrderItem",
+          "callee": "$stmt->execute",
+          "lineNumber": 409
+        },
+        {
+          "caller": "createOrderItem",
+          "callee": "$this->trackOrder",
+          "lineNumber": 416
+        },
+        {
+          "caller": "createOrderItem",
+          "callee": "$this->pdo()->lastInsertId",
+          "lineNumber": 417
+        },
+        {
+          "caller": "createOrderItem",
+          "callee": "$this->pdo",
+          "lineNumber": 417
+        },
+        {
+          "caller": "createOrderPayment",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 422
+        },
+        {
+          "caller": "createOrderPayment",
+          "callee": "$this->pdo",
+          "lineNumber": 422
+        },
+        {
+          "caller": "createOrderPayment",
+          "callee": "$stmt->execute",
+          "lineNumber": 426
+        },
+        {
+          "caller": "createOrderPayment",
+          "callee": "$this->trackOrder",
+          "lineNumber": 438
+        },
+        {
+          "caller": "createVendorEarning",
+          "callee": "intdiv",
+          "lineNumber": 443
+        },
+        {
+          "caller": "createVendorEarning",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 445
+        },
+        {
+          "caller": "createVendorEarning",
+          "callee": "$this->pdo",
+          "lineNumber": 445
+        },
+        {
+          "caller": "createVendorEarning",
+          "callee": "$stmt->execute",
+          "lineNumber": 449
+        },
+        {
+          "caller": "createVendorEarning",
+          "callee": "$this->trackOrder",
+          "lineNumber": 460
+        },
+        {
+          "caller": "createVendorEarning",
+          "callee": "$this->trackVendor",
+          "lineNumber": 461
+        },
+        {
+          "caller": "createVendorOrderSettlement",
+          "callee": "$this->uniq",
+          "lineNumber": 466
+        },
+        {
+          "caller": "createVendorOrderSettlement",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 467
+        },
+        {
+          "caller": "createVendorOrderSettlement",
+          "callee": "$this->pdo",
+          "lineNumber": 467
+        },
+        {
+          "caller": "createVendorOrderSettlement",
+          "callee": "$stmt->execute",
+          "lineNumber": 470
+        },
+        {
+          "caller": "createVendorOrderSettlement",
+          "callee": "$this->trackOrder",
+          "lineNumber": 471
+        },
+        {
+          "caller": "createVendorOrderSettlement",
+          "callee": "$this->trackUser",
+          "lineNumber": 472
+        },
+        {
+          "caller": "createVendorPayout",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 479
+        },
+        {
+          "caller": "createVendorPayout",
+          "callee": "$this->pdo",
+          "lineNumber": 479
+        },
+        {
+          "caller": "createVendorPayout",
+          "callee": "$stmt->execute",
+          "lineNumber": 484
+        },
+        {
+          "caller": "createVendorPayout",
+          "callee": "bin2hex",
+          "lineNumber": 486
+        },
+        {
+          "caller": "createVendorPayout",
+          "callee": "random_bytes",
+          "lineNumber": 486
+        },
+        {
+          "caller": "createVendorPayout",
+          "callee": "$this->pdo()->lastInsertId",
+          "lineNumber": 499
+        },
+        {
+          "caller": "createVendorPayout",
+          "callee": "$this->pdo",
+          "lineNumber": 499
+        },
+        {
+          "caller": "createVendorPayout",
+          "callee": "is_string",
+          "lineNumber": 501
+        },
+        {
+          "caller": "createVendorPayoutLine",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 509
+        },
+        {
+          "caller": "createVendorPayoutLine",
+          "callee": "$this->pdo",
+          "lineNumber": 509
+        },
+        {
+          "caller": "createVendorPayoutLine",
+          "callee": "$stmt->execute",
+          "lineNumber": 512
+        },
+        {
+          "caller": "createVendorPayoutLine",
+          "callee": "$this->trackPayout",
+          "lineNumber": 513
+        },
+        {
+          "caller": "createVendorPayoutLine",
+          "callee": "$this->trackOrder",
+          "lineNumber": 514
+        },
+        {
+          "caller": "createWalletAccount",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 519
+        },
+        {
+          "caller": "createWalletAccount",
+          "callee": "$this->pdo",
+          "lineNumber": 519
+        },
+        {
+          "caller": "createWalletAccount",
+          "callee": "$stmt->execute",
+          "lineNumber": 523
+        },
+        {
+          "caller": "createWalletAccount",
+          "callee": "$this->trackUser",
+          "lineNumber": 524
+        },
+        {
+          "caller": "createWalletTopup",
+          "callee": "random_int",
+          "lineNumber": 530
+        },
+        {
+          "caller": "createWalletTopup",
+          "callee": "random_int",
+          "lineNumber": 531
+        },
+        {
+          "caller": "createWalletTopup",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 532
+        },
+        {
+          "caller": "createWalletTopup",
+          "callee": "$this->pdo",
+          "lineNumber": 532
+        },
+        {
+          "caller": "createWalletTopup",
+          "callee": "$stmt->execute",
+          "lineNumber": 535
+        },
+        {
+          "caller": "createWalletTopup",
+          "callee": "date",
+          "lineNumber": 541
+        },
+        {
+          "caller": "createWalletTopup",
+          "callee": "$this->pdo()->lastInsertId",
+          "lineNumber": 543
+        },
+        {
+          "caller": "createWalletTopup",
+          "callee": "$this->pdo",
+          "lineNumber": 543
+        },
+        {
+          "caller": "createWalletTransaction",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 558
+        },
+        {
+          "caller": "createWalletTransaction",
+          "callee": "$this->pdo",
+          "lineNumber": 558
+        },
+        {
+          "caller": "createWalletTransaction",
+          "callee": "$stmt->execute",
+          "lineNumber": 562
+        },
+        {
+          "caller": "createWalletTransaction",
+          "callee": "$this->pdo()->lastInsertId",
+          "lineNumber": 563
+        },
+        {
+          "caller": "createWalletTransaction",
+          "callee": "$this->pdo",
+          "lineNumber": 563
+        },
+        {
+          "caller": "createWalletWithdrawal",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 573
+        },
+        {
+          "caller": "createWalletWithdrawal",
+          "callee": "$this->pdo",
+          "lineNumber": 573
+        },
+        {
+          "caller": "createWalletWithdrawal",
+          "callee": "$stmt->execute",
+          "lineNumber": 577
+        },
+        {
+          "caller": "createWalletWithdrawal",
+          "callee": "bin2hex",
+          "lineNumber": 579
+        },
+        {
+          "caller": "createWalletWithdrawal",
+          "callee": "random_bytes",
+          "lineNumber": 579
+        },
+        {
+          "caller": "createWalletWithdrawal",
+          "callee": "$this->pdo()->lastInsertId",
+          "lineNumber": 592
+        },
+        {
+          "caller": "createWalletWithdrawal",
+          "callee": "$this->pdo",
+          "lineNumber": 592
+        },
+        {
+          "caller": "createWalletWithdrawal",
+          "callee": "is_string",
+          "lineNumber": 594
+        },
+        {
+          "caller": "createWalletWithdrawal",
+          "callee": "$this->scalar",
+          "lineNumber": 599
+        },
+        {
+          "caller": "createWalletWithdrawal",
+          "callee": "$this->createWalletTransaction",
+          "lineNumber": 601
+        },
+        {
+          "caller": "createWithdrawalBankReceipt",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 617
+        },
+        {
+          "caller": "createWithdrawalBankReceipt",
+          "callee": "$this->pdo",
+          "lineNumber": 617
+        },
+        {
+          "caller": "createWithdrawalBankReceipt",
+          "callee": "$stmt->execute",
+          "lineNumber": 620
+        },
+        {
+          "caller": "createCodCollection",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 626
+        },
+        {
+          "caller": "createCodCollection",
+          "callee": "$this->pdo",
+          "lineNumber": 626
+        },
+        {
+          "caller": "createCodCollection",
+          "callee": "$stmt->execute",
+          "lineNumber": 629
+        },
+        {
+          "caller": "createCodCollection",
+          "callee": "$this->trackOrder",
+          "lineNumber": 630
+        },
+        {
+          "caller": "createCodCollection",
+          "callee": "$this->trackUser",
+          "lineNumber": 631
+        },
+        {
+          "caller": "createDemoPayment",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 636
+        },
+        {
+          "caller": "createDemoPayment",
+          "callee": "$this->pdo",
+          "lineNumber": 636
+        },
+        {
+          "caller": "createDemoPayment",
+          "callee": "$stmt->execute",
+          "lineNumber": 639
+        },
+        {
+          "caller": "createDemoPayment",
+          "callee": "date",
+          "lineNumber": 644
+        },
+        {
+          "caller": "createDemoPayment",
+          "callee": "time",
+          "lineNumber": 644
+        },
+        {
+          "caller": "createDemoPayment",
+          "callee": "$this->pdo()->lastInsertId",
+          "lineNumber": 646
+        },
+        {
+          "caller": "createDemoPayment",
+          "callee": "$this->pdo",
+          "lineNumber": 646
+        },
+        {
+          "caller": "createReview",
+          "callee": "$this->pdo()->prepare",
+          "lineNumber": 651
+        },
+        {
+          "caller": "createReview",
+          "callee": "$this->pdo",
+          "lineNumber": 651
+        },
+        {
+          "caller": "createReview",
+          "callee": "$stmt->execute",
+          "lineNumber": 654
+        },
+        {
+          "caller": "createReview",
+          "callee": "$this->pdo()->lastInsertId",
+          "lineNumber": 655
+        },
+        {
+          "caller": "createReview",
+          "callee": "$this->pdo",
+          "lineNumber": 655
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->escapeLike",
+          "lineNumber": 666
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->escapeLike",
+          "lineNumber": 667
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 670
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIds",
+          "lineNumber": 670
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 671
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIds",
+          "lineNumber": 673
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 677
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIds",
+          "lineNumber": 677
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 679
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIdsIn",
+          "lineNumber": 679
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 684
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIdsIn",
+          "lineNumber": 684
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 687
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIds",
+          "lineNumber": 687
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 689
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIdsIn",
+          "lineNumber": 689
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 692
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIdsIn",
+          "lineNumber": 692
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 695
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIdsIn",
+          "lineNumber": 695
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 700
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIdsIn",
+          "lineNumber": 700
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 703
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIdsIn",
+          "lineNumber": 703
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 706
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIdsIn",
+          "lineNumber": 706
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 709
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIds",
+          "lineNumber": 709
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->escapeLike",
+          "lineNumber": 709
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 711
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIdsIn",
+          "lineNumber": 711
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 714
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIdsIn",
+          "lineNumber": 714
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 719
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIdsIn",
+          "lineNumber": 719
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 724
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIdsIn",
+          "lineNumber": 724
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 727
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIdsIn",
+          "lineNumber": 727
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 732
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIdsIn",
+          "lineNumber": 732
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->mergeIds",
+          "lineNumber": 733
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->fetchIdsIn",
+          "lineNumber": 733
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->placeholders",
+          "lineNumber": 739
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$pdo->prepare",
+          "lineNumber": 740
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$stmt->execute",
+          "lineNumber": 741
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$stmt->fetchAll",
+          "lineNumber": 742
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->placeholders",
+          "lineNumber": 747
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$pdo->prepare",
+          "lineNumber": 748
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$stmt->execute",
+          "lineNumber": 749
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$stmt->fetchAll",
+          "lineNumber": 750
+        },
+        {
+          "caller": "cleanup",
+          "callee": "array_values",
+          "lineNumber": 754
+        },
+        {
+          "caller": "cleanup",
+          "callee": "array_unique",
+          "lineNumber": 754
+        },
+        {
+          "caller": "cleanup",
+          "callee": "array_filter",
+          "lineNumber": 754
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->placeholders",
+          "lineNumber": 759
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$pdo->prepare",
+          "lineNumber": 760
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$stmt->execute",
+          "lineNumber": 761
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$stmt->fetchAll",
+          "lineNumber": 762
+        },
+        {
+          "caller": "cleanup",
+          "callee": "is_string",
+          "lineNumber": 763
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 771
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 774
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 777
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 780
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 781
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 782
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 784
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 785
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 787
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 788
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 790
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 791
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 793
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 794
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 796
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 797
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 799
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 800
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 801
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 803
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 804
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 805
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 807
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 808
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 809
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 811
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 812
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 813
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 815
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 816
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 817
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 818
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 819
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 820
+        },
+        {
+          "caller": "cleanup",
+          "callee": "$this->deleteIn",
+          "lineNumber": 821
+        },
+        {
+          "caller": "cleanup",
+          "callee": "realpath",
+          "lineNumber": 824
+        },
+        {
+          "caller": "cleanup",
+          "callee": "array_unique",
+          "lineNumber": 826
+        },
+        {
+          "caller": "cleanup",
+          "callee": "str_replace",
+          "lineNumber": 827
+        },
+        {
+          "caller": "cleanup",
+          "callee": "str_starts_with",
+          "lineNumber": 828
+        },
+        {
+          "caller": "cleanup",
+          "callee": "realpath",
+          "lineNumber": 831
+        },
+        {
+          "caller": "cleanup",
+          "callee": "str_replace",
+          "lineNumber": 831
+        },
+        {
+          "caller": "cleanup",
+          "callee": "is_file",
+          "lineNumber": 832
+        },
+        {
+          "caller": "cleanup",
+          "callee": "str_starts_with",
+          "lineNumber": 832
+        },
+        {
+          "caller": "cleanup",
+          "callee": "strtolower",
+          "lineNumber": 832
+        },
+        {
+          "caller": "cleanup",
+          "callee": "strtolower",
+          "lineNumber": 832
+        },
+        {
+          "caller": "cleanup",
+          "callee": "unlink",
+          "lineNumber": 833
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "is_file",
+          "lineNumber": 877
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "file_get_contents",
+          "lineNumber": 878
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "is_string",
+          "lineNumber": 879
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "token_get_all",
+          "lineNumber": 880
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "count",
+          "lineNumber": 881
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "is_array",
+          "lineNumber": 885
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "$this->nextSignificant",
+          "lineNumber": 886
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "is_array",
+          "lineNumber": 887
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "isset",
+          "lineNumber": 887
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "$this->nextSignificant",
+          "lineNumber": 888
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "$this->nextSignificant",
+          "lineNumber": 890
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "is_array",
+          "lineNumber": 891
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "$this->unquote",
+          "lineNumber": 892
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "is_array",
+          "lineNumber": 898
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "strtolower",
+          "lineNumber": 898
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "$this->nextSignificant",
+          "lineNumber": 899
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "$this->nextSignificant",
+          "lineNumber": 901
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "$this->nextSignificant",
+          "lineNumber": 902
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "$this->nextSignificant",
+          "lineNumber": 903
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "is_array",
+          "lineNumber": 905
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "is_array",
+          "lineNumber": 906
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "$this->unquote",
+          "lineNumber": 907
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "isset",
+          "lineNumber": 908
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "$this->unquote",
+          "lineNumber": 909
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "getenv",
+          "lineNumber": 926
+        },
+        {
+          "caller": "resolveDbConfig",
+          "callee": "isset",
+          "lineNumber": 929
+        },
+        {
+          "caller": "nextSignificant",
+          "callee": "count",
+          "lineNumber": 939
+        },
+        {
+          "caller": "nextSignificant",
+          "callee": "is_array",
+          "lineNumber": 941
+        },
+        {
+          "caller": "nextSignificant",
+          "callee": "in_array",
+          "lineNumber": 941
+        },
+        {
+          "caller": "unquote",
+          "callee": "strlen",
+          "lineNumber": 951
+        },
+        {
+          "caller": "unquote",
+          "callee": "substr",
+          "lineNumber": 955
+        },
+        {
+          "caller": "unquote",
+          "callee": "str_replace",
+          "lineNumber": 957
+        },
+        {
+          "caller": "unquote",
+          "callee": "stripcslashes",
+          "lineNumber": 959
+        },
+        {
+          "caller": "escapeLike",
+          "callee": "str_replace",
+          "lineNumber": 964
+        },
+        {
+          "caller": "mergeIds",
+          "callee": "array_values",
+          "lineNumber": 974
+        },
+        {
+          "caller": "mergeIds",
+          "callee": "array_unique",
+          "lineNumber": 974
+        },
+        {
+          "caller": "mergeIds",
+          "callee": "array_filter",
+          "lineNumber": 974
+        },
+        {
+          "caller": "mergeIds",
+          "callee": "array_map",
+          "lineNumber": 974
+        },
+        {
+          "caller": "mergeIds",
+          "callee": "array_merge",
+          "lineNumber": 974
+        },
+        {
+          "caller": "fetchIds",
+          "callee": "$pdo->prepare",
+          "lineNumber": 982
+        },
+        {
+          "caller": "fetchIds",
+          "callee": "$stmt->execute",
+          "lineNumber": 983
+        },
+        {
+          "caller": "fetchIds",
+          "callee": "array_map",
+          "lineNumber": 984
+        },
+        {
+          "caller": "fetchIds",
+          "callee": "$stmt->fetchAll",
+          "lineNumber": 984
+        },
+        {
+          "caller": "fetchIdsIn",
+          "callee": "$this->placeholders",
+          "lineNumber": 996
+        },
+        {
+          "caller": "fetchIdsIn",
+          "callee": "$pdo->prepare",
+          "lineNumber": 997
+        },
+        {
+          "caller": "fetchIdsIn",
+          "callee": "$stmt->execute",
+          "lineNumber": 998
+        },
+        {
+          "caller": "fetchIdsIn",
+          "callee": "array_values",
+          "lineNumber": 998
+        },
+        {
+          "caller": "fetchIdsIn",
+          "callee": "array_map",
+          "lineNumber": 999
+        },
+        {
+          "caller": "fetchIdsIn",
+          "callee": "$stmt->fetchAll",
+          "lineNumber": 999
+        },
+        {
+          "caller": "deleteIn",
+          "callee": "array_values",
+          "lineNumber": 1007
+        },
+        {
+          "caller": "deleteIn",
+          "callee": "array_unique",
+          "lineNumber": 1007
+        },
+        {
+          "caller": "deleteIn",
+          "callee": "$this->placeholders",
+          "lineNumber": 1011
+        },
+        {
+          "caller": "deleteIn",
+          "callee": "$pdo->prepare",
+          "lineNumber": 1012
+        },
+        {
+          "caller": "deleteIn",
+          "callee": "$stmt->execute",
+          "lineNumber": 1013
+        },
+        {
+          "caller": "placeholders",
+          "callee": "implode",
+          "lineNumber": 1021
+        },
+        {
+          "caller": "placeholders",
+          "callee": "array_fill",
+          "lineNumber": 1021
+        },
+        {
+          "caller": "placeholders",
+          "callee": "count",
+          "lineNumber": 1021
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 58,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "tests/e2e/lib/TestRegistry.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 148,
+      "nonEmptyLines": 139,
+      "functions": [
+        {
+          "name": "register",
+          "startLine": 29,
+          "endLine": 58,
+          "params": [
+            "$id",
+            "$tier",
+            "$feature",
+            "$title",
+            "$requirements",
+            "$fn"
+          ]
+        },
+        {
+          "name": "all",
+          "startLine": 63,
+          "endLine": 66,
+          "params": []
+        },
+        {
+          "name": "filter",
+          "startLine": 71,
+          "endLine": 90,
+          "params": [
+            "$tier",
+            "$feature",
+            "$substr"
+          ]
+        },
+        {
+          "name": "counts",
+          "startLine": 95,
+          "endLine": 115,
+          "params": []
+        },
+        {
+          "name": "validateThresholds",
+          "startLine": 121,
+          "endLine": 147,
+          "params": [
+            "$tiers"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "TestRegistry",
+          "startLine": 4,
+          "endLine": 148,
+          "methods": [
+            "register",
+            "all",
+            "filter",
+            "counts",
+            "validateThresholds"
+          ],
+          "properties": [
+            "tests"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "TestRegistry",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "register",
+          "callee": "isset",
+          "lineNumber": 34
+        },
+        {
+          "caller": "register",
+          "callee": "array_merge",
+          "lineNumber": 42
+        },
+        {
+          "caller": "register",
+          "callee": "in_array",
+          "lineNumber": 43
+        },
+        {
+          "caller": "register",
+          "callee": "trim",
+          "lineNumber": 46
+        },
+        {
+          "caller": "all",
+          "callee": "array_values",
+          "lineNumber": 65
+        },
+        {
+          "caller": "filter",
+          "callee": "stripos",
+          "lineNumber": 83
+        },
+        {
+          "caller": "counts",
+          "callee": "count",
+          "lineNumber": 113
+        },
+        {
+          "caller": "validateThresholds",
+          "callee": "$this->counts",
+          "lineNumber": 123
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 5,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "tests/e2e/run.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 357,
+      "nonEmptyLines": 328,
+      "functions": [
+        {
+          "name": "parseCliOptions",
+          "startLine": 15,
+          "endLine": 95,
+          "params": [
+            "$argv"
+          ]
+        },
+        {
+          "name": "discoverAndLoadSuites",
+          "startLine": 100,
+          "endLine": 117,
+          "params": []
+        },
+        {
+          "name": "lintPhpFile",
+          "startLine": 119,
+          "endLine": 140,
+          "params": [
+            "$file"
+          ]
+        },
+        {
+          "name": "removeDirRecursive",
+          "startLine": 142,
+          "endLine": 163,
+          "params": [
+            "$dir"
+          ]
+        },
+        {
+          "name": "createWritableTempDir",
+          "startLine": 165,
+          "endLine": 181,
+          "params": [
+            "$baseDir"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "parseCliOptions",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "discoverAndLoadSuites",
+          "line": 100,
+          "isDefault": false
+        },
+        {
+          "name": "lintPhpFile",
+          "line": 119,
+          "isDefault": false
+        },
+        {
+          "name": "removeDirRecursive",
+          "line": 142,
+          "isDefault": false
+        },
+        {
+          "name": "createWritableTempDir",
+          "line": 165,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "parseCliOptions",
+          "callee": "dirname",
+          "lineNumber": 17
+        },
+        {
+          "caller": "parseCliOptions",
+          "callee": "getenv",
+          "lineNumber": 18
+        },
+        {
+          "caller": "parseCliOptions",
+          "callee": "sys_get_temp_dir",
+          "lineNumber": 19
+        },
+        {
+          "caller": "parseCliOptions",
+          "callee": "array_slice",
+          "lineNumber": 31
+        },
+        {
+          "caller": "parseCliOptions",
+          "callee": "count",
+          "lineNumber": 32
+        },
+        {
+          "caller": "parseCliOptions",
+          "callee": "str_starts_with",
+          "lineNumber": 50
+        },
+        {
+          "caller": "parseCliOptions",
+          "callee": "str_contains",
+          "lineNumber": 50
+        },
+        {
+          "caller": "parseCliOptions",
+          "callee": "explode",
+          "lineNumber": 51
+        },
+        {
+          "caller": "parseCliOptions",
+          "callee": "substr",
+          "lineNumber": 51
+        },
+        {
+          "caller": "parseCliOptions",
+          "callee": "str_starts_with",
+          "lineNumber": 52
+        },
+        {
+          "caller": "parseCliOptions",
+          "callee": "substr",
+          "lineNumber": 53
+        },
+        {
+          "caller": "parseCliOptions",
+          "callee": "fwrite",
+          "lineNumber": 56
+        },
+        {
+          "caller": "parseCliOptions",
+          "callee": "in_array",
+          "lineNumber": 64
+        },
+        {
+          "caller": "parseCliOptions",
+          "callee": "fwrite",
+          "lineNumber": 67
+        },
+        {
+          "caller": "parseCliOptions",
+          "callee": "array_merge",
+          "lineNumber": 72
+        },
+        {
+          "caller": "parseCliOptions",
+          "callee": "in_array",
+          "lineNumber": 73
+        },
+        {
+          "caller": "parseCliOptions",
+          "callee": "fwrite",
+          "lineNumber": 74
+        },
+        {
+          "caller": "parseCliOptions",
+          "callee": "implode",
+          "lineNumber": 74
+        },
+        {
+          "caller": "parseCliOptions",
+          "callee": "fwrite",
+          "lineNumber": 89
+        },
+        {
+          "caller": "discoverAndLoadSuites",
+          "callee": "glob",
+          "lineNumber": 105
+        },
+        {
+          "caller": "discoverAndLoadSuites",
+          "callee": "sort",
+          "lineNumber": 106
+        },
+        {
+          "caller": "discoverAndLoadSuites",
+          "callee": "is_callable",
+          "lineNumber": 110
+        },
+        {
+          "caller": "lintPhpFile",
+          "callee": "proc_open",
+          "lineNumber": 121
+        },
+        {
+          "caller": "lintPhpFile",
+          "callee": "is_resource",
+          "lineNumber": 127
+        },
+        {
+          "caller": "lintPhpFile",
+          "callee": "fclose",
+          "lineNumber": 130
+        },
+        {
+          "caller": "lintPhpFile",
+          "callee": "stream_get_contents",
+          "lineNumber": 131
+        },
+        {
+          "caller": "lintPhpFile",
+          "callee": "stream_get_contents",
+          "lineNumber": 132
+        },
+        {
+          "caller": "lintPhpFile",
+          "callee": "fclose",
+          "lineNumber": 133
+        },
+        {
+          "caller": "lintPhpFile",
+          "callee": "fclose",
+          "lineNumber": 134
+        },
+        {
+          "caller": "lintPhpFile",
+          "callee": "proc_close",
+          "lineNumber": 135
+        },
+        {
+          "caller": "lintPhpFile",
+          "callee": "trim",
+          "lineNumber": 137
+        },
+        {
+          "caller": "removeDirRecursive",
+          "callee": "is_dir",
+          "lineNumber": 144
+        },
+        {
+          "caller": "removeDirRecursive",
+          "callee": "scandir",
+          "lineNumber": 147
+        },
+        {
+          "caller": "removeDirRecursive",
+          "callee": "is_array",
+          "lineNumber": 148
+        },
+        {
+          "caller": "removeDirRecursive",
+          "callee": "is_dir",
+          "lineNumber": 156
+        },
+        {
+          "caller": "removeDirRecursive",
+          "callee": "removeDirRecursive",
+          "lineNumber": 157
+        },
+        {
+          "caller": "removeDirRecursive",
+          "callee": "unlink",
+          "lineNumber": 159
+        },
+        {
+          "caller": "removeDirRecursive",
+          "callee": "rmdir",
+          "lineNumber": 162
+        },
+        {
+          "caller": "createWritableTempDir",
+          "callee": "is_dir",
+          "lineNumber": 167
+        },
+        {
+          "caller": "createWritableTempDir",
+          "callee": "mkdir",
+          "lineNumber": 167
+        },
+        {
+          "caller": "createWritableTempDir",
+          "callee": "is_dir",
+          "lineNumber": 167
+        },
+        {
+          "caller": "createWritableTempDir",
+          "callee": "rtrim",
+          "lineNumber": 170
+        },
+        {
+          "caller": "createWritableTempDir",
+          "callee": "bin2hex",
+          "lineNumber": 170
+        },
+        {
+          "caller": "createWritableTempDir",
+          "callee": "random_bytes",
+          "lineNumber": 170
+        },
+        {
+          "caller": "createWritableTempDir",
+          "callee": "mkdir",
+          "lineNumber": 171
+        },
+        {
+          "caller": "createWritableTempDir",
+          "callee": "is_dir",
+          "lineNumber": 171
+        },
+        {
+          "caller": "createWritableTempDir",
+          "callee": "file_put_contents",
+          "lineNumber": 175
+        },
+        {
+          "caller": "createWritableTempDir",
+          "callee": "file_get_contents",
+          "lineNumber": 175
+        },
+        {
+          "caller": "createWritableTempDir",
+          "callee": "removeDirRecursive",
+          "lineNumber": 176
+        },
+        {
+          "caller": "createWritableTempDir",
+          "callee": "unlink",
+          "lineNumber": 179
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 5,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/e2e/suites/tier1/Tier1_AccountsOrdersSuite.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 990,
+      "nonEmptyLines": 874,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/e2e/suites/tier1/Tier1_AuthNavSuite.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 488,
+      "nonEmptyLines": 440,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/e2e/suites/tier1/Tier1_CatalogSuite.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 580,
+      "nonEmptyLines": 519,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/e2e/suites/tier1/Tier1_FinanceSuite.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 702,
+      "nonEmptyLines": 626,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/e2e/suites/tier2/Tier2_AccountsOrdersBoundsSuite.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 974,
+      "nonEmptyLines": 870,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/e2e/suites/tier2/Tier2_AuthNavBoundsSuite.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 473,
+      "nonEmptyLines": 427,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/e2e/suites/tier2/Tier2_CatalogBoundsSuite.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 742,
+      "nonEmptyLines": 665,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/e2e/suites/tier2/Tier2_FinanceBoundsSuite.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 652,
+      "nonEmptyLines": 583,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/e2e/suites/tier3/Tier3_CrossFeatureSuite.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 984,
+      "nonEmptyLines": 862,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/e2e/suites/tier4/Tier4_OperationalScenariosSuite.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 936,
+      "nonEmptyLines": 843,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tools/create_admin.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 15,
+      "functions": [
+        {
+          "name": "ask",
+          "startLine": 6,
+          "endLine": 6,
+          "params": [
+            "$question"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ask",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ask",
+          "callee": "trim",
+          "lineNumber": 6
+        },
+        {
+          "caller": "ask",
+          "callee": "fgets",
+          "lineNumber": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "views/admin/react.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 64,
+      "nonEmptyLines": 61,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "views/layouts/footer.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 6,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "views/layouts/header.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 98,
+      "nonEmptyLines": 97,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "views/pages/apply.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 7,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "views/pages/cart.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 9,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "views/pages/catalog.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 5,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "views/pages/checkout.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 98,
+      "nonEmptyLines": 92,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "views/pages/demo_payment.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 15,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

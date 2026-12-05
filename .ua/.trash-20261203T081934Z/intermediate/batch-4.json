@@ -1,0 +1,357 @@
+{
+  "nodes": [
+    {
+      "id": "file:react-admin/src/components/customers/CustomerDetail.tsx",
+      "type": "file",
+      "name": "CustomerDetail.tsx",
+      "filePath": "react-admin/src/components/customers/CustomerDetail.tsx",
+      "summary": "Cung cấp component hộp thoại hiển thị thông tin chi tiết khách hàng gồm địa điểm, ngày tham gia, trạng thái và số đơn đã hoàn tất.",
+      "tags": ["component", "khách-hàng", "chi-tiết", "modal", "giao-diện"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/customers/CustomerDetail.tsx:CustomerDetail",
+      "type": "function",
+      "name": "CustomerDetail",
+      "filePath": "react-admin/src/components/customers/CustomerDetail.tsx",
+      "lineRange": [5, 13],
+      "summary": "Hiển thị Modal chứa ảnh đại diện viết tắt, huy hiệu trạng thái và danh sách thông số của một khách hàng được chọn.",
+      "tags": ["component", "khách-hàng", "modal", "hiển-thị"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/data/legacyDemo.ts",
+      "type": "file",
+      "name": "legacyDemo.ts",
+      "filePath": "react-admin/src/data/legacyDemo.ts",
+      "summary": "Định nghĩa các bảng tra cứu bất biến chứa tên sản phẩm, mô tả danh mục, tiêu đề và nội dung tin nhắn tiếng Anh gốc phục vụ đối chiếu khi nâng cấp dữ liệu.",
+      "tags": ["dữ-liệu-mẫu", "di-trú-dữ-liệu", "bản-địa-hóa", "hằng-số"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/data/migrateVietnamese.ts",
+      "type": "file",
+      "name": "migrateVietnamese.ts",
+      "filePath": "react-admin/src/data/migrateVietnamese.ts",
+      "summary": "Cung cấp logic chuyển đổi dữ liệu mẫu tiếng Anh cũ lưu trong trình duyệt sang tiếng Việt mà vẫn bảo toàn các bản ghi đã được người dùng chỉnh sửa.",
+      "tags": ["migration", "bản-địa-hóa", "dữ-liệu-mẫu", "tiếng-việt"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/data/migrateVietnamese.ts:migrateVietnamese",
+      "type": "function",
+      "name": "migrateVietnamese",
+      "filePath": "react-admin/src/data/migrateVietnamese.ts",
+      "lineRange": [22, 48],
+      "summary": "Chuyển đổi có chọn lọc tên và mô tả của danh mục, sản phẩm, đơn hàng và luồng tin nhắn từ dữ liệu mẫu cũ sang bản tiếng Việt tương ứng.",
+      "tags": ["migration", "bản-địa-hóa", "chuyển-đổi-dữ-liệu"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/data/mock.ts",
+      "type": "file",
+      "name": "mock.ts",
+      "filePath": "react-admin/src/data/mock.ts",
+      "summary": "Cung cấp tập dữ liệu giả lập tiếng Việt cho bảng quản trị gồm danh mục, sản phẩm in 3D, khách hàng, đơn hàng lịch sử, tin nhắn, lưu lượng truy cập và cấu hình mặc định.",
+      "tags": ["mock-data", "dữ-liệu-mẫu", "bộ-tạo-dữ-liệu", "tiếng-việt"],
+      "complexity": "moderate",
+      "languageNotes": "Sử dụng hàm tạo giả lập xác định (deterministic) theo chỉ số ngày để tạo chuỗi đơn hàng 720 ngày và lưu lượng demo nhất quán."
+    },
+    {
+      "id": "function:react-admin/src/data/mock.ts:demoTraffic",
+      "type": "function",
+      "name": "demoTraffic",
+      "filePath": "react-admin/src/data/mock.ts",
+      "lineRange": [56, 59],
+      "summary": "Tính toán số lượt truy cập demo xác định theo chuỗi ngày ISO phục vụ biểu đồ và chỉ số chuyển đổi.",
+      "tags": ["mock-data", "thống-kê", "lưu-lượng"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/data/mock.ts:orderFor",
+      "type": "function",
+      "name": "orderFor",
+      "filePath": "react-admin/src/data/mock.ts",
+      "lineRange": [63, 74],
+      "summary": "Khởi tạo một đơn hàng mẫu cho ngày và chỉ số cho trước, chọn khách hàng hợp lệ đã tham gia trước ngày đặt và tính tổng tiền từ sản phẩm và số lượng.",
+      "tags": ["mock-data", "đơn-hàng", "factory"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/pages/Customers.tsx",
+      "type": "file",
+      "name": "Customers.tsx",
+      "filePath": "react-admin/src/pages/Customers.tsx",
+      "summary": "Cung cấp trang quản lý khách hàng với thanh tìm kiếm đồng bộ URL, bộ lọc trạng thái, bảng phân trang và hộp thoại xem chi tiết khách hàng.",
+      "tags": ["trang-quản-trị", "khách-hàng", "tìm-kiếm", "phân-trang", "giao-diện"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/pages/Customers.tsx:Customers",
+      "type": "function",
+      "name": "Customers",
+      "filePath": "react-admin/src/pages/Customers.tsx",
+      "lineRange": [12, 44],
+      "summary": "Quản lý trạng thái lọc, đếm số đơn hàng đã hoàn tất theo từng khách hàng bằng useMemo và hiển thị danh sách khách hàng phân trang kèm hộp thoại CustomerDetail.",
+      "tags": ["component", "khách-hàng", "hook", "bộ-lọc"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/types/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "react-admin/src/types/index.ts",
+      "summary": "Định nghĩa toàn bộ các kiểu dữ liệu và interface TypeScript dùng chung trong ứng dụng quản trị như sản phẩm, danh mục, khách hàng, đơn hàng, tin nhắn và cấu hình.",
+      "tags": ["type-definition", "data-model", "typescript", "entry-point"],
+      "complexity": "moderate",
+      "languageNotes": "Sử dụng union types cho các trạng thái nghiệp vụ và utility type Omit để tạo ProductInput và CategoryInput."
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:react-admin/src/components/customers/CustomerDetail.tsx",
+      "target": "function:react-admin/src/components/customers/CustomerDetail.tsx:CustomerDetail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/customers/CustomerDetail.tsx",
+      "target": "function:react-admin/src/components/customers/CustomerDetail.tsx:CustomerDetail",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/customers/CustomerDetail.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/customers/CustomerDetail.tsx",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/customers/CustomerDetail.tsx",
+      "target": "file:react-admin/src/types/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:react-admin/src/components/customers/CustomerDetail.tsx:CustomerDetail",
+      "target": "function:react-admin/src/lib/format.ts:initials",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/customers/CustomerDetail.tsx:CustomerDetail",
+      "target": "function:react-admin/src/lib/format.ts:dateLabel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/customers/CustomerDetail.tsx:CustomerDetail",
+      "target": "function:react-admin/src/lib/format.ts:number",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/data/migrateVietnamese.ts",
+      "target": "function:react-admin/src/data/migrateVietnamese.ts:migrateVietnamese",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/data/migrateVietnamese.ts",
+      "target": "function:react-admin/src/data/migrateVietnamese.ts:migrateVietnamese",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/data/migrateVietnamese.ts",
+      "target": "file:react-admin/src/data/legacyDemo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/data/migrateVietnamese.ts",
+      "target": "file:react-admin/src/data/mock.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/data/migrateVietnamese.ts",
+      "target": "file:react-admin/src/types/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/data/mock.ts",
+      "target": "function:react-admin/src/data/mock.ts:demoTraffic",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/data/mock.ts",
+      "target": "function:react-admin/src/data/mock.ts:orderFor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/data/mock.ts",
+      "target": "function:react-admin/src/data/mock.ts:demoTraffic",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/data/mock.ts",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/data/mock.ts",
+      "target": "file:react-admin/src/types/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Customers.tsx",
+      "target": "function:react-admin/src/pages/Customers.tsx:Customers",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/pages/Customers.tsx",
+      "target": "function:react-admin/src/pages/Customers.tsx:Customers",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/pages/Customers.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Customers.tsx",
+      "target": "file:react-admin/src/components/customers/CustomerDetail.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Customers.tsx",
+      "target": "file:react-admin/src/data/mock.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Customers.tsx",
+      "target": "file:react-admin/src/hooks/useList.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Customers.tsx",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Customers.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Customers.tsx",
+      "target": "file:react-admin/src/types/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Customers.tsx",
+      "target": "file:react-admin/src/hooks/useList.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:react-admin/src/pages/Customers.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:react-admin/src/pages/Customers.tsx:Customers",
+      "target": "function:react-admin/src/components/customers/CustomerDetail.tsx:CustomerDetail",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Customers.tsx:Customers",
+      "target": "function:react-admin/src/hooks/useList.ts:useList",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Customers.tsx:Customers",
+      "target": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Customers.tsx:Customers",
+      "target": "function:react-admin/src/lib/format.ts:initials",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Customers.tsx:Customers",
+      "target": "function:react-admin/src/lib/format.ts:dateLabel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Customers.tsx:Customers",
+      "target": "function:react-admin/src/lib/format.ts:matchText",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+/* STOREFRONT ENHANCEMENTS — Account Hub, Catalog Filters, Product Gallery/Reviews, Shop, Order Detail, Custom 3D Quote, Direct Chat */
+.sf-mt { margin-top: 24px; }
+.sf-mt-sm { margin-top: 14px; }
+.sf-mb { margin-bottom: 18px; }
+.sf-accent { color: #b99aff; }
+.sf-star { color: #f6c453; letter-spacing: 1px; }
+.sf-inline-link { color: #9c88ff; font-size: 13px; margin-left: 10px; }
+.sf-inline-link:hover { text-decoration: underline; }
+.sf-prose { color: #d0d7ec; line-height: 1.75; font-size: 15px; }
+
+/* Account hub & cards */
+.account-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.account-quick-links, .sf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.account-tabs { margin-bottom: 22px; }
+.sf-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.sf-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sf-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sf-list { display: flex; flex-direction: column; gap: 14px; }
+.sf-card { padding: 16px 18px; border-radius: 14px; background: #151d36; border: 1px solid #ffffff16; display: flex; flex-direction: column; gap: 8px; }
+.sf-card.is-highlight { border-color: #8d5dff88; background: linear-gradient(145deg, #1a1f3d, #13192f); }
+.sf-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.sf-card p { margin: 0; line-height: 1.55; }
+.sf-check { display: flex !important; flex-direction: row !important; align-items: center; gap: 10px; cursor: pointer; font-size: 13px; color: #c7d1e8; }
+.sf-check input[type="checkbox"] { width: auto !important; margin: 0; accent-color: #8d5dff; }
+
+/* Wallet transactions table */
+.sf-filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 18px; }
+.sf-filter-bar select { padding: 9px 14px; background: #131b30; border: 1px solid #374260; border-radius: 10px; color: #f1f4ff; }
+.sf-table-wrap { overflow-x: auto; }
+.sf-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.sf-table th, .sf-table td { padding: 12px 10px; border-bottom: 1px solid #ffffff12; text-align: left; }
+.sf-table th { color: #929bb4; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .6px; }
+.sf-table .is-right { text-align: right; white-space: nowrap; }
+.sf-credit { color: #6be5b1; font-weight: 700; }
+.sf-debit { color: #ff8e9e; font-weight: 700; }
+
+/* Wishlist wrapper */
+.sf-wish-wrap { display: flex; flex-direction: column; gap: 8px; }
+.sf-wish-remove { display: flex; justify-content: flex-end; }
+
+/* Catalog advanced filters */
+.sf-catalog-filter { padding: 18px 20px; margin: 20px 0 24px; }
+.sf-search-top { margin: 0 0 12px; }
+.sf-search-compact { margin: 0 0 20px; }
+.sf-filter-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) auto; gap: 10px; align-items: center; }
+.sf-filter-row input, .sf-filter-row select { width: 100%; min-width: 0; padding: 10px 12px; background: #131b30; border: 1px solid #374260; border-radius: 10px; color: #f1f4ff; font-size: 13px; }
+
+/* Product gallery */
+.detail-gallery { display: flex; flex-direction: column; gap: 12px; }
+.detail-visual img { width: 100%; height: 100%; object-fit: cover; }
+.detail-thumbs { display: flex; gap: 10px; flex-wrap: wrap; }
+.detail-thumb { width: 72px; height: 72px; padding: 0; border-radius: 12px; overflow: hidden; border: 2px solid transparent; background: #151d36; opacity: .72; transition: opacity .15s, border-color .15s; }
+.detail-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.detail-thumb.is-active, .detail-thumb:hover { opacity: 1; border-color: #8d5dff; }
+
+/* Shop hero */
+.shop-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-top: 16px; }
+.shop-hero-info h1 { font-size: 32px; margin-bottom: 8px; }
+.shop-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.sf-material-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+
+/* Checkout saved addresses */
+.sf-saved-addrs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.sf-addr-chip { padding: 8px 12px; border-radius: 10px; background: #18223d; border: 1px solid #3c4b74; color: #d6def5; font-size: 12px; transition: border-color .15s, background .15s; }
+.sf-addr-chip:hover { border-color: #8d5dff; background: #222b52; }
+
+/* Order detail stepper */
+.sf-stepper { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.sf-stepper li { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #131a30; border: 1px solid #2b3554; color: #8c96b2; font-size: 13px; }
+.sf-stepper li span { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #252f4d; font-weight: 700; font-size: 12px; flex-shrink: 0; }
+.sf-stepper li.is-done { border-color: #8d5dff99; color: #f4f5ff; background: #1e2144; }
+.sf-stepper li.is-done span { background: linear-gradient(135deg, #8d5dff, #41d9ed); color: #080b16; }
+
+/* Custom quote estimator */
+.sf-estimate-box { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 12px; background: #1a2140; border: 1px solid #6b57bd; }
+.sf-estimate-box strong { font: 700 22px 'Space Grotesk', sans-serif; color: #41d9ed; }
+
+/* Direct chat */
+.sf-chat-layout { display: grid; grid-template-columns: minmax(250px, 320px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.sf-thread-list { display: flex; flex-direction: column; gap: 8px; }
+.sf-thread-item { display: block; padding: 12px 14px; border-radius: 12px; background: #151d36; border: 1px solid transparent; transition: border-color .15s, background .15s; }
+.sf-thread-item:hover, .sf-thread-item.is-active { border-color: #8d5dff88; background: #1c2447; }
+.sf-thread-item p { margin: 4px 0; font-size: 13px; }
+.sf-badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #8d5dff; color: #fff; font-size: 11px; font-weight: 700; }
+.sf-chat-main { display: flex; flex-direction: column; min-height: 460px; }
+.sf-chat-head { padding-bottom: 14px; border-bottom: 1px solid #ffffff16; margin-bottom: 14px; }
+.sf-chat-head h2 { margin-bottom: 4px; }
+.sf-chat-messages { flex: 1; display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto; padding: 4px 2px 14px; }
+.sf-bubble { max-width: 78%; padding: 11px 14px; border-radius: 14px; line-height: 1.5; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+.sf-bubble.is-mine { align-self: flex-end; background: linear-gradient(135deg, #5d3fd3, #4a35a6); color: #fff; border-bottom-right-radius: 4px; }
+.sf-bubble.is-theirs { align-self: flex-start; background: #1a2340; color: #e8ecff; border: 1px solid #ffffff16; border-bottom-left-radius: 4px; }
+.sf-bubble small { font-size: 11px; opacity: .72; }
+.sf-bubble-ref { color: #8be8f8; font-weight: 600; opacity: 1 !important; }
+.sf-chat-form { display: flex; gap: 10px; padding-top: 12px; border-top: 1px solid #ffffff16; }
+.sf-chat-form input { flex: 1; min-width: 0; padding: 12px 14px; background: #131b30; border: 1px solid #374260; border-radius: 10px; color: #f1f4ff; }
+
+/* Vendor tracking code input */
+.sf-vendor-step-form { gap: 8px; flex-wrap: wrap; align-items: center; }
+.sf-tracking-input { padding: 7px 10px; background: #131b30; border: 1px solid #374260; border-radius: 8px; color: #f1f4ff; font-size: 12px; width: 170px; }
+
+@media (max-width: 900px) {
+  .sf-two-col, .sf-chat-layout { grid-template-columns: 1fr; }
+  .sf-filter-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sf-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .sf-grid-2, .sf-grid-3, .sf-filter-row, .sf-stepper { grid-template-columns: 1fr; }
+}

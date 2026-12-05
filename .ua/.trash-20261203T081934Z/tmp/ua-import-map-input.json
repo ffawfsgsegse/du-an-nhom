@@ -1,0 +1,815 @@
+{
+  "projectRoot": "D:\\laragon\\www\\3DPrintHubDemo",
+  "files": [
+    {
+      "path": "HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "README_HUONG_DAN.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "admin.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "api/admin.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "api/sepay-webhook.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/actions/admin.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/actions/admin_categories.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/actions/admin_users.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/actions/admin_vendors.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/actions/auth.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/actions/cart.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/actions/checkout.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/actions/products.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/actions/vendor.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/admin_registry.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/authorization.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/chatbot/config.example.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/chatbot/engine.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/helpers.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/repositories/analytics.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/repositories/categories.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/repositories/orders.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/repositories/payouts.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/repositories/products.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/repositories/sales_insights.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/repositories/users.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/repositories/vendor_insights.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/repositories/vendors.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/vendor_payouts.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/viettelpost.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/wallet_withdrawals.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/css/animations.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/auth.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/base.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/catalog.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/chatbot.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/components.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/dashboard.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/footer.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/header.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/home.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/marketplace.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/product.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/responsive.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/responsive_marketplace.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/css/vendor_portal.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/js/animations.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/js/chatbot.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/js/marketplace.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/js/toast.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/js/vendor_portal.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/style.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "chatbot.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "config.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "database/admin_analytics_demo.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "database/vendor_payouts.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "database/viettelpost_shipping.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "database/wallet_withdrawals.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "index.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "payments.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/.env.example",
+      "language": "config",
+      "fileCategory": "config"
+    },
+    {
+      "path": "react-admin/.htaccess",
+      "language": "unknown",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/README.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "react-admin/index.html",
+      "language": "html",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "react-admin/package.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "react-admin/public/_redirects",
+      "language": "unknown",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/public/product-1.webp",
+      "language": "webp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/public/product-2.webp",
+      "language": "webp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/public/product-3.webp",
+      "language": "webp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/public/product-4.webp",
+      "language": "webp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/scripts/prepare-php.mjs",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/App.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/components/common/ui.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/components/customers/CustomerDetail.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/components/dashboard/Charts.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/components/dashboard/OverviewParts.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/components/layout/AdminLayout.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/components/layout/SearchDialog.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/components/orders/OrderDetail.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/components/orders/OrderTable.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/components/products/ProductForm.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/components/products/ProductThumb.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/data/legacyDemo.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/data/migrateVietnamese.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/data/mock.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/hooks/useList.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/hooks/useLiveResource.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/lib/analyticsRange.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/lib/api.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/lib/export.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/lib/format.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/lib/liveAdmin.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/lib/liveTables.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/lib/metrics.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/lib/navigation.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/lib/phpHost.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/lib/status.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/lib/validation.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/main.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/Analytics.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/Categories.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/Customers.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/Dashboard.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/LiveDashboard.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/LiveSettings.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/LiveTable.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/Messages.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/Orders.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/Products.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/Settings.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/store/useAdmin.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/styles.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "react-admin/src/types/index.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/tsconfig.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "react-admin/vite.config.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_gemini.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/lib/Assertions.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/lib/CgiClient.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/lib/DbFixture.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/lib/TestRegistry.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/run.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier1/Tier1_AccountsOrdersSuite.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier1/Tier1_AuthNavSuite.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier1/Tier1_CatalogSuite.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier1/Tier1_FinanceSuite.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier2/Tier2_AccountsOrdersBoundsSuite.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier2/Tier2_AuthNavBoundsSuite.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier2/Tier2_CatalogBoundsSuite.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier2/Tier2_FinanceBoundsSuite.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier3/Tier3_CrossFeatureSuite.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier4/Tier4_OperationalScenariosSuite.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "tools/create_admin.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "uploads/.htaccess",
+      "language": "unknown",
+      "fileCategory": "code"
+    },
+    {
+      "path": "uploads/products/.htaccess",
+      "language": "unknown",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/admin/react.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/layouts/footer.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/layouts/header.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/apply.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/cart.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/catalog.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/checkout.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/demo_payment.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/home.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/login.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/not_found.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/orders.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/product.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/register.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/topup.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/vendor_payouts.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/wallet_withdrawals.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/partials/chatbot.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/partials/product_card.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/partials/product_form.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/partials/side_nav.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/vendor/dashboard.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/vendor/orders.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/vendor/product_form.php",
+      "language": "php",
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/vendor/products.php",
+      "language": "php",
+      "fileCategory": "code"
+    }
+  ]
+}

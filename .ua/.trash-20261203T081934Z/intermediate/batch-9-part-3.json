@@ -1,0 +1,1332 @@
+{
+  "nodes": [
+    {
+      "id": "file:app/chatbot/engine.php",
+      "type": "file",
+      "name": "engine.php",
+      "filePath": "app/chatbot/engine.php",
+      "summary": "Cài đặt bộ máy trợ lý ảo 3DPrintHub kết hợp nhận diện ý định, truy vấn dữ liệu công khai từ MySQL, ước tính chi phí vật liệu theo cm³ và gọi Google Gemini Interactions API.",
+      "tags": [
+        "chatbot",
+        "ai",
+        "gemini",
+        "tu-van-in-3d",
+        "tim-kiem"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Tự động dự phòng sang các mô hình Gemini Flash khác khi gặp mã lỗi 429/503 và fallback về trả lời nội bộ/FAQ khi chưa cấu hình API key."
+    },
+    {
+      "id": "function:app/chatbot/engine.php:chat_keywords",
+      "type": "function",
+      "name": "chat_keywords",
+      "filePath": "app/chatbot/engine.php",
+      "lineRange": [
+        61,
+        83
+      ],
+      "summary": "Tách và lọc tối đa 6 từ khóa tìm kiếm có nghĩa từ câu hỏi tiếng Việt sau khi loại bỏ từ dừng.",
+      "tags": [
+        "chatbot",
+        "nlp",
+        "tim-kiem"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/chatbot/engine.php:chat_parse_money_value",
+      "type": "function",
+      "name": "chat_parse_money_value",
+      "filePath": "app/chatbot/engine.php",
+      "lineRange": [
+        85,
+        97
+      ],
+      "summary": "Chuyển đổi chuỗi số tiền tiếng Việt (k, nghìn, tr, triệu, đ) thành giá trị số thực VND.",
+      "tags": [
+        "chatbot",
+        "parser",
+        "tien-te"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/chatbot/engine.php:chat_budget_range",
+      "type": "function",
+      "name": "chat_budget_range",
+      "filePath": "app/chatbot/engine.php",
+      "lineRange": [
+        105,
+        125
+      ],
+      "summary": "Trích xuất khoảng ngân sách tối thiểu/tối đa (dưới, trên, từ...đến, khoảng) từ tin nhắn khách hàng.",
+      "tags": [
+        "chatbot",
+        "parser",
+        "ngan-sach"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/chatbot/engine.php:chat_public_product",
+      "type": "function",
+      "name": "chat_public_product",
+      "filePath": "app/chatbot/engine.php",
+      "lineRange": [
+        150,
+        165
+      ],
+      "summary": "Truy vấn chi tiết một sản phẩm đang mở bán công khai theo ID để chatbot trả lời ngữ cảnh trang sản phẩm.",
+      "tags": [
+        "chatbot",
+        "san-pham",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/chatbot/engine.php:chat_public_categories",
+      "type": "function",
+      "name": "chat_public_categories",
+      "filePath": "app/chatbot/engine.php",
+      "lineRange": [
+        168,
+        181
+      ],
+      "summary": "Lấy danh sách danh mục đang hiển thị kèm số lượng sản phẩm hoạt động để cung cấp ngữ cảnh cho chatbot.",
+      "tags": [
+        "chatbot",
+        "danh-muc",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/chatbot/engine.php:chat_public_vendors",
+      "type": "function",
+      "name": "chat_public_vendors",
+      "filePath": "app/chatbot/engine.php",
+      "lineRange": [
+        184,
+        217
+      ],
+      "summary": "Tìm kiếm các gian hàng in 3D đã duyệt theo từ khóa hoặc liệt kê các xưởng tiêu biểu kèm số lượng sản phẩm.",
+      "tags": [
+        "chatbot",
+        "gian-hang",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/chatbot/engine.php:chat_public_materials",
+      "type": "function",
+      "name": "chat_public_materials",
+      "filePath": "app/chatbot/engine.php",
+      "lineRange": [
+        220,
+        244
+      ],
+      "summary": "Truy vấn danh sách vật liệu in 3D đang mở bán công khai kèm đơn giá theo cm³ và màu sắc.",
+      "tags": [
+        "chatbot",
+        "vat-lieu",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/chatbot/engine.php:chat_build_cost_estimate",
+      "type": "function",
+      "name": "chat_build_cost_estimate",
+      "filePath": "app/chatbot/engine.php",
+      "lineRange": [
+        247,
+        271
+      ],
+      "summary": "Tính toán chi phí vật liệu ước tính dựa trên thể tích cm³, số lượng mẫu và bảng giá vật liệu của các xưởng.",
+      "tags": [
+        "chatbot",
+        "uoc-tinh-gia",
+        "in-3d"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/chatbot/engine.php:chat_search_products",
+      "type": "function",
+      "name": "chat_search_products",
+      "filePath": "app/chatbot/engine.php",
+      "lineRange": [
+        274,
+        334
+      ],
+      "summary": "Tìm kiếm sản phẩm công khai trong MySQL theo từ khóa, khoảng ngân sách và ngữ cảnh câu hỏi trước đó.",
+      "tags": [
+        "chatbot",
+        "tim-kiem",
+        "san-pham"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:app/chatbot/engine.php:chat_format_products",
+      "type": "function",
+      "name": "chat_format_products",
+      "filePath": "app/chatbot/engine.php",
+      "lineRange": [
+        336,
+        351
+      ],
+      "summary": "Chuẩn hóa danh sách bản ghi sản phẩm thành cấu trúc JSON gọn kèm liên kết và nhãn giá cho giao diện chatbot.",
+      "tags": [
+        "chatbot",
+        "formatter",
+        "san-pham"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/chatbot/engine.php:chat_faq_reply",
+      "type": "function",
+      "name": "chat_faq_reply",
+      "filePath": "app/chatbot/engine.php",
+      "lineRange": [
+        353,
+        376
+      ],
+      "summary": "Trả lời nhanh các câu hỏi kỹ thuật in 3D phổ biến (PLA/PETG/ABS/Resin, stringing, warping, tắc đầu phun, STL) khi không dùng AI.",
+      "tags": [
+        "chatbot",
+        "faq",
+        "in-3d"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/chatbot/engine.php:chat_ai_settings",
+      "type": "function",
+      "name": "chat_ai_settings",
+      "filePath": "app/chatbot/engine.php",
+      "lineRange": [
+        408,
+        428
+      ],
+      "summary": "Đọc cấu hình Gemini API key và model từ biến môi trường hoặc tệp config.local.php phía máy chủ.",
+      "tags": [
+        "chatbot",
+        "cau-hinh",
+        "gemini"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/chatbot/engine.php:chat_system_instructions",
+      "type": "function",
+      "name": "chat_system_instructions",
+      "filePath": "app/chatbot/engine.php",
+      "lineRange": [
+        430,
+        453
+      ],
+      "summary": "Cung cấp system prompt quy định phạm vi tư vấn in 3D, an toàn phần cứng và quy tắc chống bịa dữ liệu cho Gemini.",
+      "tags": [
+        "chatbot",
+        "prompt",
+        "gemini"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/chatbot/engine.php:chat_extract_gemini_text",
+      "type": "function",
+      "name": "chat_extract_gemini_text",
+      "filePath": "app/chatbot/engine.php",
+      "lineRange": [
+        455,
+        473
+      ],
+      "summary": "Trích xuất nội dung văn bản từ cấu trúc phản hồi steps hoặc outputs của Google Gemini Interactions API.",
+      "tags": [
+        "chatbot",
+        "parser",
+        "gemini"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/chatbot/engine.php:chat_call_gemini",
+      "type": "function",
+      "name": "chat_call_gemini",
+      "filePath": "app/chatbot/engine.php",
+      "lineRange": [
+        475,
+        541
+      ],
+      "summary": "Gửi yêu cầu HTTP POST qua cURL tới Gemini Interactions API kèm lịch sử hội thoại và tự động chuyển model dự phòng khi gặp lỗi 429/503.",
+      "tags": [
+        "chatbot",
+        "gemini",
+        "http-client"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:app/chatbot/engine.php:chat_ai_answer",
+      "type": "function",
+      "name": "chat_ai_answer",
+      "filePath": "app/chatbot/engine.php",
+      "lineRange": [
+        544,
+        555
+      ],
+      "summary": "Đóng gói dữ liệu công khai MySQL dạng JSON vào ngữ cảnh câu hỏi và gọi Gemini API sinh câu trả lời.",
+      "tags": [
+        "chatbot",
+        "ai",
+        "gemini"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/chatbot/engine.php:chat_local_project_reply",
+      "type": "function",
+      "name": "chat_local_project_reply",
+      "filePath": "app/chatbot/engine.php",
+      "lineRange": [
+        558,
+        617
+      ],
+      "summary": "Tạo câu trả lời có cấu trúc trực tiếp từ dữ liệu MySQL (ước tính giá, vật liệu, danh mục, gian hàng, sản phẩm) khi AI không khả dụng.",
+      "tags": [
+        "chatbot",
+        "fallback",
+        "catalog"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:app/chatbot/engine.php:chat_reply",
+      "type": "function",
+      "name": "chat_reply",
+      "filePath": "app/chatbot/engine.php",
+      "lineRange": [
+        619,
+        713
+      ],
+      "summary": "Điểm vào chính điều phối toàn bộ luồng xử lý tin nhắn chatbot: phân tích ý định, truy vấn dữ liệu sàn, gọi Gemini AI hoặc fallback nội bộ/FAQ.",
+      "tags": [
+        "entry-point",
+        "chatbot",
+        "orchestrator"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/helpers.php",
+      "type": "file",
+      "name": "helpers.php",
+      "filePath": "app/helpers.php",
+      "summary": "Cung cấp bộ hàm tiện ích nền tảng gồm escape HTML, tạo URL/chuyển hướng, truy vấn PDO, bảo vệ CSRF, kiểm tra dữ liệu đầu vào, phân trang và tải ảnh sản phẩm.",
+      "tags": [
+        "helpers",
+        "database",
+        "csrf",
+        "pagination",
+        "upload"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Chứa các hàm cốt lõi dball/dbone/execsql và admin_paginate dùng trên toàn bộ action, repository và view PHP."
+    },
+    {
+      "id": "function:app/helpers.php:h",
+      "type": "function",
+      "name": "h",
+      "filePath": "app/helpers.php",
+      "lineRange": [
+        5,
+        5
+      ],
+      "summary": "Escape ký tự đặc biệt HTML theo chuẩn UTF-8 để phòng chống XSS khi xuất dữ liệu ra giao diện.",
+      "tags": [
+        "helpers",
+        "bao-mat",
+        "xss"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/helpers.php:url",
+      "type": "function",
+      "name": "url",
+      "filePath": "app/helpers.php",
+      "lineRange": [
+        6,
+        12
+      ],
+      "summary": "Tạo đường dẫn nội bộ cho ứng dụng khách/xưởng qua index.php hoặc khu vực quản trị qua admin.php.",
+      "tags": [
+        "helpers",
+        "routing",
+        "url"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/helpers.php:go",
+      "type": "function",
+      "name": "go",
+      "filePath": "app/helpers.php",
+      "lineRange": [
+        13,
+        17
+      ],
+      "summary": "Thực hiện chuyển hướng HTTP 303 hoặc gọi callback admin_json_redirect khi đang xử lý trong API quản trị.",
+      "tags": [
+        "helpers",
+        "redirect",
+        "http"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/helpers.php:money",
+      "type": "function",
+      "name": "money",
+      "filePath": "app/helpers.php",
+      "lineRange": [
+        18,
+        18
+      ],
+      "summary": "Định dạng số tiền sang chuỗi hiển thị tiền tệ Việt Nam đồng.",
+      "tags": [
+        "helpers",
+        "formatter",
+        "tien-te"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/helpers.php:dball",
+      "type": "function",
+      "name": "dball",
+      "filePath": "app/helpers.php",
+      "lineRange": [
+        19,
+        19
+      ],
+      "summary": "Chuẩn bị và thực thi truy vấn PDO trả về toàn bộ các dòng kết quả.",
+      "tags": [
+        "helpers",
+        "database",
+        "pdo"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/helpers.php:dbone",
+      "type": "function",
+      "name": "dbone",
+      "filePath": "app/helpers.php",
+      "lineRange": [
+        20,
+        20
+      ],
+      "summary": "Chuẩn bị và thực thi truy vấn PDO trả về một dòng kết quả đầu tiên hoặc null.",
+      "tags": [
+        "helpers",
+        "database",
+        "pdo"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/helpers.php:execsql",
+      "type": "function",
+      "name": "execsql",
+      "filePath": "app/helpers.php",
+      "lineRange": [
+        21,
+        21
+      ],
+      "summary": "Thực thi câu lệnh SQL thay đổi dữ liệu (INSERT/UPDATE/DELETE) và trả về số dòng bị ảnh hưởng.",
+      "tags": [
+        "helpers",
+        "database",
+        "pdo"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/helpers.php:check_csrf",
+      "type": "function",
+      "name": "check_csrf",
+      "filePath": "app/helpers.php",
+      "lineRange": [
+        24,
+        24
+      ],
+      "summary": "Đối chiếu token CSRF trong biểu mẫu POST với token lưu trong session bằng hash_equals.",
+      "tags": [
+        "helpers",
+        "bao-mat",
+        "csrf"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/helpers.php:flash",
+      "type": "function",
+      "name": "flash",
+      "filePath": "app/helpers.php",
+      "lineRange": [
+        25,
+        25
+      ],
+      "summary": "Lưu thông báo phản hồi tạm thời vào session để hiển thị sau khi chuyển hướng.",
+      "tags": [
+        "helpers",
+        "session",
+        "thong-bao"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/helpers.php:positive_int",
+      "type": "function",
+      "name": "positive_int",
+      "filePath": "app/helpers.php",
+      "lineRange": [
+        26,
+        26
+      ],
+      "summary": "Kiểm tra và ép kiểu giá trị đầu vào thành số nguyên dương nằm trong ngưỡng cho phép.",
+      "tags": [
+        "helpers",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/helpers.php:safe_price",
+      "type": "function",
+      "name": "safe_price",
+      "filePath": "app/helpers.php",
+      "lineRange": [
+        27,
+        30
+      ],
+      "summary": "Xác thực giá bán hợp lệ từ 1.000đ đến 1 tỷ đồng và chuyển về số nguyên.",
+      "tags": [
+        "helpers",
+        "validation",
+        "tien-te"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/helpers.php:order_status_label",
+      "type": "function",
+      "name": "order_status_label",
+      "filePath": "app/helpers.php",
+      "lineRange": [
+        32,
+        35
+      ],
+      "summary": "Chuyển đổi mã trạng thái đơn hàng sang nhãn tiếng Việt, ưu tiên lấy từ admin_status_meta.",
+      "tags": [
+        "helpers",
+        "formatter",
+        "don-hang"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/helpers.php:utf8_len",
+      "type": "function",
+      "name": "utf8_len",
+      "filePath": "app/helpers.php",
+      "lineRange": [
+        36,
+        40
+      ],
+      "summary": "Đếm chính xác số ký tự UTF-8 của chuỗi tiếng Việt ngay cả khi thiếu extension mbstring.",
+      "tags": [
+        "helpers",
+        "string",
+        "utf8"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/helpers.php:admin_like_escape",
+      "type": "function",
+      "name": "admin_like_escape",
+      "filePath": "app/helpers.php",
+      "lineRange": [
+        41,
+        43
+      ],
+      "summary": "Escape các ký tự đại diện LIKE (!, %, _) trước khi dùng trong truy vấn tìm kiếm SQL.",
+      "tags": [
+        "helpers",
+        "database",
+        "bao-mat"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/helpers.php:admin_paginate",
+      "type": "function",
+      "name": "admin_paginate",
+      "filePath": "app/helpers.php",
+      "lineRange": [
+        44,
+        63
+      ],
+      "summary": "Thực hiện truy vấn đếm tổng bản ghi và phân trang LIMIT/OFFSET an toàn với PDO prepared statements.",
+      "tags": [
+        "helpers",
+        "pagination",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/helpers.php:render_pagination",
+      "type": "function",
+      "name": "render_pagination",
+      "filePath": "app/helpers.php",
+      "lineRange": [
+        64,
+        94
+      ],
+      "summary": "Sinh mã HTML thanh điều hướng phân trang kèm liên kết trang trước/sau và trạng thái trang hiện tại.",
+      "tags": [
+        "helpers",
+        "pagination",
+        "html"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/helpers.php:upload_image",
+      "type": "function",
+      "name": "upload_image",
+      "filePath": "app/helpers.php",
+      "lineRange": [
+        95,
+        104
+      ],
+      "summary": "Kiểm tra MIME thực tế, kích thước dưới 3MB và lưu tệp ảnh JPG/PNG/WEBP vào thư mục uploads/products.",
+      "tags": [
+        "helpers",
+        "upload",
+        "bao-mat"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_keywords",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_keywords",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_parse_money_value",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_parse_money_value",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_budget_range",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_budget_range",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_public_product",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_public_product",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_public_categories",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_public_categories",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_public_vendors",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_public_vendors",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_public_materials",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_public_materials",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_build_cost_estimate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_build_cost_estimate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_search_products",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_search_products",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_format_products",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_format_products",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_faq_reply",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_faq_reply",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_ai_settings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_ai_settings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_system_instructions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_system_instructions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_extract_gemini_text",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_extract_gemini_text",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_call_gemini",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_call_gemini",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_ai_answer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_ai_answer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_local_project_reply",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_local_project_reply",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_reply",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/chatbot/engine.php",
+      "target": "function:app/chatbot/engine.php:chat_reply",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_budget_range",
+      "target": "function:app/chatbot/engine.php:chat_parse_money_value",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_public_product",
+      "target": "function:app/helpers.php:dbone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_public_categories",
+      "target": "function:app/helpers.php:dball",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_public_vendors",
+      "target": "function:app/chatbot/engine.php:chat_keywords",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_public_vendors",
+      "target": "function:app/helpers.php:dball",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_public_materials",
+      "target": "function:app/chatbot/engine.php:chat_keywords",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_public_materials",
+      "target": "function:app/helpers.php:dball",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_search_products",
+      "target": "function:app/chatbot/engine.php:chat_budget_range",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_search_products",
+      "target": "function:app/chatbot/engine.php:chat_keywords",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_search_products",
+      "target": "function:app/helpers.php:dball",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_call_gemini",
+      "target": "function:app/chatbot/engine.php:chat_system_instructions",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_call_gemini",
+      "target": "function:app/chatbot/engine.php:chat_extract_gemini_text",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_ai_answer",
+      "target": "function:app/chatbot/engine.php:chat_ai_settings",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_ai_answer",
+      "target": "function:app/chatbot/engine.php:chat_call_gemini",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_reply",
+      "target": "function:app/chatbot/engine.php:chat_public_product",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_reply",
+      "target": "function:app/chatbot/engine.php:chat_search_products",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_reply",
+      "target": "function:app/chatbot/engine.php:chat_format_products",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_reply",
+      "target": "function:app/chatbot/engine.php:chat_public_categories",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_reply",
+      "target": "function:app/chatbot/engine.php:chat_public_vendors",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_reply",
+      "target": "function:app/chatbot/engine.php:chat_public_materials",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_reply",
+      "target": "function:app/chatbot/engine.php:chat_build_cost_estimate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_reply",
+      "target": "function:app/chatbot/engine.php:chat_ai_answer",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_reply",
+      "target": "function:app/chatbot/engine.php:chat_local_project_reply",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_reply",
+      "target": "function:app/chatbot/engine.php:chat_faq_reply",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_reply",
+      "target": "function:app/chatbot/engine.php:chat_budget_range",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/chatbot/engine.php:chat_reply",
+      "target": "function:app/chatbot/engine.php:chat_keywords",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:h",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:h",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:url",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:url",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:go",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:go",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:money",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:money",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:dball",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:dball",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:dbone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:dbone",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:execsql",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:execsql",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:check_csrf",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:check_csrf",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:flash",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:flash",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:positive_int",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:positive_int",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:safe_price",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:safe_price",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:order_status_label",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:order_status_label",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:utf8_len",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:utf8_len",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:admin_like_escape",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:admin_like_escape",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:admin_paginate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:admin_paginate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:render_pagination",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:render_pagination",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:upload_image",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/helpers.php",
+      "target": "function:app/helpers.php:upload_image",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/helpers.php:go",
+      "target": "function:app/helpers.php:url",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/helpers.php:order_status_label",
+      "target": "function:app/admin_registry.php:admin_status_meta",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/helpers.php:render_pagination",
+      "target": "function:app/helpers.php:h",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/helpers.php:render_pagination",
+      "target": "function:app/helpers.php:url",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

@@ -1,0 +1,2104 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-03T08:18:24Z",
+  "files": {
+    "HUONG_DAN_CHATBOT_3DPRINTHUB.md": {
+      "overview": "Hướng dẫn cài đặt, cấu hình Google Gemini API, luồng truy vấn sản phẩm MySQL, cơ chế trả lời FAQ kỹ thuật in 3D và quy trình bảo mật khóa API cho chatbot tư vấn của 3DPrintHub.",
+      "sections": []
+    },
+    "README.md": {
+      "overview": "Tài liệu khởi đầu ngắn gọn của dự án 3DPrintHub, tóm tắt cách triển khai trên Laragon và thứ tự nhập các tệp SQL. Tài liệu cũng giải thích mối liên kết giữa storefront PHP truyền thống, khu quản trị React tại `admin.php` và các khóa cấu hình tích hợp bên ngoài, mở đầu cho Bước 1 của hành trình khám phá mã nguồn.",
+      "sections": [
+        {
+          "title": "Giới thiệu kiến trúc và Laragon",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "Phần mở đầu giới thiệu 3DPrintHub là sàn sản phẩm in 3D với ba nhóm người dùng gồm khách hàng, người bán và quản trị viên. Đồng thời nêu rõ cách giải nén mã nguồn vào thư mục `www` của Laragon và giữ lại dữ liệu `uploads/` cùng cấu hình MySQL khi cập nhật phiên bản.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Cài đặt CSDL và tích hợp",
+          "lineRange": [
+            9,
+            19
+          ],
+          "explanation": "Liệt kê chính xác thứ tự nhập bốn tệp SQL trong thư mục `database/` để tránh lỗi phụ thuộc khóa ngoại và thiếu bảng mở rộng. Phần này cũng làm rõ rằng API quản trị chỉ đọc dữ liệu qua `api/admin.php`, các khóa SePay và Viettel Post lấy từ biến môi trường, và thao tác đối soát chỉ ghi nhận giao dịch chứ không tự chuyển tiền.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Biên dịch lại giao diện React",
+          "lineRange": [
+            20,
+            29
+          ],
+          "explanation": "Hướng dẫn quy trình cài đặt phụ thuộc bằng `npm ci` và dựng bundle `npm run build:php` trong thư mục `react-admin` để xuất kết quả vào `assets/admin-react/`. Đoạn cuối nhấn mạnh ranh giới trách nhiệm: PHP trong `app/` vẫn giữ toàn bộ logic xác thực và nghiệp vụ lõi.",
+          "tourOrder": 1
+        }
+      ],
+      "tourOrder": 1
+    },
+    "README_HUONG_DAN.md": {
+      "overview": "Cẩm nang kỹ thuật chi tiết bằng tiếng Việt dành cho sinh viên và lập trình viên tiếp nhận hệ thống 3DPrintHub. Tệp này trình bày tường tận tài khoản demo, ma trận phân quyền ba vai trò, bản đồ ánh xạ chức năng tới từng tệp mã nguồn và các nguyên tắc bảo vệ dữ liệu cốt lõi ở Bước 1.",
+      "sections": [
+        {
+          "title": "Giới thiệu và cài đặt Laragon",
+          "lineRange": [
+            1,
+            17
+          ],
+          "explanation": "Xác định phạm vi học tập của dự án PHP thuần kết hợp MySQL trên Laragon mà không dùng framework, đồng thời cảnh báo các luồng MoMo/QR chỉ mang tính trình diễn. Hướng dẫn từng bước mở HeidiSQL để chạy `3DPrintHub_DATABASE_ALL_IN_ONE.sql` và lưu ý sao lưu trước khi nâng cấp cơ sở dữ liệu sẵn có.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Tài khoản mẫu và tạo Admin",
+          "lineRange": [
+            18,
+            30
+          ],
+          "explanation": "Cung cấp bảng email và mật khẩu mặc định cho các tài khoản mẫu chỉ được nạp khi bảng `users` hoàn toàn trống. Khi triển khai trên cơ sở dữ liệu đã có dữ liệu, tài liệu chỉ dẫn chạy script CLI `tools/create_admin.php` qua Terminal để tạo quản trị viên an toàn.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Mô hình phân quyền ba vai trò",
+          "lineRange": [
+            31,
+            40
+          ],
+          "explanation": "Phân tách rạch ròi quyền hạn của `client`, `vendor` và `admin` trong vòng đời mua bán và quản trị sàn. Nhấn mạnh nguyên tắc bảo mật ở `app/authorization.php`: vai trò luôn được đọc lại từ MySQL ở mỗi request chứ không tin vào trạng thái hiển thị trên trình duyệt.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Bản đồ mã nguồn theo chức năng",
+          "lineRange": [
+            41,
+            76
+          ],
+          "explanation": "Bảng tra cứu nhanh giúp người đọc định vị ngay tệp cần chỉnh sửa từ cấu hình, router, action xử lý POST cho tới view PHP và trang React Admin. Đây là cầu nối trực tiếp từ tài liệu Bước 1 sang các lớp kiến trúc cụ thể ở những bước tiếp theo.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Quy trình kiểm thử đầu-cuối",
+          "lineRange": [
+            77,
+            86
+          ],
+          "explanation": "Mô tả kịch bản kiểm thử thủ công theo 7 bước liên hoàn từ lúc khách gửi hồ sơ mở xưởng, Admin duyệt gian hàng và sản phẩm, cho tới khi đặt đơn và hoàn tất giao hàng. Kịch bản này giúp kiểm chứng sự phối hợp giữa ba vai trò và dữ liệu thống kê doanh thu.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Luồng xử lý và bảo vệ dữ liệu",
+          "lineRange": [
+            87,
+            100
+          ],
+          "explanation": "Tổng hợp các cơ chế an toàn quan trọng: tách đơn theo từng xưởng khi checkout, khóa hàng tồn bằng `FOR UPDATE` trong transaction, xóa mềm bằng `deleted_at` để bảo toàn lịch sử đơn hàng và đổi tên ngẫu nhiên kèm kiểm tra MIME khi upload ảnh.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Hạn chế và môi trường vận hành",
+          "lineRange": [
+            101,
+            114
+          ],
+          "explanation": "Liệt kê những phần còn thiếu nếu muốn đưa sàn lên môi trường thương mại thực tế như cổng thanh toán được cấp phép, đối soát vận chuyển thật và giám sát bảo mật. Phần cuối chốt yêu cầu phiên bản PHP 8.1+, MySQL 8.0+ và nhắc lại vị trí giao diện quản trị tách riêng tại `admin.php`.",
+          "tourOrder": 1
+        }
+      ],
+      "tourOrder": 1
+    },
+    "admin.php": {
+      "overview": "Tệp này là cổng vào dành riêng cho khu vực quản trị ở Bước 9 của kiến trúc hybrid PHP + React. Nó xác thực vai trò `admin`, ánh xạ tham số `section` kiểu legacy trên URL sang đường dẫn nội bộ của SPA React, rồi nhường quyền dựng giao diện cho `views/admin/react.php`.",
+      "sections": [
+        {
+          "title": "Khởi động và kiểm quyền",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "Tệp bật kiểm tra kiểu nghiêm ngặt, định nghĩa `APP_BOOTSTRAPPED` và nạp cấu hình DB, helper dùng chung cùng lớp phân quyền. Lệnh `need_role('admin')` buộc mọi truy cập phải có phiên đăng nhập quản trị hợp lệ trước khi xử lý bất kỳ định tuyến nào phía sau.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Ánh xạ section sang route React",
+          "lineRange": [
+            10,
+            26
+          ],
+          "explanation": "Mảng `$paths` quy đổi các giá trị `?section=...` cũ (như `users`, `wallet_withdrawals`, `product_detail`) thành đường dẫn của React Router (như `/customers`, `/wallet-withdrawals`, `/products`). Nếu `section` không hợp lệ hoặc không nằm trong danh sách cho phép, máy chủ trả về HTTP `404` ngay tại cổng vào.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Chuyển tiếp sang view SPA",
+          "lineRange": [
+            27,
+            33
+          ],
+          "explanation": "Đoạn cuối đọc cờ `?demo=1` để chuyển đổi chế độ dữ liệu mẫu và chỉ giữ lại các tham số tìm kiếm an toàn (`q`, `status`, `id`) ghép vào `$initialPath`. Biến này cùng `$demo` sau đó được truyền trực tiếp vào `views/admin/react.php` để React mở đúng màn hình và bộ lọc ngay khi tải trang.",
+          "tourOrder": 9
+        }
+      ],
+      "tourOrder": 9
+    },
+    "api/admin.php": {
+      "overview": "Đây là API backend hợp nhất phục vụ toàn bộ bảng điều khiển React Admin ở Bước 9 dưới dạng JSON và xuất file CSV. Tệp tái sử dụng các repository dữ liệu và action xử lý của hệ thống, đồng thời áp dụng bảo vệ phiên, kiểm tra CSRF, phân quyền claim xử lý chi trả và che giấu thông tin ngân hàng nhạy cảm.",
+      "sections": [
+        {
+          "title": "Nạp repository và header",
+          "lineRange": [
+            1,
+            18
+          ],
+          "explanation": "Tệp nạp cấu hình, helper, phân quyền, `admin_registry.php`, tám tệp repository trong `app/repositories/` cùng hai dịch vụ tài chính `vendor_payouts.php` và `wallet_withdrawals.php`. Hai header `Cache-Control: private, no-store` và `X-Content-Type-Options: nosniff` đảm bảo dữ liệu quản trị không bị cache tại proxy hay trình duyệt.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Hàm JSON và che tài chính",
+          "lineRange": [
+            19,
+            51
+          ],
+          "explanation": "`admin_json()` chuẩn hóa việc trả phản hồi JSON kèm mã HTTP và cờ `JSON_THROW_ON_ERROR`, còn `admin_date_range()` xác thực định dạng `Y-m-d` và thứ tự ngày `from <= to`. Hàm `admin_mask_financial()` chỉ giữ lại `bank_account` và tên chủ tài khoản nếu yêu cầu rút đã `paid` hoặc đang do chính quản trị viên hiện tại nhận xử lý (`processing`).",
+          "tourOrder": 9
+        },
+        {
+          "title": "Xác thực và điều phối POST",
+          "lineRange": [
+            53,
+            84
+          ],
+          "explanation": "Trước mọi thao tác, API kiểm tra người dùng đang đăng nhập (`401`) và bắt buộc vai trò `admin` (`403`). Với yêu cầu `POST`, nó kiểm tra CSRF token, đối chiếu danh sách `action` hợp lệ rồi thiết lập callback `$GLOBALS['admin_json_redirect']` để chuyển thông báo flash từ `product_action()` hoặc `admin_action()` thành JSON thay vì redirect HTML.",
+          "tourOrder": 9
+        },
+        {
+          "title": "KPI tổng quan và bộ lọc",
+          "lineRange": [
+            86,
+            133
+          ],
+          "explanation": "Nhánh `GET` xử lý các `view` chuyên biệt gồm `alerts` (số lượng chờ duyệt), `dashboard`/`analytics` (chuỗi doanh thu theo giờ/ngày/tuần/tháng/quý/năm, doanh thu danh mục, xếp hạng xưởng và khách hàng), `catalog-filters` và `options` (danh sách danh mục, xưởng, vật liệu phục vụ form thêm sửa trong React).",
+          "tourOrder": 9
+        },
+        {
+          "title": "Chi tiết bản ghi và đơn",
+          "lineRange": [
+            135,
+            161
+          ],
+          "explanation": "Khi `view=record`, API sử dụng biểu thức `match` theo `resource` để tải chi tiết sản phẩm, danh mục, khách hàng, xưởng, chi trả hoặc rút ví, kèm che thông tin ngân hàng cho hồ sơ tài chính. Riêng `view=order-detail` trả cả thông tin đơn hàng lẫn danh sách mặt hàng `order_items($id)` cho modal chi tiết đơn.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Xuất CSV và phân trang",
+          "lineRange": [
+            163,
+            194
+          ],
+          "explanation": "Với `view=orders&export=1`, API stream tệp CSV có BOM UTF-8 theo từng lô 100 dòng và chèn dấu nháy đơn trước các ký tự `=`, `+`, `-`, `@` để chống lỗi CSV formula injection trong Excel. Các yêu cầu liệt kê thông thường dùng `match ($view)` gọi hàm phân trang 10 dòng mỗi trang tương ứng cho từng thực thể.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Bắt ngoại lệ SQL và lỗi",
+          "lineRange": [
+            195,
+            205
+          ],
+          "explanation": "Khối `catch` phân tầng bắt riêng `PDOException` (mã `23000` trả `409` trùng/ràng buộc khóa, `42S02`/`42S22` trả `503` báo thiếu bảng/cột), `RuntimeException` nghiệp vụ (`422`) và mọi lỗi không lường trước (`500`). Cách bắt lỗi tập trung giúp React hiển thị thông báo rõ ràng mà không làm lộ truy vấn SQL.",
+          "tourOrder": 9
+        }
+      ],
+      "tourOrder": 9
+    },
+    "api/sepay-webhook.php": {
+      "overview": "Điểm cuối webhook độc lập này tiếp nhận thông báo biến động số dư từ SePay để tự động ghi có tiền vào ví người dùng theo thời gian thực. Thuộc trọng tâm Bước 6, tệp kết hợp xác thực API key an toàn, lọc giao dịch tiền vào, đối chiếu mã nạp `NAP` và cộng số dư ví trong transaction SQL chống ghi trùng (idempotent).",
+      "sections": [
+        {
+          "title": "Thiết lập JSON và ép phương thức POST",
+          "lineRange": [
+            1,
+            18
+          ],
+          "tourOrder": 6,
+          "explanation": "Tệp tắt hiển thị lỗi PHP ra ngoài (`display_errors = 0`), gắn header JSON cùng header nhận diện webhook, đồng thời cung cấp hàm `sepayResponse()` trả mã HTTP thống nhất. Mọi request không dùng phương thức `POST` bị từ chối ngay với mã 405 và header `Allow: POST`."
+        },
+        {
+          "title": "Nạp cấu hình và xác thực API key",
+          "lineRange": [
+            20,
+            60
+          ],
+          "tourOrder": 6,
+          "explanation": "Endpoint tự định nghĩa `APP_BOOTSTRAPPED` để nạp `config.php` và `helpers.php`, sau đó đọc `Authorization` header từ nhiều biến máy chủ (`HTTP_AUTHORIZATION`, `REDIRECT_HTTP_AUTHORIZATION` hoặc `getallheaders()`). Chuỗi khóa định dạng `Apikey <token>` được đối chiếu bằng `hash_equals()` để chống tấn công dò thời gian (timing attack)."
+        },
+        {
+          "title": "Xác thực payload và thông số giao dịch",
+          "lineRange": [
+            62,
+            103
+          ],
+          "tourOrder": 6,
+          "explanation": "Webhook giới hạn kích thước body tối đa 16KB, giải mã JSON với `JSON_BIGINT_AS_STRING`, bỏ qua an toàn các giao dịch chuyển ra (`transferType === 'out'`) và chỉ chấp nhận giao dịch tiền vào đúng số tài khoản `3555441`. Mã giao dịch SePay và số tiền chuyển đều được kiểm tra bằng regex số nguyên dương trước khi tạo khóa tham chiếu `SEPAY:<id>`."
+        },
+        {
+          "title": "Trích xuất mã nạp NAP từ nội dung",
+          "lineRange": [
+            105,
+            131
+          ],
+          "tourOrder": 6,
+          "explanation": "Biểu thức chính quy `/NAP([1-9][0-9]{0,9})X(?:A[0-9A-F]{12}|[0-9A-F]{4})/i` quét qua các trường `code`, `content` và `description` để tách chính xác mã nạp ví và `user_id` tương ứng ngay cả khi ngân hàng nối thêm ghi chú. Số lượng mã trong một webhook bị chặn ở tối đa 20 trước khi mở transaction PDO."
+        },
+        {
+          "title": "Chống cộng trùng và định vị đơn nạp",
+          "lineRange": [
+            132,
+            171
+          ],
+          "tourOrder": 6,
+          "explanation": "Trong transaction, hệ thống kiểm tra `wallet_topups` xem `SEPAY:<id>` hoặc mã tham chiếu ngân hàng cũ đã được ghi nhận `paid` trước đó chưa; nếu rồi thì trả HTTP 200 idempotent để SePay ngừng gửi lại. Nếu chưa, truy vấn đối chiếu cặp `(user_id, payment_link_id)` và yêu cầu tìm thấy đúng 1 bản ghi duy nhất."
+        },
+        {
+          "title": "Khóa dòng FOR UPDATE và đối chiếu tiền",
+          "lineRange": [
+            173,
+            200
+          ],
+          "tourOrder": 6,
+          "explanation": "Dòng `wallet_topups` được khóa bằng `SELECT ... FOR UPDATE` để chặn race condition khi nhiều webhook đến đồng thời. Hệ thống xác minh lại chủ sở hữu mã nạp, kiểm tra trạng thái phải đang là `pending`, chưa có `bank_reference` và số tiền chuyển khớp tuyệt đối với `topup['amount']`."
+        },
+        {
+          "title": "Ghi nhận đã nạp và cộng sổ cái ví",
+          "lineRange": [
+            201,
+            240
+          ],
+          "tourOrder": 6,
+          "explanation": "Sau khi vượt qua mọi kiểm tra, webhook cập nhật `wallet_topups` sang `paid`, cộng số dư vào `wallet_accounts` (`ON DUPLICATE KEY UPDATE`), đọc lại số dư mới và chèn bút toán `credit` loại `topup` vào `wallet_transactions`. Nếu có bất kỳ ngoại lệ nào xảy ra, khối `catch` rollback transaction, ghi `error_log` và trả mã 500."
+        }
+      ],
+      "tourOrder": 6
+    },
+    "app/actions/admin.php": {
+      "overview": "Điều phối các thao tác POST quản trị sang mô-đun rút ví, chi trả gian hàng hoặc các bộ xử lý quản trị theo tiền tố hành động.",
+      "sections": []
+    },
+    "app/actions/admin_categories.php": {
+      "overview": "Xử lý các thao tác quản trị danh mục sản phẩm gồm tạo mới, cập nhật, bật/ẩn trạng thái và xóa danh mục khi không còn sản phẩm liên kết.",
+      "sections": []
+    },
+    "app/actions/admin_users.php": {
+      "overview": "Quản lý thao tác tài khoản người dùng từ phía quản trị gồm tạo mới, chỉnh sửa, khóa/mở khóa và xóa an toàn khi không có dữ liệu tham chiếu.",
+      "sections": []
+    },
+    "app/actions/admin_vendors.php": {
+      "overview": "Xử lý nghiệp vụ quản trị gian hàng in 3D gồm duyệt hồ sơ đăng ký, tạo/cập nhật thông tin xưởng, thông tin ngân hàng và xóa gian hàng không còn ràng buộc.",
+      "sections": []
+    },
+    "app/actions/auth.php": {
+      "overview": "Xử lý xác thực người dùng gồm đăng ký tài khoản, đăng nhập chống dò mật khẩu, đăng xuất và gửi hồ sơ đăng ký gian hàng in 3D.",
+      "sections": []
+    },
+    "app/actions/cart.php": {
+      "overview": "Quản lý giỏ hàng lưu trong session cho khách hàng và người bán gồm thêm sản phẩm, cập nhật số lượng theo tồn kho và xóa giỏ hàng.",
+      "sections": []
+    },
+    "app/actions/checkout.php": {
+      "overview": "Tệp action này điều phối toàn bộ quy trình đặt hàng đa xưởng (multi-vendor), xác nhận thanh toán demo trên môi trường nội bộ và hủy đơn hoàn tồn kho/hoàn ví. Nối tiếp tầng dữ liệu ở Bước 4, `checkout.php` gọi `viettelpost.php` để tính phí vận chuyển theo từng kiện của mỗi xưởng và ghi đơn hàng nguyên tử trong transaction SQL thuộc Bước 5.",
+      "sections": [
+        {
+          "title": "Chuẩn hóa tiền đồng và dữ liệu POST",
+          "lineRange": [
+            1,
+            21
+          ],
+          "tourOrder": 5,
+          "explanation": "Đoạn đầu nạp bộ tính cước `viettelpost.php` và cung cấp hàm `checkout_dong()` nhằm ép giá tiền từ MySQL hoặc số dư ví về số nguyên VNĐ, loại bỏ sai số dấu phẩy động khi cộng trừ tiền tệ. Hàm `checkout_post_text()` lấy và cắt khoảng trắng an toàn cho chuỗi đầu vào từ `$_POST`."
+        },
+        {
+          "title": "Tách giỏ hàng theo từng xưởng",
+          "lineRange": [
+            23,
+            87
+          ],
+          "tourOrder": 5,
+          "explanation": "Hàm `checkout_groups()` truy vấn danh sách sản phẩm trong giỏ (hỗ trợ `FOR UPDATE` khi khóa giao dịch đặt hàng), xác minh sản phẩm còn bán, xưởng đã được duyệt và đủ tồn kho. Sau đó hàm gom nhóm sản phẩm theo `vendor_id`, áp dụng kích thước/khối lượng mặc định nếu thiếu và cộng dồn thành một kiện hàng riêng cho mỗi xưởng."
+        },
+        {
+          "title": "Xác thực địa chỉ và tính báo giá",
+          "lineRange": [
+            89,
+            133
+          ],
+          "tourOrder": 5,
+          "explanation": "Trong bước đầu của `checkout_action()` khi `checkout_step !== 'confirm'`, hệ thống kiểm tra quyền `client`/`vendor`, xác thực tên, số điện thoại, địa chỉ và phương thức thanh toán (`cod` hoặc `wallet`). Với mỗi nhóm xưởng, hàm gọi `viettelpost_quote()` tính cước giao hàng và lưu ảnh chụp báo giá kèm mã `quote_id` vào `$_SESSION['checkout_quote']`."
+        },
+        {
+          "title": "Xác nhận đặt hàng và trừ ví nguyên tử",
+          "lineRange": [
+            135,
+            214
+          ],
+          "tourOrder": 5,
+          "explanation": "Khi người dùng xác nhận (`confirm`), hàm kiểm tra hạn báo giá 600 giây, khớp `quote_id` bằng `hash_equals` và mở transaction SQL khóa các sản phẩm để đảm bảo giỏ hàng và giá không đổi. Nếu chọn ví, hệ thống khóa `wallet_accounts`, trừ số dư và ghi bút toán `order_payment` cùng lúc với việc tạo từng đơn hàng `orders`, `order_items` và trừ `stock`."
+        },
+        {
+          "title": "Xác nhận thanh toán QR DEMO",
+          "lineRange": [
+            216,
+            244
+          ],
+          "tourOrder": 5,
+          "explanation": "Nhánh `demo_confirm` chỉ cho phép chạy trên `localhost` hoặc `127.0.0.1` để phục vụ kiểm thử thanh toán chuyển khoản giả lập. Trong transaction khóa dòng `orders` và `demo_payments`, hệ thống kiểm tra thời hạn mã QR và cập nhật đồng thời hai bảng thanh toán sang trạng thái đã xác nhận."
+        },
+        {
+          "title": "Hủy đơn và hoàn kho hoàn ví",
+          "lineRange": [
+            246,
+            300
+          ],
+          "tourOrder": 5,
+          "explanation": "Nhánh `cancel_order` chỉ cho hủy đơn đang ở trạng thái `pending` và chưa có xác nhận thanh toán ngân hàng ngoài ví. Hệ thống cập nhật trạng thái `cancelled`, hoàn lại số lượng `stock` theo thứ tự ID sản phẩm tăng dần để tránh deadlock, và nếu đơn trả bằng ví thì đối chiếu giao dịch trừ tiền gốc để hoàn lại `balance` kèm bút toán `order_refund`."
+        }
+      ],
+      "tourOrder": 5
+    },
+    "app/actions/products.php": {
+      "overview": "Xử lý các thao tác quản lý sản phẩm cho cả gian hàng và quản trị viên gồm lưu sản phẩm, cập nhật tồn kho, duyệt/ẩn, xóa mềm, khôi phục và tạo danh mục nhanh.",
+      "sections": []
+    },
+    "app/actions/vendor.php": {
+      "overview": "Xử lý các thao tác dành cho gian hàng đã duyệt gồm yêu cầu chi trả, thêm vật liệu in 3D và chuyển trạng thái đơn hàng theo luồng xử lý.",
+      "sections": []
+    },
+    "app/admin_registry.php": {
+      "overview": "Cung cấp danh mục tập trung các trạng thái nghiệp vụ, nhãn hiển thị tiếng Việt, lớp CSS và giới hạn kích thước đóng gói vận chuyển dùng chung.",
+      "sections": []
+    },
+    "app/authorization.php": {
+      "overview": "Lớp kiểm soát truy cập trung tâm (RBAC) của 3DPrintHub, hoạt động trên mọi request ngay sau khi nạp kết nối CSDL và hàm trợ giúp ở Bước 2. Tệp này đảm bảo thông tin người dùng và trạng thái tài khoản luôn được đối chiếu lại với bảng `users` trong MySQL.",
+      "sections": [
+        {
+          "title": "Tải phiên người dùng từ MySQL",
+          "lineRange": [
+            1,
+            10
+          ],
+          "explanation": "Khi `$_SESSION['uid']` tồn tại, hệ thống truy vấn trực tiếp `id, full_name, email, role, status` từ bảng `users`. Nếu tài khoản không còn tồn tại hoặc đã bị khóa (`status = 0`), phiên đăng nhập bị xóa ngay lập tức để ngăn người dùng bị khóa tiếp tục thao tác.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Kiểm tra đăng nhập và vai trò",
+          "lineRange": [
+            11,
+            13
+          ],
+          "explanation": "Hàm `user()` trả về thông tin người dùng hiện tại, `need_login()` chuyển hướng về trang đăng nhập kèm thông báo lỗi nếu chưa đăng nhập, còn `need_role()` nhận danh sách vai trò hợp lệ và trả về mã HTTP `403` nếu người dùng không đủ quyền.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Xác thực hồ sơ xưởng in được duyệt",
+          "lineRange": [
+            14,
+            15
+          ],
+          "explanation": "Hàm `vendor_of_user()` lấy bản ghi gian hàng mới nhất gắn với `user_id`, còn `approved_vendor()` vừa kiểm tra vai trò `vendor` vừa bắt buộc trạng thái gian hàng phải là `approved`. Nếu gian hàng đang chờ duyệt hoặc bị từ chối, người bán sẽ bị chuyển hướng về bảng điều khiển xưởng.",
+          "tourOrder": 2
+        }
+      ],
+      "tourOrder": 2
+    },
+    "app/chatbot/config.example.php": {
+      "overview": "Cung cấp mẫu cấu hình khóa API và tên mô hình Google Gemini để sao chép thành config.local.php khi triển khai chatbot AI cục bộ.",
+      "sections": []
+    },
+    "app/chatbot/engine.php": {
+      "overview": "Đây là bộ máy nghiệp vụ cốt lõi của trợ lý AI 3DPrintHub ở Bước 8, kết hợp nhận diện ý định tiếng Việt, truy vấn dữ liệu công khai từ MySQL và gọi Google Gemini Interactions API. Thiết kế lai (hybrid) giúp chatbot vừa báo giá vật liệu theo `cm³` và gợi ý sản phẩm chính xác theo tồn kho thực, vừa tự động rơi về chế độ trả lời nội bộ hoặc FAQ kỹ thuật khi thiếu API key hay mất kết nối.",
+      "sections": [
+        {
+          "title": "Tiện ích chuỗi và tiền",
+          "lineRange": [
+            9,
+            23
+          ],
+          "explanation": "Các hàm `chat_lc()`, `chat_contains()`, `chat_like()` và `chat_money()` chuẩn hóa xử lý chữ thường UTF-8, thoát ký tự đại diện `!`, `%`, `_` cho câu lệnh SQL `LIKE ESCAPE '!'` và định dạng số tiền sang đơn vị `đ`. Việc tách riêng helper tránh lặp lại logic xử lý chuỗi tiếng Việt có dấu trên toàn bộ bộ máy.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Nhận diện ý định khách",
+          "lineRange": [
+            25,
+            59
+          ],
+          "explanation": "Bốn hàm phân loại `chat_is_product_intent`, `chat_is_category_intent`, `chat_is_vendor_intent` và `chat_is_material_price_intent` dùng biểu thức chính quy tiếng Việt để tách nhu cầu tra cứu dữ liệu sàn khỏi câu hỏi kỹ thuật chung. Hàm `chat_is_3d_topic()` nhận diện thuật ngữ in FDM, Resin, slicer và sửa lỗi bản in nhằm lọc bỏ các câu hỏi ngoài phạm vi trước khi tiêu tốn hạn mức API.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Tách từ khóa, giá, thể tích",
+          "lineRange": [
+            61,
+            147
+          ],
+          "explanation": "`chat_keywords()` loại bỏ stop-word tiếng Việt và giữ tối đa 5 từ khóa có nghĩa phục vụ truy vấn SQL. Các hàm `chat_parse_money_value()`, `chat_budget_range()`, `chat_extract_volume_cm3()` và `chat_extract_quantity()` trích xuất ngân sách (`100k`, `0,3 triệu`, khoảng `từ ... đến ...`), thể tích `cm³` và số lượng mẫu để làm đầu vào cho bộ tìm kiếm và công thức tính chi phí.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Truy vấn dữ liệu công khai",
+          "lineRange": [
+            149,
+            271
+          ],
+          "explanation": "Nhóm hàm `chat_public_product`, `chat_public_categories`, `chat_public_vendors` và `chat_public_materials` chỉ đọc các bản ghi đang hoạt động, đã duyệt và không lấy thông tin nhạy cảm như email, số điện thoại hay tài khoản ngân hàng. `chat_build_cost_estimate()` nhân thể tích `cm³` với đơn giá vật liệu từ MySQL và số lượng để trả về bảng ước tính tham khảo theo từng xưởng.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Tìm sản phẩm theo điểm",
+          "lineRange": [
+            273,
+            351
+          ],
+          "explanation": "`chat_search_products()` xây dựng câu truy vấn prepared statement kết hợp lọc khoảng giá tối thiểu/tối đa, kế thừa ngữ cảnh câu trước nếu khách hỏi nối tiếp và tính điểm `match_score` trên tên sản phẩm, danh mục, vật liệu, xưởng in. Sau đó `chat_format_products()` chuẩn hóa dữ liệu kèm đường dẫn `index.php?page=product&id=...` để frontend dựng thẻ sản phẩm tương tác.",
+          "tourOrder": 8
+        },
+        {
+          "title": "FAQ kỹ thuật và nối tiếp",
+          "lineRange": [
+            353,
+            392
+          ],
+          "explanation": "`chat_faq_reply()` chứa bộ quy tắc sửa các lỗi in 3D phổ biến như kéo tơ, cong vênh, lệch lớp, thiếu nhựa cũng như so sánh vật liệu PLA, PETG, ABS, Resin khi không có AI phản hồi. Hai hàm `chat_prior_catalog_query()` và `chat_is_catalog_followup()` nhận biết câu hỏi ngắn nối tiếp lượt trước như \"vậy dưới 150k?\" để giữ mạch tìm kiếm tự nhiên.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Cấu hình và prompt Gemini",
+          "lineRange": [
+            394,
+            453
+          ],
+          "explanation": "`chat_ai_settings()` đọc `GEMINI_API_KEY` và `GEMINI_MODEL` từ biến môi trường hoặc tệp cục bộ `config.local.php` phía server mà tuyệt đối không gửi khóa ra trình duyệt. `chat_system_instructions()` quy định phạm vi tư vấn, nguyên tắc xem JSON dữ liệu MySQL là dữ liệu thuần (chống prompt injection), cấm tự bịa giá hoặc tồn kho và yêu cầu xuất văn bản thuần không Markdown.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Gọi Gemini API dự phòng",
+          "lineRange": [
+            455,
+            555
+          ],
+          "explanation": "`chat_call_gemini()` chuyển 14 lượt lịch sử hội thoại gần nhất thành mảng `steps` và gửi POST tới endpoint `v1beta/interactions` của Google Gemini qua cURL. Khi gặp lỗi quá tải `503` hoặc giới hạn `429`, vòng lặp tự động chuyển dự phòng sang chuỗi model Flash (`gemini-3.5-flash-lite`, `gemini-3.8-flash`, `gemini-3.6-flash`) trước khi cập nhật trạng thái chẩn đoán qua `chat_ai_state()`.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Trả lời nội bộ từ MySQL",
+          "lineRange": [
+            557,
+            617
+          ],
+          "explanation": "`chat_local_project_reply()` lắp ghép câu trả lời tiếng Việt mạch lạc trực tiếp từ kết quả ước tính `cm³`, danh sách vật liệu, danh mục, gian hàng và sản phẩm tìm được trong MySQL. Cách thiết kế này bảo đảm chatbot vẫn trả về đúng giá và tồn kho thực tế ngay cả khi hệ thống chưa cấu hình Gemini API key hoặc API bên thứ ba gặp sự cố.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Điều phối AI, catalog, FAQ",
+          "lineRange": [
+            619,
+            713
+          ],
+          "explanation": "`chat_reply()` là hàm vào chính kết hợp phát hiện ý định, tra cứu sản phẩm đang xem trên trang, lọc dữ liệu thực từ MySQL rồi mới quyết định gọi AI kèm JSON ngữ cảnh hay trả lời trực tiếp. Nếu tìm kiếm sản phẩm không ra kết quả nào, luồng bỏ qua gọi AI để ngăn mô hình tự bịa sản phẩm; với câu hỏi kỹ thuật ngoài catalog, nó ưu tiên AI rồi fallback sang FAQ nội bộ hoặc từ chối lịch sự nếu ngoài chủ đề in 3D.",
+          "tourOrder": 8
+        }
+      ],
+      "tourOrder": 8
+    },
+    "app/helpers.php": {
+      "overview": "Thư viện hàm tiện ích dùng chung cho toàn bộ mã nguồn PHP, đóng gói từ thoát ký tự HTML chống XSS, thực thi truy vấn PDO, xác thực CSRF cho tới kiểm tra dữ liệu đầu vào, phân trang và upload ảnh. Tệp này giữ cho các tệp action và view gọn gàng, nhất quán ngay từ Bước 2.",
+      "sections": [
+        {
+          "title": "Bảo vệ nạp tệp và điều hướng",
+          "lineRange": [
+            1,
+            17
+          ],
+          "explanation": "Chặn truy cập trực tiếp bằng `APP_BOOTSTRAPPED` và cung cấp `h()` dùng `htmlspecialchars` chuẩn UTF-8 để chống XSS khi in dữ liệu. Hàm `url()` tự động chuyển các tuyến `admin_*` sang `admin.php?section=...`, còn `go()` hỗ trợ chuyển hướng HTTP 303 hoặc callback JSON cho API quản trị.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Định dạng tiền, truy vấn PDO và CSRF",
+          "lineRange": [
+            18,
+            25
+          ],
+          "explanation": "Cung cấp `money()` định dạng tiền tệ Việt Nam và ba hàm `dball()`, `dbone()`, `execsql()` bọc quy trình `prepare`/`execute` của PDO toàn cục. Đồng thời quản lý mã chống giả mạo yêu cầu (`csrf_token()`, `csrf_field()`, `check_csrf()` sử dụng `hash_equals`) và thông báo `flash()` lưu trong session.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Kiểm tra dữ liệu, giỏ hàng và chuỗi",
+          "lineRange": [
+            26,
+            43
+          ],
+          "explanation": "Các hàm `positive_int()` và `safe_price()` ép kiểu và chặn giá trị âm hoặc vượt ngưỡng trước khi lưu đơn hàng hay sản phẩm. Ngoài ra còn có `cart_count()`, `order_status_label()`, `utf8_len()` (có dự phòng khi thiếu extension `mbstring`) và `admin_like_escape()` để thoát ký tự đại diện `!`, `%`, `_` trong truy vấn `LIKE`.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Hàm phân trang truy vấn quản trị",
+          "lineRange": [
+            44,
+            63
+          ],
+          "explanation": "Hàm `admin_paginate()` nhận vào hai câu SQL đếm tổng và lấy dữ liệu, tự giới hạn `$perPage` trong khoảng `1..100`, tính tổng số trang và kẹp `$page` hợp lệ. Do `PDO::ATTR_EMULATE_PREPARES => false` không chấp nhận bind chuỗi cho `LIMIT`/`OFFSET`, hàm nối trực tiếp hai số nguyên đã kiểm soát vào cuối câu truy vấn.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Render thanh điều hướng phân trang",
+          "lineRange": [
+            64,
+            94
+          ],
+          "explanation": "Hàm `render_pagination()` sinh HTML thanh phân trang chuẩn trợ năng (`aria-label`, `aria-current`, `aria-disabled`) giữ nguyên các bộ lọc đang có trên URL. Thuật toán hiển thị trang đầu, trang cuối và tối đa hai trang lân cận quanh trang hiện tại kèm dấu ba chấm rút gọn.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Tải lên và kiểm duyệt ảnh sản phẩm",
+          "lineRange": [
+            95,
+            104
+          ],
+          "explanation": "Hàm `upload_image()` kiểm tra lỗi tải tệp và giới hạn dung lượng tối đa 3MB, sau đó dùng `finfo` đọc MIME thực tế và `getimagesize()` để chỉ cho phép ảnh JPG, PNG hoặc WEBP hợp lệ. Tên tệp được sinh ngẫu nhiên 32 ký tự hex bằng `random_bytes(16)` nhằm tránh ghi đè hoặc đoán đường dẫn trong `uploads/products/`.",
+          "tourOrder": 2
+        }
+      ],
+      "tourOrder": 2
+    },
+    "app/repositories/analytics.php": {
+      "overview": "Cung cấp các truy vấn thống kê quản trị gồm số lượng chờ duyệt, tổng quan hệ thống, doanh thu hôm nay, chuỗi doanh thu theo kỳ và xếp hạng gian hàng/khách hàng.",
+      "sections": []
+    },
+    "app/repositories/categories.php": {
+      "overview": "Cung cấp truy vấn repository danh mục sản phẩm cho quản trị viên gồm tìm kiếm phân trang, đếm sản phẩm liên kết và chi tiết danh mục.",
+      "sections": []
+    },
+    "app/repositories/orders.php": {
+      "overview": "Tầng repository đóng gói các truy vấn đọc đơn hàng cho khách mua, người bán và quản trị viên ở Bước 4. Tệp này tách biệt logic ghép bảng `orders`, `users`, `vendors` và `order_items`, giúp các trang lịch sử đơn, kênh xưởng in và API quản trị React dùng chung bộ lọc chuẩn hóa.",
+      "sections": [
+        {
+          "title": "Đơn hàng khách, xưởng và chi tiết món",
+          "lineRange": [
+            1,
+            10
+          ],
+          "explanation": "Cung cấp `customer_orders()` và `customer_orders_paginated()` lấy danh sách đơn theo `user_id` kèm tên xưởng in, `vendor_orders()` lấy đơn thuộc một xưởng kèm tên khách mua, và `order_items()` đọc các dòng sản phẩm trong một đơn (dùng `LEFT JOIN products` để vẫn giữ dòng đơn in 3D từ báo giá riêng).",
+          "tourOrder": 4
+        },
+        {
+          "title": "Lọc đa tiêu chí đơn hàng Admin",
+          "lineRange": [
+            12,
+            52
+          ],
+          "explanation": "Hàm `admin_orders_paginated()` hỗ trợ lọc đồng thời theo từ khóa (tìm ID đơn nếu nhập số, mã đơn, tên/số điện thoại người nhận, tên tài khoản hoặc tên shop), trạng thái đơn hàng, phương thức thanh toán (`cod`/`banking`/`wallet`), xưởng in và khoảng ngày `from`/`to` mở rộng tới `23:59:59.999999`. Kết quả được phân trang thống nhất qua `admin_paginate()`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Đơn hàng bảng điều khiển và bộ lọc shop",
+          "lineRange": [
+            54,
+            67
+          ],
+          "explanation": "Hàm `admin_dashboard_orders()` trả về 5 đơn hàng mới nhất mỗi trang cho khu vực tổng quan nhanh của bảng điều khiển. Hàm `admin_order_filter_shops()` truy vấn danh sách các xưởng đã từng phát sinh đơn hàng để hiển thị trong bộ lọc quản trị.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Chi tiết đơn, đơn gần đây và đếm trạng thái",
+          "lineRange": [
+            69,
+            80
+          ],
+          "explanation": "Hàm `admin_order_find()` lấy đầy đủ thông tin một đơn hàng kèm email khách hàng và `vendor_user_id` của chủ xưởng. Hai hàm cuối `admin_recent_orders()` và `admin_order_status_counts()` cung cấp dữ liệu tóm tắt cho widget đơn gần đây và đếm phân bố trạng thái toàn sàn.",
+          "tourOrder": 4
+        }
+      ],
+      "tourOrder": 4
+    },
+    "app/repositories/payouts.php": {
+      "overview": "Tệp repository này đóng gói toàn bộ các truy vấn PDO phục vụ đối soát doanh thu xưởng in và quản lý yêu cầu rút tiền/rút ví cho khu vực quản trị. Nhờ tách riêng truy vấn lọc, tìm kiếm và sắp xếp ưu tiên theo trạng thái, tầng xử lý và API quản trị ở Bước 4 có thể dùng chung logic phân trang nhất quán trên lược đồ bảng ở Bước 3.",
+      "sections": [
+        {
+          "title": "Truy vấn đơn chờ đối soát",
+          "lineRange": [
+            1,
+            17
+          ],
+          "tourOrder": 4,
+          "explanation": "Khối mở đầu kiểm tra hằng số `APP_BOOTSTRAPPED` để chặn truy cập trực tiếp tệp PHP, sau đó định nghĩa hàm `admin_pending_settlement_orders()` lấy tối đa 500 đơn hàng đã hoàn tất thanh toán qua COD hoặc ví. Truy vấn thực hiện `LEFT JOIN` sang `vendor_order_settlements` và `vendor_earnings` nhằm lọc đúng những đơn chưa được ghi nhận tất toán tiền thật cho xưởng."
+        },
+        {
+          "title": "Phân trang đơn chờ đối soát",
+          "lineRange": [
+            19,
+            33
+          ],
+          "tourOrder": 4,
+          "explanation": "Hàm `admin_pending_settlement_orders_paginated()` tái sử dụng cùng điều kiện lọc đơn hoàn tất chưa tất toán nhưng tách phần đếm tổng bản ghi và câu lệnh lấy dữ liệu cho hàm `admin_paginate()`. Cách làm này giúp giao diện quản trị và API phân trang đồng bộ số lượng bản ghi mà không lặp logic lọc."
+        },
+        {
+          "title": "Lọc và phân trang rút tiền xưởng",
+          "lineRange": [
+            35,
+            60
+          ],
+          "tourOrder": 4,
+          "explanation": "Hàm `admin_payouts_paginated()` xây dựng mệnh đề `WHERE` động theo từ khóa tìm kiếm (hỗ trợ khớp ID số nguyên hoặc tên shop, thông tin ngân hàng qua `admin_like_escape()`) và danh sách trạng thái hợp lệ. Kết quả được sắp xếp ưu tiên theo thứ tự `FIELD(p.status, 'processing', 'pending', 'paid', 'rejected')` để admin luôn thấy các phiếu cần xử lý trước."
+        },
+        {
+          "title": "Lọc và phân trang rút ví người dùng",
+          "lineRange": [
+            62,
+            87
+          ],
+          "tourOrder": 4,
+          "explanation": "Tương tự luồng chi trả xưởng, `admin_wallet_withdrawals_paginated()` kết nối bảng `wallet_withdrawals` với `users` để tìm kiếm theo mã phiếu, họ tên, email hoặc thông tin tài khoản nhận tiền. Truy vấn giữ cơ chế lọc trạng thái chuẩn và sắp xếp ưu tiên các yêu cầu đang xử lý hoặc chờ duyệt lên đầu danh sách."
+        },
+        {
+          "title": "Tra cứu chi tiết phiếu rút tiền",
+          "lineRange": [
+            89,
+            111
+          ],
+          "tourOrder": 4,
+          "explanation": "Hai hàm `admin_payout_find()` và `admin_wallet_withdrawal_find()` truy vấn chi tiết một yêu cầu rút tiền theo ID, đồng thời `LEFT JOIN` sang bảng `users` theo cột `handled_by` để lấy tên và email của quản trị viên phụ trách. Thông tin này phục vụ hiển thị chi tiết hồ sơ đối soát và kiểm tra quyền sở hữu khi xử lý ở Bước 6."
+        }
+      ],
+      "tourOrder": 4
+    },
+    "app/repositories/products.php": {
+      "overview": "Tầng repository chuyên trách mọi truy vấn PDO liên quan đến danh mục, vật liệu và sản phẩm cho cả storefront lẫn bảng quản trị ở Bước 4. Các hàm tại đây áp dụng nhất quán bộ lọc xóa mềm (`deleted_at`), kiểm tra trạng thái duyệt của gian hàng và tái sử dụng `admin_paginate()` cho tìm kiếm nâng cao.",
+      "sections": [
+        {
+          "title": "Truy vấn danh mục và sản phẩm công khai",
+          "lineRange": [
+            1,
+            24
+          ],
+          "explanation": "Cung cấp `categories()`, `public_products()`, `public_products_paginated()` và `public_product()` phục vụ trang chủ, danh mục và chi tiết sản phẩm. Mọi truy vấn công khai đều bắt buộc sản phẩm đang `active`, chưa bị xóa mềm, danh mục mở, gian hàng đã `approved` và chủ shop không bị khóa (`u.status = 1`).",
+          "tourOrder": 4
+        },
+        {
+          "title": "Sản phẩm theo xưởng và vật liệu",
+          "lineRange": [
+            25,
+            27
+          ],
+          "explanation": "Hàm `vendor_products()` trả về toàn bộ sản phẩm chưa xóa mềm thuộc một xưởng cụ thể (bao gồm cả trạng thái chờ duyệt hoặc ẩn) để người bán tự quản lý. Trong khi đó `all_vendor_materials()` lấy các vật liệu đang hoạt động của những xưởng đã duyệt để dùng trong biểu mẫu quản trị.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Lọc, tìm kiếm và phân trang Admin",
+          "lineRange": [
+            29,
+            71
+          ],
+          "explanation": "Hàm `admin_products_paginated()` dựng mệnh đề `WHERE` động theo từ khóa (hỗ trợ khớp chính xác theo ID nếu là số, hoặc tìm theo tên SP/shop/danh mục/vật liệu bằng `LIKE ESCAPE '!'`), trạng thái (`pending`/`active`/`hidden`/`trash`), xưởng in, danh mục và kiểu sắp xếp. Khi không ở thùng rác, mặc định ưu tiên đưa sản phẩm `pending` lên đầu để Admin duyệt nhanh.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Thùng rác, bộ lọc và sản phẩm chờ duyệt",
+          "lineRange": [
+            73,
+            92
+          ],
+          "explanation": "Gồm `admin_product_trash_count()` đếm số sản phẩm đang nằm trong thùng rác, `admin_product_find()` tìm một sản phẩm kèm tùy chọn lấy cả bản ghi đã xóa mềm, cùng hai hàm lấy danh sách shop và danh mục thực sự có sản phẩm để đổ vào dropdown lọc. Ngoài ra `admin_pending_products_preview()` lấy nhanh một số sản phẩm chờ duyệt mới nhất cho dashboard.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Chi tiết sản phẩm và thống kê liên quan",
+          "lineRange": [
+            94,
+            115
+          ],
+          "explanation": "Hàm `admin_product_detail()` trả về hồ sơ đầy đủ của một sản phẩm bất kỳ (kể cả trong thùng rác) cùng thông tin trạng thái của xưởng, danh mục và đơn giá vật liệu. Ba truy vấn con đếm số dòng chi tiết đơn hàng, số đơn hàng duy nhất và số đánh giá giúp Admin đánh giá mức độ ảnh hưởng trước khi xóa hoặc ẩn.",
+          "tourOrder": 4
+        }
+      ],
+      "tourOrder": 4
+    },
+    "app/repositories/sales_insights.php": {
+      "overview": "Phân tích sản phẩm bán chạy/bán chậm và chuẩn hóa địa chỉ giao hàng để xếp hạng doanh số theo tỉnh thành Việt Nam.",
+      "sections": []
+    },
+    "app/repositories/users.php": {
+      "overview": "Cung cấp truy vấn quản lý người dùng cho admin gồm tìm kiếm phân trang, đếm toàn bộ bản ghi tham chiếu liên bảng và tải hồ sơ chi tiết tài khoản.",
+      "sections": []
+    },
+    "app/repositories/vendor_insights.php": {
+      "overview": "Tổng hợp dữ liệu bảng điều khiển riêng cho từng gian hàng gồm thống kê tồn kho, đơn hàng, doanh thu 6 tháng gần nhất và xếp hạng sản phẩm bán chạy/chậm.",
+      "sections": []
+    },
+    "app/repositories/vendors.php": {
+      "overview": "Cung cấp các hàm truy vấn cơ sở dữ liệu cho quản trị viên về danh sách, chi tiết, thống kê doanh thu và dữ liệu tham chiếu của gian hàng.",
+      "sections": []
+    },
+    "app/vendor_payouts.php": {
+      "overview": "Module nghiệp vụ này quản lý trọn vòng đời doanh thu của xưởng in: ghi nhận tiền giữ khi đơn hoàn tất, tính toán số dư đủ điều kiện rút, tiếp nhận yêu cầu rút tiền và đối soát chi trả phía admin. Đây là trụ cột xử lý chi trả người bán trong Bước 6, đảm bảo chỉ doanh thu đã thu tiền thật và chưa bị trừ hết mới được giải ngân.",
+      "sections": [
+        {
+          "title": "Kiểm tra ví và ghi nhận doanh thu giữ",
+          "lineRange": [
+            1,
+            37
+          ],
+          "tourOrder": 6,
+          "explanation": "Đoạn đầu khai báo phí rút tiền cố định `VENDOR_PAYOUT_FEE = 5000` và hàm `payout_has_wallet_payment()` xác minh đơn thanh toán bằng ví thực sự có bút toán trừ tiền và chưa hoàn tiền. Hàm `payout_record_completed_order()` tính phí sàn 5% làm tròn chuẩn và chèn bản ghi `held` vào `vendor_earnings` bằng `INSERT IGNORE`."
+        },
+        {
+          "title": "Tính doanh thu khả dụng từng đơn hàng",
+          "lineRange": [
+            39,
+            65
+          ],
+          "tourOrder": 6,
+          "explanation": "Hàm `payout_available_orders()` truy vấn các đơn đã được admin xác nhận tất toán (`vendor_order_settlements`) và có `vendor_earnings.status = 'eligible'`. Với mỗi đơn, câu SQL trừ đi tổng tiền đã phân bổ vào các phiếu rút `pending`, `processing` hoặc `paid` trong `vendor_payout_lines` để chỉ trả về phần `available > 0`."
+        },
+        {
+          "title": "Gửi yêu cầu rút tiền và phân bổ theo đơn",
+          "lineRange": [
+            67,
+            130
+          ],
+          "tourOrder": 6,
+          "explanation": "Hàm `payout_submit()` xác thực số tiền lớn hơn 5.000 đ, `request_key` hex 32 ký tự và thông tin ngân hàng, rồi mở transaction khóa gian hàng `approved`. Cơ chế idempotent theo `request_key` chống gửi trùng form; sau đó phiếu `vendor_payouts` được tạo và số tiền rút được phân bổ tuần tự vào `vendor_payout_lines` theo các đơn khả dụng."
+        },
+        {
+          "title": "Đối soát đơn hoàn tất sang đủ điều kiện",
+          "lineRange": [
+            132,
+            161
+          ],
+          "tourOrder": 6,
+          "explanation": "Trong `payout_admin()`, nhánh `admin_payout_settle` khóa đơn hàng đã hoàn tất (`cod` hoặc `wallet`), xác minh giao dịch ví (nếu dùng ví) và mã tham chiếu tiền thật `bank_reference`. Hệ thống ghi nhận bản ghi bất biến vào `vendor_order_settlements`, đảm bảo có bản ghi `vendor_earnings` và chuyển trạng thái thu nhập sang `eligible`."
+        },
+        {
+          "title": "Quy trình duyệt và chi trả phiếu rút",
+          "lineRange": [
+            162,
+            207
+          ],
+          "tourOrder": 6,
+          "explanation": "Với các thao tác xử lý phiếu rút, admin khóa dòng `vendors` và `vendor_payouts` để điều phối hai chặng: `claim` nhận xử lý (`processing`), `paid` chèn chứng từ chống trùng `withdrawal_bank_receipts` và cập nhật `vendor_earnings` sang `paid` khi đã rút đủ 100% `net_amount`, hoặc `reject` kèm lý do bắt buộc."
+        }
+      ],
+      "tourOrder": 6
+    },
+    "app/viettelpost.php": {
+      "overview": "Tệp tích hợp này kết nối API báo giá cước vận chuyển của đối tác Viettel Post và cung cấp cơ chế ước tính nội bộ khi chạy demo không có token trên localhost. Đây là thành phần cốt lõi giúp luồng đặt hàng ở Bước 5 tính phí vận chuyển theo khoảng cách, khối lượng, kích thước kiện hàng và tiền thu hộ COD cho từng xưởng in.",
+      "sections": [
+        {
+          "title": "Gửi yêu cầu HTTP tới Viettel Post",
+          "lineRange": [
+            1,
+            44
+          ],
+          "tourOrder": 5,
+          "explanation": "Hàm `viettelpost_request()` đọc `VIETTEL_POST_TOKEN` từ hằng cấu hình hoặc biến môi trường, kiểm tra tiện ích cURL và gửi yêu cầu `POST` JSON tới `partner.viettelpost.vn` với timeout kết nối 4 giây và tổng timeout 10 giây. Mọi mã HTTP ngoài khoảng 2xx hoặc phản hồi báo lỗi đều bị ghi log và ném ngoại lệ an toàn."
+        },
+        {
+          "title": "Kiểm tra đầu vào và ước tính nội bộ",
+          "lineRange": [
+            46,
+            75
+          ],
+          "tourOrder": 5,
+          "explanation": "Hàm `viettelpost_quote()` kiểm tra địa chỉ gửi, địa chỉ nhận, khối lượng dương và giá trị hàng không âm trước khi gọi mạng. Nếu hệ thống chưa cấu hình token và đang chạy trên `localhost` hoặc `127.0.0.1`, hàm trả về mức cước ước tính nội bộ (`LOCAL_STD`) theo nấc 500g để quy trình checkout vẫn chạy thông suốt."
+        },
+        {
+          "title": "Đóng gói thông số và kích thước kiện",
+          "lineRange": [
+            77,
+            95
+          ],
+          "tourOrder": 5,
+          "explanation": "Khi gọi API thật, khối dữ liệu `$parcel` ánh xạ địa chỉ, khối lượng gram, giá trị hàng hóa và số tiền thu hộ (`MONEY_COLLECTION`) nếu đơn dùng phương thức COD. Nếu người gọi truyền mảng `$dimensions`, vòng lặp xác thực cả ba kích thước dài, rộng, cao đều là số nguyên dương tính bằng centimet."
+        },
+        {
+          "title": "Chọn dịch vụ tối ưu và tính tổng cước",
+          "lineRange": [
+            97,
+            139
+          ],
+          "tourOrder": 5,
+          "explanation": "Hàm gọi `/v2/order/getPriceAllNlp` để lấy danh sách dịch vụ khả dụng và chọn dịch vụ có `GIA_CUOC` thấp nhất làm phương án mặc định. Sau đó hàm tiếp tục gọi `/v2/order/getPriceNlp` với mã dịch vụ đã chọn nhằm lấy `MONEY_TOTAL` chính xác đã bao gồm phụ phí thu hộ để trả về cho `checkout.php`."
+        }
+      ],
+      "tourOrder": 5
+    },
+    "app/wallet_withdrawals.php": {
+      "overview": "Tệp này triển khai luồng rút tiền từ ví nội bộ về tài khoản ngân hàng cho người dùng cuối, kết hợp thuật toán truy vết nguồn tiền nạp SePay hợp lệ và quy trình duyệt hai chặng của admin. Cùng với `vendor_payouts.php` trong Bước 6, module này bảo vệ sổ cái ví bằng cơ chế giữ tiền ngay khi tạo yêu cầu và hoàn trả minh bạch nếu bị từ chối.",
+      "sections": [
+        {
+          "title": "Tính số dư khả dụng có chứng từ SePay",
+          "lineRange": [
+            1,
+            41
+          ],
+          "tourOrder": 6,
+          "explanation": "Hàm `wallet_withdrawable()` duyệt toàn bộ lịch sử `wallet_transactions` của người dùng theo thứ tự `id` tăng dần và chỉ cộng vào quỹ tiền mặt rút được (`$cash`) các khoản `topup` khớp với `wallet_topups` đã `paid` có `bank_reference` dạng `SEPAY:<id>`. Khi có giao dịch chi tiêu hoặc hoàn tiền/hoàn rút ví, hàm theo dõi chính xác phần tiền mặt đã tiêu để không cho phép rút các khoản khuyến mãi hoặc tiền không qua SePay."
+        },
+        {
+          "title": "Tạo yêu cầu rút ví và giữ tiền ngay",
+          "lineRange": [
+            43,
+            92
+          ],
+          "tourOrder": 6,
+          "explanation": "Hàm `wallet_withdraw_request()` kiểm tra số tiền lớn hơn `VENDOR_PAYOUT_FEE`, mã `request_key` chống gửi đúp và thông tin tài khoản nhận. Trong transaction khóa dòng `wallet_accounts`, hàm đối chiếu hạn mức qua `wallet_withdrawable()`, tạo bản ghi `wallet_withdrawals`, trừ ngay `balance` và ghi bút toán `debit` loại `wallet_withdrawal` để khóa khoản tiền đang chờ duyệt."
+        },
+        {
+          "title": "Xác minh khoản tiền giữ trước khi duyệt",
+          "lineRange": [
+            94,
+            119
+          ],
+          "tourOrder": 6,
+          "explanation": "Hàm `wallet_withdraw_admin()` mở đầu bằng việc xác định chủ yêu cầu, sau đó khóa đồng thời `wallet_accounts` và `wallet_withdrawals` trong transaction. Điểm kiểm tra quan trọng là xác nhận tồn tại bút toán giữ tiền `wallet_withdrawal` khớp số tiền trong `wallet_transactions` và xác định xem admin hiện tại đã `claim` phiếu hay chưa."
+        },
+        {
+          "title": "Nhận xử lý, chi trả hoặc hoàn tiền từ chối",
+          "lineRange": [
+            120,
+            151
+          ],
+          "tourOrder": 6,
+          "explanation": "Ba nhánh quản trị kiểm soát chặt chẽ trạng thái: `claim` chuyển phiếu `pending` sang `processing`; `paid` ghi mã chuyển khoản vào bảng chống trùng `withdrawal_bank_receipts` và chốt trạng thái `paid`; còn `reject` bắt buộc có lý do, cộng trả lại `balance` vào `wallet_accounts` và ghi bút toán `credit` loại `wallet_withdrawal_return`."
+        }
+      ],
+      "tourOrder": 6
+    },
+    "assets/css/animations.css": {
+      "overview": "Định nghĩa các keyframe hoạt ảnh CSS, màn hình chào mừng holographic 3D (intro-3d), hiệu ứng parallax theo chuột cho hero và chuyển động lật nghiêng thẻ sản phẩm khi cuộn (.reveal-3d).",
+      "sections": []
+    },
+    "assets/css/auth.css": {
+      "overview": "Cung cấp bố cục căn giữa và kiểu dáng thẻ biểu mẫu xác thực cho các trang đăng nhập, đăng ký và đăng ký gian hàng.",
+      "sections": []
+    },
+    "assets/css/base.css": {
+      "overview": "Thiết lập các biến màu CSS gốc (:root), kiểu chữ nền tảng (DM Sans, Space Grotesk), khung .container, ánh sáng nền ambient, thông báo toast và vòng focus trợ năng.",
+      "sections": []
+    },
+    "assets/css/catalog.css": {
+      "overview": "Định kiểu bộ lọc danh mục dạng thẻ pill (.ui-pills) và trạng thái không có kết quả (.no-results) cho trang khám phá sản phẩm.",
+      "sections": []
+    },
+    "assets/css/chatbot.css": {
+      "overview": "Định kiểu widget trợ lý tư vấn AI nổi ở góc màn hình (.chatbot-3d), nút kích hoạt phát sáng, hộp thoại chat, thẻ gợi ý sản phẩm và đáp ứng di động.",
+      "sections": []
+    },
+    "assets/css/components.css": {
+      "overview": "Cung cấp các thành phần giao diện tái sử dụng gồm hệ thống nút bấm (.btn và các biến thể), lưới thẻ sản phẩm (.product-grid, .product-card) và khung ghi chú tĩnh.",
+      "sections": []
+    },
+    "assets/css/dashboard.css": {
+      "overview": "Định nghĩa bố cục bảng điều khiển dùng chung cho kênh người bán và quản trị gồm thanh điều hướng bên (.dash-sidebar), thẻ thống kê, bảng dữ liệu và biểu mẫu chỉnh sửa.",
+      "sections": []
+    },
+    "assets/css/footer.css": {
+      "overview": "Định kiểu phần chân trang (.footer-inner) với bố cục lưới 3 cột, liên kết điều hướng và dòng bản quyền.",
+      "sections": []
+    },
+    "assets/css/header.css": {
+      "overview": "Định kiểu thanh điều hướng dính đầu trang (.topbar) hiệu ứng glassmorphism, trạng thái cuộn (.is-scrolled), chip ví, huy hiệu giỏ hàng, nút vai trò và ngăn kéo menu di động.",
+      "sections": []
+    },
+    "assets/css/home.css": {
+      "overview": "Định kiểu trang chủ gồm khối banner hero 3D với quỹ đạo xoay, dải chữ chạy ticker, lưới danh mục nổi bật và khối kêu gọi mở gian hàng (.cta).",
+      "sections": []
+    },
+    "assets/css/marketplace.css": {
+      "overview": "Định kiểu các luồng thương mại điện tử cốt lõi gồm thanh tìm kiếm, giỏ hàng, thanh toán, đơn hàng, phân trang, nạp ví và mã QR thanh toán mô phỏng.",
+      "sections": []
+    },
+    "assets/css/product.css": {
+      "overview": "Định kiểu trang chi tiết sản phẩm gồm bố cục 2 cột (.detail), khung ảnh minh họa, hiển thị giá nổi bật (.big-price) và thẻ thông số vật liệu.",
+      "sections": []
+    },
+    "assets/css/responsive.css": {
+      "overview": "Cung cấp các quy tắc media query đáp ứng trên máy tính bảng và điện thoại (1000px, 760px, 460px) cho trang chủ, lưới sản phẩm, chi tiết sản phẩm, xác thực và chân trang.",
+      "sections": []
+    },
+    "assets/css/responsive_marketplace.css": {
+      "overview": "Điều chỉnh bố cục đáp ứng (1050px, 690px) cho thanh tìm kiếm, giỏ hàng, trang thanh toán và danh sách đơn hàng trên màn hình nhỏ.",
+      "sections": []
+    },
+    "assets/css/vendor_portal.css": {
+      "overview": "Định kiểu độc lập cho kênh người bán (.seller-portal) bao gồm thẻ chỉ số, biểu đồ cột doanh thu, bộ lọc sản phẩm/đơn hàng, công cụ tính chi phí và huy hiệu tồn kho.",
+      "sections": []
+    },
+    "assets/js/animations.js": {
+      "overview": "Cài đặt màn hình mở đầu 3D theo phiên, hiệu ứng xuất hiện thẻ sản phẩm khi cuộn bằng IntersectionObserver và hiệu ứng nghiêng 3D theo chuột.",
+      "sections": []
+    },
+    "assets/js/chatbot.js": {
+      "overview": "Quản lý hộp thoại chatbot trên trình duyệt, gửi câu hỏi JSON kèm CSRF tới chatbot.php và hiển thị phản hồi cùng thẻ gợi ý sản phẩm.",
+      "sections": []
+    },
+    "assets/js/marketplace.js": {
+      "overview": "Xử lý các tương tác giao diện marketplace gồm hộp thoại xác nhận, lọc vật liệu theo xưởng, menu điều hướng và đồng hồ đếm ngược QR demo.",
+      "sections": []
+    },
+    "assets/js/toast.js": {
+      "overview": "Tự động làm mờ và gỡ bỏ phần tử thông báo toast trên giao diện sau khoảng thời gian hiển thị ngắn.",
+      "sections": []
+    },
+    "assets/js/vendor_portal.js": {
+      "overview": "Cung cấp bộ lọc, tìm kiếm tiếng Việt không dấu, sắp xếp, phân trang phía trình duyệt cho bảng sản phẩm/đơn hàng và tính nhẩm chi phí in của nhà bán hàng.",
+      "sections": []
+    },
+    "assets/style.css": {
+      "overview": "Tệp CSS gốc này đóng vai trò điểm tập kết duy nhất (entry stylesheet) của toàn bộ giao diện storefront và kênh người bán trên 3DPrintHub. Thuộc Bước 7, tệp tổ chức kiến trúc CSS theo từng phân hệ chức năng và đảm bảo các quy tắc responsive luôn được nạp sau cùng để không bị ghi đè.",
+      "sections": [
+        {
+          "title": "Quy ước kiến trúc và nạp Google Fonts",
+          "lineRange": [
+            1,
+            5
+          ],
+          "tourOrder": 7,
+          "explanation": "Phần chú thích đầu tệp giải thích cấu trúc phân tách CSS theo từng khu vực (trang chủ, header, auth...) và nhấn mạnh nguyên tắc giữ các tệp responsive ở cuối chuỗi import. Dòng 5 nạp hai bộ chữ `DM Sans` và `Space Grotesk` từ Google Fonts để định hình phong cách hiển thị kỹ thuật hiện đại cho toàn sàn."
+        },
+        {
+          "title": "Nạp CSS nền tảng và từng phân hệ trang",
+          "lineRange": [
+            6,
+            16
+          ],
+          "tourOrder": 7,
+          "explanation": "Nhóm `@import` từ dòng 6 đến 16 lần lượt nạp design tokens và reset (`base.css`), thành phần UI dùng chung (`components.css`), đầu/chân trang, hiệu ứng 3D (`animations.css`) và kiểu dáng riêng cho từng trang (`home`, `catalog`, `product`, `auth`, `marketplace`, `dashboard`). Cách chia module này giúp chỉnh sửa từng màn hình mà ít gây xung đột chéo."
+        },
+        {
+          "title": "Nạp CSS responsive và cổng người bán cuối",
+          "lineRange": [
+            17,
+            19
+          ],
+          "tourOrder": 7,
+          "explanation": "Ba dòng cuối nạp `responsive.css`, `responsive_marketplace.css` và `vendor_portal.css` sau toàn bộ stylesheet nền để các media query và tùy biến kênh người bán có độ ưu tiên ghi đè đúng ý định thiết kế trên màn hình nhỏ."
+        }
+      ],
+      "tourOrder": 7
+    },
+    "chatbot.php": {
+      "overview": "Tệp này là điểm cuối HTTP JSON tiếp nhận toàn bộ yêu cầu trò chuyện từ tiện ích trợ lý 3D nổi trên storefront. Trong Bước 8 của hành trình kiến trúc, `chatbot.php` đứng giữa giao diện `views/partials/chatbot.php` và bộ xử lý `app/chatbot/engine.php` để kiểm tra bảo mật, giới hạn tần suất rồi giữ lịch sử hội thoại theo phiên.",
+      "sections": [
+        {
+          "title": "Khởi tạo JSON an toàn",
+          "lineRange": [
+            1,
+            17
+          ],
+          "explanation": "Tệp tắt hiển thị lỗi trực tiếp ra HTML và bật bộ đệm đầu ra `ob_start()` để mọi cảnh báo PHP không làm hỏng cấu trúc JSON trả về giao diện. Các header `Content-Type`, `Cache-Control: no-store` và `X-Content-Type-Options: nosniff` ngăn trình duyệt lưu đệm phản hồi nhạy cảm hoặc suy đoán sai kiểu MIME. Hàm `chatbot_json()` dọn sạch buffer rồi xuất mã trạng thái HTTP cùng chuỗi JSON UTF-8 chuẩn hóa trước khi kết thúc tiến trình.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Nạp cấu hình và engine",
+          "lineRange": [
+            19,
+            26
+          ],
+          "explanation": "Khối `try/catch` nạp `config.php`, `app/helpers.php` và `app/chatbot/engine.php` dưới cờ `APP_BOOTSTRAPPED` để chia sẻ kết nối PDO MySQL và phiên làm việc chung với storefront. Nếu khởi tạo kết nối hoặc nạp tệp thất bại, lỗi được ghi vào `error_log` ở máy chủ thay vì lộ chi tiết kỹ thuật ra ngoài, đồng thời trả mã `500` thân thiện cho người dùng.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Xác thực POST và CSRF",
+          "lineRange": [
+            28,
+            38
+          ],
+          "explanation": "Endpoint chỉ cho phép phương thức `POST` kèm header `application/json`, đọc tối đa `8192` byte từ `php://input` để tránh tràn bộ nhớ. Dữ liệu giải mã được đối chiếu CSRF token bằng `hash_equals()` nhằm chặn giả mạo yêu cầu liên trang. Độ dài câu hỏi sau khi cắt khoảng trắng bị ràng buộc trong khoảng `2–400` ký tự UTF-8 bằng `mb_strlen` trước khi đi tiếp.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Giới hạn tần suất phiên",
+          "lineRange": [
+            39,
+            45
+          ],
+          "explanation": "Cơ chế cửa sổ trượt 60 giây lưu dấu thời gian gọi trong `$_SESSION['chatbot_calls']` và chặn ở mức `12` lượt mỗi phút với mã HTTP `429`, giúp chống spam gọi Gemini API tốn phí. Biến `$pageProductId` lọc số nguyên dương từ payload để biết khách hàng đang đứng ở trang chi tiết sản phẩm nào.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Điều phối và lưu lịch sử",
+          "lineRange": [
+            46,
+            56
+          ],
+          "explanation": "Lịch sử hội thoại từ `$_SESSION['chatbot_history']` được truyền vào `chat_reply()` cùng câu hỏi và ID sản phẩm hiện tại để tạo câu trả lời phù hợp. Sau khi có kết quả, cặp tin nhắn `user` và `assistant` mới được nối vào session và cắt giữ tối đa `24` mục gần nhất nhằm kiểm soát kích thước phiên và ngữ cảnh gửi lên AI.",
+          "tourOrder": 8
+        }
+      ],
+      "tourOrder": 8
+    },
+    "config.php": {
+      "overview": "Tệp cấu hình nền tảng của hệ thống, chịu trách nhiệm khai báo thông số kết nối MySQL, đọc khóa tích hợp từ biến môi trường, khởi tạo session an toàn và tạo đối tượng PDO dùng chung. Mọi điểm vào như `index.php`, `admin.php` hay các API đều phụ thuộc vào tệp này ở Bước 2.",
+      "sections": [
+        {
+          "title": "Hằng số CSDL và khóa tích hợp",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "Định nghĩa thông tin máy chủ MySQL cục bộ (`127.0.0.1`, `3dprinthub_db`, `root`) bằng hằng số PHP. Hai khóa bí mật `SEPAY_WEBHOOK_API_KEY` và `VIETTEL_POST_TOKEN` được đọc qua `getenv()` để tránh lưu cứng thông tin nhạy cảm trong mã nguồn.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Thiết lập session cookie an toàn",
+          "lineRange": [
+            13,
+            20
+          ],
+          "explanation": "Kiểm tra nếu phiên chưa hoạt động thì cấu hình cookie với `httponly = true` (chống JavaScript đọc trộm cookie), `samesite = 'Lax'` (giảm rủi ro CSRF) và tự động bật `secure` khi chạy trên HTTPS trước khi gọi `session_start()`.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Khởi tạo kết nối PDO MySQL",
+          "lineRange": [
+            22,
+            36
+          ],
+          "explanation": "Khởi tạo `$pdo` với bộ mã `utf8mb4`, bật chế độ ném ngoại lệ `ERRMODE_EXCEPTION`, trả kết quả dạng mảng kết hợp `FETCH_ASSOC` và tắt `EMULATE_PREPARES` để câu lệnh chuẩn bị dùng native prepared statements. Nếu kết nối thất bại, hệ thống trả mã 500 kèm hướng dẫn khởi động Laragon và import SQL.",
+          "tourOrder": 2
+        }
+      ],
+      "tourOrder": 2
+    },
+    "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql": {
+      "overview": "Tệp SQL tổng hợp toàn bộ lược đồ cơ sở dữ liệu `3dprinthub_db` đạt chuẩn 3NF cùng các bản nâng cấp tích lũy qua 8 phần, phục vụ Bước 3. Thiết kế theo hướng không phá hủy dữ liệu cũ (`CREATE TABLE IF NOT EXISTS`, kiểm tra `information_schema` trước khi `ALTER TABLE`) và chỉ chèn dữ liệu mẫu khi bảng `users` hoàn toàn trống.",
+      "sections": [
+        {
+          "title": "Tổng quan gộp SQL và tạo DB",
+          "lineRange": [
+            1,
+            33
+          ],
+          "explanation": "Phần chú thích đầu tệp liệt kê 7 bản SQL lịch sử được gộp lại và cam kết không dùng `DROP TABLE` hay `TRUNCATE`. Tiếp đó lệnh tạo cơ sở dữ liệu `3dprinthub_db` với bộ mã `utf8mb4_unicode_ci` và chọn database để thực thi các phần bên dưới.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Bảng người dùng, xưởng và sản phẩm",
+          "lineRange": [
+            34,
+            96
+          ],
+          "explanation": "Định nghĩa 5 bảng nền tảng đầu tiên: `users` (phân quyền `client`/`vendor`/`admin` và trạng thái khóa), `vendors` (hồ sơ xưởng và thông tin ngân hàng), `categories` (danh mục toàn sàn), `materials` (đơn giá in theo `cm3` riêng của từng xưởng) và `products` (sản phẩm in sẵn có kèm ràng buộc khóa ngoại 3NF).",
+          "tourOrder": 3
+        },
+        {
+          "title": "Báo giá in 3D, đơn hàng và đánh giá",
+          "lineRange": [
+            98,
+            158
+          ],
+          "explanation": "Tạo `custom_quotes` lưu thông số đặt in file `.STL`/`.OBJ` (`volume_cm3`, `infill_percent`, `layer_height`), bảng `orders` gắn một khách hàng với một xưởng in duy nhất, `order_items` hỗ trợ đồng thời cả sản phẩm mẫu và báo giá in riêng, cùng bảng `reviews` lưu đánh giá của người mua.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Ảnh sản phẩm, thanh toán và PayOS",
+          "lineRange": [
+            160,
+            243
+          ],
+          "explanation": "Bổ sung bảng `product_images` tách riêng ảnh sản phẩm, dùng truy vấn `information_schema` để thêm cột `bank_account_holder` và `payment_provider` an toàn trên MySQL 8.4, đồng thời tạo `order_payments` (lưu ảnh biên lai dạng `MEDIUMBLOB` và lịch sử duyệt) cùng `payos_transactions`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Ví điện tử, thu hộ COD và thu nhập",
+          "lineRange": [
+            245,
+            315
+          ],
+          "explanation": "Mở rộng `orders.payment_method` thêm `'wallet'` và xây dựng bộ bảng tài chính: `wallet_accounts` lưu số dư hiện tại, `wallet_transactions` đóng vai trò sổ cái bất biến có khóa duy nhất `uq_wallet_event` chống ghi trùng, `wallet_topups` theo dõi lệnh nạp tiền, `cod_collections` ghi nhận thu hộ và `vendor_earnings` theo dõi phần thu nhập ròng của xưởng.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Bảng mô phỏng thanh toán demo",
+          "lineRange": [
+            317,
+            341
+          ],
+          "explanation": "Cập nhật `order_payments.payment_provider` để hỗ trợ hai kênh mô phỏng `demo_momo` và `demo_bank`, tách biệt rõ với giao dịch PayOS thật. Bảng `demo_payments` quản lý phiên xác nhận thanh toán thử nghiệm kèm thời hạn `expires_at` cho cả đơn hàng lẫn nạp ví.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Xóa mềm sản phẩm và thống kê đơn",
+          "lineRange": [
+            343,
+            381
+          ],
+          "explanation": "Kiểm tra động để thêm `products.deleted_at` phục vụ xóa mềm (giữ toàn vẹn tham chiếu trong `order_items`) và `orders.completed_at` để biểu đồ doanh thu tính chính xác theo thời điểm hoàn tất. Với các đơn hoàn tất cũ chưa có `completed_at`, lệnh `UPDATE` tạm gán bằng `created_at` để không làm gãy báo cáo lịch sử.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Nạp dữ liệu mẫu khi DB trống",
+          "lineRange": [
+            382,
+            480
+          ],
+          "explanation": "Kiểm tra biến `@seed_empty_database` xem bảng `users` có rỗng hay không trước khi dùng `PREPARE/EXECUTE` chèn các tài khoản demo, 3 xưởng in, 3 danh mục, vật liệu, sản phẩm mẫu, báo giá, đơn hàng và đánh giá. Cuối tệp trả về tổng số bảng và trạng thái nạp seed để người cài dễ kiểm chứng.",
+          "tourOrder": 3
+        }
+      ],
+      "tourOrder": 3
+    },
+    "database/admin_analytics_demo.sql": {
+      "overview": "Bổ sung dữ liệu mẫu an toàn và không trùng lặp (6 xưởng in, 10 người mua bị khóa đăng nhập, 12 sản phẩm và 240 đơn hàng trong gần 12 tháng) phục vụ kiểm thử trang thống kê quản trị.",
+      "sections": []
+    },
+    "database/vendor_payouts.sql": {
+      "overview": "Tệp migration SQL bổ sung cơ chế rút doanh thu cho xưởng in theo lô và tất toán chi tiết từng đơn hàng, thuộc nhóm lược đồ dữ liệu ở Bước 3. Các ràng buộc duy nhất và khóa ngoại `ON DELETE RESTRICT` giúp ngăn chi trả trùng lặp hoặc xóa nhầm dữ liệu kế toán.",
+      "sections": [
+        {
+          "title": "Bảng yêu cầu rút tiền xưởng in",
+          "lineRange": [
+            1,
+            23
+          ],
+          "explanation": "Tạo bảng `vendor_payouts` lưu số tiền yêu cầu, phí, số tiền thực chuyển, thông tin tài khoản nhận và trạng thái xử lý từ `pending` tới `paid` hoặc `rejected`. Khóa duy nhất `uq_vendor_payout_request` chống gửi trùng cùng một yêu cầu, còn `uq_vendor_payout_bank_ref` ngăn dùng lại cùng mã giao dịch ngân hàng.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Chi tiết đơn hàng trong đợt rút",
+          "lineRange": [
+            25,
+            33
+          ],
+          "explanation": "Bảng `vendor_payout_lines` liên kết nhiều-một từ từng bản ghi `vendor_earnings` về một yêu cầu `vendor_payouts`. Khóa chính ghép `(payout_id, order_id)` bảo đảm mỗi đơn hàng chỉ góp phần một lần trong mỗi đợt chi trả.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Bảng đối soát tất toán từng đơn",
+          "lineRange": [
+            35,
+            43
+          ],
+          "explanation": "Tạo `vendor_order_settlements` dùng `order_id` làm khóa chính để đánh dấu đơn hàng đã được Admin đối soát trực tiếp với mã tham chiếu ngân hàng và thời điểm xác nhận. Cách tách bảng riêng bảo toàn lịch sử kiểm toán ngay cả khi đơn hàng không đi qua đợt rút gộp.",
+          "tourOrder": 3
+        }
+      ],
+      "tourOrder": 3
+    },
+    "database/viettelpost_shipping.sql": {
+      "overview": "Thực hiện migration bổ sung các cột trọng lượng và kích thước vận chuyển vào bảng products cùng cột phí vận chuyển và mã dịch vụ vào bảng orders cho tích hợp ViettelPost.",
+      "sections": []
+    },
+    "database/wallet_withdrawals.sql": {
+      "overview": "Tệp migration SQL mở rộng tính năng rút tiền từ ví nội bộ về tài khoản ngân hàng và thống nhất cơ chế chống trùng mã giao dịch ngân hàng giữa ví và xưởng in ở Bước 3. Tệp cũng cập nhật động kiểu `ENUM` của sổ cái `wallet_transactions` mà không làm mất dữ liệu hiện có.",
+      "sections": [
+        {
+          "title": "Bảng yêu cầu rút tiền từ ví",
+          "lineRange": [
+            1,
+            23
+          ],
+          "explanation": "Định nghĩa `wallet_withdrawals` với cấu trúc song song `vendor_payouts` gồm số tiền gộp, phí, tiền thực chuyển, tài khoản thụ hưởng và thông tin duyệt của Admin. Ràng buộc `uq_wallet_withdrawal_request (user_id, request_key)` bảo đảm tính bất biến (idempotency) khi người dùng bấm gửi lặp.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Chống trùng mã giao dịch ngân hàng",
+          "lineRange": [
+            25,
+            33
+          ],
+          "explanation": "Bảng `withdrawal_bank_receipts` lấy `bank_reference` làm khóa chính để khóa cứng mã giao dịch ngân hàng trên toàn hệ thống, bất kể khoản chi đến từ rút ví (`wallet`) hay chi trả xưởng (`vendor`). Lệnh `INSERT IGNORE` ngay sau đó đồng bộ các mã đã trả từ `vendor_payouts` sang bảng chung này.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Mở rộng kiểu giao dịch ví an toàn",
+          "lineRange": [
+            35,
+            48
+          ],
+          "explanation": "Đọc định nghĩa `COLUMN_TYPE` hiện tại của `wallet_transactions.type` từ `information_schema.COLUMNS` và kiểm tra xem `'wallet_withdrawal'` cùng `'wallet_withdrawal_return'` đã có chưa. Nếu thiếu, script tự ghép câu lệnh `ALTER TABLE` qua `PREPARE/EXECUTE`, giúp chạy lại migration nhiều lần mà không gây lỗi hay mất dữ liệu ENUM cũ.",
+          "tourOrder": 3
+        }
+      ],
+      "tourOrder": 3
+    },
+    "index.php": {
+      "overview": "Điểm vào duy nhất (Front Controller) cho toàn bộ storefront PHP dành cho khách mua hàng và người bán. Tệp này nạp cấu hình, thiết lập hàm trợ giúp và repository, kiểm tra CSRF khi nhận POST, áp dụng kiểm soát truy cập theo vai trò rồi render view nằm trong layout chung ở Bước 2.",
+      "sections": [
+        {
+          "title": "Khởi tạo và nạp thư viện lõi",
+          "lineRange": [
+            1,
+            20
+          ],
+          "explanation": "Đặt cờ `APP_BOOTSTRAPPED` để ngăn truy cập trực tiếp vào các tệp nội bộ, sau đó nạp `config.php`, `helpers.php`, `authorization.php`, các repository dữ liệu và dịch vụ thanh toán. Việc nạp tập trung tại đây bảo đảm mọi route và action đều dùng chung một kết nối PDO và phiên làm việc đã chuẩn hóa.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Bảng định tuyến và chuyển hướng Admin",
+          "lineRange": [
+            21,
+            35
+          ],
+          "explanation": "Ánh xạ tham số `?page=` sang đường dẫn view tương ứng trong thư mục `views/` và trả về mã HTTP 404 nếu route không tồn tại. Riêng các request GET bắt đầu bằng `admin_` sẽ được `go()` chuyển hướng sang `admin.php` để tách biệt khu vực quản trị React mà vẫn giữ các tham số lọc cơ bản.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Xử lý POST, CSRF và ngoại lệ",
+          "lineRange": [
+            36,
+            58
+          ],
+          "explanation": "Mọi biểu mẫu POST đều phải vượt qua `check_csrf()` trước khi rẽ nhánh theo `action` tới `auth.php`, `cart.php`, `checkout.php`, `products.php`, `vendor.php` hoặc `admin.php`. Khối `try/catch` bắt lỗi `PDOException` để ghi log nội bộ và chuyển mã lỗi ràng buộc `23000` thành thông báo tiếng Việt thân thiện cho người dùng.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Kiểm tra phân quyền theo trang",
+          "lineRange": [
+            59,
+            65
+          ],
+          "explanation": "Áp dụng rào chắn truy cập trước khi nạp file giao diện: chuyển người đã đăng nhập rời khỏi trang `login`/`register`, yêu cầu vai trò `client` hoặc `vendor` cho giỏ hàng và rút tiền ví, và khóa toàn bộ nhóm trang `vendor_*` bằng `need_role('vendor')`. Đồng thời lấy thông báo `flash` một lần từ `$_SESSION`.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Render layout và bộ đệm đầu ra",
+          "lineRange": [
+            66,
+            74
+          ],
+          "explanation": "Mở output buffering (`ob_start()`) bao quanh `header.php`, `$viewFile` và `footer.php` cùng khối `finally` xả buffer an toàn. Kỹ thuật này cho phép các view hoặc logic trung gian gửi header chuyển hướng trước khi HTML thực sự được đẩy ra trình duyệt.",
+          "tourOrder": 2
+        }
+      ],
+      "tourOrder": 2
+    },
+    "payments.php": {
+      "overview": "Tệp tiện ích gọn nhẹ này chịu trách nhiệm sinh đường dẫn hình ảnh mã QR chuyển khoản chuẩn VietQR để phục vụ màn hình nạp ví và thanh toán đơn hàng. Trong Bước 5, hàm được dùng như điểm tạo mã QR động gắn sẵn mã ngân hàng, số tài khoản, số tiền và nội dung chuyển khoản.",
+      "sections": [
+        {
+          "title": "Khai báo kiểu và mô tả hàm",
+          "lineRange": [
+            1,
+            6
+          ],
+          "tourOrder": 5,
+          "explanation": "Phần đầu bật chế độ kiểm tra kiểu nghiêm ngặt `declare(strict_types=1)` và ghi chú PHPDoc xác định mục đích tạo URL mã QR VietQR động cho nạp tiền ví và thanh toán. Dù tệp ngắn, việc khai báo `strict_types` giúp đồng bộ quy chuẩn kiểu dữ liệu với các module tài chính khác."
+        },
+        {
+          "title": "Sinh đường dẫn VietQR QuickLink",
+          "lineRange": [
+            7,
+            14
+          ],
+          "tourOrder": 5,
+          "explanation": "Hàm `vietqr_image()` chuẩn hóa mã ngân hàng sang chữ in hoa (`MB`, `VCB`, `TCB`...), dùng template `compact` và ghép thành URL dịch vụ công khai `img.vietqr.io`. Các tham số `addInfo` và `accountName` được mã hóa bằng `urlencode()` nhằm đảm bảo nội dung chứa mã nạp `NAP` hoặc dấu tiếng Việt không làm hỏng đường dẫn ảnh QR."
+        }
+      ],
+      "tourOrder": 5
+    },
+    "react-admin/.env.example": {
+      "overview": "Khai báo biến môi trường mẫu VITE_API_BASE_URL làm đường dẫn cơ sở cho việc tích hợp REST API của bảng quản trị React.",
+      "sections": []
+    },
+    "react-admin/.htaccess": {
+      "overview": "Cấu hình Apache từ chối mọi truy cập HTTP trực tiếp vào thư mục mã nguồn giao diện quản trị React.",
+      "sections": []
+    },
+    "react-admin/README.md": {
+      "overview": "Tài liệu hướng dẫn chạy cục bộ, quy trình biên dịch Vite, cấu trúc thư mục và hành vi dữ liệu mẫu của bảng quản trị 3DPrintHub.",
+      "sections": []
+    },
+    "react-admin/index.html": {
+      "overview": "Trang HTML gốc bằng tiếng Việt của ứng dụng quản trị React, khai báo phần tử gắn kết #root và nạp mô-đun khởi chạy /src/main.tsx.",
+      "sections": []
+    },
+    "react-admin/package.json": {
+      "overview": "Quản lý manifest npm, các script kiểm tra kiểu và đóng gói Vite (bao gồm build:php) cùng danh sách thư viện phụ thuộc cho bảng quản trị React.",
+      "sections": []
+    },
+    "react-admin/public/_redirects": {
+      "overview": "Khai báo quy tắc điều hướng SPA chuyển mọi đường dẫn về index.html khi triển khai độc lập bản dựng React admin.",
+      "sections": []
+    },
+    "react-admin/public/product-1.webp": {
+      "overview": "Tệp hình ảnh tĩnh định dạng WebP làm ảnh minh họa sản phẩm mẫu số 1 cho giao diện quản trị React.",
+      "sections": []
+    },
+    "react-admin/public/product-2.webp": {
+      "overview": "Tệp hình ảnh tĩnh định dạng WebP làm ảnh minh họa sản phẩm mẫu số 2 cho giao diện quản trị React.",
+      "sections": []
+    },
+    "react-admin/public/product-3.webp": {
+      "overview": "Tệp hình ảnh tĩnh định dạng WebP làm ảnh minh họa sản phẩm mẫu số 3 cho giao diện quản trị React.",
+      "sections": []
+    },
+    "react-admin/public/product-4.webp": {
+      "overview": "Tệp hình ảnh tĩnh định dạng WebP làm ảnh minh họa sản phẩm mẫu số 4 cho giao diện quản trị React.",
+      "sections": []
+    },
+    "react-admin/scripts/prepare-php.mjs": {
+      "overview": "Script hậu xử lý sau khi build Vite nhằm xác nhận manifest tồn tại và xóa index.html cùng _redirects để PHP làm điểm vào quản trị.",
+      "sections": []
+    },
+    "react-admin/src/App.tsx": {
+      "overview": "Thành phần gốc `App` điều phối định tuyến phía client của SPA React Admin trong Bước 9 dựa trên cấu hình do PHP nhúng vào `phpHost`. Tệp phân nhánh rạch ròi giữa chế độ Live kết nối MySQL qua `api/admin.php` và chế độ Demo chạy dữ liệu giả lập cục bộ, đồng thời chia nhỏ mã nguồn bằng `React.lazy`.",
+      "sections": [
+        {
+          "title": "Lazy-load trang Live và Demo",
+          "lineRange": [
+            1,
+            20
+          ],
+          "explanation": "Phần đầu tách biệt nhóm component tải lười (`lazy`) cho hai chế độ: `LiveDashboard`, `LiveTable`, `LiveSettings` ở chế độ Live và `Products`, `Categories`, `Orders`, `Customers`, `Analytics`, `Messages`, `Settings` ở chế độ Demo. Mảng `liveTables` liệt kê tám loại tài nguyên quản trị dùng chung khung bảng `LiveTable`.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Tuyến Live kết nối MySQL",
+          "lineRange": [
+            22,
+            31
+          ],
+          "explanation": "Toàn bộ `<Routes>` được bọc trong `<Suspense>` và dùng `AdminLayout` làm khung giao diện chung, với tuyến gốc chuyển hướng tới `phpHost?.initialPath` do `admin.php` tính sẵn. Khi `liveAdmin` bật, `/dashboard` và `/analytics` dùng `LiveDashboard`, còn mọi đường dẫn trong `liveTables` ánh xạ động sang `<LiveTable key={view} view={view} />` để reset state khi chuyển bảng.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Tuyến Demo và fallback 404",
+          "lineRange": [
+            32,
+            44
+          ],
+          "explanation": "Khi tắt `liveAdmin` (`?demo=1`), bộ tuyến chuyển sang render các trang demo độc lập chạy trên Zustand store cục bộ mà không chạm vào cơ sở dữ liệu thật. Tuyến fallback `path=\"*\"` hiển thị trạng thái `Empty` kèm nút quay lại `/dashboard` nếu quản trị viên nhập sai URL.",
+          "tourOrder": 9
+        }
+      ],
+      "tourOrder": 9
+    },
+    "react-admin/src/components/common/ui.tsx": {
+      "overview": "Cung cấp bộ component giao diện dùng chung cho toàn bộ trang quản trị React như nút bấm, tiêu đề trang, nhãn trạng thái, phân trang, hộp thoại Modal, xác nhận và thông báo Toast.",
+      "sections": []
+    },
+    "react-admin/src/components/customers/CustomerDetail.tsx": {
+      "overview": "Cung cấp component hộp thoại hiển thị thông tin chi tiết khách hàng gồm địa điểm, ngày tham gia, trạng thái và số đơn đã hoàn tất.",
+      "sections": []
+    },
+    "react-admin/src/components/dashboard/AnalyticsControls.tsx": {
+      "overview": "Cung cấp các thành phần điều khiển và hiển thị phân tích doanh số gồm thanh theo dõi hôm nay, bộ lọc mốc thời gian và bảng chi tiết chuỗi dữ liệu.",
+      "sections": []
+    },
+    "react-admin/src/components/dashboard/Charts.tsx": {
+      "overview": "Định nghĩa các biểu đồ trực quan hóa doanh thu, tăng trưởng khách hàng và cơ cấu phân bổ dùng thư viện Recharts với khung tự co giãn.",
+      "sections": []
+    },
+    "react-admin/src/components/dashboard/OverviewParts.tsx": {
+      "overview": "Cung cấp các khối giao diện tổng quan gồm bộ chọn kỳ báo cáo, thẻ chỉ số KPI và danh sách sản phẩm bán chạy.",
+      "sections": []
+    },
+    "react-admin/src/components/layout/AdminLayout.tsx": {
+      "overview": "Cung cấp khung bố cục chính cho khu vực quản trị gồm thanh bên điều hướng, thanh tiêu đề, thông báo trực tiếp, chuyển đổi giao diện sáng/tối và phím tắt tìm kiếm.",
+      "sections": []
+    },
+    "react-admin/src/components/layout/SearchDialog.tsx": {
+      "overview": "Cung cấp hộp thoại tìm kiếm nhanh trong không gian làm việc, hỗ trợ điều hướng trang và tra cứu sản phẩm, đơn hàng, khách hàng.",
+      "sections": []
+    },
+    "react-admin/src/components/orders/OrderDetail.tsx": {
+      "overview": "Định nghĩa hộp thoại xem chi tiết đơn hàng và cập nhật trạng thái xử lý đơn hàng trong trang quản trị.",
+      "sections": []
+    },
+    "react-admin/src/components/orders/OrderTable.tsx": {
+      "overview": "Cung cấp thành phần bảng hiển thị danh sách đơn hàng với thông tin khách hàng, ngày đặt, trạng thái và thao tác xem chi tiết.",
+      "sections": []
+    },
+    "react-admin/src/components/products/ProductForm.tsx": {
+      "overview": "Cung cấp biểu mẫu thêm mới và chỉnh sửa sản phẩm kèm kiểm tra hợp lệ dữ liệu và tạo nhanh danh mục nội tuyến.",
+      "sections": []
+    },
+    "react-admin/src/components/products/ProductThumb.tsx": {
+      "overview": "Hiển thị ảnh thu nhỏ sản phẩm với cơ chế tải lười và tự động fallback sang biểu tượng gói hàng khi ảnh lỗi hoặc trống.",
+      "sections": []
+    },
+    "react-admin/src/data/legacyDemo.ts": {
+      "overview": "Định nghĩa các bảng tra cứu bất biến chứa tên sản phẩm, mô tả danh mục, tiêu đề và nội dung tin nhắn tiếng Anh gốc phục vụ đối chiếu khi nâng cấp dữ liệu.",
+      "sections": []
+    },
+    "react-admin/src/data/migrateVietnamese.ts": {
+      "overview": "Cung cấp logic chuyển đổi dữ liệu mẫu tiếng Anh cũ lưu trong trình duyệt sang tiếng Việt mà vẫn bảo toàn các bản ghi đã được người dùng chỉnh sửa.",
+      "sections": []
+    },
+    "react-admin/src/data/mock.ts": {
+      "overview": "Cung cấp tập dữ liệu giả lập tiếng Việt cho bảng quản trị gồm danh mục, sản phẩm in 3D, khách hàng, đơn hàng lịch sử, tin nhắn, lưu lượng truy cập và cấu hình mặc định.",
+      "sections": []
+    },
+    "react-admin/src/hooks/useList.ts": {
+      "overview": "Cung cấp custom hook quản lý trạng thái phân trang phía client cho danh sách dữ liệu dạng bảng.",
+      "sections": []
+    },
+    "react-admin/src/hooks/useLiveResource.ts": {
+      "overview": "Cung cấp React hook tổng quát để tải dữ liệu bất đồng bộ từ API quản trị PHP với hỗ trợ hủy request và làm mới không nhấp nháy.",
+      "sections": []
+    },
+    "react-admin/src/lib/analyticsRange.ts": {
+      "overview": "Cung cấp các hàm tính toán, điều hướng và định dạng khoảng thời gian phân tích theo ngày, tuần ISO, tháng, quý và năm.",
+      "sections": []
+    },
+    "react-admin/src/lib/api.ts": {
+      "overview": "Khởi tạo và export instance Axios dùng chung với baseURL cấu hình qua biến môi trường, timeout 10 giây và header JSON.",
+      "sections": []
+    },
+    "react-admin/src/lib/export.ts": {
+      "overview": "Cung cấp tiện ích xuất dữ liệu bảng sang tệp CSV có xử lý bảo vệ công thức bảng tính và mã hóa UTF-8 BOM.",
+      "sections": []
+    },
+    "react-admin/src/lib/format.ts": {
+      "overview": "Cung cấp các hàm định dạng số, tiền tệ VND, phần trăm, ngày tháng tiếng Việt và chuẩn hóa chuỗi tìm kiếm không dấu.",
+      "sections": []
+    },
+    "react-admin/src/lib/liveAdmin.ts": {
+      "overview": "Cung cấp các kiểu dữ liệu, hàm định dạng tiền VND/ngày tháng và tầng giao tiếp HTTP đọc/ghi kèm CSRF token với backend PHP.",
+      "sections": []
+    },
+    "react-admin/src/lib/liveTables.ts": {
+      "overview": "Định nghĩa cấu hình cột, bộ lọc trạng thái, biểu mẫu tạo/sửa và hành động cho toàn bộ 8 bảng quản trị dữ liệu MySQL trực tiếp.",
+      "sections": []
+    },
+    "react-admin/src/lib/metrics.ts": {
+      "overview": "Tổng hợp số liệu kinh doanh, chuỗi doanh thu, sản phẩm bán chạy và thống kê theo kỳ cho bảng điều khiển quản trị.",
+      "sections": []
+    },
+    "react-admin/src/lib/navigation.ts": {
+      "overview": "Khai báo danh sách mục điều hướng thanh bên cho cả chế độ dữ liệu mẫu (navigation) và chế độ quản trị trực tiếp (liveNavigation).",
+      "sections": []
+    },
+    "react-admin/src/lib/phpHost.ts": {
+      "overview": "Đọc cấu hình ngữ cảnh PHP nhúng trong DOM (#3dprinthub-admin-host), xác định chế độ liveAdmin và chuẩn hóa đường dẫn ảnh mẫu.",
+      "sections": []
+    },
+    "react-admin/src/lib/status.ts": {
+      "overview": "Định nghĩa từ điển ánh xạ các mã trạng thái của đơn hàng, sản phẩm, khách hàng và danh mục sang nhãn tiếng Việt.",
+      "sections": []
+    },
+    "react-admin/src/lib/validation.ts": {
+      "overview": "Cung cấp bộ xử lý sự kiện kiểm tra tính hợp lệ HTML5 để hiển thị và xóa thông báo lỗi biểu mẫu bằng tiếng Việt.",
+      "sections": []
+    },
+    "react-admin/src/main.tsx": {
+      "overview": "Điểm khởi chạy của ứng dụng React admin, nạp font Inter, stylesheet và gắn App vào phần tử #root với HashRouter (khi có PHP host) hoặc BrowserRouter.",
+      "sections": []
+    },
+    "react-admin/src/pages/Analytics.tsx": {
+      "overview": "Trang phân tích kinh doanh chế độ demo, hiển thị doanh số trực tiếp trong ngày, bộ lọc thời gian đa cấp, biểu đồ và bảng chi tiết.",
+      "sections": []
+    },
+    "react-admin/src/pages/Categories.tsx": {
+      "overview": "Xây dựng trang quản lý danh mục sản phẩm hỗ trợ tìm kiếm, lọc trạng thái, phân trang và thao tác CRUD.",
+      "sections": []
+    },
+    "react-admin/src/pages/Customers.tsx": {
+      "overview": "Cung cấp trang quản lý khách hàng với thanh tìm kiếm đồng bộ URL, bộ lọc trạng thái, bảng phân trang và hộp thoại xem chi tiết khách hàng.",
+      "sections": []
+    },
+    "react-admin/src/pages/Dashboard.tsx": {
+      "overview": "Trang tổng quan quản trị chế độ demo, hiển thị các thẻ KPI, biểu đồ doanh thu, sản phẩm bán chạy, đơn gần đây và xuất báo cáo CSV.",
+      "sections": []
+    },
+    "react-admin/src/pages/LiveDashboard.tsx": {
+      "overview": "Trang tổng quan và phân tích kết nối dữ liệu MySQL thực tế từ PHP API, hỗ trợ hai chế độ hiển thị tổng quan và phân tích chuyên sâu.",
+      "sections": []
+    },
+    "react-admin/src/pages/LiveSettings.tsx": {
+      "overview": "Cung cấp trang cài đặt giao diện tối giản cho chế độ kết nối dữ liệu thực từ PHP host, cho phép chuyển đổi chế độ màu sáng, tối hoặc theo hệ thống.",
+      "sections": []
+    },
+    "react-admin/src/pages/LiveTable.tsx": {
+      "overview": "`LiveTable` là trang bảng dữ liệu đa năng trung tâm của chế độ React Admin Live ở Bước 9, phục vụ đồng thời 8 phân hệ từ sản phẩm, đơn hàng đến chi trả xưởng và rút ví. Dựa trên cấu hình mô tả ở `liveTables.ts`, thành phần này tự động dựng bộ lọc URL, bảng phân trang, modal xem chi tiết và các biểu mẫu thao tác ghi gửi về `api/admin.php`.",
+      "sections": [
+        {
+          "title": "Phụ thuộc và chuẩn hóa slug",
+          "lineRange": [
+            1,
+            16
+          ],
+          "explanation": "Tệp nhập các icon Lucide, thành phần UI dùng chung, hook `useLiveResource`, các hàm gọi API `liveAdmin` và bảng cấu hình `tables`. Hàm `slug()` chuyển chữ tiếng Việt có dấu (kể cả ký tự `đ`) thành chuỗi URL không dấu bằng `normalize('NFD')`, còn kiểu `Edit` mô tả ngữ cảnh mở modal sửa, duyệt hoặc nhập mã đối soát.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Modal sửa và tạo danh mục",
+          "lineRange": [
+            18,
+            82
+          ],
+          "explanation": "`EditModal` tải thêm danh sách lựa chọn (`options`) khi tạo/sửa sản phẩm hoặc tạo mới gian hàng, đồng thời hỗ trợ hàm `createCategory()` để tạo nhanh danh mục mới ngay trong modal sản phẩm rồi tự chọn danh mục vừa tạo. Hàm `submit()` chuẩn bị `FormData`, tự sinh slug nếu thiếu và gọi `liveWrite()` gửi POST về `api/admin.php` kèm khóa nút chống gửi trùng.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Dựng trường động theo cấu hình",
+          "lineRange": [
+            83,
+            134
+          ],
+          "explanation": "Phần JSX của `EditModal` lặp qua danh sách `fields` để dựng input phù hợp kiểu dữ liệu: select xưởng in (`vendor`), select vật liệu lọc động theo xưởng đã chọn, select danh mục có tùy chọn thêm mới, textarea hoặc upload ảnh. Nếu thao tác yêu cầu lý do từ chối (`reason`) hoặc mã giao dịch ngân hàng (`bank_reference`), modal tự hiện thêm ô nhập bắt buộc tương ứng.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Modal chi tiết đơn, bản ghi",
+          "lineRange": [
+            136,
+            169
+          ],
+          "explanation": "Hai component `OrderDetail` và `RecordDetail` gọi `useLiveResource` tới `view=order-detail` hoặc `view=record` khi URL có tham số `?id=...`. `OrderDetail` trình bày thông tin người nhận, phương thức thanh toán, danh sách mặt hàng và tổng tiền, trong khi `RecordDetail` tái sử dụng định nghĩa cột của `tables[view]` để hiển thị chi tiết tổng quát.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Đồng bộ lọc URL và toolbar",
+          "lineRange": [
+            171,
+            228
+          ],
+          "explanation": "`LiveTable` đọc toàn bộ tham số tìm kiếm từ `useSearchParams()` để gọi `useLiveResource` và cung cấp hàm `set()` cập nhật query string đồng thời reset trang về 1 khi thay đổi bộ lọc. Thanh công cụ hiển thị linh hoạt theo `view`: tìm kiếm, lọc trạng thái, vai trò người dùng, sắp xếp sản phẩm, gian hàng, danh mục và khoảng ngày đơn hàng.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Bảng dữ liệu và phân trang",
+          "lineRange": [
+            229,
+            259
+          ],
+          "explanation": "Sau khi xử lý trạng thái tải và lỗi, bảng kết xuất từng dòng theo `config.columns` cùng cụm nút thao tác theo ngữ cảnh: xem chi tiết, sửa, xóa, khôi phục sản phẩm trong thùng rác, duyệt sản phẩm/gian hàng, đối soát đơn, hoặc nhận xử lý (`_claim`), xác nhận đã chuyển (`_paid`) và từ chối (`_reject`) ở các luồng rút tiền. Thanh `Pagination` bên dưới điều khiển tham số `page` trên URL.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Mở modal và xác nhận xóa",
+          "lineRange": [
+            260,
+            274
+          ],
+          "explanation": "Phần cuối kết nối `recordId` trên URL để mở `OrderDetail` hoặc `RecordDetail`, mở `EditModal` khi có trạng thái `edit` và hiển thị hộp thoại `Confirm` khi người dùng bấm xóa. Khi xác nhận xóa, hàm gọi `liveWrite(config.remove!, body)`, hiển thị toast phản hồi và gọi `resource.reload()` làm tươi bảng.",
+          "tourOrder": 9
+        }
+      ],
+      "tourOrder": 9
+    },
+    "react-admin/src/pages/Messages.tsx": {
+      "overview": "Xây dựng trang hộp thư quản trị cho phép lọc tin nhắn chưa đọc, tìm kiếm hội thoại, đánh dấu trạng thái đọc và gửi phản hồi.",
+      "sections": []
+    },
+    "react-admin/src/pages/Orders.tsx": {
+      "overview": "Xây dựng trang quản lý đơn hàng hỗ trợ tìm kiếm, lọc theo trạng thái và khoảng ngày, xuất CSV và xem chi tiết đơn hàng.",
+      "sections": []
+    },
+    "react-admin/src/pages/Products.tsx": {
+      "overview": "Xây dựng trang quản lý sản phẩm hỗ trợ tìm kiếm, lọc theo danh mục và trạng thái, sắp xếp đa tiêu chí, phân trang và thao tác CRUD.",
+      "sections": []
+    },
+    "react-admin/src/pages/Settings.tsx": {
+      "overview": "Xây dựng trang cài đặt nhiều tab gồm cài đặt chung, hồ sơ, bảo mật, thông báo và giao diện cho không gian quản trị.",
+      "sections": []
+    },
+    "react-admin/src/store/useAdmin.ts": {
+      "overview": "Quản lý trạng thái toàn cục của ứng dụng React Admin bằng Zustand, bao gồm lưu trữ bền vững dữ liệu demo, migrate phiên bản và hệ thống thông báo Toast.",
+      "sections": []
+    },
+    "react-admin/src/styles.css": {
+      "overview": "Định nghĩa hệ thống biến màu sáng/tối, Tailwind CSS và toàn bộ kiểu dáng bố cục, bảng biểu, thẻ và biểu đồ cho trang quản trị React.",
+      "sections": []
+    },
+    "react-admin/src/types/index.ts": {
+      "overview": "Định nghĩa toàn bộ các kiểu dữ liệu và interface TypeScript dùng chung trong ứng dụng quản trị như sản phẩm, danh mục, khách hàng, đơn hàng, tin nhắn và cấu hình.",
+      "sections": []
+    },
+    "react-admin/tsconfig.json": {
+      "overview": "Cấu hình trình biên dịch TypeScript cho thư mục src và vite.config.ts với chế độ strict, moduleResolution dạng Bundler và JSX react-jsx.",
+      "sections": []
+    },
+    "react-admin/vite.config.ts": {
+      "overview": "Cấu hình công cụ đóng gói Vite tích hợp plugin React, Tailwind CSS và tách riêng chunk thư viện biểu đồ recharts.",
+      "sections": []
+    },
+    "test_gemini.php": {
+      "overview": "Công cụ dòng lệnh CLI kiểm tra cấu hình và kết nối thực tế tới Google Gemini API thông qua engine chatbot.",
+      "sections": []
+    },
+    "tests/e2e/lib/Assertions.php": {
+      "overview": "Cung cấp lớp ngoại lệ và bộ phương thức kiểm chứng chuyên dụng cho kiểm thử E2E gồm HTTP status, redirect, flash banner, JSON và truy vấn MySQL.",
+      "sections": []
+    },
+    "tests/e2e/lib/CgiClient.php": {
+      "overview": "Cung cấp trình khách HTTP giả lập chạy qua tiến trình php-cgi.exe để thực thi kiểm thử E2E mà không cần web server, hỗ trợ cookie, phân tích biểu mẫu DOM/XPath, CSRF, multipart upload và tạo ảnh thử nghiệm bằng GD.",
+      "sections": []
+    },
+    "tests/e2e/lib/DbFixture.php": {
+      "overview": "Quản lý dữ liệu mẫu (fixture) MySQL cô lập theo mã phiên chạy cho bộ kiểm thử E2E, hỗ trợ kiểm tra lược đồ 23 bảng, khởi tạo bản ghi thực thể và dọn dẹp sạch sau mỗi bài kiểm thử.",
+      "sections": []
+    },
+    "tests/e2e/lib/TestRegistry.php": {
+      "overview": "Đăng ký, lọc, thống kê và kiểm tra ngưỡng độ phủ của các ca kiểm thử E2E theo tầng (Tier 1-4) và theo nhóm tính năng.",
+      "sections": []
+    },
+    "tests/e2e/run.php": {
+      "overview": "Tệp này là bộ điều phối dòng lệnh (CLI test runner) cho toàn bộ hệ thống kiểm thử tự động E2E từ Tier 1 đến Tier 4 ở Bước 10. Nó hỗ trợ liệt kê ca kiểm thử, chạy chế độ `--dry-run` kiểm tra cú pháp và ngưỡng phủ, đồng thời cô lập từng test chạy qua `php-cgi` thật cùng cơ chế dọn dẹp dữ liệu MySQL sau mỗi lần chạy.",
+      "sections": [
+        {
+          "title": "Hằng số gốc và thư viện",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "Runner xác định hai đường dẫn gốc `E2E_ROOT` và `PROJECT_ROOT`, rồi nạp bốn thư viện nền tảng gồm `Assertions`, `TestRegistry`, `CgiClient` và `DbFixture`. Cấu trúc tách rời này giúp bộ kiểm thử chạy độc lập với mã nguồn web chính mà vẫn giao tiếp trực tiếp được với cấu hình hệ thống.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Phân tích tham số CLI",
+          "lineRange": [
+            12,
+            95
+          ],
+          "explanation": "`parseCliOptions()` đọc các cờ `--tier`, `--feature`, `--filter`, `--list`, `--dry-run`, `--php-cgi` và `--tmp-dir` theo cả hai dạng `--key=val` và `--key val`. Giá trị `--tier` và `--feature` được kiểm tra chặt chẽ so với danh mục cho phép trong `TestRegistry` để báo lỗi sớm nếu nhập sai.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Nạp suite, lint, thư mục tạm",
+          "lineRange": [
+            97,
+            181
+          ],
+          "explanation": "`discoverAndLoadSuites()` quét tuần tự thư mục `suites/tier1` đến `tier4`, nạp từng file và truyền `TestRegistry` vào closure trả về để đăng ký ca kiểm thử. Các hàm `lintPhpFile()`, `createWritableTempDir()` và `removeDirRecursive()` phục vụ kiểm tra `php -l` và tạo/xóa thư mục tạm chứa session hoặc tệp upload cho tiến trình CGI.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Liệt kê test và độ phủ",
+          "lineRange": [
+            183,
+            212
+          ],
+          "explanation": "Khi truyền `--list`, chương trình in ra toàn bộ ca kiểm thử khớp bộ lọc kèm mã Tier, feature, ID và tiêu đề mà không chạm tới cơ sở dữ liệu hay CGI. Bảng tổng hợp phía dưới thống kê số lượng test trên từng tier và từng nhóm chức năng để người vận hành nắm nhanh độ phủ hiện tại.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Chế độ dry-run kiểm tra sẵn",
+          "lineRange": [
+            214,
+            281
+          ],
+          "explanation": "Nhánh `--dry-run` chạy `php -l` trên toàn bộ tệp thư viện và suite, xác nhận sự tồn tại của tệp thực thi `php-cgi`, kiểm tra quyền ghi thư mục tạm và đối chiếu ngưỡng số lượng test qua `validateThresholds()`. Cuối cùng nó thăm dò kết nối MySQL và đủ 23 bảng schema để báo trước sẵn sàng trước khi chạy thật.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Kiểm tra MySQL và lọc test",
+          "lineRange": [
+            283,
+            315
+          ],
+          "explanation": "Ở chế độ thực thi thật, runner bắt buộc `php-cgi` tồn tại, kết nối được MySQL và vượt qua `verifySchema()`, nếu thiếu bảng hoặc cột sẽ dừng ngay với mã thoát `2`. Sau đó `registry->filter()` lọc ra tập ca kiểm thử mục tiêu và báo lỗi nếu không có test nào khớp.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Chạy PHP-CGI và dọn dẹp",
+          "lineRange": [
+            317,
+            357
+          ],
+          "explanation": "Vòng lặp chính cấp cho mỗi ca kiểm thử một `DbFixture` riêng và factory `cgi` trỏ tới thư mục session tạm dùng chung, đo thời gian chạy bằng `microtime(true)` và in `[PASS]` hoặc `[FAIL]`. Khối `finally` luôn gọi `$db->cleanup()` sau từng test và `removeDirRecursive($tmpDir)` ở cuối để không để lại dữ liệu rác trong MySQL hay ổ đĩa.",
+          "tourOrder": 10
+        }
+      ],
+      "tourOrder": 10
+    },
+    "tests/e2e/suites/tier1/Tier1_AccountsOrdersSuite.php": {
+      "overview": "Bộ kiểm thử E2E Tier 1 (18 ca) cho luồng chính của quản trị gian hàng (vendors), tài khoản người dùng (users) và đơn hàng (orders): liệt kê, lọc, phân trang, duyệt/từ chối gian hàng, khóa/mở khóa tài khoản, cập nhật trạng thái và hủy đơn hoàn tồn kho/ví.",
+      "sections": []
+    },
+    "tests/e2e/suites/tier1/Tier1_AuthNavSuite.php": {
+      "overview": "Bộ kiểm thử E2E Tier 1 (10 ca) cho xác thực và điều hướng: đăng nhập/đăng xuất, xoay vòng session ID, chuyển hướng theo vai trò, duy trì phiên, route thanh bên quản trị, badge số lượng chờ duyệt và tìm kiếm/phân trang.",
+      "sections": []
+    },
+    "tests/e2e/suites/tier1/Tier1_CatalogSuite.php": {
+      "overview": "Bộ kiểm thử E2E Tier 1 (11 ca) cho quản trị danh mục sản phẩm (products) và ngành hàng (categories): tạo mới kèm ảnh PNG và thông số vận chuyển ViettelPost, chỉnh sửa, duyệt/ẩn, xóa mềm, khôi phục thùng rác và đồng bộ hiển thị storefront.",
+      "sections": []
+    },
+    "tests/e2e/suites/tier1/Tier1_FinanceSuite.php": {
+      "overview": "Bộ kiểm thử E2E Tier 1 (12 ca) cho tài chính sàn: tất toán đơn hoàn tất cho gian hàng, nhận xử lý (claim), thanh toán hoặc từ chối phiếu chi trả (vendor_payouts) và yêu cầu rút tiền ví (wallet_withdrawals) kèm kiểm tra sổ cái hoàn tiền.",
+      "sections": []
+    },
+    "tests/e2e/suites/tier2/Tier2_AccountsOrdersBoundsSuite.php": {
+      "overview": "Bộ kiểm thử E2E Tier 2 (18 ca) kiểm tra biên, bảo vệ dữ liệu và phân quyền cho gian hàng, người dùng và đơn hàng: bảo vệ tài khoản admin/chính mình, ngăn leo thang role=admin qua form, kiểm tra ràng buộc xóa, biên dữ liệu giao hàng và chặn nhảy cóc trạng thái đơn.",
+      "sections": []
+    },
+    "tests/e2e/suites/tier2/Tier2_AuthNavBoundsSuite.php": {
+      "overview": "Bộ kiểm thử E2E Tier 2 (11 ca) kiểm tra bảo mật xác thực và biên điều hướng: chặn RBAC client/vendor khỏi trang quản trị, giới hạn tốc độ đăng nhập sai 10 lần/300s, thu hồi phiên tức thì khi khóa tài khoản, chống giả mạo CSRF, 404 route lạ và escape SQL LIKE/XSS.",
+      "sections": []
+    },
+    "tests/e2e/suites/tier2/Tier2_CatalogBoundsSuite.php": {
+      "overview": "Bộ kiểm thử E2E Tier 2 (13 ca) kiểm tra biên dữ liệu sản phẩm và danh mục: giới hạn độ dài UTF-8, BVA giá (999/1000/1e9) và tồn kho, biên kích thước/khối lượng ViettelPost, upload ảnh âm tính/JPEG/WEBP, chặn người bán giả mạo trạng thái và bảo vệ xóa danh mục đang tham chiếu.",
+      "sections": []
+    },
+    "tests/e2e/suites/tier2/Tier2_FinanceBoundsSuite.php": {
+      "overview": "Bộ kiểm thử E2E Tier 2 (12 ca) kiểm tra biên tài chính cho chi trả gian hàng và rút tiền ví: khóa claim chéo giữa hai admin, che giấu số tài khoản ngân hàng, chống trùng mã tham chiếu bank_reference, kiểm tra bút toán giữ tiền và chặn từ chối/hoàn tiền trùng lặp.",
+      "sections": []
+    },
+    "tests/e2e/suites/tier3/Tier3_CrossFeatureSuite.php": {
+      "overview": "Bộ kiểm thử E2E Tier 3 (12 ca) kiểm chứng tương tác liên mô-đun: đồng bộ vai trò user-vendor, cập nhật badge và storefront khi duyệt sản phẩm, bảo toàn lịch sử đơn hàng khi xóa mềm sản phẩm, khóa tài khoản thu hồi phiên và hoàn thành đơn COD/ví nối tiếp sang tất toán và chi trả.",
+      "sections": []
+    },
+    "tests/e2e/suites/tier4/Tier4_OperationalScenariosSuite.php": {
+      "overview": "Tệp này chứa 6 kịch bản kiểm thử vận hành đầu-cuối (Tier 4) mô phỏng vòng đời thực tế phức tạp nhất của 3DPrintHub trong Bước 10. Các ca kiểm thử phối hợp nhiều phiên `CgiClient` song song (người mua, người bán, hai quản trị viên, webhook SePay) để xác minh toàn vẹn dữ liệu từ khâu mở gian hàng, đặt hàng, hoàn tiền ví đến khóa tài khoản.",
+      "sections": [
+        {
+          "title": "Trích xuất khóa SePay",
+          "lineRange": [
+            1,
+            68
+          ],
+          "explanation": "Closure `$extractSepayKey` lấy khóa webhook SePay từ biến môi trường hoặc phân tích từ vựng `token_get_all()` trên `config.php` để tìm hằng `const` hay `define('SEPAY_WEBHOOK_API_KEY', ...)`. Việc phân tích token thay vì `require` trực tiếp giúp lấy được khóa bí mật mà không kích hoạt khởi tạo kết nối hoặc session sớm.",
+          "tourOrder": 10
+        },
+        {
+          "title": "SCEN-T4-01: Mở xưởng và xóa mềm",
+          "lineRange": [
+            70,
+            278
+          ],
+          "explanation": "Kịch bản kiểm chứng từ lúc khách đăng ký, xin mở xưởng (bị chặn `403` khi chưa duyệt), được admin duyệt, thêm vật liệu và tạo sản phẩm có ảnh upload. Tiếp đó người mua đặt hàng (có nhánh fallback nếu API ViettelPost ngoại tuyến), admin xóa mềm sản phẩm khiến storefront trả `404` nhưng lịch sử đơn hàng vẫn giữ nguyên, rồi khôi phục từ thùng rác và duyệt bán lại.",
+          "tourOrder": 10
+        },
+        {
+          "title": "SCEN-T4-02: Đối soát và chi trả",
+          "lineRange": [
+            280,
+            444
+          ],
+          "explanation": "Ca kiểm thử đẩy một đơn hàng thanh toán ví qua đủ các bước `printing -> shipping -> completed`, xác minh bảng `vendor_earnings` ghi nhận đúng phí sàn 5% ở trạng thái `held` rồi được admin đối soát sang `eligible`. Sau khi xưởng gửi yêu cầu rút, kịch bản kiểm tra che số tài khoản ngân hàng giữa hai admin, khóa quyền theo `admin_payout_claim`, xác nhận đã chi trả và chặn yêu cầu rút vượt số dư hoặc trùng `bank_reference`.",
+          "tourOrder": 10
+        },
+        {
+          "title": "SCEN-T4-03: Hủy đơn hoàn ví, kho",
+          "lineRange": [
+            446,
+            551
+          ],
+          "explanation": "Kịch bản cho phép admin sửa thông tin người nhận khi đơn hàng ví đang `pending`, sau đó thực hiện hủy đơn giao dịch nguyên tử. Nó xác minh tồn kho sản phẩm được cộng trả lại, số dư ví và bút toán `order_refund` được hoàn đủ, đồng thời cả thao tác hủy lại lẫn sửa địa chỉ sau khi hủy đều bị từ chối mà không gây hoàn tiền kép.",
+          "tourOrder": 10
+        },
+        {
+          "title": "SCEN-T4-04: Nạp SePay và rút ví",
+          "lineRange": [
+            553,
+            709
+          ],
+          "explanation": "Người dùng tạo mã nạp `NAP...` rồi kịch bản giả lập webhook từ `api/sepay-webhook.php` kèm header `Apikey` để cộng `100.000đ` vào ví. Khi người dùng tạo lệnh rút, admin A nhận xử lý (admin B không thấy số tài khoản) rồi từ chối để kiểm chứng hoàn tiền nguyên tử `wallet_withdrawal_return`, trước khi hoàn tất lệnh rút thứ hai và xác nhận mã biên lai ngân hàng bị chặn trùng lặp.",
+          "tourOrder": 10
+        },
+        {
+          "title": "SCEN-T4-05: Khóa tài khoản lan truyền",
+          "lineRange": [
+            711,
+            797
+          ],
+          "explanation": "Trong khi người bán đang đăng nhập và người mua đã thêm sản phẩm của xưởng vào giỏ hàng, admin khóa tài khoản người bán qua `admin_user_toggle`. Phiên của người bán lập tức bị vô hiệu hóa khi truy cập trang xưởng, sản phẩm biến mất khỏi catalog/giỏ hàng và bị chặn thêm mới; khi admin mở khóa lại, quyền đăng nhập và hiển thị storefront được khôi phục đầy đủ.",
+          "tourOrder": 10
+        },
+        {
+          "title": "SCEN-T4-06: Đổi danh mục, phân trang",
+          "lineRange": [
+            799,
+            936
+          ],
+          "explanation": "Kịch bản kiểm tra quy tắc chặn xóa danh mục khi vẫn còn sản phẩm (kể cả sản phẩm đã xóa mềm), tạo và chỉnh sửa danh mục đích, chuyển sản phẩm đang bán và khôi phục sản phẩm xóa mềm sang danh mục mới trước khi xóa sạch danh mục cũ. Phần cuối tạo thêm 25 sản phẩm để xác minh phân trang `?pg=2` và đối khớp số đếm trên `admin_api.php` với truy vấn MySQL trực tiếp.",
+          "tourOrder": 10
+        }
+      ],
+      "tourOrder": 10
+    },
+    "tools/create_admin.php": {
+      "overview": "Công cụ dòng lệnh CLI tạo tài khoản quản trị viên (role=admin) mới vào bảng users, kiểm tra định dạng email/tên/mật khẩu tối thiểu 10 ký tự và từ chối ghi đè tài khoản trùng email.",
+      "sections": []
+    },
+    "uploads/.htaccess": {
+      "overview": "Tệp cấu hình Apache bảo mật thư mục gốc uploads: tắt liệt kê chỉ mục thư mục (Options -Indexes) và chặn thực thi các tệp kịch bản (.php, .phtml, .phar, .cgi, .pl, .sh).",
+      "sections": []
+    },
+    "uploads/products/.htaccess": {
+      "overview": "Tệp cấu hình Apache bảo mật thư mục ảnh sản phẩm uploads/products: tắt liệt kê thư mục và từ chối mọi yêu cầu truy cập kịch bản thực thi tải lên.",
+      "sections": []
+    },
+    "views/admin/react.php": {
+      "overview": "Đây là template PHP-hosted SPA chịu trách nhiệm nhúng ứng dụng React Admin đã biên dịch vào phiên quản trị PHP ở Bước 9. Tệp đọc `.vite/manifest.json` để nạp đúng bundle JavaScript/CSS có hash và truyền ngữ cảnh cấu hình cùng CSRF token qua thẻ JSON an toàn.",
+      "sections": [
+        {
+          "title": "Đọc Vite manifest xác định bundle",
+          "lineRange": [
+            1,
+            17
+          ],
+          "explanation": "View thiết lập header HTML không cache và đọc tệp `assets/admin-react/.vite/manifest.json` để tìm đường dẫn file bundle chính của `index.html`. Nếu thư mục build chưa tồn tại hoặc không đọc được file script đầu vào, máy chủ đặt mã HTTP `503` để báo hiệu môi trường thiếu bản dựng frontend.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Đóng gói ngữ cảnh và CSRF",
+          "lineRange": [
+            19,
+            35
+          ],
+          "explanation": "Biến `$context` tổng hợp tên, email của quản trị viên đang đăng nhập, khóa `storageScope` theo user ID, đường dẫn khởi tạo `$initialPath`, cờ chế độ `$demo`, URL của `api/admin.php` và CSRF token đăng xuất. Nhờ truyền ngữ cảnh này từ server, SPA React dùng lại trực tiếp cookie phiên PHP mà không cần cơ chế JWT riêng.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Nhúng CSS, JSON và module",
+          "lineRange": [
+            36,
+            56
+          ],
+          "explanation": "Khi `$loadApp` hợp lệ, trang lặp qua mảng `css` trong manifest để gắn stylesheet, tạo thẻ `<div id=\"root\">` và chèn `$context` vào `<script type=\"application/json\" id=\"3dprinthub-admin-host\">` với đủ cờ `JSON_HEX_*` chống XSS. Cuối cùng, thẻ `<script type=\"module\">` khởi chạy mã nguồn React đã đóng gói.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Dự phòng khi thiếu bản dựng",
+          "lineRange": [
+            57,
+            64
+          ],
+          "explanation": "Nhánh `else` hiển thị thông báo tiếng Việt ngắn gọn hướng dẫn quản trị viên biên dịch bản dựng React theo `README.md` kèm liên kết quay về trang bán hàng. Điều này giúp tránh màn hình trắng khi triển khai mã nguồn mà chưa chạy lệnh build Vite.",
+          "tourOrder": 9
+        }
+      ],
+      "tourOrder": 9
+    },
+    "views/layouts/footer.php": {
+      "overview": "Phần chân trang dùng chung của website bán hàng, hiển thị liên kết điều hướng nhanh cho khách hàng/người bán/quản trị, nhúng partial chatbot và nạp các script JS giao diện (chatbot, toast, animations, marketplace).",
+      "sections": []
+    },
+    "views/layouts/header.php": {
+      "overview": "Tệp layout đầu trang dùng chung cho toàn bộ storefront PHP, đảm nhận hiển thị thanh điều hướng thích ứng theo vai trò, số dư ví trực tiếp, bộ đếm giỏ hàng và màn hình giới thiệu 3D riêng cho trang chủ. Thuộc Bước 7, tệp này kết nối dữ liệu phiên đăng nhập và ví từ các bước trước lên giao diện người mua và xưởng in.",
+      "sections": [
+        {
+          "title": "Tải số dư ví và thông tin tài khoản",
+          "lineRange": [
+            1,
+            28
+          ],
+          "tourOrder": 7,
+          "explanation": "Khối PHP đầu tệp kiểm tra `APP_BOOTSTRAPPED`, lấy thông tin người dùng đăng nhập qua `user()` và truy vấn trực tiếp số dư hiện tại từ `wallet_accounts` (bắt lỗi an toàn về 0 nếu truy vấn gặp sự cố). Đồng thời, tệp tính số lượng giỏ hàng `cart_count()`, tạo helper `$navLink` đánh dấu trang hiện hành và trích chữ viết tắt `$userInitials` hỗ trợ Unicode để làm avatar."
+        },
+        {
+          "title": "Khai báo tài nguyên và cờ bỏ qua intro",
+          "lineRange": [
+            29,
+            36
+          ],
+          "tourOrder": 7,
+          "explanation": "Phần `<head>` nạp bộ CSS hợp nhất `assets/style.css` cùng stylesheet của trợ lý AI `chatbot.css`. Riêng ở trang chủ (`$curPage === 'home'`), một đoạn script nội tuyến kiểm tra `sessionStorage` (`3dph_intro_seen`) và tùy chọn hệ điều hành `prefers-reduced-motion` để gắn lớp `intro-skip` ngay trước khi vẽ DOM, tránh nhấp nháy giao diện."
+        },
+        {
+          "title": "Màn hình chào mừng khối lập phương 3D",
+          "lineRange": [
+            37,
+            60
+          ],
+          "tourOrder": 7,
+          "explanation": "Khi ở trang chủ, khối `<div class=\"intro-3d\">` render sân khấu CSS 3D gồm lưới nền, hai vòng xoay đồng tâm, khối lập phương 6 mặt mang thương hiệu 3DPrintHub và nút `Bỏ qua →`. Đây là điểm nhấn nhận diện chủ đề in 3D ngay khi người dùng vừa truy cập sàn."
+        },
+        {
+          "title": "Thanh điều hướng chính theo vai trò",
+          "lineRange": [
+            61,
+            72
+          ],
+          "tourOrder": 7,
+          "explanation": "Thẻ `<header class=\"topbar\">` chứa logo SVG/text, nhóm liên kết Trang chủ, Khám phá và Bán hàng, đồng thời chỉ hiển thị mục Nạp ví khi đã đăng nhập. Mục Rút ví được giới hạn hiển thị riêng cho vai trò `client` và `vendor`, kết hợp thuộc tính `aria-current=\"page\"` phục vụ trợ năng."
+        },
+        {
+          "title": "Tiện ích ví, giỏ hàng, tài khoản và thông báo",
+          "lineRange": [
+            73,
+            98
+          ],
+          "tourOrder": 7,
+          "explanation": "Cụm `.nav-actions` hiển thị chip số dư ví bấm nhanh sang trang nạp tiền, biểu tượng giỏ hàng kèm badge số lượng, nút chuyển nhanh sang Quản trị/Kênh bán theo vai trò và biểu mẫu `POST` đăng xuất có `csrf_field()`. Cuối header là nút menu mobile `#navToggle`, thông báo `#toast`, khối lỗi `.site-error` và thẻ mở `<main>`."
+        }
+      ],
+      "tourOrder": 7
+    },
+    "views/pages/apply.php": {
+      "overview": "Trang đăng ký mở gian hàng cho người dùng khách hàng (client), hướng dẫn quy trình 4 bước, hiển thị trạng thái hồ sơ hiện tại nếu đã nộp hoặc biểu mẫu gửi thông tin xưởng in 3D.",
+      "sections": []
+    },
+    "views/pages/cart.php": {
+      "overview": "Trang giỏ hàng hiển thị các sản phẩm từ $_SESSION['cart'] đã xác thực qua public_product, cho phép cập nhật số lượng từng món, xóa toàn bộ giỏ hàng và chuyển sang bước thanh toán.",
+      "sections": []
+    },
+    "views/pages/catalog.php": {
+      "overview": "Trang danh mục sản phẩm công khai cho phép người mua duyệt, tìm kiếm từ khóa và lọc sản phẩm in 3D theo danh mục với phân trang 12 mục mỗi trang. Nằm trong nhóm giao diện storefront ở Bước 7, tệp nối trực tiếp dữ liệu từ tầng repository (`public_products_paginated`) ra lưới thẻ sản phẩm và thanh điều hướng trang.",
+      "sections": [
+        {
+          "title": "Đọc bộ lọc URL và truy vấn phân trang",
+          "lineRange": [
+            1,
+            1
+          ],
+          "tourOrder": 7,
+          "explanation": "Dòng đầu kiểm tra hằng bảo vệ `APP_BOOTSTRAPPED`, đọc và ép kiểu an toàn tham số `category`, cắt gọn từ khóa `q` tối đa 80 ký tự hỗ trợ UTF-8 và xác định số trang `p`. Sau đó view gọi `categories()` cùng `public_products_paginated($cat, $q, $pg, 12)` để lấy danh sách sản phẩm đã được Admin duyệt và chuẩn bị mảng tham số giữ bộ lọc cho phân trang."
+        },
+        {
+          "title": "Render thanh tìm kiếm và lưới sản phẩm",
+          "lineRange": [
+            2,
+            5
+          ],
+          "tourOrder": 7,
+          "explanation": "Phần HTML hiển thị tiêu đề khu vực marketplace, biểu mẫu `GET` chứa ô tìm kiếm và dropdown danh mục giữ lại giá trị đã chọn qua `h()`. Tiếp theo là dòng tổng số kết quả, vòng lặp nhúng partial `product_card.php` trong `.product-grid` kèm `render_pagination()`, hoặc khối `.empty-state` có liên kết xóa bộ lọc khi không có sản phẩm khớp."
+        }
+      ],
+      "tourOrder": 7
+    },
+    "views/pages/checkout.php": {
+      "overview": "Trang thanh toán hai bước yêu cầu đăng nhập: nhập thông tin người nhận/địa chỉ, chọn COD hoặc Ví 3DPrintHub, tính phí giao hàng Viettel Post theo từng gian hàng và xác nhận đặt hàng.",
+      "sections": []
+    },
+    "views/pages/demo_payment.php": {
+      "overview": "Trang mô phỏng thanh toán QR MoMo/ngân hàng cho đơn hàng demo thuộc quyền sở hữu của người dùng, hiển thị bộ đếm ngược thời hạn 15 phút và nút xác nhận thanh toán mô phỏng.",
+      "sections": []
+    },
+    "views/pages/home.php": {
+      "overview": "Trang chủ hiển thị banner giới thiệu sàn 3DPrintHub, 3 danh mục nổi bật và lưới 8 sản phẩm mới nhất kèm khối kêu gọi đăng ký mở gian hàng.",
+      "sections": []
+    },
+    "views/pages/login.php": {
+      "overview": "Trang biểu mẫu đăng nhập tài khoản qua email và mật khẩu có bảo vệ CSRF và liên kết chuyển sang trang đăng ký.",
+      "sections": []
+    },
+    "views/pages/not_found.php": {
+      "overview": "Trang thông báo lỗi 404 khi không tìm thấy tuyến đường yêu cầu kèm nút điều hướng quay lại trang chủ.",
+      "sections": []
+    },
+    "views/pages/orders.php": {
+      "overview": "Trang lịch sử đơn hàng của người mua, hiển thị chi tiết sản phẩm, trạng thái thanh toán QR DEMO, phân trang và nút hủy đơn đang chờ xác nhận.",
+      "sections": []
+    },
+    "views/pages/product.php": {
+      "overview": "Trang chi tiết sản phẩm in 3D hiển thị hình ảnh, thông tin xưởng cung cấp, vật liệu, kích thước, tồn kho và biểu mẫu thêm vào giỏ hàng.",
+      "sections": []
+    },
+    "views/pages/register.php": {
+      "overview": "Trang biểu mẫu đăng ký tài khoản mới gồm họ tên, email, mật khẩu xác nhận, bảo vệ CSRF và liên kết quay lại đăng nhập.",
+      "sections": []
+    },
+    "views/pages/topup.php": {
+      "overview": "Trang nạp tiền vào ví nội bộ qua SePay: tạo lệnh nạp trong wallet_topups, hiển thị số dư ví, sinh mã QR VietQR và tự động thăm dò trạng thái thanh toán bằng JS.",
+      "sections": []
+    },
+    "views/pages/vendor_payouts.php": {
+      "overview": "Trang rút doanh thu của người bán đã duyệt, hiển thị số dư khả dụng từ đơn đối soát, biểu mẫu gửi yêu cầu rút về ngân hàng và lịch sử chi trả phân trang.",
+      "sections": []
+    },
+    "views/pages/wallet_withdrawals.php": {
+      "overview": "Trang rút tiền từ ví cá nhân về tài khoản ngân hàng cho client và vendor, tính số dư rút được theo nguồn nạp SePay và hiển thị lịch sử yêu cầu phân trang.",
+      "sections": []
+    },
+    "views/partials/chatbot.php": {
+      "overview": "Partial view này dựng giao diện widget trò chuyện nổi của trợ lý 3DPrintHub ở góc màn hình cho toàn bộ storefront trong Bước 8. Tệp truyền sẵn CSRF token và ID sản phẩm đang xem vào thuộc tính `data-*` để mã JavaScript phía client gửi yêu cầu chính xác tới `chatbot.php`.",
+      "sections": [
+        {
+          "title": "Ngữ cảnh CSRF và sản phẩm",
+          "lineRange": [
+            1,
+            4
+          ],
+          "explanation": "Đoạn PHP đầu tệp kiểm tra hằng `APP_BOOTSTRAPPED` để chặn truy cập trực tiếp vào file partial, đồng thời lấy `$chatProductId` khi khách đang mở trang chi tiết `page=product`. Thẻ bọc `#chatbot3d` nhúng `data-csrf` đã thoát HTML qua `h()` và `data-product-id` giúp widget nhận biết ngữ cảnh sản phẩm mà khách đang hỏi.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Nút nổi mở hộp thoại",
+          "lineRange": [
+            5,
+            21
+          ],
+          "explanation": "Nút `#chatbot3dToggle` khai báo đầy đủ thuộc tính trợ năng `aria-label`, `aria-expanded` và `aria-controls` để liên kết ngữ nghĩa với hộp thoại chat. Bên trong chứa biểu tượng khối lập phương 3D và dấu đóng SVG chuyển đổi trạng thái cùng nhãn mời gọi tư vấn và tra giá.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Hộp thoại và vùng chat",
+          "lineRange": [
+            22,
+            37
+          ],
+          "explanation": "Thẻ `<section id=\"chatbot3dDialog\">` mang vai trò `role=\"dialog\"` mặc định ẩn bằng thuộc tính `hidden` cho đến khi người dùng bật. Vùng `#chatbot3dMessages` dùng `role=\"log\"` và `aria-live=\"polite\"` để trình đọc màn hình tự đọc các tin nhắn phản hồi mới bên cạnh lời chào giới thiệu chức năng ban đầu.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Gợi ý nhanh và biểu mẫu",
+          "lineRange": [
+            38,
+            51
+          ],
+          "explanation": "Nhóm nút `.chatbot-3d-quick` gắn sẵn các câu hỏi mẫu qua `data-chat-prompt` như xem sản phẩm, ước tính `50 cm³` PLA hay sửa lỗi kéo tơ để người dùng thử ngay bằng một cú nhấp. Biểu mẫu `#chatbot3dForm` đặt giới hạn `maxlength=\"400\"` khớp với kiểm tra ở `chatbot.php` nhằm tránh gửi thừa dữ liệu lên máy chủ.",
+          "tourOrder": 8
+        }
+      ],
+      "tourOrder": 8
+    },
+    "views/partials/product_card.php": {
+      "overview": "Thẻ hiển thị tóm tắt một sản phẩm in 3D (ảnh đại diện, danh mục, tên xưởng, vật liệu, giá bán) dùng chung trong trang chủ và danh mục.",
+      "sections": []
+    },
+    "views/partials/product_form.php": {
+      "overview": "Biểu mẫu tạo mới và chỉnh sửa sản phẩm in 3D của người bán gồm giá bán, danh mục động, vật liệu, tồn kho, thông số đóng gói Viettel Post và ảnh tải lên.",
+      "sections": []
+    },
+    "views/partials/side_nav.php": {
+      "overview": "Thanh điều hướng bên trái cho khu vực kênh người bán, đánh dấu mục đang hoạt động giữa Tổng quan, Sản phẩm / vật liệu và Đơn hàng.",
+      "sections": []
+    },
+    "views/vendor/dashboard.php": {
+      "overview": "Tệp view này dựng bảng điều khiển trung tâm cho người bán (xưởng in 3D), tổng hợp các chỉ số doanh thu, tiến độ đơn hàng, biểu đồ 6 tháng và cảnh báo tồn kho. Trong Bước 7, đây là giao diện chính của kênh người bán, lấy dữ liệu tổng hợp từ `app/repositories/vendor_insights.php` và liên kết sang quản lý kho, đơn hàng và rút tiền.",
+      "sections": [
+        {
+          "title": "Kiểm tra gian hàng và nạp số liệu phân tích",
+          "lineRange": [
+            1,
+            15
+          ],
+          "tourOrder": 7,
+          "explanation": "Khối PHP đầu kiểm tra thông tin gian hàng của người dùng qua `vendor_of_user()`; nếu chưa đăng ký gian hàng thì hiển thị trạng thái trống mời mở shop. Khi đã có gian hàng và trạng thái là `approved`, tệp nạp `vendor_insights.php`, lấy dữ liệu thống kê tổng quan và tính `$maxRevenue` làm chuẩn tỷ lệ cho biểu đồ doanh thu 6 tháng."
+        },
+        {
+          "title": "Bố cục cổng người bán và thẻ KPI",
+          "lineRange": [
+            16,
+            33
+          ],
+          "tourOrder": 7,
+          "explanation": "Khi gian hàng tồn tại, layout hai cột `.dash-layout` nhúng thanh điều hướng bên `side_nav.php` và hiển thị tên shop, địa chỉ cùng nút đăng sản phẩm nếu đã được duyệt. Nếu shop đã duyệt, lưới `.seller-metric-grid` trình bày 4 thẻ KPI (doanh thu tháng, tổng đơn, sản phẩm đang bán, cảnh báo tồn kho thấp/hết hàng) kèm 3 nút lối tắt thao tác nhanh."
+        },
+        {
+          "title": "Biểu đồ doanh thu 6 tháng và tiến độ đơn",
+          "lineRange": [
+            34,
+            51
+          ],
+          "tourOrder": 7,
+          "explanation": "Cặp panel đầu tiên hiển thị biểu đồ cột CSS tính chiều cao phần trăm dựa trên `$maxRevenue` cho 6 tháng gần nhất kèm `title` chi tiết số tiền từng tháng. Panel bên cạnh liệt kê số lượng đơn hàng theo 4 chặng xử lý (`pending`, `printing`, `shipping`, `completed`) cùng liên kết đi thẳng tới trang xử lý đơn."
+        },
+        {
+          "title": "Xếp hạng sản phẩm, tồn kho và đơn gần đây",
+          "lineRange": [
+            52,
+            80
+          ],
+          "tourOrder": 7,
+          "explanation": "Hai cặp panel còn lại giúp chủ xưởng theo dõi sản phẩm bán chạy nhất/bán chậm nhất (kèm link chỉnh sửa nhanh từng sản phẩm), danh sách sản phẩm hết hàng hoặc sắp hết (`is-out`), và danh sách đơn hàng gần đây hiển thị mã đơn, tên khách, tổng tiền cùng nhãn trạng thái."
+        }
+      ],
+      "tourOrder": 7
+    },
+    "views/vendor/orders.php": {
+      "overview": "Trang quản lý và chuyển trạng thái đơn hàng của gian hàng người bán theo quy trình từ chờ xác nhận đến hoàn tất, tích hợp bộ lọc client-side.",
+      "sections": []
+    },
+    "views/vendor/product_form.php": {
+      "overview": "Trang bao bọc biểu mẫu đăng mới hoặc chỉnh sửa sản phẩm của người bán, kiểm tra điều kiện gian hàng có vật liệu hợp lệ trước khi nhúng product_form.",
+      "sections": []
+    },
+    "views/vendor/products.php": {
+      "overview": "Trang quản lý kho sản phẩm, cập nhật nhanh tồn kho/ẩn/xóa mềm, thêm vật liệu in 3D và công cụ ước tính chi phí vật liệu theo cm3 cho người bán.",
+      "sections": []
+    }
+  }
+}

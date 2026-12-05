@@ -1,0 +1,1084 @@
+{
+  "nodes": [
+    {
+      "id": "file:app/repositories/products.php",
+      "type": "file",
+      "name": "products.php",
+      "filePath": "app/repositories/products.php",
+      "summary": "Cung cấp truy vấn sản phẩm công khai, theo gian hàng và cho quản trị viên gồm lọc theo danh mục/xưởng, thùng rác xóa mềm và chi tiết sản phẩm đầy đủ.",
+      "tags": [
+        "repository",
+        "san-pham",
+        "pagination",
+        "tim-kiem"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/repositories/products.php:categories",
+      "type": "function",
+      "name": "categories",
+      "filePath": "app/repositories/products.php",
+      "lineRange": [
+        4,
+        4
+      ],
+      "summary": "Lấy danh sách danh mục sản phẩm (chỉ hiển thị hoặc toàn bộ) sắp xếp theo ID.",
+      "tags": [
+        "repository",
+        "danh-muc"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/repositories/products.php:public_products",
+      "type": "function",
+      "name": "public_products",
+      "filePath": "app/repositories/products.php",
+      "lineRange": [
+        5,
+        10
+      ],
+      "summary": "Truy vấn danh sách sản phẩm công khai đang mở bán theo danh mục và từ khóa tìm kiếm.",
+      "tags": [
+        "repository",
+        "san-pham",
+        "catalog"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/repositories/products.php:public_products_paginated",
+      "type": "function",
+      "name": "public_products_paginated",
+      "filePath": "app/repositories/products.php",
+      "lineRange": [
+        11,
+        21
+      ],
+      "summary": "Phân trang danh sách sản phẩm công khai cho trang danh mục khách hàng.",
+      "tags": [
+        "repository",
+        "san-pham",
+        "pagination"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/repositories/products.php:public_product",
+      "type": "function",
+      "name": "public_product",
+      "filePath": "app/repositories/products.php",
+      "lineRange": [
+        22,
+        24
+      ],
+      "summary": "Lấy thông tin chi tiết một sản phẩm công khai đang bán kèm danh mục, gian hàng và vật liệu.",
+      "tags": [
+        "repository",
+        "san-pham",
+        "detail"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/repositories/products.php:vendor_products",
+      "type": "function",
+      "name": "vendor_products",
+      "filePath": "app/repositories/products.php",
+      "lineRange": [
+        25,
+        25
+      ],
+      "summary": "Lấy danh sách sản phẩm chưa xóa mềm thuộc về một gian hàng cụ thể.",
+      "tags": [
+        "repository",
+        "san-pham",
+        "gian-hang"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/repositories/products.php:all_products_admin",
+      "type": "function",
+      "name": "all_products_admin",
+      "filePath": "app/repositories/products.php",
+      "lineRange": [
+        26,
+        26
+      ],
+      "summary": "Lấy tối đa 100 sản phẩm đầu tiên cho giao diện quản trị qua admin_products_paginated.",
+      "tags": [
+        "repository",
+        "san-pham",
+        "quan-tri"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/repositories/products.php:all_vendor_materials",
+      "type": "function",
+      "name": "all_vendor_materials",
+      "filePath": "app/repositories/products.php",
+      "lineRange": [
+        27,
+        27
+      ],
+      "summary": "Lấy toàn bộ vật liệu in 3D đang kích hoạt thuộc các gian hàng đã duyệt.",
+      "tags": [
+        "repository",
+        "vat-lieu",
+        "gian-hang"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/repositories/products.php:admin_products_paginated",
+      "type": "function",
+      "name": "admin_products_paginated",
+      "filePath": "app/repositories/products.php",
+      "lineRange": [
+        29,
+        71
+      ],
+      "summary": "Tìm kiếm, lọc và sắp xếp sản phẩm cho quản trị viên (gồm cả chế độ thùng rác xóa mềm) với phân trang.",
+      "tags": [
+        "repository",
+        "san-pham",
+        "pagination",
+        "quan-tri"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/repositories/products.php:admin_product_trash_count",
+      "type": "function",
+      "name": "admin_product_trash_count",
+      "filePath": "app/repositories/products.php",
+      "lineRange": [
+        73,
+        75
+      ],
+      "summary": "Đếm số lượng sản phẩm hiện đang nằm trong thùng rác xóa mềm.",
+      "tags": [
+        "repository",
+        "san-pham",
+        "thong-ke"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/repositories/products.php:admin_product_find",
+      "type": "function",
+      "name": "admin_product_find",
+      "filePath": "app/repositories/products.php",
+      "lineRange": [
+        77,
+        79
+      ],
+      "summary": "Tìm sản phẩm theo ID cho quản trị viên với tùy chọn bao gồm bản ghi đã xóa mềm.",
+      "tags": [
+        "repository",
+        "san-pham",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/repositories/products.php:admin_product_filter_shops",
+      "type": "function",
+      "name": "admin_product_filter_shops",
+      "filePath": "app/repositories/products.php",
+      "lineRange": [
+        81,
+        83
+      ],
+      "summary": "Lấy danh sách gian hàng có sản phẩm để hiển thị trong bộ lọc sản phẩm quản trị.",
+      "tags": [
+        "repository",
+        "bo-loc",
+        "gian-hang"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/repositories/products.php:admin_product_filter_categories",
+      "type": "function",
+      "name": "admin_product_filter_categories",
+      "filePath": "app/repositories/products.php",
+      "lineRange": [
+        85,
+        87
+      ],
+      "summary": "Lấy danh sách danh mục có sản phẩm để hiển thị trong bộ lọc sản phẩm quản trị.",
+      "tags": [
+        "repository",
+        "bo-loc",
+        "danh-muc"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/repositories/products.php:admin_pending_products_preview",
+      "type": "function",
+      "name": "admin_pending_products_preview",
+      "filePath": "app/repositories/products.php",
+      "lineRange": [
+        89,
+        92
+      ],
+      "summary": "Lấy xem trước các sản phẩm mới nhất đang chờ quản trị viên duyệt.",
+      "tags": [
+        "repository",
+        "san-pham",
+        "phe-duyet"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/repositories/products.php:admin_product_detail",
+      "type": "function",
+      "name": "admin_product_detail",
+      "filePath": "app/repositories/products.php",
+      "lineRange": [
+        94,
+        115
+      ],
+      "summary": "Truy vấn hồ sơ chi tiết sản phẩm gồm thông tin xưởng, danh mục, vật liệu và số lượt đặt/đánh giá.",
+      "tags": [
+        "repository",
+        "san-pham",
+        "detail"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/repositories/sales_insights.php",
+      "type": "file",
+      "name": "sales_insights.php",
+      "filePath": "app/repositories/sales_insights.php",
+      "summary": "Phân tích sản phẩm bán chạy/bán chậm và chuẩn hóa địa chỉ giao hàng để xếp hạng doanh số theo tỉnh thành Việt Nam.",
+      "tags": [
+        "repository",
+        "phan-tich",
+        "dia-ly",
+        "xep-hang"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Dùng admin_completed_date_filter từ analytics.php và ánh xạ tên tỉnh thành không dấu ở phần cuối shipping_address."
+    },
+    {
+      "id": "function:app/repositories/sales_insights.php:admin_product_sales_rank",
+      "type": "function",
+      "name": "admin_product_sales_rank",
+      "filePath": "app/repositories/sales_insights.php",
+      "lineRange": [
+        11,
+        35
+      ],
+      "summary": "Xếp hạng sản phẩm bán chạy nhất hoặc bán ít nhất dựa trên tổng số lượng trong các đơn hàng hoàn tất.",
+      "tags": [
+        "repository",
+        "xep-hang",
+        "san-pham"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/repositories/sales_insights.php:admin_normalize_place",
+      "type": "function",
+      "name": "admin_normalize_place",
+      "filePath": "app/repositories/sales_insights.php",
+      "lineRange": [
+        43,
+        61
+      ],
+      "summary": "Chuẩn hóa chuỗi địa danh tiếng Việt sang chữ thường không dấu để đối chiếu tỉnh thành.",
+      "tags": [
+        "repository",
+        "nlp",
+        "chuan-hoa"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/repositories/sales_insights.php:admin_province_from_shipping_address",
+      "type": "function",
+      "name": "admin_province_from_shipping_address",
+      "filePath": "app/repositories/sales_insights.php",
+      "lineRange": [
+        63,
+        113
+      ],
+      "summary": "Nhận diện tên tỉnh/thành phố Việt Nam ở phần cuối địa chỉ giao hàng tự do.",
+      "tags": [
+        "repository",
+        "dia-ly",
+        "parser"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/repositories/sales_insights.php:admin_location_sales_rank",
+      "type": "function",
+      "name": "admin_location_sales_rank",
+      "filePath": "app/repositories/sales_insights.php",
+      "lineRange": [
+        116,
+        158
+      ],
+      "summary": "Tổng hợp và xếp hạng số đơn hàng, doanh thu theo tỉnh/thành phố nhận hàng từ các đơn hoàn tất.",
+      "tags": [
+        "repository",
+        "dia-ly",
+        "xep-hang"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/repositories/sales_insights.php:admin_sales_insights",
+      "type": "function",
+      "name": "admin_sales_insights",
+      "filePath": "app/repositories/sales_insights.php",
+      "lineRange": [
+        161,
+        168
+      ],
+      "summary": "Tổng hợp bộ dữ liệu phân tích bán hàng gồm sản phẩm bán chạy, bán chậm và xếp hạng khu vực.",
+      "tags": [
+        "repository",
+        "phan-tich",
+        "dashboard"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/repositories/users.php",
+      "type": "file",
+      "name": "users.php",
+      "filePath": "app/repositories/users.php",
+      "summary": "Cung cấp truy vấn quản lý người dùng cho admin gồm tìm kiếm phân trang, đếm toàn bộ bản ghi tham chiếu liên bảng và tải hồ sơ chi tiết tài khoản.",
+      "tags": [
+        "repository",
+        "nguoi-dung",
+        "quan-tri",
+        "pagination"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/repositories/users.php:admin_users_paginated",
+      "type": "function",
+      "name": "admin_users_paginated",
+      "filePath": "app/repositories/users.php",
+      "lineRange": [
+        5,
+        53
+      ],
+      "summary": "Tìm kiếm và phân trang danh sách người dùng theo vai trò, trạng thái kèm tổng hợp số đơn, chi tiêu và số tham chiếu.",
+      "tags": [
+        "repository",
+        "nguoi-dung",
+        "pagination"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/repositories/users.php:admin_user_find",
+      "type": "function",
+      "name": "admin_user_find",
+      "filePath": "app/repositories/users.php",
+      "lineRange": [
+        55,
+        61
+      ],
+      "summary": "Truy vấn thông tin cơ bản (không gồm mật khẩu) của một tài khoản người dùng theo ID.",
+      "tags": [
+        "repository",
+        "nguoi-dung",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/repositories/users.php:admin_user_reference_counts",
+      "type": "function",
+      "name": "admin_user_reference_counts",
+      "filePath": "app/repositories/users.php",
+      "lineRange": [
+        63,
+        99
+      ],
+      "summary": "Đếm số bản ghi tham chiếu đến user_id trên 12 bảng dữ liệu để kiểm tra an toàn trước khi xóa tài khoản.",
+      "tags": [
+        "repository",
+        "nguoi-dung",
+        "integrity"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/repositories/users.php:admin_user_detail",
+      "type": "function",
+      "name": "admin_user_detail",
+      "filePath": "app/repositories/users.php",
+      "lineRange": [
+        101,
+        142
+      ],
+      "summary": "Tải hồ sơ chi tiết người dùng gồm số dư ví, danh sách gian hàng, đơn hàng, rút tiền và giao dịch ví gần đây.",
+      "tags": [
+        "repository",
+        "nguoi-dung",
+        "detail"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/repositories/vendor_insights.php",
+      "type": "file",
+      "name": "vendor_insights.php",
+      "filePath": "app/repositories/vendor_insights.php",
+      "summary": "Tổng hợp dữ liệu bảng điều khiển riêng cho từng gian hàng gồm thống kê tồn kho, đơn hàng, doanh thu 6 tháng gần nhất và xếp hạng sản phẩm bán chạy/chậm.",
+      "tags": [
+        "repository",
+        "gian-hang",
+        "thong-ke",
+        "doanh-thu"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/repositories/vendor_insights.php:vendor_dashboard_insights",
+      "type": "function",
+      "name": "vendor_dashboard_insights",
+      "filePath": "app/repositories/vendor_insights.php",
+      "lineRange": [
+        9,
+        64
+      ],
+      "summary": "Tổng hợp số liệu sản phẩm, tồn kho thấp, đơn hàng theo trạng thái và doanh thu 6 tháng cho bảng điều khiển của gian hàng.",
+      "tags": [
+        "repository",
+        "gian-hang",
+        "dashboard",
+        "doanh-thu"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/repositories/vendor_insights.php:vendor_ranked_products",
+      "type": "function",
+      "name": "vendor_ranked_products",
+      "filePath": "app/repositories/vendor_insights.php",
+      "lineRange": [
+        67,
+        81
+      ],
+      "summary": "Xếp hạng top 5 sản phẩm bán chạy hoặc bán chậm của một gian hàng dựa trên đơn hoàn tất.",
+      "tags": [
+        "repository",
+        "gian-hang",
+        "xep-hang"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:categories",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:categories",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:public_products",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:public_products",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:public_products_paginated",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:public_products_paginated",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:public_product",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:public_product",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:vendor_products",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:vendor_products",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:all_products_admin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:all_products_admin",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:all_vendor_materials",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:all_vendor_materials",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:admin_products_paginated",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:admin_products_paginated",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:admin_product_trash_count",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:admin_product_trash_count",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:admin_product_find",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:admin_product_find",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:admin_product_filter_shops",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:admin_product_filter_shops",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:admin_product_filter_categories",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:admin_product_filter_categories",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:admin_pending_products_preview",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:admin_pending_products_preview",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:admin_product_detail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/products.php",
+      "target": "function:app/repositories/products.php:admin_product_detail",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/products.php:categories",
+      "target": "function:app/helpers.php:dball",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/products.php:public_products",
+      "target": "function:app/helpers.php:dball",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/products.php:public_products_paginated",
+      "target": "function:app/helpers.php:admin_paginate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/products.php:public_product",
+      "target": "function:app/helpers.php:dbone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/products.php:vendor_products",
+      "target": "function:app/helpers.php:dball",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/products.php:all_products_admin",
+      "target": "function:app/repositories/products.php:admin_products_paginated",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/products.php:all_vendor_materials",
+      "target": "function:app/helpers.php:dball",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/products.php:admin_products_paginated",
+      "target": "function:app/helpers.php:admin_like_escape",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/products.php:admin_products_paginated",
+      "target": "function:app/helpers.php:admin_paginate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/products.php:admin_product_trash_count",
+      "target": "function:app/helpers.php:dbone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/products.php:admin_product_find",
+      "target": "function:app/helpers.php:dbone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/products.php:admin_product_filter_shops",
+      "target": "function:app/helpers.php:dball",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/products.php:admin_product_filter_categories",
+      "target": "function:app/helpers.php:dball",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/products.php:admin_pending_products_preview",
+      "target": "function:app/helpers.php:dball",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/products.php:admin_product_detail",
+      "target": "function:app/helpers.php:dbone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/sales_insights.php",
+      "target": "function:app/repositories/sales_insights.php:admin_product_sales_rank",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/sales_insights.php",
+      "target": "function:app/repositories/sales_insights.php:admin_product_sales_rank",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/sales_insights.php",
+      "target": "function:app/repositories/sales_insights.php:admin_normalize_place",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/sales_insights.php",
+      "target": "function:app/repositories/sales_insights.php:admin_normalize_place",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/sales_insights.php",
+      "target": "function:app/repositories/sales_insights.php:admin_province_from_shipping_address",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/sales_insights.php",
+      "target": "function:app/repositories/sales_insights.php:admin_province_from_shipping_address",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/sales_insights.php",
+      "target": "function:app/repositories/sales_insights.php:admin_location_sales_rank",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/sales_insights.php",
+      "target": "function:app/repositories/sales_insights.php:admin_location_sales_rank",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/sales_insights.php",
+      "target": "function:app/repositories/sales_insights.php:admin_sales_insights",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/sales_insights.php",
+      "target": "function:app/repositories/sales_insights.php:admin_sales_insights",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/sales_insights.php:admin_product_sales_rank",
+      "target": "function:app/repositories/analytics.php:admin_completed_date_filter",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/sales_insights.php:admin_product_sales_rank",
+      "target": "function:app/helpers.php:dball",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/sales_insights.php:admin_province_from_shipping_address",
+      "target": "function:app/repositories/sales_insights.php:admin_normalize_place",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/sales_insights.php:admin_location_sales_rank",
+      "target": "function:app/repositories/analytics.php:admin_completed_date_filter",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/sales_insights.php:admin_location_sales_rank",
+      "target": "function:app/repositories/sales_insights.php:admin_province_from_shipping_address",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/sales_insights.php:admin_location_sales_rank",
+      "target": "function:app/helpers.php:dball",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/sales_insights.php:admin_sales_insights",
+      "target": "function:app/repositories/sales_insights.php:admin_product_sales_rank",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/sales_insights.php:admin_sales_insights",
+      "target": "function:app/repositories/sales_insights.php:admin_location_sales_rank",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/users.php",
+      "target": "function:app/repositories/users.php:admin_users_paginated",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/users.php",
+      "target": "function:app/repositories/users.php:admin_users_paginated",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/users.php",
+      "target": "function:app/repositories/users.php:admin_user_find",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/users.php",
+      "target": "function:app/repositories/users.php:admin_user_find",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/users.php",
+      "target": "function:app/repositories/users.php:admin_user_reference_counts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/users.php",
+      "target": "function:app/repositories/users.php:admin_user_reference_counts",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/users.php",
+      "target": "function:app/repositories/users.php:admin_user_detail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/users.php",
+      "target": "function:app/repositories/users.php:admin_user_detail",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/users.php:admin_users_paginated",
+      "target": "function:app/helpers.php:admin_like_escape",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/users.php:admin_users_paginated",
+      "target": "function:app/helpers.php:admin_paginate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/users.php:admin_user_find",
+      "target": "function:app/helpers.php:dbone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/users.php:admin_user_reference_counts",
+      "target": "function:app/helpers.php:dbone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/users.php:admin_user_detail",
+      "target": "function:app/repositories/users.php:admin_user_find",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/users.php:admin_user_detail",
+      "target": "function:app/repositories/users.php:admin_user_reference_counts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/users.php:admin_user_detail",
+      "target": "function:app/helpers.php:dbone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/users.php:admin_user_detail",
+      "target": "function:app/helpers.php:dball",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/vendor_insights.php",
+      "target": "function:app/repositories/vendor_insights.php:vendor_dashboard_insights",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/vendor_insights.php",
+      "target": "function:app/repositories/vendor_insights.php:vendor_dashboard_insights",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/vendor_insights.php",
+      "target": "function:app/repositories/vendor_insights.php:vendor_ranked_products",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/repositories/vendor_insights.php",
+      "target": "function:app/repositories/vendor_insights.php:vendor_ranked_products",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/vendor_insights.php:vendor_dashboard_insights",
+      "target": "function:app/helpers.php:dbone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/vendor_insights.php:vendor_dashboard_insights",
+      "target": "function:app/helpers.php:dball",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/vendor_insights.php:vendor_dashboard_insights",
+      "target": "function:app/repositories/vendor_insights.php:vendor_ranked_products",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/vendor_insights.php:vendor_ranked_products",
+      "target": "function:app/helpers.php:dball",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

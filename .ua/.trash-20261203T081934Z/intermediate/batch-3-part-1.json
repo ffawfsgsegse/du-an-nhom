@@ -1,0 +1,667 @@
+{
+  "nodes": [
+    {
+      "id": "file:react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "type": "file",
+      "name": "AnalyticsControls.tsx",
+      "filePath": "react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "summary": "Cung cấp các thành phần điều khiển và hiển thị phân tích doanh số gồm thanh theo dõi hôm nay, bộ lọc mốc thời gian và bảng chi tiết chuỗi dữ liệu.",
+      "tags": [
+        "component",
+        "dashboard",
+        "phân-tích",
+        "giao-diện"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:TodaySalesBar",
+      "type": "function",
+      "name": "TodaySalesBar",
+      "filePath": "react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "lineRange": [
+        25,
+        69
+      ],
+      "summary": "Hiển thị thanh thống kê doanh số trong ngày theo thời gian thực kèm nút bật/tắt tự động làm mới và cập nhật thủ công.",
+      "tags": [
+        "component",
+        "doanh-số",
+        "thời-gian-thực"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:AnalyticsToolbar",
+      "type": "function",
+      "name": "AnalyticsToolbar",
+      "filePath": "react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "lineRange": [
+        71,
+        134
+      ],
+      "summary": "Cung cấp thanh công cụ lọc khoảng thời gian phân tích theo ngày, tuần, tháng, quý hoặc năm với các nút điều hướng kỳ trước/sau.",
+      "tags": [
+        "component",
+        "bộ-lọc",
+        "thời-gian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:SeriesBreakdownTable",
+      "type": "function",
+      "name": "SeriesBreakdownTable",
+      "filePath": "react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "lineRange": [
+        136,
+        164
+      ],
+      "summary": "Hiển thị bảng thống kê chi tiết số đơn hoàn tất và doanh thu theo từng mốc thời gian kèm dòng tổng cộng.",
+      "tags": [
+        "component",
+        "bảng-số-liệu",
+        "doanh-thu"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/components/dashboard/Charts.tsx",
+      "type": "file",
+      "name": "Charts.tsx",
+      "filePath": "react-admin/src/components/dashboard/Charts.tsx",
+      "summary": "Định nghĩa các biểu đồ trực quan hóa doanh thu, tăng trưởng khách hàng và cơ cấu phân bổ dùng thư viện Recharts với khung tự co giãn.",
+      "tags": [
+        "component",
+        "biểu-đồ",
+        "dashboard",
+        "trực-quan-hóa"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/components/dashboard/Charts.tsx:ChartFrame",
+      "type": "function",
+      "name": "ChartFrame",
+      "filePath": "react-admin/src/components/dashboard/Charts.tsx",
+      "lineRange": [
+        10,
+        25
+      ],
+      "summary": "Theo dõi kích thước vùng chứa bằng ResizeObserver để truyền chiều rộng và chiều cao chính xác cho biểu đồ con.",
+      "tags": [
+        "component",
+        "tiện-ích",
+        "responsive"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/dashboard/Charts.tsx:RevenueChart",
+      "type": "function",
+      "name": "RevenueChart",
+      "filePath": "react-admin/src/components/dashboard/Charts.tsx",
+      "lineRange": [
+        28,
+        46
+      ],
+      "summary": "Hiển thị biểu đồ vùng (AreaChart) so sánh doanh thu kỳ hiện tại với kỳ trước theo mốc thời gian.",
+      "tags": [
+        "component",
+        "biểu-đồ",
+        "doanh-thu"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/dashboard/Charts.tsx:CustomerChart",
+      "type": "function",
+      "name": "CustomerChart",
+      "filePath": "react-admin/src/components/dashboard/Charts.tsx",
+      "lineRange": [
+        48,
+        58
+      ],
+      "summary": "Hiển thị biểu đồ vùng thể hiện số lượng khách hàng mới theo từng mốc thời gian.",
+      "tags": [
+        "component",
+        "biểu-đồ",
+        "khách-hàng"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/dashboard/Charts.tsx:Breakdown",
+      "type": "function",
+      "name": "Breakdown",
+      "filePath": "react-admin/src/components/dashboard/Charts.tsx",
+      "lineRange": [
+        60,
+        74
+      ],
+      "summary": "Hiển thị biểu đồ tròn dạng vòng (donut chart) kèm chú giải cho phân bổ doanh thu theo danh mục hoặc trạng thái đơn hàng.",
+      "tags": [
+        "component",
+        "biểu-đồ",
+        "phân-bổ"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/components/dashboard/OverviewParts.tsx",
+      "type": "file",
+      "name": "OverviewParts.tsx",
+      "filePath": "react-admin/src/components/dashboard/OverviewParts.tsx",
+      "summary": "Cung cấp các khối giao diện tổng quan gồm bộ chọn kỳ báo cáo, thẻ chỉ số KPI và danh sách sản phẩm bán chạy.",
+      "tags": [
+        "component",
+        "dashboard",
+        "tổng-quan"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/dashboard/OverviewParts.tsx:PeriodPicker",
+      "type": "function",
+      "name": "PeriodPicker",
+      "filePath": "react-admin/src/components/dashboard/OverviewParts.tsx",
+      "lineRange": [
+        10,
+        16
+      ],
+      "summary": "Hiển thị danh sách thả xuống cho phép người dùng chọn khoảng thời gian thống kê từ cấu hình periods.",
+      "tags": [
+        "component",
+        "bộ-lọc",
+        "thời-gian"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/dashboard/OverviewParts.tsx:StatCard",
+      "type": "function",
+      "name": "StatCard",
+      "filePath": "react-admin/src/components/dashboard/OverviewParts.tsx",
+      "lineRange": [
+        17,
+        27
+      ],
+      "summary": "Hiển thị thẻ chỉ số KPI kèm biểu tượng, giá trị chính, mô tả phụ và huy hiệu phần trăm xu hướng tăng/giảm.",
+      "tags": [
+        "component",
+        "thống-kê",
+        "kpi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/dashboard/OverviewParts.tsx:TopProducts",
+      "type": "function",
+      "name": "TopProducts",
+      "filePath": "react-admin/src/components/dashboard/OverviewParts.tsx",
+      "lineRange": [
+        28,
+        39
+      ],
+      "summary": "Hiển thị danh sách sản phẩm bán chạy kèm ảnh thu nhỏ, số lượng đã bán và tổng doanh thu.",
+      "tags": [
+        "component",
+        "sản-phẩm",
+        "xếp-hạng"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/components/orders/OrderTable.tsx",
+      "type": "file",
+      "name": "OrderTable.tsx",
+      "filePath": "react-admin/src/components/orders/OrderTable.tsx",
+      "summary": "Cung cấp thành phần bảng hiển thị danh sách đơn hàng với thông tin khách hàng, ngày đặt, trạng thái và thao tác xem chi tiết.",
+      "tags": [
+        "component",
+        "đơn-hàng",
+        "bảng-dữ-liệu"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/orders/OrderTable.tsx:OrderTable",
+      "type": "function",
+      "name": "OrderTable",
+      "filePath": "react-admin/src/components/orders/OrderTable.tsx",
+      "lineRange": [
+        7,
+        19
+      ],
+      "summary": "Kết xuất bảng đơn hàng có thể cuộn ngang, hiển thị chữ cái viết tắt tên khách hàng, huy hiệu trạng thái và nút mở chi tiết.",
+      "tags": [
+        "component",
+        "đơn-hàng",
+        "bảng-số-liệu"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "target": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:TodaySalesBar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "target": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:AnalyticsToolbar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "target": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:SeriesBreakdownTable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "target": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:TodaySalesBar",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "target": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:AnalyticsToolbar",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "target": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:SeriesBreakdownTable",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "target": "file:react-admin/src/lib/analyticsRange.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:TodaySalesBar",
+      "target": "function:react-admin/src/lib/format.ts:money",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:TodaySalesBar",
+      "target": "function:react-admin/src/lib/format.ts:number",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:TodaySalesBar",
+      "target": "function:react-admin/src/components/common/ui.tsx:Button",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:AnalyticsToolbar",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:stepSelection",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:AnalyticsToolbar",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:defaultSelection",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:AnalyticsToolbar",
+      "target": "function:react-admin/src/components/common/ui.tsx:Button",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:SeriesBreakdownTable",
+      "target": "function:react-admin/src/lib/format.ts:number",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:SeriesBreakdownTable",
+      "target": "function:react-admin/src/lib/format.ts:money",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/Charts.tsx",
+      "target": "function:react-admin/src/components/dashboard/Charts.tsx:ChartFrame",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/Charts.tsx",
+      "target": "function:react-admin/src/components/dashboard/Charts.tsx:RevenueChart",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/Charts.tsx",
+      "target": "function:react-admin/src/components/dashboard/Charts.tsx:CustomerChart",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/Charts.tsx",
+      "target": "function:react-admin/src/components/dashboard/Charts.tsx:Breakdown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/Charts.tsx",
+      "target": "function:react-admin/src/components/dashboard/Charts.tsx:RevenueChart",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/Charts.tsx",
+      "target": "function:react-admin/src/components/dashboard/Charts.tsx:CustomerChart",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/Charts.tsx",
+      "target": "function:react-admin/src/components/dashboard/Charts.tsx:Breakdown",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/Charts.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/Charts.tsx",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/Charts.tsx:RevenueChart",
+      "target": "function:react-admin/src/components/dashboard/Charts.tsx:ChartFrame",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/Charts.tsx:RevenueChart",
+      "target": "function:react-admin/src/lib/format.ts:compactMoney",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/Charts.tsx:RevenueChart",
+      "target": "function:react-admin/src/lib/format.ts:money",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/Charts.tsx:CustomerChart",
+      "target": "function:react-admin/src/components/dashboard/Charts.tsx:ChartFrame",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/Charts.tsx:CustomerChart",
+      "target": "function:react-admin/src/lib/format.ts:number",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/Charts.tsx:Breakdown",
+      "target": "function:react-admin/src/components/dashboard/Charts.tsx:ChartFrame",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/Charts.tsx:Breakdown",
+      "target": "function:react-admin/src/components/common/ui.tsx:Empty",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/Charts.tsx:Breakdown",
+      "target": "function:react-admin/src/lib/format.ts:money",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/Charts.tsx:Breakdown",
+      "target": "function:react-admin/src/lib/format.ts:number",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/OverviewParts.tsx",
+      "target": "function:react-admin/src/components/dashboard/OverviewParts.tsx:PeriodPicker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/OverviewParts.tsx",
+      "target": "function:react-admin/src/components/dashboard/OverviewParts.tsx:StatCard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/OverviewParts.tsx",
+      "target": "function:react-admin/src/components/dashboard/OverviewParts.tsx:TopProducts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/OverviewParts.tsx",
+      "target": "function:react-admin/src/components/dashboard/OverviewParts.tsx:PeriodPicker",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/OverviewParts.tsx",
+      "target": "function:react-admin/src/components/dashboard/OverviewParts.tsx:StatCard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/OverviewParts.tsx",
+      "target": "function:react-admin/src/components/dashboard/OverviewParts.tsx:TopProducts",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/OverviewParts.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/OverviewParts.tsx",
+      "target": "file:react-admin/src/components/products/ProductThumb.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/OverviewParts.tsx",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/OverviewParts.tsx",
+      "target": "file:react-admin/src/lib/metrics.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/dashboard/OverviewParts.tsx",
+      "target": "file:react-admin/src/types/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/OverviewParts.tsx:StatCard",
+      "target": "function:react-admin/src/lib/format.ts:percent",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/OverviewParts.tsx:TopProducts",
+      "target": "function:react-admin/src/components/products/ProductThumb.tsx:ProductThumb",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/OverviewParts.tsx:TopProducts",
+      "target": "function:react-admin/src/components/common/ui.tsx:Empty",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/OverviewParts.tsx:TopProducts",
+      "target": "function:react-admin/src/lib/format.ts:number",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/dashboard/OverviewParts.tsx:TopProducts",
+      "target": "function:react-admin/src/lib/format.ts:money",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/orders/OrderTable.tsx",
+      "target": "function:react-admin/src/components/orders/OrderTable.tsx:OrderTable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/orders/OrderTable.tsx",
+      "target": "function:react-admin/src/components/orders/OrderTable.tsx:OrderTable",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/orders/OrderTable.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/orders/OrderTable.tsx",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/orders/OrderTable.tsx",
+      "target": "file:react-admin/src/types/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:react-admin/src/components/orders/OrderTable.tsx:OrderTable",
+      "target": "function:react-admin/src/lib/format.ts:dateLabel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/orders/OrderTable.tsx:OrderTable",
+      "target": "function:react-admin/src/lib/format.ts:initials",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/orders/OrderTable.tsx:OrderTable",
+      "target": "function:react-admin/src/lib/format.ts:money",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/orders/OrderTable.tsx:OrderTable",
+      "target": "function:react-admin/src/components/common/ui.tsx:Badge",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

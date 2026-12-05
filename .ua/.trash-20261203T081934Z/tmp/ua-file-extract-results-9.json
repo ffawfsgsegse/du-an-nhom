@@ -1,0 +1,7554 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 25,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 25,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 25,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "admin.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 33,
+      "nonEmptyLines": 30,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "api/admin.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 205,
+      "nonEmptyLines": 193,
+      "functions": [
+        {
+          "name": "admin_json",
+          "startLine": 19,
+          "endLine": 24,
+          "params": [
+            "$data",
+            "$code"
+          ]
+        },
+        {
+          "name": "admin_query",
+          "startLine": 25,
+          "endLine": 27,
+          "params": [
+            "$key"
+          ]
+        },
+        {
+          "name": "admin_date_range",
+          "startLine": 28,
+          "endLine": 41,
+          "params": []
+        },
+        {
+          "name": "admin_mask_financial",
+          "startLine": 42,
+          "endLine": 51,
+          "params": [
+            "$result",
+            "$adminId"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "admin_json",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "admin_query",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "admin_date_range",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "admin_mask_financial",
+          "line": 42,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "admin_json",
+          "callee": "header",
+          "lineNumber": 20
+        },
+        {
+          "caller": "admin_json",
+          "callee": "http_response_code",
+          "lineNumber": 21
+        },
+        {
+          "caller": "admin_json",
+          "callee": "json_encode",
+          "lineNumber": 22
+        },
+        {
+          "caller": "admin_query",
+          "callee": "is_string",
+          "lineNumber": 26
+        },
+        {
+          "caller": "admin_query",
+          "callee": "trim",
+          "lineNumber": 26
+        },
+        {
+          "caller": "admin_date_range",
+          "callee": "admin_query",
+          "lineNumber": 31
+        },
+        {
+          "caller": "admin_date_range",
+          "callee": "DateTimeImmutable::createFromFormat",
+          "lineNumber": 33
+        },
+        {
+          "caller": "admin_date_range",
+          "callee": "$date->format",
+          "lineNumber": 34
+        },
+        {
+          "caller": "admin_date_range",
+          "callee": "isset",
+          "lineNumber": 37
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "api/sepay-webhook.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 240,
+      "nonEmptyLines": 193,
+      "functions": [
+        {
+          "name": "sepayResponse",
+          "startLine": 8,
+          "endLine": 13,
+          "params": [
+            "$status",
+            "$success",
+            "$message"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "sepayResponse",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "sepayResponse",
+          "callee": "http_response_code",
+          "lineNumber": 10
+        },
+        {
+          "caller": "sepayResponse",
+          "callee": "json_encode",
+          "lineNumber": 11
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/actions/admin.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 22,
+      "nonEmptyLines": 22,
+      "functions": [
+        {
+          "name": "admin_action",
+          "startLine": 4,
+          "endLine": 22,
+          "params": [
+            "$action"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "admin_action",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "admin_action",
+          "callee": "need_role",
+          "lineNumber": 6
+        },
+        {
+          "caller": "admin_action",
+          "callee": "str_starts_with",
+          "lineNumber": 7
+        },
+        {
+          "caller": "admin_action",
+          "callee": "wallet_withdraw_admin",
+          "lineNumber": 7
+        },
+        {
+          "caller": "admin_action",
+          "callee": "user",
+          "lineNumber": 7
+        },
+        {
+          "caller": "admin_action",
+          "callee": "str_starts_with",
+          "lineNumber": 8
+        },
+        {
+          "caller": "admin_action",
+          "callee": "payout_admin",
+          "lineNumber": 8
+        },
+        {
+          "caller": "admin_action",
+          "callee": "user",
+          "lineNumber": 8
+        },
+        {
+          "caller": "admin_action",
+          "callee": "str_starts_with",
+          "lineNumber": 16
+        },
+        {
+          "caller": "admin_action",
+          "callee": "is_file",
+          "lineNumber": 16
+        },
+        {
+          "caller": "admin_action",
+          "callee": "function_exists",
+          "lineNumber": 18
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/actions/admin_categories.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 169,
+      "nonEmptyLines": 158,
+      "functions": [
+        {
+          "name": "admin_category_action",
+          "startLine": 5,
+          "endLine": 169,
+          "params": [
+            "$action"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "admin_category_action",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "admin_category_action",
+          "callee": "need_role",
+          "lineNumber": 8
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "is_string",
+          "lineNumber": 9
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "is_string",
+          "lineNumber": 11
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "is_int",
+          "lineNumber": 16
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "is_string",
+          "lineNumber": 19
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "trim",
+          "lineNumber": 22
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "filter_var",
+          "lineNumber": 26
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "is_string",
+          "lineNumber": 35
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "is_string",
+          "lineNumber": 35
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "is_string",
+          "lineNumber": 35
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "trim",
+          "lineNumber": 38
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "strtolower",
+          "lineNumber": 39
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "trim",
+          "lineNumber": 39
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "trim",
+          "lineNumber": 40
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "utf8_len",
+          "lineNumber": 42
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "utf8_len",
+          "lineNumber": 42
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "preg_match",
+          "lineNumber": 45
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "trim",
+          "lineNumber": 45
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "utf8_len",
+          "lineNumber": 48
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "dbone",
+          "lineNumber": 54
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "array_key_exists",
+          "lineNumber": 60
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "is_int",
+          "lineNumber": 62
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "is_string",
+          "lineNumber": 65
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "trim",
+          "lineNumber": 68
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "in_array",
+          "lineNumber": 69
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "dbone",
+          "lineNumber": 77
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "execsql",
+          "lineNumber": 84
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "execsql",
+          "lineNumber": 86
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "$e->getCode",
+          "lineNumber": 89
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "flash",
+          "lineNumber": 95
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "go",
+          "lineNumber": 97
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "go",
+          "lineNumber": 99
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "is_string",
+          "lineNumber": 104
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "is_int",
+          "lineNumber": 104
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "positive_int",
+          "lineNumber": 107
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "dbone",
+          "lineNumber": 108
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "execsql",
+          "lineNumber": 113
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "flash",
+          "lineNumber": 114
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "go",
+          "lineNumber": 116
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "go",
+          "lineNumber": 118
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "is_string",
+          "lineNumber": 123
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "is_int",
+          "lineNumber": 123
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "positive_int",
+          "lineNumber": 126
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "$pdo->beginTransaction",
+          "lineNumber": 127
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "dbone",
+          "lineNumber": 129
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 131
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "dbone",
+          "lineNumber": 134
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 143
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "execsql",
+          "lineNumber": 148
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "$pdo->commit",
+          "lineNumber": 149
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "$pdo->inTransaction",
+          "lineNumber": 151
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 152
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "$e->getCode",
+          "lineNumber": 154
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "$pdo->inTransaction",
+          "lineNumber": 159
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 160
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "flash",
+          "lineNumber": 164
+        },
+        {
+          "caller": "admin_category_action",
+          "callee": "go",
+          "lineNumber": 165
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/actions/admin_users.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 243,
+      "nonEmptyLines": 222,
+      "functions": [
+        {
+          "name": "admin_user_action",
+          "startLine": 5,
+          "endLine": 243,
+          "params": [
+            "$action"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "admin_user_action",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "admin_user_action",
+          "callee": "need_role",
+          "lineNumber": 8
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "is_string",
+          "lineNumber": 10
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "is_string",
+          "lineNumber": 15
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "is_int",
+          "lineNumber": 15
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "positive_int",
+          "lineNumber": 18
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->beginTransaction",
+          "lineNumber": 20
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "dbone",
+          "lineNumber": 22
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 24
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 28
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "execsql",
+          "lineNumber": 32
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->commit",
+          "lineNumber": 33
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->inTransaction",
+          "lineNumber": 35
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 36
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "flash",
+          "lineNumber": 41
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "go",
+          "lineNumber": 43
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "go",
+          "lineNumber": 45
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "is_int",
+          "lineNumber": 50
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "is_string",
+          "lineNumber": 53
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "trim",
+          "lineNumber": 56
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "filter_var",
+          "lineNumber": 60
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "is_string",
+          "lineNumber": 74
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "is_string",
+          "lineNumber": 75
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "is_string",
+          "lineNumber": 76
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "is_string",
+          "lineNumber": 77
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "is_string",
+          "lineNumber": 78
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "trim",
+          "lineNumber": 83
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "strtolower",
+          "lineNumber": 84
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "trim",
+          "lineNumber": 84
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "trim",
+          "lineNumber": 85
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "trim",
+          "lineNumber": 86
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "utf8_len",
+          "lineNumber": 89
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "utf8_len",
+          "lineNumber": 89
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "strlen",
+          "lineNumber": 92
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "filter_var",
+          "lineNumber": 92
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "preg_match",
+          "lineNumber": 95
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "in_array",
+          "lineNumber": 100
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "array_key_exists",
+          "lineNumber": 104
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "is_int",
+          "lineNumber": 106
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "is_string",
+          "lineNumber": 109
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "trim",
+          "lineNumber": 112
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "in_array",
+          "lineNumber": 113
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "utf8_len",
+          "lineNumber": 122
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "strlen",
+          "lineNumber": 122
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "utf8_len",
+          "lineNumber": 125
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "strlen",
+          "lineNumber": 125
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->beginTransaction",
+          "lineNumber": 129
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "dbone",
+          "lineNumber": 132
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 134
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 138
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "array_key_exists",
+          "lineNumber": 141
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "dbone",
+          "lineNumber": 146
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 148
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "execsql",
+          "lineNumber": 154
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "password_hash",
+          "lineNumber": 156
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "execsql",
+          "lineNumber": 159
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "execsql",
+          "lineNumber": 165
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "password_hash",
+          "lineNumber": 167
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->lastInsertId",
+          "lineNumber": 169
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->commit",
+          "lineNumber": 171
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->inTransaction",
+          "lineNumber": 173
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 174
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$e->getCode",
+          "lineNumber": 176
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->inTransaction",
+          "lineNumber": 181
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 182
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "flash",
+          "lineNumber": 187
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "go",
+          "lineNumber": 189
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "go",
+          "lineNumber": 191
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "is_string",
+          "lineNumber": 196
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "is_int",
+          "lineNumber": 196
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "positive_int",
+          "lineNumber": 199
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->beginTransaction",
+          "lineNumber": 201
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "dbone",
+          "lineNumber": 203
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 205
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 209
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "admin_user_reference_counts",
+          "lineNumber": 213
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 215
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "execsql",
+          "lineNumber": 221
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->commit",
+          "lineNumber": 222
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->inTransaction",
+          "lineNumber": 224
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 225
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$e->getCode",
+          "lineNumber": 227
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->inTransaction",
+          "lineNumber": 232
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 233
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "flash",
+          "lineNumber": 238
+        },
+        {
+          "caller": "admin_user_action",
+          "callee": "go",
+          "lineNumber": 239
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/actions/admin_vendors.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 263,
+      "nonEmptyLines": 243,
+      "functions": [
+        {
+          "name": "admin_vendor_action",
+          "startLine": 5,
+          "endLine": 263,
+          "params": [
+            "$action"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "admin_vendor_action",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "admin_vendor_action",
+          "callee": "need_role",
+          "lineNumber": 8
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "is_string",
+          "lineNumber": 9
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "is_string",
+          "lineNumber": 14
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "is_int",
+          "lineNumber": 14
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "positive_int",
+          "lineNumber": 17
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "is_string",
+          "lineNumber": 19
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "trim",
+          "lineNumber": 22
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "in_array",
+          "lineNumber": 23
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->beginTransaction",
+          "lineNumber": 27
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "dbone",
+          "lineNumber": 29
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 31
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "execsql",
+          "lineNumber": 34
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "execsql",
+          "lineNumber": 36
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->commit",
+          "lineNumber": 38
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->inTransaction",
+          "lineNumber": 40
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 41
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "flash",
+          "lineNumber": 46
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "go",
+          "lineNumber": 48
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "go",
+          "lineNumber": 50
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "is_int",
+          "lineNumber": 55
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "is_string",
+          "lineNumber": 58
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "trim",
+          "lineNumber": 61
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "filter_var",
+          "lineNumber": 65
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "is_string",
+          "lineNumber": 81
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "is_string",
+          "lineNumber": 82
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "is_string",
+          "lineNumber": 83
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "is_string",
+          "lineNumber": 84
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "is_string",
+          "lineNumber": 85
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "is_string",
+          "lineNumber": 86
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "is_string",
+          "lineNumber": 87
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "trim",
+          "lineNumber": 92
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "trim",
+          "lineNumber": 93
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "trim",
+          "lineNumber": 94
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "trim",
+          "lineNumber": 95
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "trim",
+          "lineNumber": 96
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "trim",
+          "lineNumber": 97
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "trim",
+          "lineNumber": 98
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "utf8_len",
+          "lineNumber": 100
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "utf8_len",
+          "lineNumber": 100
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "utf8_len",
+          "lineNumber": 103
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "utf8_len",
+          "lineNumber": 103
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "utf8_len",
+          "lineNumber": 106
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "utf8_len",
+          "lineNumber": 109
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "preg_match",
+          "lineNumber": 112
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "utf8_len",
+          "lineNumber": 115
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "utf8_len",
+          "lineNumber": 115
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "array_keys",
+          "lineNumber": 119
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "admin_status_options",
+          "lineNumber": 119
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "in_array",
+          "lineNumber": 120
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->beginTransaction",
+          "lineNumber": 129
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "is_string",
+          "lineNumber": 133
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "is_int",
+          "lineNumber": 133
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 134
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "positive_int",
+          "lineNumber": 137
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "dbone",
+          "lineNumber": 138
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 140
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 144
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "in_array",
+          "lineNumber": 147
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 148
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "dbone",
+          "lineNumber": 151
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 153
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "execsql",
+          "lineNumber": 157
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->lastInsertId",
+          "lineNumber": 162
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "dbone",
+          "lineNumber": 165
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 167
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "execsql",
+          "lineNumber": 171
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "execsql",
+          "lineNumber": 180
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->commit",
+          "lineNumber": 182
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->inTransaction",
+          "lineNumber": 184
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 185
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$e->getCode",
+          "lineNumber": 187
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->inTransaction",
+          "lineNumber": 192
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 193
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "flash",
+          "lineNumber": 198
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "go",
+          "lineNumber": 200
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "go",
+          "lineNumber": 202
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "is_string",
+          "lineNumber": 207
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "is_int",
+          "lineNumber": 207
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "positive_int",
+          "lineNumber": 210
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->beginTransaction",
+          "lineNumber": 212
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "dbone",
+          "lineNumber": 214
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 216
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "admin_vendor_ref_counts",
+          "lineNumber": 220
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "array_filter",
+          "lineNumber": 222
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 230
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "implode",
+          "lineNumber": 232
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "execsql",
+          "lineNumber": 237
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "dbone",
+          "lineNumber": 238
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "execsql",
+          "lineNumber": 240
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->commit",
+          "lineNumber": 242
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->inTransaction",
+          "lineNumber": 244
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 245
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$e->getCode",
+          "lineNumber": 247
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->inTransaction",
+          "lineNumber": 252
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 253
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "flash",
+          "lineNumber": 258
+        },
+        {
+          "caller": "admin_vendor_action",
+          "callee": "go",
+          "lineNumber": 259
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/actions/auth.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 38,
+      "nonEmptyLines": 38,
+      "functions": [
+        {
+          "name": "auth_action",
+          "startLine": 4,
+          "endLine": 38,
+          "params": [
+            "$action"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "auth_action",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "auth_action",
+          "callee": "session_regenerate_id",
+          "lineNumber": 7
+        },
+        {
+          "caller": "auth_action",
+          "callee": "flash",
+          "lineNumber": 7
+        },
+        {
+          "caller": "auth_action",
+          "callee": "go",
+          "lineNumber": 7
+        },
+        {
+          "caller": "auth_action",
+          "callee": "user",
+          "lineNumber": 10
+        },
+        {
+          "caller": "auth_action",
+          "callee": "go",
+          "lineNumber": 10
+        },
+        {
+          "caller": "auth_action",
+          "callee": "trim",
+          "lineNumber": 11
+        },
+        {
+          "caller": "auth_action",
+          "callee": "strtolower",
+          "lineNumber": 11
+        },
+        {
+          "caller": "auth_action",
+          "callee": "trim",
+          "lineNumber": 11
+        },
+        {
+          "caller": "auth_action",
+          "callee": "utf8_len",
+          "lineNumber": 12
+        },
+        {
+          "caller": "auth_action",
+          "callee": "utf8_len",
+          "lineNumber": 12
+        },
+        {
+          "caller": "auth_action",
+          "callee": "filter_var",
+          "lineNumber": 13
+        },
+        {
+          "caller": "auth_action",
+          "callee": "strlen",
+          "lineNumber": 13
+        },
+        {
+          "caller": "auth_action",
+          "callee": "strlen",
+          "lineNumber": 14
+        },
+        {
+          "caller": "auth_action",
+          "callee": "dbone",
+          "lineNumber": 15
+        },
+        {
+          "caller": "auth_action",
+          "callee": "execsql",
+          "lineNumber": 16
+        },
+        {
+          "caller": "auth_action",
+          "callee": "password_hash",
+          "lineNumber": 16
+        },
+        {
+          "caller": "auth_action",
+          "callee": "flash",
+          "lineNumber": 17
+        },
+        {
+          "caller": "auth_action",
+          "callee": "go",
+          "lineNumber": 17
+        },
+        {
+          "caller": "auth_action",
+          "callee": "user",
+          "lineNumber": 20
+        },
+        {
+          "caller": "auth_action",
+          "callee": "go",
+          "lineNumber": 20
+        },
+        {
+          "caller": "auth_action",
+          "callee": "strtolower",
+          "lineNumber": 21
+        },
+        {
+          "caller": "auth_action",
+          "callee": "trim",
+          "lineNumber": 21
+        },
+        {
+          "caller": "auth_action",
+          "callee": "array_values",
+          "lineNumber": 22
+        },
+        {
+          "caller": "auth_action",
+          "callee": "array_filter",
+          "lineNumber": 22
+        },
+        {
+          "caller": "auth_action",
+          "callee": "time",
+          "lineNumber": 22
+        },
+        {
+          "caller": "auth_action",
+          "callee": "count",
+          "lineNumber": 23
+        },
+        {
+          "caller": "auth_action",
+          "callee": "dbone",
+          "lineNumber": 24
+        },
+        {
+          "caller": "auth_action",
+          "callee": "password_verify",
+          "lineNumber": 25
+        },
+        {
+          "caller": "auth_action",
+          "callee": "time",
+          "lineNumber": 25
+        },
+        {
+          "caller": "auth_action",
+          "callee": "session_regenerate_id",
+          "lineNumber": 26
+        },
+        {
+          "caller": "auth_action",
+          "callee": "flash",
+          "lineNumber": 27
+        },
+        {
+          "caller": "auth_action",
+          "callee": "go",
+          "lineNumber": 28
+        },
+        {
+          "caller": "auth_action",
+          "callee": "need_role",
+          "lineNumber": 31
+        },
+        {
+          "caller": "auth_action",
+          "callee": "vendor_of_user",
+          "lineNumber": 32
+        },
+        {
+          "caller": "auth_action",
+          "callee": "trim",
+          "lineNumber": 33
+        },
+        {
+          "caller": "auth_action",
+          "callee": "trim",
+          "lineNumber": 33
+        },
+        {
+          "caller": "auth_action",
+          "callee": "trim",
+          "lineNumber": 33
+        },
+        {
+          "caller": "auth_action",
+          "callee": "utf8_len",
+          "lineNumber": 34
+        },
+        {
+          "caller": "auth_action",
+          "callee": "utf8_len",
+          "lineNumber": 34
+        },
+        {
+          "caller": "auth_action",
+          "callee": "utf8_len",
+          "lineNumber": 34
+        },
+        {
+          "caller": "auth_action",
+          "callee": "utf8_len",
+          "lineNumber": 34
+        },
+        {
+          "caller": "auth_action",
+          "callee": "utf8_len",
+          "lineNumber": 34
+        },
+        {
+          "caller": "auth_action",
+          "callee": "execsql",
+          "lineNumber": 35
+        },
+        {
+          "caller": "auth_action",
+          "callee": "flash",
+          "lineNumber": 36
+        },
+        {
+          "caller": "auth_action",
+          "callee": "go",
+          "lineNumber": 36
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/actions/cart.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 22,
+      "nonEmptyLines": 22,
+      "functions": [
+        {
+          "name": "cart_action",
+          "startLine": 4,
+          "endLine": 22,
+          "params": [
+            "$action"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "cart_action",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "cart_action",
+          "callee": "need_role",
+          "lineNumber": 5
+        },
+        {
+          "caller": "cart_action",
+          "callee": "flash",
+          "lineNumber": 7
+        },
+        {
+          "caller": "cart_action",
+          "callee": "go",
+          "lineNumber": 7
+        },
+        {
+          "caller": "cart_action",
+          "callee": "public_product",
+          "lineNumber": 10
+        },
+        {
+          "caller": "cart_action",
+          "callee": "positive_int",
+          "lineNumber": 11
+        },
+        {
+          "caller": "cart_action",
+          "callee": "flash",
+          "lineNumber": 14
+        },
+        {
+          "caller": "cart_action",
+          "callee": "go",
+          "lineNumber": 14
+        },
+        {
+          "caller": "cart_action",
+          "callee": "flash",
+          "lineNumber": 18
+        },
+        {
+          "caller": "cart_action",
+          "callee": "go",
+          "lineNumber": 18
+        },
+        {
+          "caller": "cart_action",
+          "callee": "public_product",
+          "lineNumber": 19
+        },
+        {
+          "caller": "cart_action",
+          "callee": "flash",
+          "lineNumber": 20
+        },
+        {
+          "caller": "cart_action",
+          "callee": "go",
+          "lineNumber": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/actions/checkout.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 300,
+      "nonEmptyLines": 278,
+      "functions": [
+        {
+          "name": "checkout_dong",
+          "startLine": 8,
+          "endLine": 15,
+          "params": [
+            "$value"
+          ]
+        },
+        {
+          "name": "checkout_post_text",
+          "startLine": 17,
+          "endLine": 21,
+          "params": [
+            "$key",
+            "$default"
+          ]
+        },
+        {
+          "name": "checkout_groups",
+          "startLine": 24,
+          "endLine": 87,
+          "params": [
+            "$cart",
+            "$lock"
+          ]
+        },
+        {
+          "name": "checkout_action",
+          "startLine": 89,
+          "endLine": 300,
+          "params": [
+            "$action"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "checkout_dong",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "checkout_post_text",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "checkout_groups",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "checkout_action",
+          "line": 89,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "checkout_dong",
+          "callee": "is_string",
+          "lineNumber": 10
+        },
+        {
+          "caller": "checkout_dong",
+          "callee": "is_int",
+          "lineNumber": 10
+        },
+        {
+          "caller": "checkout_dong",
+          "callee": "preg_match",
+          "lineNumber": 11
+        },
+        {
+          "caller": "checkout_post_text",
+          "callee": "is_string",
+          "lineNumber": 20
+        },
+        {
+          "caller": "checkout_post_text",
+          "callee": "trim",
+          "lineNumber": 20
+        },
+        {
+          "caller": "checkout_groups",
+          "callee": "positive_int",
+          "lineNumber": 32
+        },
+        {
+          "caller": "checkout_groups",
+          "callee": "positive_int",
+          "lineNumber": 32
+        },
+        {
+          "caller": "checkout_groups",
+          "callee": "ksort",
+          "lineNumber": 34
+        },
+        {
+          "caller": "checkout_groups",
+          "callee": "implode",
+          "lineNumber": 36
+        },
+        {
+          "caller": "checkout_groups",
+          "callee": "array_fill",
+          "lineNumber": 36
+        },
+        {
+          "caller": "checkout_groups",
+          "callee": "count",
+          "lineNumber": 36
+        },
+        {
+          "caller": "checkout_groups",
+          "callee": "dball",
+          "lineNumber": 37
+        },
+        {
+          "caller": "checkout_groups",
+          "callee": "array_keys",
+          "lineNumber": 43
+        },
+        {
+          "caller": "checkout_groups",
+          "callee": "count",
+          "lineNumber": 45
+        },
+        {
+          "caller": "checkout_groups",
+          "callee": "count",
+          "lineNumber": 45
+        },
+        {
+          "caller": "checkout_groups",
+          "callee": "max",
+          "lineNumber": 60
+        },
+        {
+          "caller": "checkout_groups",
+          "callee": "max",
+          "lineNumber": 61
+        },
+        {
+          "caller": "checkout_groups",
+          "callee": "max",
+          "lineNumber": 62
+        },
+        {
+          "caller": "checkout_groups",
+          "callee": "max",
+          "lineNumber": 63
+        },
+        {
+          "caller": "checkout_groups",
+          "callee": "trim",
+          "lineNumber": 65
+        },
+        {
+          "caller": "checkout_groups",
+          "callee": "trim",
+          "lineNumber": 71
+        },
+        {
+          "caller": "checkout_groups",
+          "callee": "checkout_dong",
+          "lineNumber": 75
+        },
+        {
+          "caller": "checkout_groups",
+          "callee": "max",
+          "lineNumber": 81
+        },
+        {
+          "caller": "checkout_groups",
+          "callee": "max",
+          "lineNumber": 82
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "need_role",
+          "lineNumber": 92
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "checkout_post_text",
+          "lineNumber": 94
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "checkout_post_text",
+          "lineNumber": 95
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "checkout_post_text",
+          "lineNumber": 96
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "checkout_post_text",
+          "lineNumber": 97
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "utf8_len",
+          "lineNumber": 98
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "utf8_len",
+          "lineNumber": 98
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "preg_match",
+          "lineNumber": 98
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "utf8_len",
+          "lineNumber": 99
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "utf8_len",
+          "lineNumber": 99
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "in_array",
+          "lineNumber": 102
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "checkout_post_text",
+          "lineNumber": 108
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "checkout_groups",
+          "lineNumber": 110
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "viettelpost_quote",
+          "lineNumber": 117
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "bin2hex",
+          "lineNumber": 128
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "random_bytes",
+          "lineNumber": 128
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "time",
+          "lineNumber": 128
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "time",
+          "lineNumber": 136
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "hash_equals",
+          "lineNumber": 137
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "checkout_post_text",
+          "lineNumber": 137
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "$pdo->beginTransaction",
+          "lineNumber": 142
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "checkout_groups",
+          "lineNumber": 144
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "dbone",
+          "lineNumber": 152
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "checkout_dong",
+          "lineNumber": 153
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "date",
+          "lineNumber": 162
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "strtoupper",
+          "lineNumber": 163
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "substr",
+          "lineNumber": 163
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "hash",
+          "lineNumber": 163
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "execsql",
+          "lineNumber": 164
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "$pdo->lastInsertId",
+          "lineNumber": 171
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "execsql",
+          "lineNumber": 174
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "execsql",
+          "lineNumber": 178
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "execsql",
+          "lineNumber": 186
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "execsql",
+          "lineNumber": 192
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "$pdo->commit",
+          "lineNumber": 201
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "money",
+          "lineNumber": 204
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "money",
+          "lineNumber": 205
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "flash",
+          "lineNumber": 206
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "count",
+          "lineNumber": 206
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "go",
+          "lineNumber": 207
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "$pdo->inTransaction",
+          "lineNumber": 209
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 210
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "in_array",
+          "lineNumber": 217
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "strtolower",
+          "lineNumber": 217
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "explode",
+          "lineNumber": 217
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "positive_int",
+          "lineNumber": 220
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "$pdo->beginTransaction",
+          "lineNumber": 221
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "dbone",
+          "lineNumber": 223
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "dbone",
+          "lineNumber": 224
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "strtotime",
+          "lineNumber": 229
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "time",
+          "lineNumber": 229
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "execsql",
+          "lineNumber": 232
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "execsql",
+          "lineNumber": 233
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "$pdo->commit",
+          "lineNumber": 235
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "flash",
+          "lineNumber": 236
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "go",
+          "lineNumber": 237
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "$pdo->inTransaction",
+          "lineNumber": 239
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 240
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "positive_int",
+          "lineNumber": 247
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "$pdo->beginTransaction",
+          "lineNumber": 248
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "dbone",
+          "lineNumber": 250
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "dbone",
+          "lineNumber": 254
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "execsql",
+          "lineNumber": 259
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "order_items",
+          "lineNumber": 260
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "usort",
+          "lineNumber": 261
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "execsql",
+          "lineNumber": 264
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "dbone",
+          "lineNumber": 269
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "checkout_dong",
+          "lineNumber": 274
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "checkout_dong",
+          "lineNumber": 274
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "checkout_dong",
+          "lineNumber": 277
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "execsql",
+          "lineNumber": 278
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "dbone",
+          "lineNumber": 282
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "execsql",
+          "lineNumber": 283
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "$pdo->commit",
+          "lineNumber": 290
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "flash",
+          "lineNumber": 291
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "go",
+          "lineNumber": 292
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "$pdo->inTransaction",
+          "lineNumber": 294
+        },
+        {
+          "caller": "checkout_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 295
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/actions/products.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 170,
+      "nonEmptyLines": 170,
+      "functions": [
+        {
+          "name": "product_category_slug",
+          "startLine": 4,
+          "endLine": 12,
+          "params": [
+            "$name"
+          ]
+        },
+        {
+          "name": "product_action",
+          "startLine": 13,
+          "endLine": 170,
+          "params": [
+            "$action"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "product_category_slug",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "product_action",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "product_category_slug",
+          "callee": "function_exists",
+          "lineNumber": 6
+        },
+        {
+          "caller": "product_category_slug",
+          "callee": "mb_strtolower",
+          "lineNumber": 6
+        },
+        {
+          "caller": "product_category_slug",
+          "callee": "strtolower",
+          "lineNumber": 6
+        },
+        {
+          "caller": "product_category_slug",
+          "callee": "preg_replace",
+          "lineNumber": 8
+        },
+        {
+          "caller": "product_category_slug",
+          "callee": "trim",
+          "lineNumber": 10
+        },
+        {
+          "caller": "product_category_slug",
+          "callee": "preg_replace",
+          "lineNumber": 10
+        },
+        {
+          "caller": "product_category_slug",
+          "callee": "strlen",
+          "lineNumber": 11
+        },
+        {
+          "caller": "product_category_slug",
+          "callee": "substr",
+          "lineNumber": 11
+        },
+        {
+          "caller": "product_category_slug",
+          "callee": "bin2hex",
+          "lineNumber": 11
+        },
+        {
+          "caller": "product_category_slug",
+          "callee": "random_bytes",
+          "lineNumber": 11
+        },
+        {
+          "caller": "product_action",
+          "callee": "str_starts_with",
+          "lineNumber": 15
+        },
+        {
+          "caller": "product_action",
+          "callee": "need_role",
+          "lineNumber": 16
+        },
+        {
+          "caller": "product_action",
+          "callee": "approved_vendor",
+          "lineNumber": 16
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 18
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_int",
+          "lineNumber": 18
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 22
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_int",
+          "lineNumber": 22
+        },
+        {
+          "caller": "product_action",
+          "callee": "positive_int",
+          "lineNumber": 23
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 25
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_int",
+          "lineNumber": 25
+        },
+        {
+          "caller": "product_action",
+          "callee": "filter_var",
+          "lineNumber": 25
+        },
+        {
+          "caller": "product_action",
+          "callee": "$pdo->beginTransaction",
+          "lineNumber": 27
+        },
+        {
+          "caller": "product_action",
+          "callee": "dbone",
+          "lineNumber": 29
+        },
+        {
+          "caller": "product_action",
+          "callee": "execsql",
+          "lineNumber": 31
+        },
+        {
+          "caller": "product_action",
+          "callee": "$pdo->commit",
+          "lineNumber": 32
+        },
+        {
+          "caller": "product_action",
+          "callee": "flash",
+          "lineNumber": 32
+        },
+        {
+          "caller": "product_action",
+          "callee": "go",
+          "lineNumber": 32
+        },
+        {
+          "caller": "product_action",
+          "callee": "$pdo->inTransaction",
+          "lineNumber": 33
+        },
+        {
+          "caller": "product_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 33
+        },
+        {
+          "caller": "product_action",
+          "callee": "in_array",
+          "lineNumber": 35
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 37
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_int",
+          "lineNumber": 37
+        },
+        {
+          "caller": "product_action",
+          "callee": "positive_int",
+          "lineNumber": 38
+        },
+        {
+          "caller": "product_action",
+          "callee": "dbone",
+          "lineNumber": 39
+        },
+        {
+          "caller": "product_action",
+          "callee": "execsql",
+          "lineNumber": 41
+        },
+        {
+          "caller": "product_action",
+          "callee": "flash",
+          "lineNumber": 41
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 42
+        },
+        {
+          "caller": "product_action",
+          "callee": "go",
+          "lineNumber": 42
+        },
+        {
+          "caller": "product_action",
+          "callee": "go",
+          "lineNumber": 43
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 48
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_int",
+          "lineNumber": 48
+        },
+        {
+          "caller": "product_action",
+          "callee": "positive_int",
+          "lineNumber": 49
+        },
+        {
+          "caller": "product_action",
+          "callee": "dbone",
+          "lineNumber": 50
+        },
+        {
+          "caller": "product_action",
+          "callee": "execsql",
+          "lineNumber": 53
+        },
+        {
+          "caller": "product_action",
+          "callee": "flash",
+          "lineNumber": 54
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 55
+        },
+        {
+          "caller": "product_action",
+          "callee": "go",
+          "lineNumber": 55
+        },
+        {
+          "caller": "product_action",
+          "callee": "go",
+          "lineNumber": 56
+        },
+        {
+          "caller": "product_action",
+          "callee": "in_array",
+          "lineNumber": 58
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 60
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_int",
+          "lineNumber": 60
+        },
+        {
+          "caller": "product_action",
+          "callee": "positive_int",
+          "lineNumber": 61
+        },
+        {
+          "caller": "product_action",
+          "callee": "dbone",
+          "lineNumber": 62
+        },
+        {
+          "caller": "product_action",
+          "callee": "execsql",
+          "lineNumber": 64
+        },
+        {
+          "caller": "product_action",
+          "callee": "flash",
+          "lineNumber": 64
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 65
+        },
+        {
+          "caller": "product_action",
+          "callee": "go",
+          "lineNumber": 65
+        },
+        {
+          "caller": "product_action",
+          "callee": "go",
+          "lineNumber": 66
+        },
+        {
+          "caller": "product_action",
+          "callee": "in_array",
+          "lineNumber": 68
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_int",
+          "lineNumber": 70
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 71
+        },
+        {
+          "caller": "product_action",
+          "callee": "trim",
+          "lineNumber": 72
+        },
+        {
+          "caller": "product_action",
+          "callee": "filter_var",
+          "lineNumber": 75
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 81
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_int",
+          "lineNumber": 81
+        },
+        {
+          "caller": "product_action",
+          "callee": "positive_int",
+          "lineNumber": 82
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 87
+        },
+        {
+          "caller": "product_action",
+          "callee": "trim",
+          "lineNumber": 88
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 90
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_int",
+          "lineNumber": 90
+        },
+        {
+          "caller": "product_action",
+          "callee": "safe_price",
+          "lineNumber": 91
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 93
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_int",
+          "lineNumber": 93
+        },
+        {
+          "caller": "product_action",
+          "callee": "filter_var",
+          "lineNumber": 93
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 96
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_int",
+          "lineNumber": 96
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 96
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_int",
+          "lineNumber": 96
+        },
+        {
+          "caller": "product_action",
+          "callee": "trim",
+          "lineNumber": 97
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 101
+        },
+        {
+          "caller": "product_action",
+          "callee": "trim",
+          "lineNumber": 102
+        },
+        {
+          "caller": "product_action",
+          "callee": "utf8_len",
+          "lineNumber": 103
+        },
+        {
+          "caller": "product_action",
+          "callee": "utf8_len",
+          "lineNumber": 103
+        },
+        {
+          "caller": "product_action",
+          "callee": "positive_int",
+          "lineNumber": 108
+        },
+        {
+          "caller": "product_action",
+          "callee": "positive_int",
+          "lineNumber": 110
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 112
+        },
+        {
+          "caller": "product_action",
+          "callee": "trim",
+          "lineNumber": 113
+        },
+        {
+          "caller": "product_action",
+          "callee": "function_exists",
+          "lineNumber": 114
+        },
+        {
+          "caller": "product_action",
+          "callee": "admin_shipping_limits",
+          "lineNumber": 114
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_int",
+          "lineNumber": 119
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 120
+        },
+        {
+          "caller": "product_action",
+          "callee": "trim",
+          "lineNumber": 121
+        },
+        {
+          "caller": "product_action",
+          "callee": "positive_int",
+          "lineNumber": 122
+        },
+        {
+          "caller": "product_action",
+          "callee": "utf8_len",
+          "lineNumber": 124
+        },
+        {
+          "caller": "product_action",
+          "callee": "utf8_len",
+          "lineNumber": 124
+        },
+        {
+          "caller": "product_action",
+          "callee": "utf8_len",
+          "lineNumber": 124
+        },
+        {
+          "caller": "product_action",
+          "callee": "dbone",
+          "lineNumber": 126
+        },
+        {
+          "caller": "product_action",
+          "callee": "dbone",
+          "lineNumber": 127
+        },
+        {
+          "caller": "product_action",
+          "callee": "dbone",
+          "lineNumber": 128
+        },
+        {
+          "caller": "product_action",
+          "callee": "dbone",
+          "lineNumber": 131
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_string",
+          "lineNumber": 137
+        },
+        {
+          "caller": "product_action",
+          "callee": "trim",
+          "lineNumber": 138
+        },
+        {
+          "caller": "product_action",
+          "callee": "function_exists",
+          "lineNumber": 139
+        },
+        {
+          "caller": "product_action",
+          "callee": "array_keys",
+          "lineNumber": 139
+        },
+        {
+          "caller": "product_action",
+          "callee": "admin_status_options",
+          "lineNumber": 139
+        },
+        {
+          "caller": "product_action",
+          "callee": "in_array",
+          "lineNumber": 141
+        },
+        {
+          "caller": "product_action",
+          "callee": "upload_image",
+          "lineNumber": 146
+        },
+        {
+          "caller": "product_action",
+          "callee": "$pdo->beginTransaction",
+          "lineNumber": 147
+        },
+        {
+          "caller": "product_action",
+          "callee": "dbone",
+          "lineNumber": 150
+        },
+        {
+          "caller": "product_action",
+          "callee": "product_category_slug",
+          "lineNumber": 154
+        },
+        {
+          "caller": "product_action",
+          "callee": "dbone",
+          "lineNumber": 156
+        },
+        {
+          "caller": "product_action",
+          "callee": "substr",
+          "lineNumber": 157
+        },
+        {
+          "caller": "product_action",
+          "callee": "execsql",
+          "lineNumber": 159
+        },
+        {
+          "caller": "product_action",
+          "callee": "$pdo->lastInsertId",
+          "lineNumber": 160
+        },
+        {
+          "caller": "product_action",
+          "callee": "execsql",
+          "lineNumber": 163
+        },
+        {
+          "caller": "product_action",
+          "callee": "execsql",
+          "lineNumber": 164
+        },
+        {
+          "caller": "product_action",
+          "callee": "$pdo->lastInsertId",
+          "lineNumber": 164
+        },
+        {
+          "caller": "product_action",
+          "callee": "execsql",
+          "lineNumber": 165
+        },
+        {
+          "caller": "product_action",
+          "callee": "$pdo->commit",
+          "lineNumber": 166
+        },
+        {
+          "caller": "product_action",
+          "callee": "flash",
+          "lineNumber": 166
+        },
+        {
+          "caller": "product_action",
+          "callee": "go",
+          "lineNumber": 166
+        },
+        {
+          "caller": "product_action",
+          "callee": "$pdo->inTransaction",
+          "lineNumber": 167
+        },
+        {
+          "caller": "product_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 167
+        },
+        {
+          "caller": "product_action",
+          "callee": "is_file",
+          "lineNumber": 167
+        },
+        {
+          "caller": "product_action",
+          "callee": "unlink",
+          "lineNumber": 167
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/actions/vendor.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 30,
+      "nonEmptyLines": 30,
+      "functions": [
+        {
+          "name": "vendor_action",
+          "startLine": 4,
+          "endLine": 30,
+          "params": [
+            "$action"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "vendor_action",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "vendor_action",
+          "callee": "approved_vendor",
+          "lineNumber": 6
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "payout_submit",
+          "lineNumber": 7
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "trim",
+          "lineNumber": 9
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "safe_price",
+          "lineNumber": 9
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "utf8_len",
+          "lineNumber": 10
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "utf8_len",
+          "lineNumber": 10
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "execsql",
+          "lineNumber": 11
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "flash",
+          "lineNumber": 11
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "go",
+          "lineNumber": 11
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "positive_int",
+          "lineNumber": 14
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "$pdo->beginTransaction",
+          "lineNumber": 16
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "dbone",
+          "lineNumber": 17
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "isset",
+          "lineNumber": 18
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "dbone",
+          "lineNumber": 20
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "execsql",
+          "lineNumber": 22
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "execsql",
+          "lineNumber": 24
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "user",
+          "lineNumber": 24
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "payout_record_completed_order",
+          "lineNumber": 25
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "$pdo->commit",
+          "lineNumber": 27
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "flash",
+          "lineNumber": 27
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "order_status_label",
+          "lineNumber": 27
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "go",
+          "lineNumber": 27
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "$pdo->inTransaction",
+          "lineNumber": 28
+        },
+        {
+          "caller": "vendor_action",
+          "callee": "$pdo->rollBack",
+          "lineNumber": 28
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/admin_registry.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 83,
+      "nonEmptyLines": 78,
+      "functions": [
+        {
+          "name": "admin_status_catalog",
+          "startLine": 5,
+          "endLine": 50,
+          "params": []
+        },
+        {
+          "name": "admin_status_meta",
+          "startLine": 52,
+          "endLine": 62,
+          "params": [
+            "$domain",
+            "$status"
+          ]
+        },
+        {
+          "name": "admin_status_options",
+          "startLine": 64,
+          "endLine": 68,
+          "params": [
+            "$domain"
+          ]
+        },
+        {
+          "name": "admin_shipping_limits",
+          "startLine": 70,
+          "endLine": 78,
+          "params": []
+        },
+        {
+          "name": "admin_pagination_limit",
+          "startLine": 80,
+          "endLine": 83,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "admin_status_catalog",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "admin_status_meta",
+          "line": 52,
+          "isDefault": false
+        },
+        {
+          "name": "admin_status_options",
+          "line": 64,
+          "isDefault": false
+        },
+        {
+          "name": "admin_shipping_limits",
+          "line": 70,
+          "isDefault": false
+        },
+        {
+          "name": "admin_pagination_limit",
+          "line": 80,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "admin_status_meta",
+          "callee": "admin_status_catalog",
+          "lineNumber": 54
+        },
+        {
+          "caller": "admin_status_options",
+          "callee": "admin_status_catalog",
+          "lineNumber": 66
+        },
+        {
+          "caller": "admin_status_options",
+          "callee": "array_map",
+          "lineNumber": 67
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 5,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/authorization.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 15,
+      "functions": [
+        {
+          "name": "user",
+          "startLine": 11,
+          "endLine": 11,
+          "params": []
+        },
+        {
+          "name": "need_login",
+          "startLine": 12,
+          "endLine": 12,
+          "params": []
+        },
+        {
+          "name": "need_role",
+          "startLine": 13,
+          "endLine": 13,
+          "params": []
+        },
+        {
+          "name": "vendor_of_user",
+          "startLine": 14,
+          "endLine": 14,
+          "params": []
+        },
+        {
+          "name": "approved_vendor",
+          "startLine": 15,
+          "endLine": 15,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "user",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "need_login",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "need_role",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "vendor_of_user",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "approved_vendor",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "need_login",
+          "callee": "user",
+          "lineNumber": 12
+        },
+        {
+          "caller": "need_login",
+          "callee": "flash",
+          "lineNumber": 12
+        },
+        {
+          "caller": "need_login",
+          "callee": "go",
+          "lineNumber": 12
+        },
+        {
+          "caller": "need_login",
+          "callee": "user",
+          "lineNumber": 12
+        },
+        {
+          "caller": "need_role",
+          "callee": "need_login",
+          "lineNumber": 13
+        },
+        {
+          "caller": "need_role",
+          "callee": "in_array",
+          "lineNumber": 13
+        },
+        {
+          "caller": "need_role",
+          "callee": "http_response_code",
+          "lineNumber": 13
+        },
+        {
+          "caller": "vendor_of_user",
+          "callee": "user",
+          "lineNumber": 14
+        },
+        {
+          "caller": "vendor_of_user",
+          "callee": "dbone",
+          "lineNumber": 14
+        },
+        {
+          "caller": "approved_vendor",
+          "callee": "need_role",
+          "lineNumber": 15
+        },
+        {
+          "caller": "approved_vendor",
+          "callee": "vendor_of_user",
+          "lineNumber": 15
+        },
+        {
+          "caller": "approved_vendor",
+          "callee": "flash",
+          "lineNumber": 15
+        },
+        {
+          "caller": "approved_vendor",
+          "callee": "go",
+          "lineNumber": 15
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 5,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/chatbot/config.example.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 8,
+      "nonEmptyLines": 8,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/chatbot/engine.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 713,
+      "nonEmptyLines": 660,
+      "functions": [
+        {
+          "name": "chat_lc",
+          "startLine": 9,
+          "endLine": 11,
+          "params": [
+            "$value"
+          ]
+        },
+        {
+          "name": "chat_contains",
+          "startLine": 13,
+          "endLine": 15,
+          "params": [
+            "$haystack",
+            "$needle"
+          ]
+        },
+        {
+          "name": "chat_like",
+          "startLine": 17,
+          "endLine": 19,
+          "params": [
+            "$term"
+          ]
+        },
+        {
+          "name": "chat_money",
+          "startLine": 21,
+          "endLine": 23,
+          "params": [
+            "$amount"
+          ]
+        },
+        {
+          "name": "chat_is_product_intent",
+          "startLine": 26,
+          "endLine": 31,
+          "params": [
+            "$message"
+          ]
+        },
+        {
+          "name": "chat_is_category_intent",
+          "startLine": 33,
+          "endLine": 38,
+          "params": [
+            "$message"
+          ]
+        },
+        {
+          "name": "chat_is_vendor_intent",
+          "startLine": 40,
+          "endLine": 45,
+          "params": [
+            "$message"
+          ]
+        },
+        {
+          "name": "chat_is_material_price_intent",
+          "startLine": 47,
+          "endLine": 52,
+          "params": [
+            "$message"
+          ]
+        },
+        {
+          "name": "chat_is_3d_topic",
+          "startLine": 54,
+          "endLine": 59,
+          "params": [
+            "$message"
+          ]
+        },
+        {
+          "name": "chat_keywords",
+          "startLine": 61,
+          "endLine": 83,
+          "params": [
+            "$message"
+          ]
+        },
+        {
+          "name": "chat_parse_money_value",
+          "startLine": 85,
+          "endLine": 97,
+          "params": [
+            "$rawNumber",
+            "$rawUnit"
+          ]
+        },
+        {
+          "name": "chat_budget_range",
+          "startLine": 105,
+          "endLine": 125,
+          "params": [
+            "$message"
+          ]
+        },
+        {
+          "name": "chat_budget_max",
+          "startLine": 127,
+          "endLine": 129,
+          "params": [
+            "$message"
+          ]
+        },
+        {
+          "name": "chat_extract_volume_cm3",
+          "startLine": 132,
+          "endLine": 138,
+          "params": [
+            "$message"
+          ]
+        },
+        {
+          "name": "chat_extract_quantity",
+          "startLine": 140,
+          "endLine": 147,
+          "params": [
+            "$message"
+          ]
+        },
+        {
+          "name": "chat_public_product",
+          "startLine": 150,
+          "endLine": 165,
+          "params": [
+            "$id"
+          ]
+        },
+        {
+          "name": "chat_public_categories",
+          "startLine": 168,
+          "endLine": 181,
+          "params": [
+            "$limit"
+          ]
+        },
+        {
+          "name": "chat_public_vendors",
+          "startLine": 184,
+          "endLine": 217,
+          "params": [
+            "$message",
+            "$limit"
+          ]
+        },
+        {
+          "name": "chat_public_materials",
+          "startLine": 220,
+          "endLine": 244,
+          "params": [
+            "$message",
+            "$limit"
+          ]
+        },
+        {
+          "name": "chat_build_cost_estimate",
+          "startLine": 247,
+          "endLine": 271,
+          "params": [
+            "$message",
+            "$materials"
+          ]
+        },
+        {
+          "name": "chat_search_products",
+          "startLine": 274,
+          "endLine": 334,
+          "params": [
+            "$message",
+            "$limit",
+            "$priorQuery"
+          ]
+        },
+        {
+          "name": "chat_format_products",
+          "startLine": 336,
+          "endLine": 351,
+          "params": [
+            "$rows"
+          ]
+        },
+        {
+          "name": "chat_faq_reply",
+          "startLine": 353,
+          "endLine": 376,
+          "params": [
+            "$message"
+          ]
+        },
+        {
+          "name": "chat_prior_catalog_query",
+          "startLine": 379,
+          "endLine": 386,
+          "params": [
+            "$history"
+          ]
+        },
+        {
+          "name": "chat_is_catalog_followup",
+          "startLine": 389,
+          "endLine": 392,
+          "params": [
+            "$message"
+          ]
+        },
+        {
+          "name": "chat_ai_state",
+          "startLine": 395,
+          "endLine": 398,
+          "params": [
+            "$new"
+          ]
+        },
+        {
+          "name": "chat_valid_key",
+          "startLine": 400,
+          "endLine": 403,
+          "params": [
+            "$key"
+          ]
+        },
+        {
+          "name": "chat_ai_settings",
+          "startLine": 408,
+          "endLine": 428,
+          "params": []
+        },
+        {
+          "name": "chat_system_instructions",
+          "startLine": 430,
+          "endLine": 453,
+          "params": []
+        },
+        {
+          "name": "chat_extract_gemini_text",
+          "startLine": 455,
+          "endLine": 473,
+          "params": [
+            "$obj"
+          ]
+        },
+        {
+          "name": "chat_call_gemini",
+          "startLine": 475,
+          "endLine": 541,
+          "params": [
+            "$settings",
+            "$history",
+            "$userPrompt"
+          ]
+        },
+        {
+          "name": "chat_ai_answer",
+          "startLine": 544,
+          "endLine": 555,
+          "params": [
+            "$message",
+            "$history",
+            "$projectContext"
+          ]
+        },
+        {
+          "name": "chat_local_project_reply",
+          "startLine": 558,
+          "endLine": 617,
+          "params": [
+            "$ctx",
+            "$currentProduct",
+            "$budgetRange"
+          ]
+        },
+        {
+          "name": "chat_reply",
+          "startLine": 619,
+          "endLine": 713,
+          "params": [
+            "$message",
+            "$pageProductId",
+            "$history"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "chat_lc",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "chat_contains",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "chat_like",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "chat_money",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "chat_is_product_intent",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "chat_is_category_intent",
+          "line": 33,
+          "isDefault": false
+        },
+        {
+          "name": "chat_is_vendor_intent",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "chat_is_material_price_intent",
+          "line": 47,
+          "isDefault": false
+        },
+        {
+          "name": "chat_is_3d_topic",
+          "line": 54,
+          "isDefault": false
+        },
+        {
+          "name": "chat_keywords",
+          "line": 61,
+          "isDefault": false
+        },
+        {
+          "name": "chat_parse_money_value",
+          "line": 85,
+          "isDefault": false
+        },
+        {
+          "name": "chat_budget_range",
+          "line": 105,
+          "isDefault": false
+        },
+        {
+          "name": "chat_budget_max",
+          "line": 127,
+          "isDefault": false
+        },
+        {
+          "name": "chat_extract_volume_cm3",
+          "line": 132,
+          "isDefault": false
+        },
+        {
+          "name": "chat_extract_quantity",
+          "line": 140,
+          "isDefault": false
+        },
+        {
+          "name": "chat_public_product",
+          "line": 150,
+          "isDefault": false
+        },
+        {
+          "name": "chat_public_categories",
+          "line": 168,
+          "isDefault": false
+        },
+        {
+          "name": "chat_public_vendors",
+          "line": 184,
+          "isDefault": false
+        },
+        {
+          "name": "chat_public_materials",
+          "line": 220,
+          "isDefault": false
+        },
+        {
+          "name": "chat_build_cost_estimate",
+          "line": 247,
+          "isDefault": false
+        },
+        {
+          "name": "chat_search_products",
+          "line": 274,
+          "isDefault": false
+        },
+        {
+          "name": "chat_format_products",
+          "line": 336,
+          "isDefault": false
+        },
+        {
+          "name": "chat_faq_reply",
+          "line": 353,
+          "isDefault": false
+        },
+        {
+          "name": "chat_prior_catalog_query",
+          "line": 379,
+          "isDefault": false
+        },
+        {
+          "name": "chat_is_catalog_followup",
+          "line": 389,
+          "isDefault": false
+        },
+        {
+          "name": "chat_ai_state",
+          "line": 395,
+          "isDefault": false
+        },
+        {
+          "name": "chat_valid_key",
+          "line": 400,
+          "isDefault": false
+        },
+        {
+          "name": "chat_ai_settings",
+          "line": 408,
+          "isDefault": false
+        },
+        {
+          "name": "chat_system_instructions",
+          "line": 430,
+          "isDefault": false
+        },
+        {
+          "name": "chat_extract_gemini_text",
+          "line": 455,
+          "isDefault": false
+        },
+        {
+          "name": "chat_call_gemini",
+          "line": 475,
+          "isDefault": false
+        },
+        {
+          "name": "chat_ai_answer",
+          "line": 544,
+          "isDefault": false
+        },
+        {
+          "name": "chat_local_project_reply",
+          "line": 558,
+          "isDefault": false
+        },
+        {
+          "name": "chat_reply",
+          "line": 619,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "chat_lc",
+          "callee": "function_exists",
+          "lineNumber": 10
+        },
+        {
+          "caller": "chat_lc",
+          "callee": "mb_strtolower",
+          "lineNumber": 10
+        },
+        {
+          "caller": "chat_lc",
+          "callee": "strtolower",
+          "lineNumber": 10
+        },
+        {
+          "caller": "chat_contains",
+          "callee": "str_contains",
+          "lineNumber": 14
+        },
+        {
+          "caller": "chat_contains",
+          "callee": "chat_lc",
+          "lineNumber": 14
+        },
+        {
+          "caller": "chat_contains",
+          "callee": "chat_lc",
+          "lineNumber": 14
+        },
+        {
+          "caller": "chat_like",
+          "callee": "str_replace",
+          "lineNumber": 18
+        },
+        {
+          "caller": "chat_money",
+          "callee": "number_format",
+          "lineNumber": 22
+        },
+        {
+          "caller": "chat_is_product_intent",
+          "callee": "preg_match",
+          "lineNumber": 27
+        },
+        {
+          "caller": "chat_is_category_intent",
+          "callee": "preg_match",
+          "lineNumber": 34
+        },
+        {
+          "caller": "chat_is_vendor_intent",
+          "callee": "preg_match",
+          "lineNumber": 41
+        },
+        {
+          "caller": "chat_is_material_price_intent",
+          "callee": "preg_match",
+          "lineNumber": 48
+        },
+        {
+          "caller": "chat_is_material_price_intent",
+          "callee": "chat_extract_volume_cm3",
+          "lineNumber": 51
+        },
+        {
+          "caller": "chat_is_3d_topic",
+          "callee": "preg_match",
+          "lineNumber": 55
+        },
+        {
+          "caller": "chat_keywords",
+          "callee": "chat_lc",
+          "lineNumber": 62
+        },
+        {
+          "caller": "chat_keywords",
+          "callee": "preg_replace",
+          "lineNumber": 63
+        },
+        {
+          "caller": "chat_keywords",
+          "callee": "preg_split",
+          "lineNumber": 64
+        },
+        {
+          "caller": "chat_keywords",
+          "callee": "array_fill_keys",
+          "lineNumber": 65
+        },
+        {
+          "caller": "chat_keywords",
+          "callee": "function_exists",
+          "lineNumber": 78
+        },
+        {
+          "caller": "chat_keywords",
+          "callee": "mb_strlen",
+          "lineNumber": 78
+        },
+        {
+          "caller": "chat_keywords",
+          "callee": "strlen",
+          "lineNumber": 78
+        },
+        {
+          "caller": "chat_keywords",
+          "callee": "isset",
+          "lineNumber": 79
+        },
+        {
+          "caller": "chat_keywords",
+          "callee": "in_array",
+          "lineNumber": 80
+        },
+        {
+          "caller": "chat_keywords",
+          "callee": "array_slice",
+          "lineNumber": 82
+        },
+        {
+          "caller": "chat_parse_money_value",
+          "callee": "chat_lc",
+          "lineNumber": 86
+        },
+        {
+          "caller": "chat_parse_money_value",
+          "callee": "preg_match",
+          "lineNumber": 92
+        },
+        {
+          "caller": "chat_parse_money_value",
+          "callee": "str_replace",
+          "lineNumber": 93
+        },
+        {
+          "caller": "chat_parse_money_value",
+          "callee": "str_replace",
+          "lineNumber": 93
+        },
+        {
+          "caller": "chat_parse_money_value",
+          "callee": "is_numeric",
+          "lineNumber": 94
+        },
+        {
+          "caller": "chat_budget_range",
+          "callee": "preg_match",
+          "lineNumber": 107
+        },
+        {
+          "caller": "chat_budget_range",
+          "callee": "chat_parse_money_value",
+          "lineNumber": 110
+        },
+        {
+          "caller": "chat_budget_range",
+          "callee": "chat_parse_money_value",
+          "lineNumber": 111
+        },
+        {
+          "caller": "chat_budget_range",
+          "callee": "min",
+          "lineNumber": 113
+        },
+        {
+          "caller": "chat_budget_range",
+          "callee": "max",
+          "lineNumber": 113
+        },
+        {
+          "caller": "chat_budget_range",
+          "callee": "preg_match",
+          "lineNumber": 118
+        },
+        {
+          "caller": "chat_budget_range",
+          "callee": "chat_parse_money_value",
+          "lineNumber": 119
+        },
+        {
+          "caller": "chat_budget_range",
+          "callee": "preg_match",
+          "lineNumber": 121
+        },
+        {
+          "caller": "chat_budget_range",
+          "callee": "chat_parse_money_value",
+          "lineNumber": 122
+        },
+        {
+          "caller": "chat_budget_max",
+          "callee": "chat_budget_range",
+          "lineNumber": 128
+        },
+        {
+          "caller": "chat_extract_volume_cm3",
+          "callee": "preg_match",
+          "lineNumber": 133
+        },
+        {
+          "caller": "chat_extract_volume_cm3",
+          "callee": "str_replace",
+          "lineNumber": 136
+        },
+        {
+          "caller": "chat_extract_quantity",
+          "callee": "preg_match",
+          "lineNumber": 141
+        },
+        {
+          "caller": "chat_extract_quantity",
+          "callee": "preg_match",
+          "lineNumber": 142
+        },
+        {
+          "caller": "chat_public_product",
+          "callee": "dbone",
+          "lineNumber": 152
+        },
+        {
+          "caller": "chat_public_categories",
+          "callee": "max",
+          "lineNumber": 169
+        },
+        {
+          "caller": "chat_public_categories",
+          "callee": "min",
+          "lineNumber": 169
+        },
+        {
+          "caller": "chat_public_categories",
+          "callee": "dball",
+          "lineNumber": 170
+        },
+        {
+          "caller": "chat_public_vendors",
+          "callee": "max",
+          "lineNumber": 185
+        },
+        {
+          "caller": "chat_public_vendors",
+          "callee": "min",
+          "lineNumber": 185
+        },
+        {
+          "caller": "chat_public_vendors",
+          "callee": "chat_keywords",
+          "lineNumber": 188
+        },
+        {
+          "caller": "chat_public_vendors",
+          "callee": "chat_like",
+          "lineNumber": 192
+        },
+        {
+          "caller": "chat_public_vendors",
+          "callee": "dball",
+          "lineNumber": 198
+        },
+        {
+          "caller": "chat_public_vendors",
+          "callee": "implode",
+          "lineNumber": 203
+        },
+        {
+          "caller": "chat_public_vendors",
+          "callee": "implode",
+          "lineNumber": 203
+        },
+        {
+          "caller": "chat_public_vendors",
+          "callee": "dball",
+          "lineNumber": 209
+        },
+        {
+          "caller": "chat_public_materials",
+          "callee": "max",
+          "lineNumber": 221
+        },
+        {
+          "caller": "chat_public_materials",
+          "callee": "min",
+          "lineNumber": 221
+        },
+        {
+          "caller": "chat_public_materials",
+          "callee": "chat_contains",
+          "lineNumber": 229
+        },
+        {
+          "caller": "chat_public_materials",
+          "callee": "array_values",
+          "lineNumber": 231
+        },
+        {
+          "caller": "chat_public_materials",
+          "callee": "array_unique",
+          "lineNumber": 231
+        },
+        {
+          "caller": "chat_public_materials",
+          "callee": "array_merge",
+          "lineNumber": 231
+        },
+        {
+          "caller": "chat_public_materials",
+          "callee": "chat_keywords",
+          "lineNumber": 231
+        },
+        {
+          "caller": "chat_public_materials",
+          "callee": "array_slice",
+          "lineNumber": 235
+        },
+        {
+          "caller": "chat_public_materials",
+          "callee": "chat_like",
+          "lineNumber": 236
+        },
+        {
+          "caller": "chat_public_materials",
+          "callee": "array_push",
+          "lineNumber": 238
+        },
+        {
+          "caller": "chat_public_materials",
+          "callee": "dball",
+          "lineNumber": 240
+        },
+        {
+          "caller": "chat_public_materials",
+          "callee": "implode",
+          "lineNumber": 240
+        },
+        {
+          "caller": "chat_public_materials",
+          "callee": "dball",
+          "lineNumber": 243
+        },
+        {
+          "caller": "chat_build_cost_estimate",
+          "callee": "chat_extract_volume_cm3",
+          "lineNumber": 248
+        },
+        {
+          "caller": "chat_build_cost_estimate",
+          "callee": "chat_extract_quantity",
+          "lineNumber": 250
+        },
+        {
+          "caller": "chat_build_cost_estimate",
+          "callee": "array_slice",
+          "lineNumber": 252
+        },
+        {
+          "caller": "chat_build_cost_estimate",
+          "callee": "round",
+          "lineNumber": 254
+        },
+        {
+          "caller": "chat_build_cost_estimate",
+          "callee": "chat_money",
+          "lineNumber": 259
+        },
+        {
+          "caller": "chat_build_cost_estimate",
+          "callee": "chat_money",
+          "lineNumber": 261
+        },
+        {
+          "caller": "chat_search_products",
+          "callee": "max",
+          "lineNumber": 275
+        },
+        {
+          "caller": "chat_search_products",
+          "callee": "min",
+          "lineNumber": 275
+        },
+        {
+          "caller": "chat_search_products",
+          "callee": "chat_budget_range",
+          "lineNumber": 281
+        },
+        {
+          "caller": "chat_search_products",
+          "callee": "chat_budget_range",
+          "lineNumber": 282
+        },
+        {
+          "caller": "chat_search_products",
+          "callee": "chat_keywords",
+          "lineNumber": 294
+        },
+        {
+          "caller": "chat_search_products",
+          "callee": "chat_keywords",
+          "lineNumber": 295
+        },
+        {
+          "caller": "chat_search_products",
+          "callee": "array_slice",
+          "lineNumber": 296
+        },
+        {
+          "caller": "chat_search_products",
+          "callee": "chat_like",
+          "lineNumber": 303
+        },
+        {
+          "caller": "chat_search_products",
+          "callee": "implode",
+          "lineNumber": 312
+        },
+        {
+          "caller": "chat_search_products",
+          "callee": "implode",
+          "lineNumber": 314
+        },
+        {
+          "caller": "chat_search_products",
+          "callee": "implode",
+          "lineNumber": 315
+        },
+        {
+          "caller": "chat_search_products",
+          "callee": "preg_match",
+          "lineNumber": 318
+        },
+        {
+          "caller": "chat_search_products",
+          "callee": "preg_match",
+          "lineNumber": 319
+        },
+        {
+          "caller": "chat_search_products",
+          "callee": "preg_match",
+          "lineNumber": 321
+        },
+        {
+          "caller": "chat_search_products",
+          "callee": "implode",
+          "lineNumber": 332
+        },
+        {
+          "caller": "chat_search_products",
+          "callee": "dball",
+          "lineNumber": 333
+        },
+        {
+          "caller": "chat_search_products",
+          "callee": "array_merge",
+          "lineNumber": 333
+        },
+        {
+          "caller": "chat_format_products",
+          "callee": "array_map",
+          "lineNumber": 337
+        },
+        {
+          "caller": "chat_format_products",
+          "callee": "chat_money",
+          "lineNumber": 342
+        },
+        {
+          "caller": "chat_faq_reply",
+          "callee": "preg_match",
+          "lineNumber": 373
+        },
+        {
+          "caller": "chat_prior_catalog_query",
+          "callee": "array_reverse",
+          "lineNumber": 380
+        },
+        {
+          "caller": "chat_prior_catalog_query",
+          "callee": "array_slice",
+          "lineNumber": 380
+        },
+        {
+          "caller": "chat_prior_catalog_query",
+          "callee": "trim",
+          "lineNumber": 382
+        },
+        {
+          "caller": "chat_prior_catalog_query",
+          "callee": "chat_is_product_intent",
+          "lineNumber": 383
+        },
+        {
+          "caller": "chat_is_catalog_followup",
+          "callee": "preg_match",
+          "lineNumber": 390
+        },
+        {
+          "caller": "chat_is_catalog_followup",
+          "callee": "trim",
+          "lineNumber": 390
+        },
+        {
+          "caller": "chat_is_catalog_followup",
+          "callee": "preg_match",
+          "lineNumber": 391
+        },
+        {
+          "caller": "chat_valid_key",
+          "callee": "trim",
+          "lineNumber": 401
+        },
+        {
+          "caller": "chat_valid_key",
+          "callee": "str_contains",
+          "lineNumber": 402
+        },
+        {
+          "caller": "chat_valid_key",
+          "callee": "str_contains",
+          "lineNumber": 402
+        },
+        {
+          "caller": "chat_ai_settings",
+          "callee": "function_exists",
+          "lineNumber": 409
+        },
+        {
+          "caller": "chat_ai_settings",
+          "callee": "chat_ai_state",
+          "lineNumber": 410
+        },
+        {
+          "caller": "chat_ai_settings",
+          "callee": "is_file",
+          "lineNumber": 414
+        },
+        {
+          "caller": "chat_ai_settings",
+          "callee": "is_array",
+          "lineNumber": 415
+        },
+        {
+          "caller": "chat_ai_settings",
+          "callee": "trim",
+          "lineNumber": 417
+        },
+        {
+          "caller": "chat_ai_settings",
+          "callee": "getenv",
+          "lineNumber": 417
+        },
+        {
+          "caller": "chat_ai_settings",
+          "callee": "chat_valid_key",
+          "lineNumber": 418
+        },
+        {
+          "caller": "chat_ai_settings",
+          "callee": "chat_ai_state",
+          "lineNumber": 419
+        },
+        {
+          "caller": "chat_ai_settings",
+          "callee": "trim",
+          "lineNumber": 422
+        },
+        {
+          "caller": "chat_ai_settings",
+          "callee": "getenv",
+          "lineNumber": 422
+        },
+        {
+          "caller": "chat_extract_gemini_text",
+          "callee": "is_string",
+          "lineNumber": 460
+        },
+        {
+          "caller": "chat_extract_gemini_text",
+          "callee": "trim",
+          "lineNumber": 465
+        },
+        {
+          "caller": "chat_extract_gemini_text",
+          "callee": "implode",
+          "lineNumber": 465
+        },
+        {
+          "caller": "chat_extract_gemini_text",
+          "callee": "is_string",
+          "lineNumber": 468
+        },
+        {
+          "caller": "chat_extract_gemini_text",
+          "callee": "trim",
+          "lineNumber": 472
+        },
+        {
+          "caller": "chat_extract_gemini_text",
+          "callee": "implode",
+          "lineNumber": 472
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "array_slice",
+          "lineNumber": 477
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "in_array",
+          "lineNumber": 480
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "array_values",
+          "lineNumber": 492
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "array_unique",
+          "lineNumber": 492
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "json_encode",
+          "lineNumber": 495
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "chat_system_instructions",
+          "lineNumber": 497
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "curl_init",
+          "lineNumber": 503
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "curl_setopt_array",
+          "lineNumber": 504
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "curl_exec",
+          "lineNumber": 516
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "curl_getinfo",
+          "lineNumber": 517
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "curl_close",
+          "lineNumber": 518
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "is_string",
+          "lineNumber": 521
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "json_decode",
+          "lineNumber": 522
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "is_array",
+          "lineNumber": 523
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "chat_ai_state",
+          "lineNumber": 524
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "chat_extract_gemini_text",
+          "lineNumber": 527
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "chat_ai_state",
+          "lineNumber": 529
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "chat_ai_state",
+          "lineNumber": 532
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "chat_ai_state",
+          "lineNumber": 538
+        },
+        {
+          "caller": "chat_call_gemini",
+          "callee": "error_log",
+          "lineNumber": 539
+        },
+        {
+          "caller": "chat_ai_answer",
+          "callee": "chat_ai_settings",
+          "lineNumber": 545
+        },
+        {
+          "caller": "chat_ai_answer",
+          "callee": "json_encode",
+          "lineNumber": 549
+        },
+        {
+          "caller": "chat_ai_answer",
+          "callee": "is_string",
+          "lineNumber": 550
+        },
+        {
+          "caller": "chat_ai_answer",
+          "callee": "chat_call_gemini",
+          "lineNumber": 554
+        },
+        {
+          "caller": "chat_local_project_reply",
+          "callee": "empty",
+          "lineNumber": 561
+        },
+        {
+          "caller": "chat_local_project_reply",
+          "callee": "implode",
+          "lineNumber": 568
+        },
+        {
+          "caller": "chat_local_project_reply",
+          "callee": "empty",
+          "lineNumber": 569
+        },
+        {
+          "caller": "chat_local_project_reply",
+          "callee": "array_slice",
+          "lineNumber": 571
+        },
+        {
+          "caller": "chat_local_project_reply",
+          "callee": "empty",
+          "lineNumber": 572
+        },
+        {
+          "caller": "chat_local_project_reply",
+          "callee": "chat_money",
+          "lineNumber": 573
+        },
+        {
+          "caller": "chat_local_project_reply",
+          "callee": "implode",
+          "lineNumber": 576
+        },
+        {
+          "caller": "chat_local_project_reply",
+          "callee": "empty",
+          "lineNumber": 579
+        },
+        {
+          "caller": "chat_local_project_reply",
+          "callee": "implode",
+          "lineNumber": 584
+        },
+        {
+          "caller": "chat_local_project_reply",
+          "callee": "empty",
+          "lineNumber": 587
+        },
+        {
+          "caller": "chat_local_project_reply",
+          "callee": "empty",
+          "lineNumber": 590
+        },
+        {
+          "caller": "chat_local_project_reply",
+          "callee": "implode",
+          "lineNumber": 593
+        },
+        {
+          "caller": "chat_local_project_reply",
+          "callee": "empty",
+          "lineNumber": 596
+        },
+        {
+          "caller": "chat_local_project_reply",
+          "callee": "count",
+          "lineNumber": 604
+        },
+        {
+          "caller": "chat_local_project_reply",
+          "callee": "empty",
+          "lineNumber": 606
+        },
+        {
+          "caller": "chat_local_project_reply",
+          "callee": "chat_money",
+          "lineNumber": 608
+        },
+        {
+          "caller": "chat_local_project_reply",
+          "callee": "chat_money",
+          "lineNumber": 608
+        },
+        {
+          "caller": "chat_local_project_reply",
+          "callee": "chat_money",
+          "lineNumber": 610
+        },
+        {
+          "caller": "chat_local_project_reply",
+          "callee": "implode",
+          "lineNumber": 616
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_prior_catalog_query",
+          "lineNumber": 620
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_is_category_intent",
+          "lineNumber": 621
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_is_vendor_intent",
+          "lineNumber": 622
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_is_material_price_intent",
+          "lineNumber": 623
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_extract_volume_cm3",
+          "lineNumber": 624
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "preg_match",
+          "lineNumber": 624
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_is_product_intent",
+          "lineNumber": 625
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "preg_match",
+          "lineNumber": 628
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_is_catalog_followup",
+          "lineNumber": 629
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "preg_match",
+          "lineNumber": 631
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_is_3d_topic",
+          "lineNumber": 638
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "preg_match",
+          "lineNumber": 638
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_search_products",
+          "lineNumber": 639
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_budget_range",
+          "lineNumber": 646
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_budget_range",
+          "lineNumber": 648
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_keywords",
+          "lineNumber": 653
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "preg_match",
+          "lineNumber": 653
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_public_product",
+          "lineNumber": 654
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_search_products",
+          "lineNumber": 655
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_format_products",
+          "lineNumber": 656
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_public_categories",
+          "lineNumber": 661
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_public_vendors",
+          "lineNumber": 664
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_public_materials",
+          "lineNumber": 667
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_build_cost_estimate",
+          "lineNumber": 669
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "empty",
+          "lineNumber": 677
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "empty",
+          "lineNumber": 677
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "empty",
+          "lineNumber": 678
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "empty",
+          "lineNumber": 678
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "empty",
+          "lineNumber": 679
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_ai_answer",
+          "lineNumber": 683
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_local_project_reply",
+          "lineNumber": 688
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_ai_answer",
+          "lineNumber": 693
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_is_3d_topic",
+          "lineNumber": 697
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_faq_reply",
+          "lineNumber": 704
+        },
+        {
+          "caller": "chat_reply",
+          "callee": "chat_ai_state",
+          "lineNumber": 705
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 34,
+        "functionCount": 34,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/helpers.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 104,
+      "nonEmptyLines": 103,
+      "functions": [
+        {
+          "name": "h",
+          "startLine": 5,
+          "endLine": 5,
+          "params": [
+            "$v"
+          ]
+        },
+        {
+          "name": "url",
+          "startLine": 6,
+          "endLine": 12,
+          "params": [
+            "$page",
+            "$params"
+          ]
+        },
+        {
+          "name": "go",
+          "startLine": 13,
+          "endLine": 17,
+          "params": [
+            "$page",
+            "$params"
+          ]
+        },
+        {
+          "name": "money",
+          "startLine": 18,
+          "endLine": 18,
+          "params": [
+            "$n"
+          ]
+        },
+        {
+          "name": "dball",
+          "startLine": 19,
+          "endLine": 19,
+          "params": [
+            "$sql",
+            "$args"
+          ]
+        },
+        {
+          "name": "dbone",
+          "startLine": 20,
+          "endLine": 20,
+          "params": [
+            "$sql",
+            "$args"
+          ]
+        },
+        {
+          "name": "execsql",
+          "startLine": 21,
+          "endLine": 21,
+          "params": [
+            "$sql",
+            "$args"
+          ]
+        },
+        {
+          "name": "csrf_token",
+          "startLine": 22,
+          "endLine": 22,
+          "params": []
+        },
+        {
+          "name": "csrf_field",
+          "startLine": 23,
+          "endLine": 23,
+          "params": []
+        },
+        {
+          "name": "check_csrf",
+          "startLine": 24,
+          "endLine": 24,
+          "params": []
+        },
+        {
+          "name": "flash",
+          "startLine": 25,
+          "endLine": 25,
+          "params": [
+            "$msg",
+            "$type"
+          ]
+        },
+        {
+          "name": "positive_int",
+          "startLine": 26,
+          "endLine": 26,
+          "params": [
+            "$v",
+            "$max"
+          ]
+        },
+        {
+          "name": "safe_price",
+          "startLine": 27,
+          "endLine": 30,
+          "params": [
+            "$v"
+          ]
+        },
+        {
+          "name": "cart_count",
+          "startLine": 31,
+          "endLine": 31,
+          "params": []
+        },
+        {
+          "name": "order_status_label",
+          "startLine": 32,
+          "endLine": 35,
+          "params": [
+            "$s"
+          ]
+        },
+        {
+          "name": "utf8_len",
+          "startLine": 36,
+          "endLine": 40,
+          "params": [
+            "$s"
+          ]
+        },
+        {
+          "name": "admin_like_escape",
+          "startLine": 41,
+          "endLine": 43,
+          "params": [
+            "$term"
+          ]
+        },
+        {
+          "name": "admin_paginate",
+          "startLine": 44,
+          "endLine": 63,
+          "params": [
+            "$countSql",
+            "$dataSql",
+            "$params",
+            "$page",
+            "$perPage"
+          ]
+        },
+        {
+          "name": "render_pagination",
+          "startLine": 64,
+          "endLine": 94,
+          "params": [
+            "$route",
+            "$pager",
+            "$params",
+            "$param"
+          ]
+        },
+        {
+          "name": "upload_image",
+          "startLine": 95,
+          "endLine": 104,
+          "params": [
+            "$name"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "h",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "url",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "go",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "money",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "dball",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "dbone",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "execsql",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "csrf_token",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "csrf_field",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "check_csrf",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "flash",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "positive_int",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "safe_price",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "cart_count",
+          "line": 31,
+          "isDefault": false
+        },
+        {
+          "name": "order_status_label",
+          "line": 32,
+          "isDefault": false
+        },
+        {
+          "name": "utf8_len",
+          "line": 36,
+          "isDefault": false
+        },
+        {
+          "name": "admin_like_escape",
+          "line": 41,
+          "isDefault": false
+        },
+        {
+          "name": "admin_paginate",
+          "line": 44,
+          "isDefault": false
+        },
+        {
+          "name": "render_pagination",
+          "line": 64,
+          "isDefault": false
+        },
+        {
+          "name": "upload_image",
+          "line": 95,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "h",
+          "callee": "htmlspecialchars",
+          "lineNumber": 5
+        },
+        {
+          "caller": "url",
+          "callee": "str_starts_with",
+          "lineNumber": 8
+        },
+        {
+          "caller": "url",
+          "callee": "http_build_query",
+          "lineNumber": 9
+        },
+        {
+          "caller": "url",
+          "callee": "array_merge",
+          "lineNumber": 9
+        },
+        {
+          "caller": "url",
+          "callee": "substr",
+          "lineNumber": 9
+        },
+        {
+          "caller": "url",
+          "callee": "http_build_query",
+          "lineNumber": 11
+        },
+        {
+          "caller": "url",
+          "callee": "array_merge",
+          "lineNumber": 11
+        },
+        {
+          "caller": "go",
+          "callee": "isset",
+          "lineNumber": 14
+        },
+        {
+          "caller": "go",
+          "callee": "header",
+          "lineNumber": 15
+        },
+        {
+          "caller": "go",
+          "callee": "url",
+          "lineNumber": 15
+        },
+        {
+          "caller": "money",
+          "callee": "number_format",
+          "lineNumber": 18
+        },
+        {
+          "caller": "dball",
+          "callee": "$pdo->prepare",
+          "lineNumber": 19
+        },
+        {
+          "caller": "dball",
+          "callee": "$s->execute",
+          "lineNumber": 19
+        },
+        {
+          "caller": "dball",
+          "callee": "$s->fetchAll",
+          "lineNumber": 19
+        },
+        {
+          "caller": "dbone",
+          "callee": "$pdo->prepare",
+          "lineNumber": 20
+        },
+        {
+          "caller": "dbone",
+          "callee": "$s->execute",
+          "lineNumber": 20
+        },
+        {
+          "caller": "dbone",
+          "callee": "$s->fetch",
+          "lineNumber": 20
+        },
+        {
+          "caller": "execsql",
+          "callee": "$pdo->prepare",
+          "lineNumber": 21
+        },
+        {
+          "caller": "execsql",
+          "callee": "$s->execute",
+          "lineNumber": 21
+        },
+        {
+          "caller": "execsql",
+          "callee": "$s->rowCount",
+          "lineNumber": 21
+        },
+        {
+          "caller": "csrf_token",
+          "callee": "bin2hex",
+          "lineNumber": 22
+        },
+        {
+          "caller": "csrf_token",
+          "callee": "random_bytes",
+          "lineNumber": 22
+        },
+        {
+          "caller": "csrf_field",
+          "callee": "h",
+          "lineNumber": 23
+        },
+        {
+          "caller": "csrf_field",
+          "callee": "csrf_token",
+          "lineNumber": 23
+        },
+        {
+          "caller": "check_csrf",
+          "callee": "is_string",
+          "lineNumber": 24
+        },
+        {
+          "caller": "check_csrf",
+          "callee": "hash_equals",
+          "lineNumber": 24
+        },
+        {
+          "caller": "check_csrf",
+          "callee": "csrf_token",
+          "lineNumber": 24
+        },
+        {
+          "caller": "positive_int",
+          "callee": "filter_var",
+          "lineNumber": 26
+        },
+        {
+          "caller": "safe_price",
+          "callee": "is_string",
+          "lineNumber": 28
+        },
+        {
+          "caller": "safe_price",
+          "callee": "preg_match",
+          "lineNumber": 28
+        },
+        {
+          "caller": "safe_price",
+          "callee": "filter_var",
+          "lineNumber": 29
+        },
+        {
+          "caller": "cart_count",
+          "callee": "array_sum",
+          "lineNumber": 31
+        },
+        {
+          "caller": "cart_count",
+          "callee": "array_map",
+          "lineNumber": 31
+        },
+        {
+          "caller": "order_status_label",
+          "callee": "function_exists",
+          "lineNumber": 33
+        },
+        {
+          "caller": "order_status_label",
+          "callee": "admin_status_meta",
+          "lineNumber": 33
+        },
+        {
+          "caller": "utf8_len",
+          "callee": "function_exists",
+          "lineNumber": 37
+        },
+        {
+          "caller": "utf8_len",
+          "callee": "mb_strlen",
+          "lineNumber": 37
+        },
+        {
+          "caller": "utf8_len",
+          "callee": "preg_match_all",
+          "lineNumber": 38
+        },
+        {
+          "caller": "utf8_len",
+          "callee": "strlen",
+          "lineNumber": 39
+        },
+        {
+          "caller": "admin_like_escape",
+          "callee": "str_replace",
+          "lineNumber": 42
+        },
+        {
+          "caller": "admin_paginate",
+          "callee": "max",
+          "lineNumber": 46
+        },
+        {
+          "caller": "admin_paginate",
+          "callee": "min",
+          "lineNumber": 46
+        },
+        {
+          "caller": "admin_paginate",
+          "callee": "$pdo->prepare",
+          "lineNumber": 47
+        },
+        {
+          "caller": "admin_paginate",
+          "callee": "$countStmt->execute",
+          "lineNumber": 48
+        },
+        {
+          "caller": "admin_paginate",
+          "callee": "$countStmt->fetchColumn",
+          "lineNumber": 49
+        },
+        {
+          "caller": "admin_paginate",
+          "callee": "max",
+          "lineNumber": 50
+        },
+        {
+          "caller": "admin_paginate",
+          "callee": "ceil",
+          "lineNumber": 50
+        },
+        {
+          "caller": "admin_paginate",
+          "callee": "max",
+          "lineNumber": 51
+        },
+        {
+          "caller": "admin_paginate",
+          "callee": "min",
+          "lineNumber": 51
+        },
+        {
+          "caller": "admin_paginate",
+          "callee": "$pdo->prepare",
+          "lineNumber": 54
+        },
+        {
+          "caller": "admin_paginate",
+          "callee": "$dataStmt->execute",
+          "lineNumber": 55
+        },
+        {
+          "caller": "admin_paginate",
+          "callee": "$dataStmt->fetchAll",
+          "lineNumber": 57
+        },
+        {
+          "caller": "render_pagination",
+          "callee": "max",
+          "lineNumber": 68
+        },
+        {
+          "caller": "render_pagination",
+          "callee": "min",
+          "lineNumber": 72
+        },
+        {
+          "caller": "render_pagination",
+          "callee": "h",
+          "lineNumber": 73
+        },
+        {
+          "caller": "render_pagination",
+          "callee": "url",
+          "lineNumber": 73
+        },
+        {
+          "caller": "render_pagination",
+          "callee": "array_merge",
+          "lineNumber": 73
+        },
+        {
+          "caller": "render_pagination",
+          "callee": "abs",
+          "lineNumber": 76
+        },
+        {
+          "caller": "upload_image",
+          "callee": "empty",
+          "lineNumber": 96
+        },
+        {
+          "caller": "upload_image",
+          "callee": "(new finfo(FILEINFO_MIME_TYPE))->file",
+          "lineNumber": 98
+        },
+        {
+          "caller": "upload_image",
+          "callee": "getimagesize",
+          "lineNumber": 100
+        },
+        {
+          "caller": "upload_image",
+          "callee": "bin2hex",
+          "lineNumber": 101
+        },
+        {
+          "caller": "upload_image",
+          "callee": "random_bytes",
+          "lineNumber": 101
+        },
+        {
+          "caller": "upload_image",
+          "callee": "move_uploaded_file",
+          "lineNumber": 102
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 20,
+        "functionCount": 20,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/repositories/analytics.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 161,
+      "nonEmptyLines": 153,
+      "functions": [
+        {
+          "name": "admin_safe_count",
+          "startLine": 4,
+          "endLine": 7,
+          "params": [
+            "$sql"
+          ]
+        },
+        {
+          "name": "admin_pending_counts",
+          "startLine": 8,
+          "endLine": 15,
+          "params": []
+        },
+        {
+          "name": "admin_overview",
+          "startLine": 16,
+          "endLine": 29,
+          "params": []
+        },
+        {
+          "name": "admin_completed_date_filter",
+          "startLine": 31,
+          "endLine": 45,
+          "params": [
+            "$range"
+          ]
+        },
+        {
+          "name": "admin_revenue_summary",
+          "startLine": 47,
+          "endLine": 60,
+          "params": [
+            "$range"
+          ]
+        },
+        {
+          "name": "admin_today_sales",
+          "startLine": 62,
+          "endLine": 90,
+          "params": []
+        },
+        {
+          "name": "revenue_series",
+          "startLine": 92,
+          "endLine": 109,
+          "params": [
+            "$period",
+            "$range"
+          ]
+        },
+        {
+          "name": "rank_shops",
+          "startLine": 111,
+          "endLine": 126,
+          "params": [
+            "$sort",
+            "$lowest",
+            "$range"
+          ]
+        },
+        {
+          "name": "rank_customers",
+          "startLine": 128,
+          "endLine": 136,
+          "params": [
+            "$range"
+          ]
+        },
+        {
+          "name": "admin_dashboard_revenue",
+          "startLine": 140,
+          "endLine": 161,
+          "params": [
+            "$now",
+            "$months"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "admin_safe_count",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "admin_pending_counts",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "admin_overview",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "admin_completed_date_filter",
+          "line": 31,
+          "isDefault": false
+        },
+        {
+          "name": "admin_revenue_summary",
+          "line": 47,
+          "isDefault": false
+        },
+        {
+          "name": "admin_today_sales",
+          "line": 62,
+          "isDefault": false
+        },
+        {
+          "name": "revenue_series",
+          "line": 92,
+          "isDefault": false
+        },
+        {
+          "name": "rank_shops",
+          "line": 111,
+          "isDefault": false
+        },
+        {
+          "name": "rank_customers",
+          "line": 128,
+          "isDefault": false
+        },
+        {
+          "name": "admin_dashboard_revenue",
+          "line": 140,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "admin_safe_count",
+          "callee": "dbone",
+          "lineNumber": 5
+        },
+        {
+          "caller": "admin_pending_counts",
+          "callee": "admin_safe_count",
+          "lineNumber": 10
+        },
+        {
+          "caller": "admin_pending_counts",
+          "callee": "admin_safe_count",
+          "lineNumber": 11
+        },
+        {
+          "caller": "admin_pending_counts",
+          "callee": "admin_safe_count",
+          "lineNumber": 12
+        },
+        {
+          "caller": "admin_pending_counts",
+          "callee": "admin_safe_count",
+          "lineNumber": 13
+        },
+        {
+          "caller": "admin_overview",
+          "callee": "admin_pending_counts",
+          "lineNumber": 17
+        },
+        {
+          "caller": "admin_overview",
+          "callee": "dbone",
+          "lineNumber": 19
+        },
+        {
+          "caller": "admin_overview",
+          "callee": "dbone",
+          "lineNumber": 20
+        },
+        {
+          "caller": "admin_overview",
+          "callee": "dbone",
+          "lineNumber": 21
+        },
+        {
+          "caller": "admin_overview",
+          "callee": "dbone",
+          "lineNumber": 22
+        },
+        {
+          "caller": "admin_overview",
+          "callee": "dbone",
+          "lineNumber": 23
+        },
+        {
+          "caller": "admin_completed_date_filter",
+          "callee": "isset",
+          "lineNumber": 36
+        },
+        {
+          "caller": "admin_completed_date_filter",
+          "callee": "isset",
+          "lineNumber": 40
+        },
+        {
+          "caller": "admin_revenue_summary",
+          "callee": "admin_completed_date_filter",
+          "lineNumber": 49
+        },
+        {
+          "caller": "admin_revenue_summary",
+          "callee": "dbone",
+          "lineNumber": 50
+        },
+        {
+          "caller": "admin_revenue_summary",
+          "callee": "dbone",
+          "lineNumber": 52
+        },
+        {
+          "caller": "admin_today_sales",
+          "callee": "dbone",
+          "lineNumber": 65
+        },
+        {
+          "caller": "admin_today_sales",
+          "callee": "dbone",
+          "lineNumber": 70
+        },
+        {
+          "caller": "admin_today_sales",
+          "callee": "dbone",
+          "lineNumber": 75
+        },
+        {
+          "caller": "admin_today_sales",
+          "callee": "date",
+          "lineNumber": 82
+        },
+        {
+          "caller": "admin_today_sales",
+          "callee": "date",
+          "lineNumber": 88
+        },
+        {
+          "caller": "revenue_series",
+          "callee": "admin_completed_date_filter",
+          "lineNumber": 104
+        },
+        {
+          "caller": "revenue_series",
+          "callee": "array_reverse",
+          "lineNumber": 105
+        },
+        {
+          "caller": "revenue_series",
+          "callee": "dball",
+          "lineNumber": 105
+        },
+        {
+          "caller": "rank_shops",
+          "callee": "admin_completed_date_filter",
+          "lineNumber": 115
+        },
+        {
+          "caller": "rank_shops",
+          "callee": "dball",
+          "lineNumber": 116
+        },
+        {
+          "caller": "rank_customers",
+          "callee": "admin_completed_date_filter",
+          "lineNumber": 130
+        },
+        {
+          "caller": "rank_customers",
+          "callee": "dball",
+          "lineNumber": 131
+        },
+        {
+          "caller": "admin_dashboard_revenue",
+          "callee": "$now->modify('first day of this month')->setTime",
+          "lineNumber": 142
+        },
+        {
+          "caller": "admin_dashboard_revenue",
+          "callee": "$now->modify",
+          "lineNumber": 142
+        },
+        {
+          "caller": "admin_dashboard_revenue",
+          "callee": "$month->modify",
+          "lineNumber": 143
+        },
+        {
+          "caller": "admin_dashboard_revenue",
+          "callee": "array_column",
+          "lineNumber": 144
+        },
+        {
+          "caller": "admin_dashboard_revenue",
+          "callee": "revenue_series",
+          "lineNumber": 144
+        },
+        {
+          "caller": "admin_dashboard_revenue",
+          "callee": "$start->format",
+          "lineNumber": 145
+        },
+        {
+          "caller": "admin_dashboard_revenue",
+          "callee": "$now->format",
+          "lineNumber": 146
+        },
+        {
+          "caller": "admin_dashboard_revenue",
+          "callee": "$start->modify",
+          "lineNumber": 151
+        },
+        {
+          "caller": "admin_dashboard_revenue",
+          "callee": "$date->format",
+          "lineNumber": 152
+        },
+        {
+          "caller": "admin_dashboard_revenue",
+          "callee": "$date->format",
+          "lineNumber": 154
+        },
+        {
+          "caller": "admin_dashboard_revenue",
+          "callee": "$date->format",
+          "lineNumber": 155
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 10,
+        "functionCount": 10,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/repositories/categories.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 87,
+      "nonEmptyLines": 83,
+      "functions": [
+        {
+          "name": "admin_categories_paginated",
+          "startLine": 5,
+          "endLine": 39,
+          "params": [
+            "$filters",
+            "$page",
+            "$perPage"
+          ]
+        },
+        {
+          "name": "admin_category_find",
+          "startLine": 41,
+          "endLine": 51,
+          "params": [
+            "$id"
+          ]
+        },
+        {
+          "name": "admin_category_products",
+          "startLine": 53,
+          "endLine": 66,
+          "params": [
+            "$categoryId",
+            "$limit"
+          ]
+        },
+        {
+          "name": "admin_category_detail",
+          "startLine": 68,
+          "endLine": 87,
+          "params": [
+            "$id"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "admin_categories_paginated",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "admin_category_find",
+          "line": 41,
+          "isDefault": false
+        },
+        {
+          "name": "admin_category_products",
+          "line": 53,
+          "isDefault": false
+        },
+        {
+          "name": "admin_category_detail",
+          "line": 68,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "admin_categories_paginated",
+          "callee": "trim",
+          "lineNumber": 9
+        },
+        {
+          "caller": "admin_categories_paginated",
+          "callee": "admin_like_escape",
+          "lineNumber": 11
+        },
+        {
+          "caller": "admin_categories_paginated",
+          "callee": "ctype_digit",
+          "lineNumber": 12
+        },
+        {
+          "caller": "admin_categories_paginated",
+          "callee": "array_push",
+          "lineNumber": 14
+        },
+        {
+          "caller": "admin_categories_paginated",
+          "callee": "array_push",
+          "lineNumber": 17
+        },
+        {
+          "caller": "admin_categories_paginated",
+          "callee": "trim",
+          "lineNumber": 20
+        },
+        {
+          "caller": "admin_categories_paginated",
+          "callee": "implode",
+          "lineNumber": 26
+        },
+        {
+          "caller": "admin_categories_paginated",
+          "callee": "admin_paginate",
+          "lineNumber": 38
+        },
+        {
+          "caller": "admin_category_find",
+          "callee": "dbone",
+          "lineNumber": 43
+        },
+        {
+          "caller": "admin_category_products",
+          "callee": "max",
+          "lineNumber": 55
+        },
+        {
+          "caller": "admin_category_products",
+          "callee": "min",
+          "lineNumber": 55
+        },
+        {
+          "caller": "admin_category_products",
+          "callee": "dball",
+          "lineNumber": 56
+        },
+        {
+          "caller": "admin_category_detail",
+          "callee": "dbone",
+          "lineNumber": 73
+        },
+        {
+          "caller": "admin_category_detail",
+          "callee": "admin_category_products",
+          "lineNumber": 85
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/repositories/orders.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 80,
+      "nonEmptyLines": 74,
+      "functions": [
+        {
+          "name": "customer_orders",
+          "startLine": 4,
+          "endLine": 4,
+          "params": [
+            "$uid"
+          ]
+        },
+        {
+          "name": "customer_orders_paginated",
+          "startLine": 5,
+          "endLine": 8,
+          "params": [
+            "$uid",
+            "$page",
+            "$perPage"
+          ]
+        },
+        {
+          "name": "vendor_orders",
+          "startLine": 9,
+          "endLine": 9,
+          "params": [
+            "$vendor"
+          ]
+        },
+        {
+          "name": "order_items",
+          "startLine": 10,
+          "endLine": 10,
+          "params": [
+            "$order"
+          ]
+        },
+        {
+          "name": "admin_orders_paginated",
+          "startLine": 12,
+          "endLine": 52,
+          "params": [
+            "$filters",
+            "$page",
+            "$perPage"
+          ]
+        },
+        {
+          "name": "admin_dashboard_orders",
+          "startLine": 54,
+          "endLine": 63,
+          "params": [
+            "$page"
+          ]
+        },
+        {
+          "name": "admin_order_filter_shops",
+          "startLine": 65,
+          "endLine": 67,
+          "params": []
+        },
+        {
+          "name": "admin_order_find",
+          "startLine": 69,
+          "endLine": 71,
+          "params": [
+            "$id"
+          ]
+        },
+        {
+          "name": "admin_recent_orders",
+          "startLine": 73,
+          "endLine": 76,
+          "params": [
+            "$limit"
+          ]
+        },
+        {
+          "name": "admin_order_status_counts",
+          "startLine": 78,
+          "endLine": 80,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "customer_orders",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "customer_orders_paginated",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "vendor_orders",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "order_items",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "admin_orders_paginated",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "admin_dashboard_orders",
+          "line": 54,
+          "isDefault": false
+        },
+        {
+          "name": "admin_order_filter_shops",
+          "line": 65,
+          "isDefault": false
+        },
+        {
+          "name": "admin_order_find",
+          "line": 69,
+          "isDefault": false
+        },
+        {
+          "name": "admin_recent_orders",
+          "line": 73,
+          "isDefault": false
+        },
+        {
+          "name": "admin_order_status_counts",
+          "line": 78,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "customer_orders",
+          "callee": "dball",
+          "lineNumber": 4
+        },
+        {
+          "caller": "customer_orders_paginated",
+          "callee": "admin_paginate",
+          "lineNumber": 7
+        },
+        {
+          "caller": "vendor_orders",
+          "callee": "dball",
+          "lineNumber": 9
+        },
+        {
+          "caller": "order_items",
+          "callee": "dball",
+          "lineNumber": 10
+        },
+        {
+          "caller": "admin_orders_paginated",
+          "callee": "trim",
+          "lineNumber": 15
+        },
+        {
+          "caller": "admin_orders_paginated",
+          "callee": "admin_like_escape",
+          "lineNumber": 17
+        },
+        {
+          "caller": "admin_orders_paginated",
+          "callee": "ctype_digit",
+          "lineNumber": 18
+        },
+        {
+          "caller": "admin_orders_paginated",
+          "callee": "array_push",
+          "lineNumber": 20
+        },
+        {
+          "caller": "admin_orders_paginated",
+          "callee": "array_push",
+          "lineNumber": 23
+        },
+        {
+          "caller": "admin_orders_paginated",
+          "callee": "trim",
+          "lineNumber": 26
+        },
+        {
+          "caller": "admin_orders_paginated",
+          "callee": "in_array",
+          "lineNumber": 27
+        },
+        {
+          "caller": "admin_orders_paginated",
+          "callee": "trim",
+          "lineNumber": 31
+        },
+        {
+          "caller": "admin_orders_paginated",
+          "callee": "in_array",
+          "lineNumber": 32
+        },
+        {
+          "caller": "admin_orders_paginated",
+          "callee": "filter_var",
+          "lineNumber": 36
+        },
+        {
+          "caller": "admin_orders_paginated",
+          "callee": "isset",
+          "lineNumber": 42
+        },
+        {
+          "caller": "admin_orders_paginated",
+          "callee": "implode",
+          "lineNumber": 47
+        },
+        {
+          "caller": "admin_orders_paginated",
+          "callee": "admin_paginate",
+          "lineNumber": 51
+        },
+        {
+          "caller": "admin_dashboard_orders",
+          "callee": "admin_paginate",
+          "lineNumber": 55
+        },
+        {
+          "caller": "admin_order_filter_shops",
+          "callee": "dball",
+          "lineNumber": 66
+        },
+        {
+          "caller": "admin_order_find",
+          "callee": "dbone",
+          "lineNumber": 70
+        },
+        {
+          "caller": "admin_recent_orders",
+          "callee": "max",
+          "lineNumber": 74
+        },
+        {
+          "caller": "admin_recent_orders",
+          "callee": "min",
+          "lineNumber": 74
+        },
+        {
+          "caller": "admin_recent_orders",
+          "callee": "dball",
+          "lineNumber": 75
+        },
+        {
+          "caller": "admin_order_status_counts",
+          "callee": "dball",
+          "lineNumber": 79
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 10,
+        "functionCount": 10,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/repositories/payouts.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 111,
+      "nonEmptyLines": 105,
+      "functions": [
+        {
+          "name": "admin_pending_settlement_orders",
+          "startLine": 5,
+          "endLine": 17,
+          "params": [
+            "$limit"
+          ]
+        },
+        {
+          "name": "admin_pending_settlement_orders_paginated",
+          "startLine": 19,
+          "endLine": 33,
+          "params": [
+            "$page",
+            "$perPage"
+          ]
+        },
+        {
+          "name": "admin_payouts_paginated",
+          "startLine": 35,
+          "endLine": 60,
+          "params": [
+            "$filters",
+            "$page",
+            "$perPage"
+          ]
+        },
+        {
+          "name": "admin_wallet_withdrawals_paginated",
+          "startLine": 62,
+          "endLine": 87,
+          "params": [
+            "$filters",
+            "$page",
+            "$perPage"
+          ]
+        },
+        {
+          "name": "admin_payout_find",
+          "startLine": 89,
+          "endLine": 99,
+          "params": [
+            "$id"
+          ]
+        },
+        {
+          "name": "admin_wallet_withdrawal_find",
+          "startLine": 101,
+          "endLine": 111,
+          "params": [
+            "$id"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "admin_pending_settlement_orders",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "admin_pending_settlement_orders_paginated",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "admin_payouts_paginated",
+          "line": 35,
+          "isDefault": false
+        },
+        {
+          "name": "admin_wallet_withdrawals_paginated",
+          "line": 62,
+          "isDefault": false
+        },
+        {
+          "name": "admin_payout_find",
+          "line": 89,
+          "isDefault": false
+        },
+        {
+          "name": "admin_wallet_withdrawal_find",
+          "line": 101,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "admin_pending_settlement_orders",
+          "callee": "max",
+          "lineNumber": 7
+        },
+        {
+          "caller": "admin_pending_settlement_orders",
+          "callee": "min",
+          "lineNumber": 7
+        },
+        {
+          "caller": "admin_pending_settlement_orders",
+          "callee": "dball",
+          "lineNumber": 8
+        },
+        {
+          "caller": "admin_pending_settlement_orders_paginated",
+          "callee": "admin_paginate",
+          "lineNumber": 26
+        },
+        {
+          "caller": "admin_payouts_paginated",
+          "callee": "trim",
+          "lineNumber": 39
+        },
+        {
+          "caller": "admin_payouts_paginated",
+          "callee": "admin_like_escape",
+          "lineNumber": 41
+        },
+        {
+          "caller": "admin_payouts_paginated",
+          "callee": "ctype_digit",
+          "lineNumber": 42
+        },
+        {
+          "caller": "admin_payouts_paginated",
+          "callee": "array_push",
+          "lineNumber": 44
+        },
+        {
+          "caller": "admin_payouts_paginated",
+          "callee": "array_push",
+          "lineNumber": 47
+        },
+        {
+          "caller": "admin_payouts_paginated",
+          "callee": "trim",
+          "lineNumber": 50
+        },
+        {
+          "caller": "admin_payouts_paginated",
+          "callee": "in_array",
+          "lineNumber": 51
+        },
+        {
+          "caller": "admin_payouts_paginated",
+          "callee": "implode",
+          "lineNumber": 55
+        },
+        {
+          "caller": "admin_payouts_paginated",
+          "callee": "admin_paginate",
+          "lineNumber": 59
+        },
+        {
+          "caller": "admin_wallet_withdrawals_paginated",
+          "callee": "trim",
+          "lineNumber": 66
+        },
+        {
+          "caller": "admin_wallet_withdrawals_paginated",
+          "callee": "admin_like_escape",
+          "lineNumber": 68
+        },
+        {
+          "caller": "admin_wallet_withdrawals_paginated",
+          "callee": "ctype_digit",
+          "lineNumber": 69
+        },
+        {
+          "caller": "admin_wallet_withdrawals_paginated",
+          "callee": "array_push",
+          "lineNumber": 71
+        },
+        {
+          "caller": "admin_wallet_withdrawals_paginated",
+          "callee": "array_push",
+          "lineNumber": 74
+        },
+        {
+          "caller": "admin_wallet_withdrawals_paginated",
+          "callee": "trim",
+          "lineNumber": 77
+        },
+        {
+          "caller": "admin_wallet_withdrawals_paginated",
+          "callee": "in_array",
+          "lineNumber": 78
+        },
+        {
+          "caller": "admin_wallet_withdrawals_paginated",
+          "callee": "implode",
+          "lineNumber": 82
+        },
+        {
+          "caller": "admin_wallet_withdrawals_paginated",
+          "callee": "admin_paginate",
+          "lineNumber": 86
+        },
+        {
+          "caller": "admin_payout_find",
+          "callee": "dbone",
+          "lineNumber": 91
+        },
+        {
+          "caller": "admin_wallet_withdrawal_find",
+          "callee": "dbone",
+          "lineNumber": 103
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 6,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/repositories/products.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 115,
+      "nonEmptyLines": 108,
+      "functions": [
+        {
+          "name": "categories",
+          "startLine": 4,
+          "endLine": 4,
+          "params": [
+            "$active"
+          ]
+        },
+        {
+          "name": "public_products",
+          "startLine": 5,
+          "endLine": 10,
+          "params": [
+            "$cat",
+            "$keyword",
+            "$limit"
+          ]
+        },
+        {
+          "name": "public_products_paginated",
+          "startLine": 11,
+          "endLine": 21,
+          "params": [
+            "$cat",
+            "$keyword",
+            "$page",
+            "$perPage"
+          ]
+        },
+        {
+          "name": "public_product",
+          "startLine": 22,
+          "endLine": 24,
+          "params": [
+            "$id"
+          ]
+        },
+        {
+          "name": "vendor_products",
+          "startLine": 25,
+          "endLine": 25,
+          "params": [
+            "$vendor"
+          ]
+        },
+        {
+          "name": "all_products_admin",
+          "startLine": 26,
+          "endLine": 26,
+          "params": []
+        },
+        {
+          "name": "all_vendor_materials",
+          "startLine": 27,
+          "endLine": 27,
+          "params": []
+        },
+        {
+          "name": "admin_products_paginated",
+          "startLine": 29,
+          "endLine": 71,
+          "params": [
+            "$filters",
+            "$page",
+            "$perPage"
+          ]
+        },
+        {
+          "name": "admin_product_trash_count",
+          "startLine": 73,
+          "endLine": 75,
+          "params": []
+        },
+        {
+          "name": "admin_product_find",
+          "startLine": 77,
+          "endLine": 79,
+          "params": [
+            "$id",
+            "$includeDeleted"
+          ]
+        },
+        {
+          "name": "admin_product_filter_shops",
+          "startLine": 81,
+          "endLine": 83,
+          "params": []
+        },
+        {
+          "name": "admin_product_filter_categories",
+          "startLine": 85,
+          "endLine": 87,
+          "params": []
+        },
+        {
+          "name": "admin_pending_products_preview",
+          "startLine": 89,
+          "endLine": 92,
+          "params": [
+            "$limit"
+          ]
+        },
+        {
+          "name": "admin_product_detail",
+          "startLine": 94,
+          "endLine": 115,
+          "params": [
+            "$id"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "categories",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "public_products",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "public_products_paginated",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "public_product",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "vendor_products",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "all_products_admin",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "all_vendor_materials",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "admin_products_paginated",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "admin_product_trash_count",
+          "line": 73,
+          "isDefault": false
+        },
+        {
+          "name": "admin_product_find",
+          "line": 77,
+          "isDefault": false
+        },
+        {
+          "name": "admin_product_filter_shops",
+          "line": 81,
+          "isDefault": false
+        },
+        {
+          "name": "admin_product_filter_categories",
+          "line": 85,
+          "isDefault": false
+        },
+        {
+          "name": "admin_pending_products_preview",
+          "line": 89,
+          "isDefault": false
+        },
+        {
+          "name": "admin_product_detail",
+          "line": 94,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "categories",
+          "callee": "dball",
+          "lineNumber": 4
+        },
+        {
+          "caller": "public_products",
+          "callee": "dball",
+          "lineNumber": 9
+        },
+        {
+          "caller": "public_products_paginated",
+          "callee": "admin_paginate",
+          "lineNumber": 16
+        },
+        {
+          "caller": "public_product",
+          "callee": "dbone",
+          "lineNumber": 23
+        },
+        {
+          "caller": "vendor_products",
+          "callee": "dball",
+          "lineNumber": 25
+        },
+        {
+          "caller": "all_products_admin",
+          "callee": "admin_products_paginated",
+          "lineNumber": 26
+        },
+        {
+          "caller": "all_vendor_materials",
+          "callee": "dball",
+          "lineNumber": 27
+        },
+        {
+          "caller": "admin_products_paginated",
+          "callee": "trim",
+          "lineNumber": 30
+        },
+        {
+          "caller": "admin_products_paginated",
+          "callee": "empty",
+          "lineNumber": 31
+        },
+        {
+          "caller": "admin_products_paginated",
+          "callee": "trim",
+          "lineNumber": 34
+        },
+        {
+          "caller": "admin_products_paginated",
+          "callee": "admin_like_escape",
+          "lineNumber": 36
+        },
+        {
+          "caller": "admin_products_paginated",
+          "callee": "ctype_digit",
+          "lineNumber": 37
+        },
+        {
+          "caller": "admin_products_paginated",
+          "callee": "array_push",
+          "lineNumber": 39
+        },
+        {
+          "caller": "admin_products_paginated",
+          "callee": "array_push",
+          "lineNumber": 42
+        },
+        {
+          "caller": "admin_products_paginated",
+          "callee": "in_array",
+          "lineNumber": 45
+        },
+        {
+          "caller": "admin_products_paginated",
+          "callee": "filter_var",
+          "lineNumber": 49
+        },
+        {
+          "caller": "admin_products_paginated",
+          "callee": "filter_var",
+          "lineNumber": 54
+        },
+        {
+          "caller": "admin_products_paginated",
+          "callee": "implode",
+          "lineNumber": 59
+        },
+        {
+          "caller": "admin_products_paginated",
+          "callee": "admin_paginate",
+          "lineNumber": 70
+        },
+        {
+          "caller": "admin_product_trash_count",
+          "callee": "dbone",
+          "lineNumber": 74
+        },
+        {
+          "caller": "admin_product_find",
+          "callee": "dbone",
+          "lineNumber": 78
+        },
+        {
+          "caller": "admin_product_filter_shops",
+          "callee": "dball",
+          "lineNumber": 82
+        },
+        {
+          "caller": "admin_product_filter_categories",
+          "callee": "dball",
+          "lineNumber": 86
+        },
+        {
+          "caller": "admin_pending_products_preview",
+          "callee": "max",
+          "lineNumber": 90
+        },
+        {
+          "caller": "admin_pending_products_preview",
+          "callee": "min",
+          "lineNumber": 90
+        },
+        {
+          "caller": "admin_pending_products_preview",
+          "callee": "dball",
+          "lineNumber": 91
+        },
+        {
+          "caller": "admin_product_detail",
+          "callee": "dbone",
+          "lineNumber": 98
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 14,
+        "functionCount": 14,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/repositories/sales_insights.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 168,
+      "nonEmptyLines": 162,
+      "functions": [
+        {
+          "name": "admin_product_sales_rank",
+          "startLine": 11,
+          "endLine": 35,
+          "params": [
+            "$ascending",
+            "$limit",
+            "$range"
+          ]
+        },
+        {
+          "name": "admin_normalize_place",
+          "startLine": 43,
+          "endLine": 61,
+          "params": [
+            "$value"
+          ]
+        },
+        {
+          "name": "admin_province_from_shipping_address",
+          "startLine": 63,
+          "endLine": 113,
+          "params": [
+            "$address"
+          ]
+        },
+        {
+          "name": "admin_location_sales_rank",
+          "startLine": 116,
+          "endLine": 158,
+          "params": [
+            "$limit",
+            "$range"
+          ]
+        },
+        {
+          "name": "admin_sales_insights",
+          "startLine": 161,
+          "endLine": 168,
+          "params": [
+            "$range"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "admin_product_sales_rank",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "admin_normalize_place",
+          "line": 43,
+          "isDefault": false
+        },
+        {
+          "name": "admin_province_from_shipping_address",
+          "line": 63,
+          "isDefault": false
+        },
+        {
+          "name": "admin_location_sales_rank",
+          "line": 116,
+          "isDefault": false
+        },
+        {
+          "name": "admin_sales_insights",
+          "line": 161,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "admin_product_sales_rank",
+          "callee": "max",
+          "lineNumber": 14
+        },
+        {
+          "caller": "admin_product_sales_rank",
+          "callee": "min",
+          "lineNumber": 14
+        },
+        {
+          "caller": "admin_product_sales_rank",
+          "callee": "admin_completed_date_filter",
+          "lineNumber": 15
+        },
+        {
+          "caller": "admin_product_sales_rank",
+          "callee": "dball",
+          "lineNumber": 16
+        },
+        {
+          "caller": "admin_normalize_place",
+          "callee": "preg_split",
+          "lineNumber": 55
+        },
+        {
+          "caller": "admin_normalize_place",
+          "callee": "strtolower",
+          "lineNumber": 59
+        },
+        {
+          "caller": "admin_normalize_place",
+          "callee": "strtr",
+          "lineNumber": 59
+        },
+        {
+          "caller": "admin_normalize_place",
+          "callee": "trim",
+          "lineNumber": 59
+        },
+        {
+          "caller": "admin_normalize_place",
+          "callee": "trim",
+          "lineNumber": 60
+        },
+        {
+          "caller": "admin_normalize_place",
+          "callee": "preg_replace",
+          "lineNumber": 60
+        },
+        {
+          "caller": "admin_province_from_shipping_address",
+          "callee": "admin_normalize_place",
+          "lineNumber": 84
+        },
+        {
+          "caller": "admin_province_from_shipping_address",
+          "callee": "uksort",
+          "lineNumber": 98
+        },
+        {
+          "caller": "admin_province_from_shipping_address",
+          "callee": "strlen",
+          "lineNumber": 98
+        },
+        {
+          "caller": "admin_province_from_shipping_address",
+          "callee": "strlen",
+          "lineNumber": 98
+        },
+        {
+          "caller": "admin_province_from_shipping_address",
+          "callee": "admin_normalize_place",
+          "lineNumber": 101
+        },
+        {
+          "caller": "admin_province_from_shipping_address",
+          "callee": "trim",
+          "lineNumber": 106
+        },
+        {
+          "caller": "admin_province_from_shipping_address",
+          "callee": "preg_replace",
+          "lineNumber": 106
+        },
+        {
+          "caller": "admin_province_from_shipping_address",
+          "callee": "str_ends_with",
+          "lineNumber": 108
+        },
+        {
+          "caller": "admin_location_sales_rank",
+          "callee": "max",
+          "lineNumber": 118
+        },
+        {
+          "caller": "admin_location_sales_rank",
+          "callee": "min",
+          "lineNumber": 118
+        },
+        {
+          "caller": "admin_location_sales_rank",
+          "callee": "admin_completed_date_filter",
+          "lineNumber": 123
+        },
+        {
+          "caller": "admin_location_sales_rank",
+          "callee": "dball",
+          "lineNumber": 124
+        },
+        {
+          "caller": "admin_location_sales_rank",
+          "callee": "admin_province_from_shipping_address",
+          "lineNumber": 132
+        },
+        {
+          "caller": "admin_location_sales_rank",
+          "callee": "isset",
+          "lineNumber": 138
+        },
+        {
+          "caller": "admin_location_sales_rank",
+          "callee": "array_values",
+          "lineNumber": 144
+        },
+        {
+          "caller": "admin_location_sales_rank",
+          "callee": "usort",
+          "lineNumber": 146
+        },
+        {
+          "caller": "admin_location_sales_rank",
+          "callee": "strcmp",
+          "lineNumber": 147
+        },
+        {
+          "caller": "admin_location_sales_rank",
+          "callee": "usort",
+          "lineNumber": 149
+        },
+        {
+          "caller": "admin_location_sales_rank",
+          "callee": "strcmp",
+          "lineNumber": 150
+        },
+        {
+          "caller": "admin_location_sales_rank",
+          "callee": "array_slice",
+          "lineNumber": 152
+        },
+        {
+          "caller": "admin_location_sales_rank",
+          "callee": "array_slice",
+          "lineNumber": 153
+        },
+        {
+          "caller": "admin_location_sales_rank",
+          "callee": "count",
+          "lineNumber": 156
+        },
+        {
+          "caller": "admin_sales_insights",
+          "callee": "admin_product_sales_rank",
+          "lineNumber": 164
+        },
+        {
+          "caller": "admin_sales_insights",
+          "callee": "admin_product_sales_rank",
+          "lineNumber": 165
+        },
+        {
+          "caller": "admin_sales_insights",
+          "callee": "admin_location_sales_rank",
+          "lineNumber": 166
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 5,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/repositories/users.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 142,
+      "nonEmptyLines": 136,
+      "functions": [
+        {
+          "name": "admin_users_paginated",
+          "startLine": 5,
+          "endLine": 53,
+          "params": [
+            "$filters",
+            "$page",
+            "$perPage"
+          ]
+        },
+        {
+          "name": "admin_user_find",
+          "startLine": 55,
+          "endLine": 61,
+          "params": [
+            "$id"
+          ]
+        },
+        {
+          "name": "admin_user_reference_counts",
+          "startLine": 63,
+          "endLine": 99,
+          "params": [
+            "$id"
+          ]
+        },
+        {
+          "name": "admin_user_detail",
+          "startLine": 101,
+          "endLine": 142,
+          "params": [
+            "$id"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "admin_users_paginated",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "admin_user_find",
+          "line": 55,
+          "isDefault": false
+        },
+        {
+          "name": "admin_user_reference_counts",
+          "line": 63,
+          "isDefault": false
+        },
+        {
+          "name": "admin_user_detail",
+          "line": 101,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "admin_users_paginated",
+          "callee": "trim",
+          "lineNumber": 9
+        },
+        {
+          "caller": "admin_users_paginated",
+          "callee": "admin_like_escape",
+          "lineNumber": 11
+        },
+        {
+          "caller": "admin_users_paginated",
+          "callee": "ctype_digit",
+          "lineNumber": 12
+        },
+        {
+          "caller": "admin_users_paginated",
+          "callee": "array_push",
+          "lineNumber": 14
+        },
+        {
+          "caller": "admin_users_paginated",
+          "callee": "array_push",
+          "lineNumber": 17
+        },
+        {
+          "caller": "admin_users_paginated",
+          "callee": "trim",
+          "lineNumber": 20
+        },
+        {
+          "caller": "admin_users_paginated",
+          "callee": "in_array",
+          "lineNumber": 21
+        },
+        {
+          "caller": "admin_users_paginated",
+          "callee": "trim",
+          "lineNumber": 25
+        },
+        {
+          "caller": "admin_users_paginated",
+          "callee": "implode",
+          "lineNumber": 31
+        },
+        {
+          "caller": "admin_users_paginated",
+          "callee": "admin_paginate",
+          "lineNumber": 52
+        },
+        {
+          "caller": "admin_user_find",
+          "callee": "dbone",
+          "lineNumber": 60
+        },
+        {
+          "caller": "admin_user_reference_counts",
+          "callee": "dbone",
+          "lineNumber": 84
+        },
+        {
+          "caller": "admin_user_reference_counts",
+          "callee": "dbone",
+          "lineNumber": 85
+        },
+        {
+          "caller": "admin_user_reference_counts",
+          "callee": "dbone",
+          "lineNumber": 86
+        },
+        {
+          "caller": "admin_user_reference_counts",
+          "callee": "dbone",
+          "lineNumber": 87
+        },
+        {
+          "caller": "admin_user_reference_counts",
+          "callee": "dbone",
+          "lineNumber": 88
+        },
+        {
+          "caller": "admin_user_reference_counts",
+          "callee": "dbone",
+          "lineNumber": 89
+        },
+        {
+          "caller": "admin_user_reference_counts",
+          "callee": "dbone",
+          "lineNumber": 90
+        },
+        {
+          "caller": "admin_user_reference_counts",
+          "callee": "dbone",
+          "lineNumber": 91
+        },
+        {
+          "caller": "admin_user_reference_counts",
+          "callee": "dbone",
+          "lineNumber": 92
+        },
+        {
+          "caller": "admin_user_reference_counts",
+          "callee": "dbone",
+          "lineNumber": 93
+        },
+        {
+          "caller": "admin_user_reference_counts",
+          "callee": "dbone",
+          "lineNumber": 94
+        },
+        {
+          "caller": "admin_user_reference_counts",
+          "callee": "dbone",
+          "lineNumber": 95
+        },
+        {
+          "caller": "admin_user_reference_counts",
+          "callee": "array_sum",
+          "lineNumber": 97
+        },
+        {
+          "caller": "admin_user_detail",
+          "callee": "admin_user_find",
+          "lineNumber": 106
+        },
+        {
+          "caller": "admin_user_detail",
+          "callee": "admin_user_reference_counts",
+          "lineNumber": 111
+        },
+        {
+          "caller": "admin_user_detail",
+          "callee": "dbone",
+          "lineNumber": 112
+        },
+        {
+          "caller": "admin_user_detail",
+          "callee": "dball",
+          "lineNumber": 113
+        },
+        {
+          "caller": "admin_user_detail",
+          "callee": "dball",
+          "lineNumber": 117
+        },
+        {
+          "caller": "admin_user_detail",
+          "callee": "dball",
+          "lineNumber": 125
+        },
+        {
+          "caller": "admin_user_detail",
+          "callee": "dball",
+          "lineNumber": 133
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/repositories/vendor_insights.php",
+      "language": "php",
+      "fileCategory": "code",
+      "totalLines": 81,
+      "nonEmptyLines": 75,
+      "functions": [
+        {
+          "name": "vendor_dashboard_insights",
+          "startLine": 9,
+          "endLine": 64,
+          "params": [
+            "$vendorId"
+          ]
+        },
+        {
+          "name": "vendor_ranked_products",
+          "startLine": 67,
+          "endLine": 81,
+          "params": [
+            "$vendorId",
+            "$ascending"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "vendor_dashboard_insights",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "vendor_ranked_products",
+          "line": 67,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "vendor_dashboard_insights",
+          "callee": "dbone",
+          "lineNumber": 11
+        },
+        {
+          "caller": "vendor_dashboard_insights",
+          "callee": "dbone",
+          "lineNumber": 18
+        },
+        {
+          "caller": "vendor_dashboard_insights",
+          "callee": "$firstMonth->modify",
+          "lineNumber": 33
+        },
+        {
+          "caller": "vendor_dashboard_insights",
+          "callee": "$date->format",
+          "lineNumber": 34
+        },
+        {
+          "caller": "vendor_dashboard_insights",
+          "callee": "$date->format",
+          "lineNumber": 35
+        },
+        {
+          "caller": "vendor_dashboard_insights",
+          "callee": "$date->format",
+          "lineNumber": 35
+        },
+        {
+          "caller": "vendor_dashboard_insights",
+          "callee": "dball",
+          "lineNumber": 38
+        },
+        {
+          "caller": "vendor_dashboard_insights",
+          "callee": "array_key_first",
+          "lineNumber": 42
+        },
+        {
+          "caller": "vendor_dashboard_insights",
+          "callee": "isset",
+          "lineNumber": 45
+        },
+        {
+          "caller": "vendor_dashboard_insights",
+          "callee": "dball",
+          "lineNumber": 48
+        },
+        {
+          "caller": "vendor_dashboard_insights",
+          "callee": "dball",
+          "lineNumber": 51
+        },
+        {
+          "caller": "vendor_dashboard_insights",
+          "callee": "array_values",
+          "lineNumber": 58
+        },
+        {
+          "caller": "vendor_dashboard_insights",
+          "callee": "vendor_ranked_products",
+          "lineNumber": 59
+        },
+        {
+          "caller": "vendor_dashboard_insights",
+          "callee": "vendor_ranked_products",
+          "lineNumber": 60
+        },
+        {
+          "caller": "vendor_ranked_products",
+          "callee": "dball",
+          "lineNumber": 70
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    }
+  ]
+}

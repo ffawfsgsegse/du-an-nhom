@@ -1,0 +1,182 @@
+{
+  "projectRoot": "D:\\laragon\\www\\3DPrintHubDemo",
+  "batchFiles": [
+    {
+      "path": "admin.php",
+      "language": "php",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "api/admin.php",
+      "language": "php",
+      "sizeLines": 205,
+      "fileCategory": "code"
+    },
+    {
+      "path": "api/sepay-webhook.php",
+      "language": "php",
+      "sizeLines": 239,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/actions/admin.php",
+      "language": "php",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/actions/admin_categories.php",
+      "language": "php",
+      "sizeLines": 169,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/actions/admin_users.php",
+      "language": "php",
+      "sizeLines": 243,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/actions/admin_vendors.php",
+      "language": "php",
+      "sizeLines": 263,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/actions/auth.php",
+      "language": "php",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/actions/cart.php",
+      "language": "php",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/actions/checkout.php",
+      "language": "php",
+      "sizeLines": 300,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/actions/products.php",
+      "language": "php",
+      "sizeLines": 170,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/actions/vendor.php",
+      "language": "php",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/admin_registry.php",
+      "language": "php",
+      "sizeLines": 83,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/authorization.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/chatbot/config.example.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/chatbot/engine.php",
+      "language": "php",
+      "sizeLines": 713,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/helpers.php",
+      "language": "php",
+      "sizeLines": 103,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/repositories/analytics.php",
+      "language": "php",
+      "sizeLines": 161,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/repositories/categories.php",
+      "language": "php",
+      "sizeLines": 87,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/repositories/orders.php",
+      "language": "php",
+      "sizeLines": 80,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/repositories/payouts.php",
+      "language": "php",
+      "sizeLines": 111,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/repositories/products.php",
+      "language": "php",
+      "sizeLines": 115,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/repositories/sales_insights.php",
+      "language": "php",
+      "sizeLines": 168,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/repositories/users.php",
+      "language": "php",
+      "sizeLines": 142,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/repositories/vendor_insights.php",
+      "language": "php",
+      "sizeLines": 81,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "admin.php": [],
+    "api/admin.php": [],
+    "api/sepay-webhook.php": [],
+    "app/actions/admin.php": [],
+    "app/actions/admin_categories.php": [],
+    "app/actions/admin_users.php": [],
+    "app/actions/admin_vendors.php": [],
+    "app/actions/auth.php": [],
+    "app/actions/cart.php": [],
+    "app/actions/checkout.php": [],
+    "app/actions/products.php": [],
+    "app/actions/vendor.php": [],
+    "app/admin_registry.php": [],
+    "app/authorization.php": [],
+    "app/chatbot/config.example.php": [],
+    "app/chatbot/engine.php": [],
+    "app/helpers.php": [],
+    "app/repositories/analytics.php": [],
+    "app/repositories/categories.php": [],
+    "app/repositories/orders.php": [],
+    "app/repositories/payouts.php": [],
+    "app/repositories/products.php": [],
+    "app/repositories/sales_insights.php": [],
+    "app/repositories/users.php": [],
+    "app/repositories/vendor_insights.php": []
+  }
+}

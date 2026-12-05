@@ -1,0 +1,187 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 3,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 3,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 3
+    }
+  },
+  "results": [
+    {
+      "path": "HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 129,
+      "nonEmptyLines": 92,
+      "sections": [
+        {
+          "heading": "HƯỚNG DẪN CHATBOT RIÊNG CHO 3DPRINTHUB",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Mục tiêu",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "2. Tệp đã tạo",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "3. Cài vào Laragon",
+          "level": 2,
+          "line": 29
+        },
+        {
+          "heading": "4. Thiết lập AI thông minh (chỉ dùng Google Gemini)",
+          "level": 2,
+          "line": 39
+        },
+        {
+          "heading": "5. Cách chatbot tìm thông tin hàng hóa (LOGIC)",
+          "level": 2,
+          "line": 59
+        },
+        {
+          "heading": "6. Cách AI trả lời kỹ thuật",
+          "level": 2,
+          "line": 77
+        },
+        {
+          "heading": "7. Thử nghiệm trên website",
+          "level": 2,
+          "line": 85
+        },
+        {
+          "heading": "8. Chỉnh sửa dễ dàng",
+          "level": 2,
+          "line": 99
+        },
+        {
+          "heading": "9. GitHub — tránh đưa khóa API vào commit",
+          "level": 2,
+          "line": 108
+        },
+        {
+          "heading": "10. Giới hạn của bản demo",
+          "level": 2,
+          "line": 124
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 11
+      }
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 29,
+      "nonEmptyLines": 20,
+      "sections": [
+        {
+          "heading": "3DPrintHub Marketplace — PHP / MySQL / Laragon",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Chạy trên Laragon",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Biên dịch lại giao diện React",
+          "level": 2,
+          "line": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    },
+    {
+      "path": "README_HUONG_DAN.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 114,
+      "nonEmptyLines": 88,
+      "sections": [
+        {
+          "heading": "3DPrintHub — Sàn bán sản phẩm in 3D / 3 vai trò",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Cài trên Laragon (cài mới)",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "2. Tài khoản mẫu (chỉ có khi cài mới và `users` trống)",
+          "level": 2,
+          "line": 18
+        },
+        {
+          "heading": "3. Phân quyền 3 vai trò",
+          "level": 2,
+          "line": 31
+        },
+        {
+          "heading": "4. Muốn sửa chức năng nào thì mở file nào?",
+          "level": 2,
+          "line": 41
+        },
+        {
+          "heading": "5. Quy trình kiểm thử đề xuất",
+          "level": 2,
+          "line": 77
+        },
+        {
+          "heading": "6. Luồng code và bảo vệ dữ liệu",
+          "level": 2,
+          "line": 87
+        },
+        {
+          "heading": "7. Hạn chế bản học tập",
+          "level": 2,
+          "line": 101
+        },
+        {
+          "heading": "8. Yêu cầu môi trường",
+          "level": 2,
+          "line": 105
+        },
+        {
+          "heading": "Giao diện Admin riêng (theo video)",
+          "level": 2,
+          "line": 112
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    }
+  ]
+}

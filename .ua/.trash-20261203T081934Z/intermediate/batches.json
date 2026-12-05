@@ -1,0 +1,3145 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "louvain",
+  "totalFiles": 162,
+  "totalBatches": 12,
+  "exportsByPath": {
+    "admin.php": [],
+    "api/admin.php": [
+      "admin_json",
+      "admin_query",
+      "admin_date_range",
+      "admin_mask_financial"
+    ],
+    "api/sepay-webhook.php": [
+      "sepayResponse"
+    ],
+    "app/actions/admin.php": [
+      "admin_action"
+    ],
+    "app/actions/admin_categories.php": [
+      "admin_category_action"
+    ],
+    "app/actions/admin_users.php": [
+      "admin_user_action"
+    ],
+    "app/actions/admin_vendors.php": [
+      "admin_vendor_action"
+    ],
+    "app/actions/auth.php": [
+      "auth_action"
+    ],
+    "app/actions/cart.php": [
+      "cart_action"
+    ],
+    "app/actions/checkout.php": [
+      "checkout_dong",
+      "checkout_post_text",
+      "checkout_groups",
+      "checkout_action"
+    ],
+    "app/actions/products.php": [
+      "product_category_slug",
+      "product_action"
+    ],
+    "app/actions/vendor.php": [
+      "vendor_action"
+    ],
+    "app/admin_registry.php": [
+      "admin_status_catalog",
+      "admin_status_meta",
+      "admin_status_options",
+      "admin_shipping_limits",
+      "admin_pagination_limit"
+    ],
+    "app/authorization.php": [
+      "user",
+      "need_login",
+      "need_role",
+      "vendor_of_user",
+      "approved_vendor"
+    ],
+    "app/chatbot/config.example.php": [],
+    "app/chatbot/engine.php": [
+      "chat_lc",
+      "chat_contains",
+      "chat_like",
+      "chat_money",
+      "chat_is_product_intent",
+      "chat_is_category_intent",
+      "chat_is_vendor_intent",
+      "chat_is_material_price_intent",
+      "chat_is_3d_topic",
+      "chat_keywords",
+      "chat_parse_money_value",
+      "chat_budget_range",
+      "chat_budget_max",
+      "chat_extract_volume_cm3",
+      "chat_extract_quantity",
+      "chat_public_product",
+      "chat_public_categories",
+      "chat_public_vendors",
+      "chat_public_materials",
+      "chat_build_cost_estimate",
+      "chat_search_products",
+      "chat_format_products",
+      "chat_faq_reply",
+      "chat_prior_catalog_query",
+      "chat_is_catalog_followup",
+      "chat_ai_state",
+      "chat_valid_key",
+      "chat_ai_settings",
+      "chat_system_instructions",
+      "chat_extract_gemini_text",
+      "chat_call_gemini",
+      "chat_ai_answer",
+      "chat_local_project_reply",
+      "chat_reply"
+    ],
+    "app/helpers.php": [
+      "h",
+      "url",
+      "go",
+      "money",
+      "dball",
+      "dbone",
+      "execsql",
+      "csrf_token",
+      "csrf_field",
+      "check_csrf",
+      "flash",
+      "positive_int",
+      "safe_price",
+      "cart_count",
+      "order_status_label",
+      "utf8_len",
+      "admin_like_escape",
+      "admin_paginate",
+      "render_pagination",
+      "upload_image"
+    ],
+    "app/repositories/analytics.php": [
+      "admin_safe_count",
+      "admin_pending_counts",
+      "admin_overview",
+      "admin_completed_date_filter",
+      "admin_revenue_summary",
+      "admin_today_sales",
+      "revenue_series",
+      "rank_shops",
+      "rank_customers",
+      "admin_dashboard_revenue"
+    ],
+    "app/repositories/categories.php": [
+      "admin_categories_paginated",
+      "admin_category_find",
+      "admin_category_products",
+      "admin_category_detail"
+    ],
+    "app/repositories/orders.php": [
+      "customer_orders",
+      "customer_orders_paginated",
+      "vendor_orders",
+      "order_items",
+      "admin_orders_paginated",
+      "admin_dashboard_orders",
+      "admin_order_filter_shops",
+      "admin_order_find",
+      "admin_recent_orders",
+      "admin_order_status_counts"
+    ],
+    "app/repositories/payouts.php": [
+      "admin_pending_settlement_orders",
+      "admin_pending_settlement_orders_paginated",
+      "admin_payouts_paginated",
+      "admin_wallet_withdrawals_paginated",
+      "admin_payout_find",
+      "admin_wallet_withdrawal_find"
+    ],
+    "app/repositories/products.php": [
+      "categories",
+      "public_products",
+      "public_products_paginated",
+      "public_product",
+      "vendor_products",
+      "all_products_admin",
+      "all_vendor_materials",
+      "admin_products_paginated",
+      "admin_product_trash_count",
+      "admin_product_find",
+      "admin_product_filter_shops",
+      "admin_product_filter_categories",
+      "admin_pending_products_preview",
+      "admin_product_detail"
+    ],
+    "app/repositories/sales_insights.php": [
+      "admin_product_sales_rank",
+      "admin_normalize_place",
+      "admin_province_from_shipping_address",
+      "admin_location_sales_rank",
+      "admin_sales_insights"
+    ],
+    "app/repositories/users.php": [
+      "admin_users_paginated",
+      "admin_user_find",
+      "admin_user_reference_counts",
+      "admin_user_detail"
+    ],
+    "app/repositories/vendor_insights.php": [
+      "vendor_dashboard_insights",
+      "vendor_ranked_products"
+    ],
+    "app/repositories/vendors.php": [
+      "admin_vendors_paginated",
+      "admin_vendors_approved",
+      "admin_vendor_find",
+      "admin_vendor_eligible_users",
+      "admin_pending_vendors_preview",
+      "admin_vendor_ref_counts",
+      "admin_vendor_detail"
+    ],
+    "app/vendor_payouts.php": [
+      "payout_text",
+      "payout_has_wallet_payment",
+      "payout_record_completed_order",
+      "payout_available_orders",
+      "payout_submit",
+      "payout_admin"
+    ],
+    "app/viettelpost.php": [
+      "viettelpost_request",
+      "viettelpost_quote"
+    ],
+    "app/wallet_withdrawals.php": [
+      "wallet_withdrawable",
+      "wallet_withdraw_request",
+      "wallet_withdraw_admin"
+    ],
+    "assets/js/animations.js": [],
+    "assets/js/chatbot.js": [],
+    "assets/js/marketplace.js": [],
+    "assets/js/toast.js": [],
+    "assets/js/vendor_portal.js": [],
+    "chatbot.php": [
+      "chatbot_json"
+    ],
+    "config.php": [],
+    "index.php": [],
+    "payments.php": [
+      "vietqr_image"
+    ],
+    "react-admin/.htaccess": [],
+    "react-admin/public/_redirects": [],
+    "react-admin/public/product-1.webp": [],
+    "react-admin/public/product-2.webp": [],
+    "react-admin/public/product-3.webp": [],
+    "react-admin/public/product-4.webp": [],
+    "react-admin/scripts/prepare-php.mjs": [],
+    "react-admin/src/App.tsx": [
+      "App"
+    ],
+    "react-admin/src/components/common/ui.tsx": [
+      "Button",
+      "Heading",
+      "Badge",
+      "Empty",
+      "SearchField",
+      "Select",
+      "Pagination",
+      "Modal",
+      "Confirm",
+      "Toasts"
+    ],
+    "react-admin/src/components/customers/CustomerDetail.tsx": [
+      "CustomerDetail"
+    ],
+    "react-admin/src/components/dashboard/AnalyticsControls.tsx": [
+      "TodaySalesBar",
+      "AnalyticsToolbar",
+      "SeriesBreakdownTable"
+    ],
+    "react-admin/src/components/dashboard/Charts.tsx": [
+      "RevenueChart",
+      "CustomerChart",
+      "Breakdown"
+    ],
+    "react-admin/src/components/dashboard/OverviewParts.tsx": [
+      "PeriodPicker",
+      "StatCard",
+      "TopProducts"
+    ],
+    "react-admin/src/components/layout/AdminLayout.tsx": [
+      "AdminLayout"
+    ],
+    "react-admin/src/components/layout/SearchDialog.tsx": [
+      "SearchDialog"
+    ],
+    "react-admin/src/components/orders/OrderDetail.tsx": [
+      "OrderDetail"
+    ],
+    "react-admin/src/components/orders/OrderTable.tsx": [
+      "OrderTable"
+    ],
+    "react-admin/src/components/products/ProductForm.tsx": [
+      "ProductForm"
+    ],
+    "react-admin/src/components/products/ProductThumb.tsx": [
+      "ProductThumb"
+    ],
+    "react-admin/src/data/legacyDemo.ts": [
+      "legacyProductNames",
+      "legacyCategoryText",
+      "legacyThreadSubjects",
+      "legacyMessageBodies"
+    ],
+    "react-admin/src/data/migrateVietnamese.ts": [
+      "migrateVietnamese"
+    ],
+    "react-admin/src/data/mock.ts": [
+      "categories",
+      "products",
+      "customers",
+      "demoTraffic",
+      "orders",
+      "threads",
+      "preferences"
+    ],
+    "react-admin/src/hooks/useList.ts": [
+      "useList"
+    ],
+    "react-admin/src/hooks/useLiveResource.ts": [
+      "useLiveResource"
+    ],
+    "react-admin/src/lib/analyticsRange.ts": [
+      "isoWeekString",
+      "defaultSelection",
+      "stepSelection",
+      "resolveRange",
+      "formatSeriesLabel"
+    ],
+    "react-admin/src/lib/api.ts": [
+      "api"
+    ],
+    "react-admin/src/lib/export.ts": [
+      "exportCsv"
+    ],
+    "react-admin/src/lib/format.ts": [
+      "locale",
+      "number",
+      "money",
+      "compactMoney",
+      "percent",
+      "initials",
+      "dateLabel",
+      "isoDay",
+      "shiftDays",
+      "matchText"
+    ],
+    "react-admin/src/lib/liveAdmin.ts": [
+      "dong",
+      "liveDate",
+      "liveUrl",
+      "liveRead",
+      "liveWrite",
+      "liveError"
+    ],
+    "react-admin/src/lib/liveTables.ts": [
+      "orderStatusesLive",
+      "roleLabels",
+      "payLabels",
+      "statusName",
+      "tables"
+    ],
+    "react-admin/src/lib/metrics.ts": [
+      "periods",
+      "orderStatuses",
+      "percentChange",
+      "getSummary",
+      "getTodayDemoSales",
+      "getAnalyticsRangeSummary"
+    ],
+    "react-admin/src/lib/navigation.ts": [
+      "navigation",
+      "liveNavigation"
+    ],
+    "react-admin/src/lib/phpHost.ts": [
+      "phpHost",
+      "liveAdmin",
+      "demoImageUrl"
+    ],
+    "react-admin/src/lib/status.ts": [
+      "statusLabels"
+    ],
+    "react-admin/src/lib/validation.ts": [
+      "localizeValidation",
+      "clearValidation"
+    ],
+    "react-admin/src/main.tsx": [],
+    "react-admin/src/pages/Analytics.tsx": [
+      "Analytics"
+    ],
+    "react-admin/src/pages/Categories.tsx": [
+      "Categories"
+    ],
+    "react-admin/src/pages/Customers.tsx": [
+      "Customers"
+    ],
+    "react-admin/src/pages/Dashboard.tsx": [
+      "Dashboard"
+    ],
+    "react-admin/src/pages/LiveDashboard.tsx": [
+      "LiveDashboard"
+    ],
+    "react-admin/src/pages/LiveSettings.tsx": [
+      "LiveSettings"
+    ],
+    "react-admin/src/pages/LiveTable.tsx": [
+      "LiveTable"
+    ],
+    "react-admin/src/pages/Messages.tsx": [
+      "Messages"
+    ],
+    "react-admin/src/pages/Orders.tsx": [
+      "Orders"
+    ],
+    "react-admin/src/pages/Products.tsx": [
+      "Products"
+    ],
+    "react-admin/src/pages/Settings.tsx": [
+      "Settings"
+    ],
+    "react-admin/src/store/useAdmin.ts": [
+      "useAdmin",
+      "useToasts"
+    ],
+    "react-admin/src/types/index.ts": [],
+    "react-admin/vite.config.ts": [],
+    "test_gemini.php": [],
+    "tests/e2e/lib/Assertions.php": [
+      "AssertionFailedException",
+      "Assertions"
+    ],
+    "tests/e2e/lib/CgiClient.php": [
+      "CgiClient"
+    ],
+    "tests/e2e/lib/DbFixture.php": [
+      "DbFixture"
+    ],
+    "tests/e2e/lib/TestRegistry.php": [
+      "TestRegistry"
+    ],
+    "tests/e2e/run.php": [
+      "parseCliOptions",
+      "discoverAndLoadSuites",
+      "lintPhpFile",
+      "removeDirRecursive",
+      "createWritableTempDir"
+    ],
+    "tests/e2e/suites/tier1/Tier1_AccountsOrdersSuite.php": [],
+    "tests/e2e/suites/tier1/Tier1_AuthNavSuite.php": [],
+    "tests/e2e/suites/tier1/Tier1_CatalogSuite.php": [],
+    "tests/e2e/suites/tier1/Tier1_FinanceSuite.php": [],
+    "tests/e2e/suites/tier2/Tier2_AccountsOrdersBoundsSuite.php": [],
+    "tests/e2e/suites/tier2/Tier2_AuthNavBoundsSuite.php": [],
+    "tests/e2e/suites/tier2/Tier2_CatalogBoundsSuite.php": [],
+    "tests/e2e/suites/tier2/Tier2_FinanceBoundsSuite.php": [],
+    "tests/e2e/suites/tier3/Tier3_CrossFeatureSuite.php": [],
+    "tests/e2e/suites/tier4/Tier4_OperationalScenariosSuite.php": [],
+    "tools/create_admin.php": [
+      "ask"
+    ],
+    "uploads/.htaccess": [],
+    "uploads/products/.htaccess": [],
+    "views/admin/react.php": [],
+    "views/layouts/footer.php": [],
+    "views/layouts/header.php": [],
+    "views/pages/apply.php": [],
+    "views/pages/cart.php": [],
+    "views/pages/catalog.php": [],
+    "views/pages/checkout.php": [],
+    "views/pages/demo_payment.php": [],
+    "views/pages/home.php": [],
+    "views/pages/login.php": [],
+    "views/pages/not_found.php": [],
+    "views/pages/orders.php": [],
+    "views/pages/product.php": [],
+    "views/pages/register.php": [],
+    "views/pages/topup.php": [],
+    "views/pages/vendor_payouts.php": [],
+    "views/pages/wallet_withdrawals.php": [],
+    "views/partials/chatbot.php": [],
+    "views/partials/product_card.php": [],
+    "views/partials/product_form.php": [],
+    "views/partials/side_nav.php": [],
+    "views/vendor/dashboard.php": [],
+    "views/vendor/orders.php": [],
+    "views/vendor/product_form.php": [],
+    "views/vendor/products.php": []
+  },
+  "batches": [
+    {
+      "batchIndex": 1,
+      "files": [
+        {
+          "path": "react-admin/src/App.tsx",
+          "language": "typescript",
+          "sizeLines": 44,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/components/layout/AdminLayout.tsx",
+          "language": "typescript",
+          "sizeLines": 176,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/components/layout/SearchDialog.tsx",
+          "language": "typescript",
+          "sizeLines": 44,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/components/products/ProductThumb.tsx",
+          "language": "typescript",
+          "sizeLines": 10,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/hooks/useLiveResource.ts",
+          "language": "typescript",
+          "sizeLines": 28,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/lib/api.ts",
+          "language": "typescript",
+          "sizeLines": 8,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/lib/liveAdmin.ts",
+          "language": "typescript",
+          "sizeLines": 39,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/lib/liveTables.ts",
+          "language": "typescript",
+          "sizeLines": 100,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/lib/navigation.ts",
+          "language": "typescript",
+          "sizeLines": 21,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/lib/phpHost.ts",
+          "language": "typescript",
+          "sizeLines": 21,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/lib/validation.ts",
+          "language": "typescript",
+          "sizeLines": 31,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/main.tsx",
+          "language": "typescript",
+          "sizeLines": 13,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/pages/LiveTable.tsx",
+          "language": "typescript",
+          "sizeLines": 274,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "react-admin/src/App.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/components/layout/AdminLayout.tsx",
+          "react-admin/src/lib/liveTables.ts",
+          "react-admin/src/lib/phpHost.ts",
+          "react-admin/src/pages/Dashboard.tsx"
+        ],
+        "react-admin/src/components/layout/AdminLayout.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/components/layout/SearchDialog.tsx",
+          "react-admin/src/hooks/useLiveResource.ts",
+          "react-admin/src/lib/format.ts",
+          "react-admin/src/lib/liveAdmin.ts",
+          "react-admin/src/lib/navigation.ts",
+          "react-admin/src/lib/phpHost.ts",
+          "react-admin/src/lib/validation.ts",
+          "react-admin/src/store/useAdmin.ts"
+        ],
+        "react-admin/src/components/layout/SearchDialog.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/data/mock.ts",
+          "react-admin/src/lib/format.ts",
+          "react-admin/src/lib/navigation.ts",
+          "react-admin/src/lib/phpHost.ts",
+          "react-admin/src/store/useAdmin.ts"
+        ],
+        "react-admin/src/components/products/ProductThumb.tsx": [
+          "react-admin/src/lib/phpHost.ts"
+        ],
+        "react-admin/src/hooks/useLiveResource.ts": [
+          "react-admin/src/lib/liveAdmin.ts"
+        ],
+        "react-admin/src/lib/api.ts": [],
+        "react-admin/src/lib/liveAdmin.ts": [
+          "react-admin/src/lib/api.ts",
+          "react-admin/src/lib/phpHost.ts"
+        ],
+        "react-admin/src/lib/liveTables.ts": [
+          "react-admin/src/lib/liveAdmin.ts"
+        ],
+        "react-admin/src/lib/navigation.ts": [],
+        "react-admin/src/lib/phpHost.ts": [],
+        "react-admin/src/lib/validation.ts": [
+          "react-admin/src/lib/format.ts"
+        ],
+        "react-admin/src/main.tsx": [
+          "react-admin/src/App.tsx",
+          "react-admin/src/lib/phpHost.ts",
+          "react-admin/src/styles.css"
+        ],
+        "react-admin/src/pages/LiveTable.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/hooks/useLiveResource.ts",
+          "react-admin/src/lib/liveAdmin.ts",
+          "react-admin/src/lib/liveTables.ts",
+          "react-admin/src/store/useAdmin.ts"
+        ]
+      },
+      "neighborMap": {
+        "react-admin/src/App.tsx": [
+          {
+            "path": "react-admin/src/components/common/ui.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Button",
+              "Heading",
+              "Badge",
+              "Empty",
+              "SearchField",
+              "Select",
+              "Pagination",
+              "Modal",
+              "Confirm",
+              "Toasts"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/Dashboard.tsx",
+            "batchIndex": 3,
+            "symbols": [
+              "Dashboard"
+            ]
+          }
+        ],
+        "react-admin/src/components/layout/AdminLayout.tsx": [
+          {
+            "path": "react-admin/src/components/common/ui.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Button",
+              "Heading",
+              "Badge",
+              "Empty",
+              "SearchField",
+              "Select",
+              "Pagination",
+              "Modal",
+              "Confirm",
+              "Toasts"
+            ]
+          },
+          {
+            "path": "react-admin/src/lib/format.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "locale",
+              "number",
+              "money",
+              "compactMoney",
+              "percent",
+              "initials",
+              "dateLabel",
+              "isoDay",
+              "shiftDays",
+              "matchText"
+            ]
+          },
+          {
+            "path": "react-admin/src/store/useAdmin.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "useAdmin",
+              "useToasts"
+            ]
+          }
+        ],
+        "react-admin/src/components/layout/SearchDialog.tsx": [
+          {
+            "path": "react-admin/src/components/common/ui.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Button",
+              "Heading",
+              "Badge",
+              "Empty",
+              "SearchField",
+              "Select",
+              "Pagination",
+              "Modal",
+              "Confirm",
+              "Toasts"
+            ]
+          },
+          {
+            "path": "react-admin/src/data/mock.ts",
+            "batchIndex": 4,
+            "symbols": [
+              "categories",
+              "products",
+              "customers",
+              "demoTraffic",
+              "orders",
+              "threads",
+              "preferences"
+            ]
+          },
+          {
+            "path": "react-admin/src/lib/format.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "locale",
+              "number",
+              "money",
+              "compactMoney",
+              "percent",
+              "initials",
+              "dateLabel",
+              "isoDay",
+              "shiftDays",
+              "matchText"
+            ]
+          },
+          {
+            "path": "react-admin/src/store/useAdmin.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "useAdmin",
+              "useToasts"
+            ]
+          }
+        ],
+        "react-admin/src/components/products/ProductThumb.tsx": [
+          {
+            "path": "react-admin/src/components/dashboard/OverviewParts.tsx",
+            "batchIndex": 3,
+            "symbols": [
+              "PeriodPicker",
+              "StatCard",
+              "TopProducts"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/Products.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Products"
+            ]
+          }
+        ],
+        "react-admin/src/hooks/useLiveResource.ts": [
+          {
+            "path": "react-admin/src/pages/LiveDashboard.tsx",
+            "batchIndex": 3,
+            "symbols": [
+              "LiveDashboard"
+            ]
+          }
+        ],
+        "react-admin/src/lib/liveAdmin.ts": [
+          {
+            "path": "react-admin/src/pages/LiveDashboard.tsx",
+            "batchIndex": 3,
+            "symbols": [
+              "LiveDashboard"
+            ]
+          }
+        ],
+        "react-admin/src/lib/liveTables.ts": [
+          {
+            "path": "react-admin/src/pages/LiveDashboard.tsx",
+            "batchIndex": 3,
+            "symbols": [
+              "LiveDashboard"
+            ]
+          }
+        ],
+        "react-admin/src/lib/phpHost.ts": [
+          {
+            "path": "react-admin/src/store/useAdmin.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "useAdmin",
+              "useToasts"
+            ]
+          }
+        ],
+        "react-admin/src/lib/validation.ts": [
+          {
+            "path": "react-admin/src/lib/format.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "locale",
+              "number",
+              "money",
+              "compactMoney",
+              "percent",
+              "initials",
+              "dateLabel",
+              "isoDay",
+              "shiftDays",
+              "matchText"
+            ]
+          }
+        ],
+        "react-admin/src/main.tsx": [
+          {
+            "path": "react-admin/src/styles.css",
+            "batchIndex": 10,
+            "symbols": []
+          }
+        ],
+        "react-admin/src/pages/LiveTable.tsx": [
+          {
+            "path": "react-admin/src/components/common/ui.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Button",
+              "Heading",
+              "Badge",
+              "Empty",
+              "SearchField",
+              "Select",
+              "Pagination",
+              "Modal",
+              "Confirm",
+              "Toasts"
+            ]
+          },
+          {
+            "path": "react-admin/src/store/useAdmin.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "useAdmin",
+              "useToasts"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 2,
+      "files": [
+        {
+          "path": "react-admin/src/components/common/ui.tsx",
+          "language": "typescript",
+          "sizeLines": 88,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/components/orders/OrderDetail.tsx",
+          "language": "typescript",
+          "sizeLines": 26,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/components/products/ProductForm.tsx",
+          "language": "typescript",
+          "sizeLines": 96,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/hooks/useList.ts",
+          "language": "typescript",
+          "sizeLines": 9,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/lib/status.ts",
+          "language": "typescript",
+          "sizeLines": 13,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/pages/Categories.tsx",
+          "language": "typescript",
+          "sizeLines": 69,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/pages/LiveSettings.tsx",
+          "language": "typescript",
+          "sizeLines": 22,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/pages/Messages.tsx",
+          "language": "typescript",
+          "sizeLines": 81,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/pages/Orders.tsx",
+          "language": "typescript",
+          "sizeLines": 61,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/pages/Products.tsx",
+          "language": "typescript",
+          "sizeLines": 69,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/pages/Settings.tsx",
+          "language": "typescript",
+          "sizeLines": 137,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/store/useAdmin.ts",
+          "language": "typescript",
+          "sizeLines": 107,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "react-admin/src/components/common/ui.tsx": [
+          "react-admin/src/lib/format.ts",
+          "react-admin/src/lib/status.ts",
+          "react-admin/src/store/useAdmin.ts"
+        ],
+        "react-admin/src/components/orders/OrderDetail.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/lib/format.ts",
+          "react-admin/src/lib/metrics.ts",
+          "react-admin/src/lib/status.ts",
+          "react-admin/src/store/useAdmin.ts",
+          "react-admin/src/types/index.ts"
+        ],
+        "react-admin/src/components/products/ProductForm.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/store/useAdmin.ts",
+          "react-admin/src/types/index.ts"
+        ],
+        "react-admin/src/hooks/useList.ts": [],
+        "react-admin/src/lib/status.ts": [
+          "react-admin/src/types/index.ts"
+        ],
+        "react-admin/src/pages/Categories.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/hooks/useList.ts",
+          "react-admin/src/lib/format.ts",
+          "react-admin/src/store/useAdmin.ts",
+          "react-admin/src/types/index.ts"
+        ],
+        "react-admin/src/pages/LiveSettings.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/store/useAdmin.ts"
+        ],
+        "react-admin/src/pages/Messages.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/lib/format.ts",
+          "react-admin/src/store/useAdmin.ts"
+        ],
+        "react-admin/src/pages/Orders.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/components/orders/OrderDetail.tsx",
+          "react-admin/src/components/orders/OrderTable.tsx",
+          "react-admin/src/hooks/useList.ts",
+          "react-admin/src/lib/export.ts",
+          "react-admin/src/lib/format.ts",
+          "react-admin/src/lib/metrics.ts",
+          "react-admin/src/lib/status.ts",
+          "react-admin/src/store/useAdmin.ts"
+        ],
+        "react-admin/src/pages/Products.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/components/products/ProductForm.tsx",
+          "react-admin/src/components/products/ProductThumb.tsx",
+          "react-admin/src/hooks/useList.ts",
+          "react-admin/src/lib/format.ts",
+          "react-admin/src/store/useAdmin.ts",
+          "react-admin/src/types/index.ts"
+        ],
+        "react-admin/src/pages/Settings.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/lib/format.ts",
+          "react-admin/src/store/useAdmin.ts"
+        ],
+        "react-admin/src/store/useAdmin.ts": [
+          "react-admin/src/data/migrateVietnamese.ts",
+          "react-admin/src/data/mock.ts",
+          "react-admin/src/lib/format.ts",
+          "react-admin/src/lib/phpHost.ts",
+          "react-admin/src/types/index.ts"
+        ]
+      },
+      "neighborMap": {
+        "react-admin/src/components/common/ui.tsx": [
+          {
+            "path": "react-admin/src/lib/format.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "locale",
+              "number",
+              "money",
+              "compactMoney",
+              "percent",
+              "initials",
+              "dateLabel",
+              "isoDay",
+              "shiftDays",
+              "matchText"
+            ]
+          },
+          {
+            "path": "react-admin/src/App.tsx",
+            "batchIndex": 1,
+            "symbols": [
+              "App"
+            ]
+          },
+          {
+            "path": "react-admin/src/components/customers/CustomerDetail.tsx",
+            "batchIndex": 4,
+            "symbols": [
+              "CustomerDetail"
+            ]
+          },
+          {
+            "path": "react-admin/src/components/dashboard/AnalyticsControls.tsx",
+            "batchIndex": 3,
+            "symbols": [
+              "TodaySalesBar",
+              "AnalyticsToolbar",
+              "SeriesBreakdownTable"
+            ]
+          },
+          {
+            "path": "react-admin/src/components/dashboard/Charts.tsx",
+            "batchIndex": 3,
+            "symbols": [
+              "RevenueChart",
+              "CustomerChart",
+              "Breakdown"
+            ]
+          },
+          {
+            "path": "react-admin/src/components/dashboard/OverviewParts.tsx",
+            "batchIndex": 3,
+            "symbols": [
+              "PeriodPicker",
+              "StatCard",
+              "TopProducts"
+            ]
+          },
+          {
+            "path": "react-admin/src/components/layout/AdminLayout.tsx",
+            "batchIndex": 1,
+            "symbols": [
+              "AdminLayout"
+            ]
+          },
+          {
+            "path": "react-admin/src/components/layout/SearchDialog.tsx",
+            "batchIndex": 1,
+            "symbols": [
+              "SearchDialog"
+            ]
+          },
+          {
+            "path": "react-admin/src/components/orders/OrderTable.tsx",
+            "batchIndex": 3,
+            "symbols": [
+              "OrderTable"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/Analytics.tsx",
+            "batchIndex": 3,
+            "symbols": [
+              "Analytics"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/Customers.tsx",
+            "batchIndex": 4,
+            "symbols": [
+              "Customers"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/Dashboard.tsx",
+            "batchIndex": 3,
+            "symbols": [
+              "Dashboard"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/LiveDashboard.tsx",
+            "batchIndex": 3,
+            "symbols": [
+              "LiveDashboard"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/LiveTable.tsx",
+            "batchIndex": 1,
+            "symbols": [
+              "LiveTable"
+            ]
+          }
+        ],
+        "react-admin/src/components/orders/OrderDetail.tsx": [
+          {
+            "path": "react-admin/src/lib/format.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "locale",
+              "number",
+              "money",
+              "compactMoney",
+              "percent",
+              "initials",
+              "dateLabel",
+              "isoDay",
+              "shiftDays",
+              "matchText"
+            ]
+          },
+          {
+            "path": "react-admin/src/lib/metrics.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "periods",
+              "orderStatuses",
+              "percentChange",
+              "getSummary",
+              "getTodayDemoSales",
+              "getAnalyticsRangeSummary"
+            ]
+          },
+          {
+            "path": "react-admin/src/types/index.ts",
+            "batchIndex": 4,
+            "symbols": []
+          }
+        ],
+        "react-admin/src/components/products/ProductForm.tsx": [
+          {
+            "path": "react-admin/src/types/index.ts",
+            "batchIndex": 4,
+            "symbols": []
+          }
+        ],
+        "react-admin/src/hooks/useList.ts": [
+          {
+            "path": "react-admin/src/pages/Customers.tsx",
+            "batchIndex": 4,
+            "symbols": [
+              "Customers"
+            ]
+          }
+        ],
+        "react-admin/src/lib/status.ts": [
+          {
+            "path": "react-admin/src/types/index.ts",
+            "batchIndex": 4,
+            "symbols": []
+          },
+          {
+            "path": "react-admin/src/lib/metrics.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "periods",
+              "orderStatuses",
+              "percentChange",
+              "getSummary",
+              "getTodayDemoSales",
+              "getAnalyticsRangeSummary"
+            ]
+          }
+        ],
+        "react-admin/src/pages/Categories.tsx": [
+          {
+            "path": "react-admin/src/lib/format.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "locale",
+              "number",
+              "money",
+              "compactMoney",
+              "percent",
+              "initials",
+              "dateLabel",
+              "isoDay",
+              "shiftDays",
+              "matchText"
+            ]
+          },
+          {
+            "path": "react-admin/src/types/index.ts",
+            "batchIndex": 4,
+            "symbols": []
+          }
+        ],
+        "react-admin/src/pages/Messages.tsx": [
+          {
+            "path": "react-admin/src/lib/format.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "locale",
+              "number",
+              "money",
+              "compactMoney",
+              "percent",
+              "initials",
+              "dateLabel",
+              "isoDay",
+              "shiftDays",
+              "matchText"
+            ]
+          }
+        ],
+        "react-admin/src/pages/Orders.tsx": [
+          {
+            "path": "react-admin/src/components/orders/OrderTable.tsx",
+            "batchIndex": 3,
+            "symbols": [
+              "OrderTable"
+            ]
+          },
+          {
+            "path": "react-admin/src/lib/export.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "exportCsv"
+            ]
+          },
+          {
+            "path": "react-admin/src/lib/format.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "locale",
+              "number",
+              "money",
+              "compactMoney",
+              "percent",
+              "initials",
+              "dateLabel",
+              "isoDay",
+              "shiftDays",
+              "matchText"
+            ]
+          },
+          {
+            "path": "react-admin/src/lib/metrics.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "periods",
+              "orderStatuses",
+              "percentChange",
+              "getSummary",
+              "getTodayDemoSales",
+              "getAnalyticsRangeSummary"
+            ]
+          }
+        ],
+        "react-admin/src/pages/Products.tsx": [
+          {
+            "path": "react-admin/src/components/products/ProductThumb.tsx",
+            "batchIndex": 1,
+            "symbols": [
+              "ProductThumb"
+            ]
+          },
+          {
+            "path": "react-admin/src/lib/format.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "locale",
+              "number",
+              "money",
+              "compactMoney",
+              "percent",
+              "initials",
+              "dateLabel",
+              "isoDay",
+              "shiftDays",
+              "matchText"
+            ]
+          },
+          {
+            "path": "react-admin/src/types/index.ts",
+            "batchIndex": 4,
+            "symbols": []
+          }
+        ],
+        "react-admin/src/pages/Settings.tsx": [
+          {
+            "path": "react-admin/src/lib/format.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "locale",
+              "number",
+              "money",
+              "compactMoney",
+              "percent",
+              "initials",
+              "dateLabel",
+              "isoDay",
+              "shiftDays",
+              "matchText"
+            ]
+          }
+        ],
+        "react-admin/src/store/useAdmin.ts": [
+          {
+            "path": "react-admin/src/data/migrateVietnamese.ts",
+            "batchIndex": 4,
+            "symbols": [
+              "migrateVietnamese"
+            ]
+          },
+          {
+            "path": "react-admin/src/data/mock.ts",
+            "batchIndex": 4,
+            "symbols": [
+              "categories",
+              "products",
+              "customers",
+              "demoTraffic",
+              "orders",
+              "threads",
+              "preferences"
+            ]
+          },
+          {
+            "path": "react-admin/src/lib/format.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "locale",
+              "number",
+              "money",
+              "compactMoney",
+              "percent",
+              "initials",
+              "dateLabel",
+              "isoDay",
+              "shiftDays",
+              "matchText"
+            ]
+          },
+          {
+            "path": "react-admin/src/lib/phpHost.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "phpHost",
+              "liveAdmin",
+              "demoImageUrl"
+            ]
+          },
+          {
+            "path": "react-admin/src/types/index.ts",
+            "batchIndex": 4,
+            "symbols": []
+          },
+          {
+            "path": "react-admin/src/components/layout/AdminLayout.tsx",
+            "batchIndex": 1,
+            "symbols": [
+              "AdminLayout"
+            ]
+          },
+          {
+            "path": "react-admin/src/components/layout/SearchDialog.tsx",
+            "batchIndex": 1,
+            "symbols": [
+              "SearchDialog"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/Analytics.tsx",
+            "batchIndex": 3,
+            "symbols": [
+              "Analytics"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/Customers.tsx",
+            "batchIndex": 4,
+            "symbols": [
+              "Customers"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/Dashboard.tsx",
+            "batchIndex": 3,
+            "symbols": [
+              "Dashboard"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/LiveTable.tsx",
+            "batchIndex": 1,
+            "symbols": [
+              "LiveTable"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 3,
+      "files": [
+        {
+          "path": "react-admin/src/components/dashboard/AnalyticsControls.tsx",
+          "language": "typescript",
+          "sizeLines": 164,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/components/dashboard/Charts.tsx",
+          "language": "typescript",
+          "sizeLines": 74,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/components/dashboard/OverviewParts.tsx",
+          "language": "typescript",
+          "sizeLines": 39,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/components/orders/OrderTable.tsx",
+          "language": "typescript",
+          "sizeLines": 19,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/lib/analyticsRange.ts",
+          "language": "typescript",
+          "sizeLines": 174,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/lib/export.ts",
+          "language": "typescript",
+          "sizeLines": 16,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/lib/format.ts",
+          "language": "typescript",
+          "sizeLines": 27,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/lib/metrics.ts",
+          "language": "typescript",
+          "sizeLines": 160,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/pages/Analytics.tsx",
+          "language": "typescript",
+          "sizeLines": 70,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/pages/Dashboard.tsx",
+          "language": "typescript",
+          "sizeLines": 57,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/pages/LiveDashboard.tsx",
+          "language": "typescript",
+          "sizeLines": 158,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "react-admin/src/components/dashboard/AnalyticsControls.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/lib/analyticsRange.ts",
+          "react-admin/src/lib/format.ts"
+        ],
+        "react-admin/src/components/dashboard/Charts.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/lib/format.ts"
+        ],
+        "react-admin/src/components/dashboard/OverviewParts.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/components/products/ProductThumb.tsx",
+          "react-admin/src/lib/format.ts",
+          "react-admin/src/lib/metrics.ts",
+          "react-admin/src/types/index.ts"
+        ],
+        "react-admin/src/components/orders/OrderTable.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/lib/format.ts",
+          "react-admin/src/types/index.ts"
+        ],
+        "react-admin/src/lib/analyticsRange.ts": [
+          "react-admin/src/lib/format.ts"
+        ],
+        "react-admin/src/lib/export.ts": [],
+        "react-admin/src/lib/format.ts": [],
+        "react-admin/src/lib/metrics.ts": [
+          "react-admin/src/data/mock.ts",
+          "react-admin/src/lib/analyticsRange.ts",
+          "react-admin/src/lib/format.ts",
+          "react-admin/src/lib/status.ts",
+          "react-admin/src/types/index.ts"
+        ],
+        "react-admin/src/pages/Analytics.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/components/dashboard/AnalyticsControls.tsx",
+          "react-admin/src/components/dashboard/Charts.tsx",
+          "react-admin/src/components/dashboard/OverviewParts.tsx",
+          "react-admin/src/lib/analyticsRange.ts",
+          "react-admin/src/lib/format.ts",
+          "react-admin/src/lib/metrics.ts",
+          "react-admin/src/store/useAdmin.ts"
+        ],
+        "react-admin/src/pages/Dashboard.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/components/dashboard/Charts.tsx",
+          "react-admin/src/components/dashboard/OverviewParts.tsx",
+          "react-admin/src/components/orders/OrderTable.tsx",
+          "react-admin/src/lib/export.ts",
+          "react-admin/src/lib/format.ts",
+          "react-admin/src/lib/metrics.ts",
+          "react-admin/src/store/useAdmin.ts",
+          "react-admin/src/types/index.ts"
+        ],
+        "react-admin/src/pages/LiveDashboard.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/components/dashboard/AnalyticsControls.tsx",
+          "react-admin/src/components/dashboard/Charts.tsx",
+          "react-admin/src/components/dashboard/OverviewParts.tsx",
+          "react-admin/src/hooks/useLiveResource.ts",
+          "react-admin/src/lib/analyticsRange.ts",
+          "react-admin/src/lib/format.ts",
+          "react-admin/src/lib/liveAdmin.ts",
+          "react-admin/src/lib/liveTables.ts",
+          "react-admin/src/lib/metrics.ts",
+          "react-admin/src/types/index.ts"
+        ]
+      },
+      "neighborMap": {
+        "react-admin/src/components/dashboard/AnalyticsControls.tsx": [
+          {
+            "path": "react-admin/src/components/common/ui.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Button",
+              "Heading",
+              "Badge",
+              "Empty",
+              "SearchField",
+              "Select",
+              "Pagination",
+              "Modal",
+              "Confirm",
+              "Toasts"
+            ]
+          }
+        ],
+        "react-admin/src/components/dashboard/Charts.tsx": [
+          {
+            "path": "react-admin/src/components/common/ui.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Button",
+              "Heading",
+              "Badge",
+              "Empty",
+              "SearchField",
+              "Select",
+              "Pagination",
+              "Modal",
+              "Confirm",
+              "Toasts"
+            ]
+          }
+        ],
+        "react-admin/src/components/dashboard/OverviewParts.tsx": [
+          {
+            "path": "react-admin/src/components/common/ui.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Button",
+              "Heading",
+              "Badge",
+              "Empty",
+              "SearchField",
+              "Select",
+              "Pagination",
+              "Modal",
+              "Confirm",
+              "Toasts"
+            ]
+          },
+          {
+            "path": "react-admin/src/components/products/ProductThumb.tsx",
+            "batchIndex": 1,
+            "symbols": [
+              "ProductThumb"
+            ]
+          },
+          {
+            "path": "react-admin/src/types/index.ts",
+            "batchIndex": 4,
+            "symbols": []
+          }
+        ],
+        "react-admin/src/components/orders/OrderTable.tsx": [
+          {
+            "path": "react-admin/src/components/common/ui.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Button",
+              "Heading",
+              "Badge",
+              "Empty",
+              "SearchField",
+              "Select",
+              "Pagination",
+              "Modal",
+              "Confirm",
+              "Toasts"
+            ]
+          },
+          {
+            "path": "react-admin/src/types/index.ts",
+            "batchIndex": 4,
+            "symbols": []
+          },
+          {
+            "path": "react-admin/src/pages/Orders.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Orders"
+            ]
+          }
+        ],
+        "react-admin/src/lib/export.ts": [
+          {
+            "path": "react-admin/src/pages/Orders.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Orders"
+            ]
+          }
+        ],
+        "react-admin/src/lib/format.ts": [
+          {
+            "path": "react-admin/src/components/common/ui.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Button",
+              "Heading",
+              "Badge",
+              "Empty",
+              "SearchField",
+              "Select",
+              "Pagination",
+              "Modal",
+              "Confirm",
+              "Toasts"
+            ]
+          },
+          {
+            "path": "react-admin/src/components/customers/CustomerDetail.tsx",
+            "batchIndex": 4,
+            "symbols": [
+              "CustomerDetail"
+            ]
+          },
+          {
+            "path": "react-admin/src/components/layout/AdminLayout.tsx",
+            "batchIndex": 1,
+            "symbols": [
+              "AdminLayout"
+            ]
+          },
+          {
+            "path": "react-admin/src/components/layout/SearchDialog.tsx",
+            "batchIndex": 1,
+            "symbols": [
+              "SearchDialog"
+            ]
+          },
+          {
+            "path": "react-admin/src/components/orders/OrderDetail.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "OrderDetail"
+            ]
+          },
+          {
+            "path": "react-admin/src/data/mock.ts",
+            "batchIndex": 4,
+            "symbols": [
+              "categories",
+              "products",
+              "customers",
+              "demoTraffic",
+              "orders",
+              "threads",
+              "preferences"
+            ]
+          },
+          {
+            "path": "react-admin/src/lib/validation.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "localizeValidation",
+              "clearValidation"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/Categories.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Categories"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/Customers.tsx",
+            "batchIndex": 4,
+            "symbols": [
+              "Customers"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/Messages.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Messages"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/Orders.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Orders"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/Products.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Products"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/Settings.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Settings"
+            ]
+          },
+          {
+            "path": "react-admin/src/store/useAdmin.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "useAdmin",
+              "useToasts"
+            ]
+          }
+        ],
+        "react-admin/src/lib/metrics.ts": [
+          {
+            "path": "react-admin/src/data/mock.ts",
+            "batchIndex": 4,
+            "symbols": [
+              "categories",
+              "products",
+              "customers",
+              "demoTraffic",
+              "orders",
+              "threads",
+              "preferences"
+            ]
+          },
+          {
+            "path": "react-admin/src/lib/status.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "statusLabels"
+            ]
+          },
+          {
+            "path": "react-admin/src/types/index.ts",
+            "batchIndex": 4,
+            "symbols": []
+          },
+          {
+            "path": "react-admin/src/components/orders/OrderDetail.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "OrderDetail"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/Orders.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Orders"
+            ]
+          }
+        ],
+        "react-admin/src/pages/Analytics.tsx": [
+          {
+            "path": "react-admin/src/components/common/ui.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Button",
+              "Heading",
+              "Badge",
+              "Empty",
+              "SearchField",
+              "Select",
+              "Pagination",
+              "Modal",
+              "Confirm",
+              "Toasts"
+            ]
+          },
+          {
+            "path": "react-admin/src/store/useAdmin.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "useAdmin",
+              "useToasts"
+            ]
+          }
+        ],
+        "react-admin/src/pages/Dashboard.tsx": [
+          {
+            "path": "react-admin/src/components/common/ui.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Button",
+              "Heading",
+              "Badge",
+              "Empty",
+              "SearchField",
+              "Select",
+              "Pagination",
+              "Modal",
+              "Confirm",
+              "Toasts"
+            ]
+          },
+          {
+            "path": "react-admin/src/store/useAdmin.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "useAdmin",
+              "useToasts"
+            ]
+          },
+          {
+            "path": "react-admin/src/types/index.ts",
+            "batchIndex": 4,
+            "symbols": []
+          },
+          {
+            "path": "react-admin/src/App.tsx",
+            "batchIndex": 1,
+            "symbols": [
+              "App"
+            ]
+          }
+        ],
+        "react-admin/src/pages/LiveDashboard.tsx": [
+          {
+            "path": "react-admin/src/components/common/ui.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Button",
+              "Heading",
+              "Badge",
+              "Empty",
+              "SearchField",
+              "Select",
+              "Pagination",
+              "Modal",
+              "Confirm",
+              "Toasts"
+            ]
+          },
+          {
+            "path": "react-admin/src/hooks/useLiveResource.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "useLiveResource"
+            ]
+          },
+          {
+            "path": "react-admin/src/lib/liveAdmin.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "dong",
+              "liveDate",
+              "liveUrl",
+              "liveRead",
+              "liveWrite",
+              "liveError"
+            ]
+          },
+          {
+            "path": "react-admin/src/lib/liveTables.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "orderStatusesLive",
+              "roleLabels",
+              "payLabels",
+              "statusName",
+              "tables"
+            ]
+          },
+          {
+            "path": "react-admin/src/types/index.ts",
+            "batchIndex": 4,
+            "symbols": []
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 4,
+      "files": [
+        {
+          "path": "react-admin/src/components/customers/CustomerDetail.tsx",
+          "language": "typescript",
+          "sizeLines": 13,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/data/legacyDemo.ts",
+          "language": "typescript",
+          "sizeLines": 43,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/data/migrateVietnamese.ts",
+          "language": "typescript",
+          "sizeLines": 48,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/data/mock.ts",
+          "language": "typescript",
+          "sizeLines": 107,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/pages/Customers.tsx",
+          "language": "typescript",
+          "sizeLines": 44,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/types/index.ts",
+          "language": "typescript",
+          "sizeLines": 78,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "react-admin/src/components/customers/CustomerDetail.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/lib/format.ts",
+          "react-admin/src/types/index.ts"
+        ],
+        "react-admin/src/data/legacyDemo.ts": [],
+        "react-admin/src/data/migrateVietnamese.ts": [
+          "react-admin/src/data/legacyDemo.ts",
+          "react-admin/src/data/mock.ts",
+          "react-admin/src/types/index.ts"
+        ],
+        "react-admin/src/data/mock.ts": [
+          "react-admin/src/lib/format.ts",
+          "react-admin/src/types/index.ts"
+        ],
+        "react-admin/src/pages/Customers.tsx": [
+          "react-admin/src/components/common/ui.tsx",
+          "react-admin/src/components/customers/CustomerDetail.tsx",
+          "react-admin/src/data/mock.ts",
+          "react-admin/src/hooks/useList.ts",
+          "react-admin/src/lib/format.ts",
+          "react-admin/src/store/useAdmin.ts",
+          "react-admin/src/types/index.ts"
+        ],
+        "react-admin/src/types/index.ts": []
+      },
+      "neighborMap": {
+        "react-admin/src/components/customers/CustomerDetail.tsx": [
+          {
+            "path": "react-admin/src/components/common/ui.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Button",
+              "Heading",
+              "Badge",
+              "Empty",
+              "SearchField",
+              "Select",
+              "Pagination",
+              "Modal",
+              "Confirm",
+              "Toasts"
+            ]
+          },
+          {
+            "path": "react-admin/src/lib/format.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "locale",
+              "number",
+              "money",
+              "compactMoney",
+              "percent",
+              "initials",
+              "dateLabel",
+              "isoDay",
+              "shiftDays",
+              "matchText"
+            ]
+          }
+        ],
+        "react-admin/src/data/migrateVietnamese.ts": [
+          {
+            "path": "react-admin/src/store/useAdmin.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "useAdmin",
+              "useToasts"
+            ]
+          }
+        ],
+        "react-admin/src/data/mock.ts": [
+          {
+            "path": "react-admin/src/lib/format.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "locale",
+              "number",
+              "money",
+              "compactMoney",
+              "percent",
+              "initials",
+              "dateLabel",
+              "isoDay",
+              "shiftDays",
+              "matchText"
+            ]
+          },
+          {
+            "path": "react-admin/src/components/layout/SearchDialog.tsx",
+            "batchIndex": 1,
+            "symbols": [
+              "SearchDialog"
+            ]
+          },
+          {
+            "path": "react-admin/src/lib/metrics.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "periods",
+              "orderStatuses",
+              "percentChange",
+              "getSummary",
+              "getTodayDemoSales",
+              "getAnalyticsRangeSummary"
+            ]
+          },
+          {
+            "path": "react-admin/src/store/useAdmin.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "useAdmin",
+              "useToasts"
+            ]
+          }
+        ],
+        "react-admin/src/pages/Customers.tsx": [
+          {
+            "path": "react-admin/src/components/common/ui.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Button",
+              "Heading",
+              "Badge",
+              "Empty",
+              "SearchField",
+              "Select",
+              "Pagination",
+              "Modal",
+              "Confirm",
+              "Toasts"
+            ]
+          },
+          {
+            "path": "react-admin/src/hooks/useList.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "useList"
+            ]
+          },
+          {
+            "path": "react-admin/src/lib/format.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "locale",
+              "number",
+              "money",
+              "compactMoney",
+              "percent",
+              "initials",
+              "dateLabel",
+              "isoDay",
+              "shiftDays",
+              "matchText"
+            ]
+          },
+          {
+            "path": "react-admin/src/store/useAdmin.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "useAdmin",
+              "useToasts"
+            ]
+          }
+        ],
+        "react-admin/src/types/index.ts": [
+          {
+            "path": "react-admin/src/components/dashboard/OverviewParts.tsx",
+            "batchIndex": 3,
+            "symbols": [
+              "PeriodPicker",
+              "StatCard",
+              "TopProducts"
+            ]
+          },
+          {
+            "path": "react-admin/src/components/orders/OrderDetail.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "OrderDetail"
+            ]
+          },
+          {
+            "path": "react-admin/src/components/orders/OrderTable.tsx",
+            "batchIndex": 3,
+            "symbols": [
+              "OrderTable"
+            ]
+          },
+          {
+            "path": "react-admin/src/components/products/ProductForm.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "ProductForm"
+            ]
+          },
+          {
+            "path": "react-admin/src/lib/metrics.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "periods",
+              "orderStatuses",
+              "percentChange",
+              "getSummary",
+              "getTodayDemoSales",
+              "getAnalyticsRangeSummary"
+            ]
+          },
+          {
+            "path": "react-admin/src/lib/status.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "statusLabels"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/Categories.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Categories"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/Dashboard.tsx",
+            "batchIndex": 3,
+            "symbols": [
+              "Dashboard"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/LiveDashboard.tsx",
+            "batchIndex": 3,
+            "symbols": [
+              "LiveDashboard"
+            ]
+          },
+          {
+            "path": "react-admin/src/pages/Products.tsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Products"
+            ]
+          },
+          {
+            "path": "react-admin/src/store/useAdmin.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "useAdmin",
+              "useToasts"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 5,
+      "files": [
+        {
+          "path": "HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+          "language": "markdown",
+          "sizeLines": 129,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "README.md",
+          "language": "markdown",
+          "sizeLines": 29,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "README_HUONG_DAN.md",
+          "language": "markdown",
+          "sizeLines": 114,
+          "fileCategory": "docs"
+        }
+      ],
+      "batchImportData": {
+        "HUONG_DAN_CHATBOT_3DPRINTHUB.md": [],
+        "README.md": [],
+        "README_HUONG_DAN.md": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 6,
+      "files": [
+        {
+          "path": "assets/css/animations.css",
+          "language": "css",
+          "sizeLines": 292,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "assets/css/auth.css",
+          "language": "css",
+          "sizeLines": 72,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "assets/css/base.css",
+          "language": "css",
+          "sizeLines": 139,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "assets/css/catalog.css",
+          "language": "css",
+          "sizeLines": 30,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "assets/css/chatbot.css",
+          "language": "css",
+          "sizeLines": 57,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "assets/css/components.css",
+          "language": "css",
+          "sizeLines": 161,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "assets/css/dashboard.css",
+          "language": "css",
+          "sizeLines": 5,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "assets/css/footer.css",
+          "language": "css",
+          "sizeLines": 35,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "assets/css/header.css",
+          "language": "css",
+          "sizeLines": 433,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "assets/css/home.css",
+          "language": "css",
+          "sizeLines": 259,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "assets/css/marketplace.css",
+          "language": "css",
+          "sizeLines": 22,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "assets/css/product.css",
+          "language": "css",
+          "sizeLines": 60,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "assets/css/responsive.css",
+          "language": "css",
+          "sizeLines": 100,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "assets/css/responsive_marketplace.css",
+          "language": "css",
+          "sizeLines": 2,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "assets/css/vendor_portal.css",
+          "language": "css",
+          "sizeLines": 76,
+          "fileCategory": "markup"
+        }
+      ],
+      "batchImportData": {
+        "assets/css/animations.css": [],
+        "assets/css/auth.css": [],
+        "assets/css/base.css": [],
+        "assets/css/catalog.css": [],
+        "assets/css/chatbot.css": [],
+        "assets/css/components.css": [],
+        "assets/css/dashboard.css": [],
+        "assets/css/footer.css": [],
+        "assets/css/header.css": [],
+        "assets/css/home.css": [],
+        "assets/css/marketplace.css": [],
+        "assets/css/product.css": [],
+        "assets/css/responsive.css": [],
+        "assets/css/responsive_marketplace.css": [],
+        "assets/css/vendor_portal.css": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 7,
+      "files": [
+        {
+          "path": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+          "language": "sql",
+          "sizeLines": 480,
+          "fileCategory": "data"
+        },
+        {
+          "path": "database/admin_analytics_demo.sql",
+          "language": "sql",
+          "sizeLines": 146,
+          "fileCategory": "data"
+        },
+        {
+          "path": "database/vendor_payouts.sql",
+          "language": "sql",
+          "sizeLines": 43,
+          "fileCategory": "data"
+        },
+        {
+          "path": "database/viettelpost_shipping.sql",
+          "language": "sql",
+          "sizeLines": 35,
+          "fileCategory": "data"
+        },
+        {
+          "path": "database/wallet_withdrawals.sql",
+          "language": "sql",
+          "sizeLines": 48,
+          "fileCategory": "data"
+        }
+      ],
+      "batchImportData": {
+        "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql": [],
+        "database/admin_analytics_demo.sql": [],
+        "database/vendor_payouts.sql": [],
+        "database/viettelpost_shipping.sql": [],
+        "database/wallet_withdrawals.sql": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 8,
+      "files": [
+        {
+          "path": "react-admin/.env.example",
+          "language": "config",
+          "sizeLines": 2,
+          "fileCategory": "config"
+        },
+        {
+          "path": "react-admin/README.md",
+          "language": "markdown",
+          "sizeLines": 34,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "react-admin/index.html",
+          "language": "html",
+          "sizeLines": 15,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "react-admin/package.json",
+          "language": "json",
+          "sizeLines": 35,
+          "fileCategory": "config"
+        },
+        {
+          "path": "react-admin/tsconfig.json",
+          "language": "json",
+          "sizeLines": 21,
+          "fileCategory": "config"
+        }
+      ],
+      "batchImportData": {
+        "react-admin/.env.example": [],
+        "react-admin/README.md": [],
+        "react-admin/index.html": [],
+        "react-admin/package.json": [],
+        "react-admin/tsconfig.json": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 9,
+      "files": [
+        {
+          "path": "admin.php",
+          "language": "php",
+          "sizeLines": 33,
+          "fileCategory": "code"
+        },
+        {
+          "path": "api/admin.php",
+          "language": "php",
+          "sizeLines": 205,
+          "fileCategory": "code"
+        },
+        {
+          "path": "api/sepay-webhook.php",
+          "language": "php",
+          "sizeLines": 239,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/actions/admin.php",
+          "language": "php",
+          "sizeLines": 22,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/actions/admin_categories.php",
+          "language": "php",
+          "sizeLines": 169,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/actions/admin_users.php",
+          "language": "php",
+          "sizeLines": 243,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/actions/admin_vendors.php",
+          "language": "php",
+          "sizeLines": 263,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/actions/auth.php",
+          "language": "php",
+          "sizeLines": 38,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/actions/cart.php",
+          "language": "php",
+          "sizeLines": 22,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/actions/checkout.php",
+          "language": "php",
+          "sizeLines": 300,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/actions/products.php",
+          "language": "php",
+          "sizeLines": 170,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/actions/vendor.php",
+          "language": "php",
+          "sizeLines": 30,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/admin_registry.php",
+          "language": "php",
+          "sizeLines": 83,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/authorization.php",
+          "language": "php",
+          "sizeLines": 15,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/chatbot/config.example.php",
+          "language": "php",
+          "sizeLines": 8,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/chatbot/engine.php",
+          "language": "php",
+          "sizeLines": 713,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/helpers.php",
+          "language": "php",
+          "sizeLines": 103,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/repositories/analytics.php",
+          "language": "php",
+          "sizeLines": 161,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/repositories/categories.php",
+          "language": "php",
+          "sizeLines": 87,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/repositories/orders.php",
+          "language": "php",
+          "sizeLines": 80,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/repositories/payouts.php",
+          "language": "php",
+          "sizeLines": 111,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/repositories/products.php",
+          "language": "php",
+          "sizeLines": 115,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/repositories/sales_insights.php",
+          "language": "php",
+          "sizeLines": 168,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/repositories/users.php",
+          "language": "php",
+          "sizeLines": 142,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/repositories/vendor_insights.php",
+          "language": "php",
+          "sizeLines": 81,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "admin.php": [],
+        "api/admin.php": [],
+        "api/sepay-webhook.php": [],
+        "app/actions/admin.php": [],
+        "app/actions/admin_categories.php": [],
+        "app/actions/admin_users.php": [],
+        "app/actions/admin_vendors.php": [],
+        "app/actions/auth.php": [],
+        "app/actions/cart.php": [],
+        "app/actions/checkout.php": [],
+        "app/actions/products.php": [],
+        "app/actions/vendor.php": [],
+        "app/admin_registry.php": [],
+        "app/authorization.php": [],
+        "app/chatbot/config.example.php": [],
+        "app/chatbot/engine.php": [],
+        "app/helpers.php": [],
+        "app/repositories/analytics.php": [],
+        "app/repositories/categories.php": [],
+        "app/repositories/orders.php": [],
+        "app/repositories/payouts.php": [],
+        "app/repositories/products.php": [],
+        "app/repositories/sales_insights.php": [],
+        "app/repositories/users.php": [],
+        "app/repositories/vendor_insights.php": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 10,
+      "files": [
+        {
+          "path": "app/repositories/vendors.php",
+          "language": "php",
+          "sizeLines": 193,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/vendor_payouts.php",
+          "language": "php",
+          "sizeLines": 207,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/viettelpost.php",
+          "language": "php",
+          "sizeLines": 139,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/wallet_withdrawals.php",
+          "language": "php",
+          "sizeLines": 151,
+          "fileCategory": "code"
+        },
+        {
+          "path": "assets/js/animations.js",
+          "language": "javascript",
+          "sizeLines": 92,
+          "fileCategory": "code"
+        },
+        {
+          "path": "assets/js/chatbot.js",
+          "language": "javascript",
+          "sizeLines": 91,
+          "fileCategory": "code"
+        },
+        {
+          "path": "assets/js/marketplace.js",
+          "language": "javascript",
+          "sizeLines": 61,
+          "fileCategory": "code"
+        },
+        {
+          "path": "assets/js/toast.js",
+          "language": "javascript",
+          "sizeLines": 4,
+          "fileCategory": "code"
+        },
+        {
+          "path": "assets/js/vendor_portal.js",
+          "language": "javascript",
+          "sizeLines": 179,
+          "fileCategory": "code"
+        },
+        {
+          "path": "assets/style.css",
+          "language": "css",
+          "sizeLines": 19,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "chatbot.php",
+          "language": "php",
+          "sizeLines": 56,
+          "fileCategory": "code"
+        },
+        {
+          "path": "config.php",
+          "language": "php",
+          "sizeLines": 35,
+          "fileCategory": "code"
+        },
+        {
+          "path": "index.php",
+          "language": "php",
+          "sizeLines": 74,
+          "fileCategory": "code"
+        },
+        {
+          "path": "payments.php",
+          "language": "php",
+          "sizeLines": 13,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/.htaccess",
+          "language": "unknown",
+          "sizeLines": 1,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/public/_redirects",
+          "language": "unknown",
+          "sizeLines": 1,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/public/product-1.webp",
+          "language": "webp",
+          "sizeLines": 20,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/public/product-2.webp",
+          "language": "webp",
+          "sizeLines": 15,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/public/product-3.webp",
+          "language": "webp",
+          "sizeLines": 26,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/public/product-4.webp",
+          "language": "webp",
+          "sizeLines": 14,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/scripts/prepare-php.mjs",
+          "language": "javascript",
+          "sizeLines": 7,
+          "fileCategory": "code"
+        },
+        {
+          "path": "react-admin/src/styles.css",
+          "language": "css",
+          "sizeLines": 471,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "react-admin/vite.config.ts",
+          "language": "typescript",
+          "sizeLines": 10,
+          "fileCategory": "code"
+        },
+        {
+          "path": "test_gemini.php",
+          "language": "php",
+          "sizeLines": 22,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/e2e/lib/Assertions.php",
+          "language": "php",
+          "sizeLines": 225,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "app/repositories/vendors.php": [],
+        "app/vendor_payouts.php": [],
+        "app/viettelpost.php": [],
+        "app/wallet_withdrawals.php": [],
+        "assets/js/animations.js": [],
+        "assets/js/chatbot.js": [],
+        "assets/js/marketplace.js": [],
+        "assets/js/toast.js": [],
+        "assets/js/vendor_portal.js": [],
+        "assets/style.css": [],
+        "chatbot.php": [],
+        "config.php": [],
+        "index.php": [],
+        "payments.php": [],
+        "react-admin/.htaccess": [],
+        "react-admin/public/_redirects": [],
+        "react-admin/public/product-1.webp": [],
+        "react-admin/public/product-2.webp": [],
+        "react-admin/public/product-3.webp": [],
+        "react-admin/public/product-4.webp": [],
+        "react-admin/scripts/prepare-php.mjs": [],
+        "react-admin/src/styles.css": [],
+        "react-admin/vite.config.ts": [],
+        "test_gemini.php": [],
+        "tests/e2e/lib/Assertions.php": []
+      },
+      "neighborMap": {
+        "react-admin/src/styles.css": [
+          {
+            "path": "react-admin/src/main.tsx",
+            "batchIndex": 1,
+            "symbols": []
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 11,
+      "files": [
+        {
+          "path": "tests/e2e/lib/CgiClient.php",
+          "language": "php",
+          "sizeLines": 823,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/e2e/lib/DbFixture.php",
+          "language": "php",
+          "sizeLines": 1023,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/e2e/lib/TestRegistry.php",
+          "language": "php",
+          "sizeLines": 148,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/e2e/run.php",
+          "language": "php",
+          "sizeLines": 357,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/e2e/suites/tier1/Tier1_AccountsOrdersSuite.php",
+          "language": "php",
+          "sizeLines": 990,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/e2e/suites/tier1/Tier1_AuthNavSuite.php",
+          "language": "php",
+          "sizeLines": 488,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/e2e/suites/tier1/Tier1_CatalogSuite.php",
+          "language": "php",
+          "sizeLines": 580,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/e2e/suites/tier1/Tier1_FinanceSuite.php",
+          "language": "php",
+          "sizeLines": 702,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/e2e/suites/tier2/Tier2_AccountsOrdersBoundsSuite.php",
+          "language": "php",
+          "sizeLines": 974,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/e2e/suites/tier2/Tier2_AuthNavBoundsSuite.php",
+          "language": "php",
+          "sizeLines": 473,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/e2e/suites/tier2/Tier2_CatalogBoundsSuite.php",
+          "language": "php",
+          "sizeLines": 742,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/e2e/suites/tier2/Tier2_FinanceBoundsSuite.php",
+          "language": "php",
+          "sizeLines": 652,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/e2e/suites/tier3/Tier3_CrossFeatureSuite.php",
+          "language": "php",
+          "sizeLines": 984,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/e2e/suites/tier4/Tier4_OperationalScenariosSuite.php",
+          "language": "php",
+          "sizeLines": 936,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tools/create_admin.php",
+          "language": "php",
+          "sizeLines": 15,
+          "fileCategory": "code"
+        },
+        {
+          "path": "uploads/.htaccess",
+          "language": "unknown",
+          "sizeLines": 4,
+          "fileCategory": "code"
+        },
+        {
+          "path": "uploads/products/.htaccess",
+          "language": "unknown",
+          "sizeLines": 4,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/admin/react.php",
+          "language": "php",
+          "sizeLines": 64,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/layouts/footer.php",
+          "language": "php",
+          "sizeLines": 6,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/layouts/header.php",
+          "language": "php",
+          "sizeLines": 98,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/pages/apply.php",
+          "language": "php",
+          "sizeLines": 7,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/pages/cart.php",
+          "language": "php",
+          "sizeLines": 9,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/pages/catalog.php",
+          "language": "php",
+          "sizeLines": 5,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/pages/checkout.php",
+          "language": "php",
+          "sizeLines": 98,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/pages/demo_payment.php",
+          "language": "php",
+          "sizeLines": 15,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "tests/e2e/lib/CgiClient.php": [],
+        "tests/e2e/lib/DbFixture.php": [],
+        "tests/e2e/lib/TestRegistry.php": [],
+        "tests/e2e/run.php": [],
+        "tests/e2e/suites/tier1/Tier1_AccountsOrdersSuite.php": [],
+        "tests/e2e/suites/tier1/Tier1_AuthNavSuite.php": [],
+        "tests/e2e/suites/tier1/Tier1_CatalogSuite.php": [],
+        "tests/e2e/suites/tier1/Tier1_FinanceSuite.php": [],
+        "tests/e2e/suites/tier2/Tier2_AccountsOrdersBoundsSuite.php": [],
+        "tests/e2e/suites/tier2/Tier2_AuthNavBoundsSuite.php": [],
+        "tests/e2e/suites/tier2/Tier2_CatalogBoundsSuite.php": [],
+        "tests/e2e/suites/tier2/Tier2_FinanceBoundsSuite.php": [],
+        "tests/e2e/suites/tier3/Tier3_CrossFeatureSuite.php": [],
+        "tests/e2e/suites/tier4/Tier4_OperationalScenariosSuite.php": [],
+        "tools/create_admin.php": [],
+        "uploads/.htaccess": [],
+        "uploads/products/.htaccess": [],
+        "views/admin/react.php": [],
+        "views/layouts/footer.php": [],
+        "views/layouts/header.php": [],
+        "views/pages/apply.php": [],
+        "views/pages/cart.php": [],
+        "views/pages/catalog.php": [],
+        "views/pages/checkout.php": [],
+        "views/pages/demo_payment.php": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 12,
+      "files": [
+        {
+          "path": "views/pages/home.php",
+          "language": "php",
+          "sizeLines": 10,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/pages/login.php",
+          "language": "php",
+          "sizeLines": 20,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/pages/not_found.php",
+          "language": "php",
+          "sizeLines": 5,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/pages/orders.php",
+          "language": "php",
+          "sizeLines": 16,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/pages/product.php",
+          "language": "php",
+          "sizeLines": 8,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/pages/register.php",
+          "language": "php",
+          "sizeLines": 26,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/pages/topup.php",
+          "language": "php",
+          "sizeLines": 182,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/pages/vendor_payouts.php",
+          "language": "php",
+          "sizeLines": 75,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/pages/wallet_withdrawals.php",
+          "language": "php",
+          "sizeLines": 65,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/partials/chatbot.php",
+          "language": "php",
+          "sizeLines": 51,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/partials/product_card.php",
+          "language": "php",
+          "sizeLines": 9,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/partials/product_form.php",
+          "language": "php",
+          "sizeLines": 22,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/partials/side_nav.php",
+          "language": "php",
+          "sizeLines": 6,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/vendor/dashboard.php",
+          "language": "php",
+          "sizeLines": 80,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/vendor/orders.php",
+          "language": "php",
+          "sizeLines": 48,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/vendor/product_form.php",
+          "language": "php",
+          "sizeLines": 5,
+          "fileCategory": "code"
+        },
+        {
+          "path": "views/vendor/products.php",
+          "language": "php",
+          "sizeLines": 72,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "views/pages/home.php": [],
+        "views/pages/login.php": [],
+        "views/pages/not_found.php": [],
+        "views/pages/orders.php": [],
+        "views/pages/product.php": [],
+        "views/pages/register.php": [],
+        "views/pages/topup.php": [],
+        "views/pages/vendor_payouts.php": [],
+        "views/pages/wallet_withdrawals.php": [],
+        "views/partials/chatbot.php": [],
+        "views/partials/product_card.php": [],
+        "views/partials/product_form.php": [],
+        "views/partials/side_nav.php": [],
+        "views/vendor/dashboard.php": [],
+        "views/vendor/orders.php": [],
+        "views/vendor/product_form.php": [],
+        "views/vendor/products.php": []
+      },
+      "neighborMap": {}
+    }
+  ]
+}

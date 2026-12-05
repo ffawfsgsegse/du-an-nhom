@@ -1,0 +1,42 @@
+{
+  "projectRoot": "D:\\laragon\\www\\3DPrintHubDemo",
+  "batchFiles": [
+    {
+      "path": "react-admin/.env.example",
+      "language": "config",
+      "sizeLines": 2,
+      "fileCategory": "config"
+    },
+    {
+      "path": "react-admin/README.md",
+      "language": "markdown",
+      "sizeLines": 34,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "react-admin/index.html",
+      "language": "html",
+      "sizeLines": 15,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "react-admin/package.json",
+      "language": "json",
+      "sizeLines": 35,
+      "fileCategory": "config"
+    },
+    {
+      "path": "react-admin/tsconfig.json",
+      "language": "json",
+      "sizeLines": 21,
+      "fileCategory": "config"
+    }
+  ],
+  "batchImportData": {
+    "react-admin/.env.example": [],
+    "react-admin/README.md": [],
+    "react-admin/index.html": [],
+    "react-admin/package.json": [],
+    "react-admin/tsconfig.json": []
+  }
+}

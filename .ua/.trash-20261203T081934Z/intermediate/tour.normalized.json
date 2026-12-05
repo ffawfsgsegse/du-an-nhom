@@ -1,0 +1,107 @@
+[
+  {
+    "order": 1,
+    "title": "Tổng quan dự án 3DPrintHub",
+    "description": "Bắt đầu từ tài liệu hướng dẫn để nắm bức tranh tổng thể về sàn thương mại điện tử dịch vụ in 3D đa nhà bán (multi-vendor). Hai tài liệu này trình bày cách triển khai trên Laragon, cấu hình tích hợp, phân quyền 3 vai trò (`client`, `vendor`, `admin`) và bản đồ các phân hệ chính.",
+    "nodeIds": [
+      "document:README.md",
+      "document:README_HUONG_DAN.md"
+    ]
+  },
+  {
+    "order": 2,
+    "title": "Điểm vào, Cấu hình & RBAC",
+    "description": "Tiếp nối tổng quan ở Bước 1, `index.php` đóng vai trò front-controller cho toàn bộ storefront PHP: nạp kết nối PDO MySQL từ `config.php`, kiểm tra CSRF/phiên và điều phối hành động POST hoặc trang GET. Lớp `authorization.php` tải thông tin người dùng mỗi request để bảo vệ các tuyến theo 3 vai trò.",
+    "nodeIds": [
+      "file:index.php",
+      "file:config.php",
+      "file:app/helpers.php",
+      "file:app/authorization.php"
+    ],
+    "languageLesson": "Trong PHP thuần theo mô hình Front Controller, mọi request đi qua một điểm vào duy nhất (`index.php`) để áp dụng đồng nhất session cookie an toàn, kiểm tra CSRF token và bảo vệ RBAC trước khi chạy view hoặc action."
+  },
+  {
+    "order": 3,
+    "title": "Lược đồ Dữ liệu MySQL 3NF",
+    "description": "Trên nền cấu hình PDO ở Bước 2, cơ sở dữ liệu lõi `3dprinthub_db` tổ chức 18 bảng chuẩn hóa 3NF cho người dùng, xưởng in, sản phẩm, báo giá in 3D, đơn hàng và sổ cái ví. Hai tệp migration `vendor_payouts.sql` và `wallet_withdrawals.sql` mở rộng thêm đối soát chi trả xưởng và chống trùng mã giao dịch ngân hàng.",
+    "nodeIds": [
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "table:database/vendor_payouts.sql",
+      "table:database/wallet_withdrawals.sql"
+    ],
+    "languageLesson": "Các tệp SQL kết hợp chuẩn hóa khóa ngoại (3NF) và sổ cái giao dịch bất biến (`wallet_transactions`, `withdrawal_bank_receipts`) giúp đảm bảo tính toàn vẹn số dư khi nhiều luồng thanh toán và hoàn tiền cùng chạy."
+  },
+  {
+    "order": 4,
+    "title": "Tầng Repository Truy vấn Dữ liệu",
+    "description": "Xây dựng phía trên lược đồ bảng ở Bước 3, các tệp trong `app/repositories/` đóng gói toàn bộ câu truy vấn PDO cho sản phẩm, đơn hàng và đối soát tài chính. Cách tách này giúp phân trang, lọc đa tiêu chí, tìm kiếm và thùng rác xóa mềm sản phẩm được dùng chung giữa storefront và API quản trị.",
+    "nodeIds": [
+      "file:app/repositories/products.php",
+      "file:app/repositories/orders.php",
+      "file:app/repositories/payouts.php"
+    ]
+  },
+  {
+    "order": 5,
+    "title": "Đặt hàng, Vận chuyển & Thanh toán",
+    "description": "Kết nối dữ liệu sản phẩm và đơn hàng từ Bước 4, `checkout.php` xử lý báo giá vận chuyển thực tế qua `viettelpost.php`, tự động tách đơn hàng theo từng xưởng in và hỗ trợ thanh toán COD, ví nội bộ hoặc VietQR động (`payments.php`). Cơ chế tách đơn giúp mỗi xưởng xử lý giao vận và đối soát doanh thu độc lập.",
+    "nodeIds": [
+      "file:app/actions/checkout.php",
+      "file:app/viettelpost.php",
+      "file:payments.php"
+    ]
+  },
+  {
+    "order": 6,
+    "title": "Ví điện tử, Webhook SePay & Chi trả",
+    "description": "Hoàn thiện chu trình tài chính sau Bước 5: `sepay-webhook.php` xác thực chữ ký khóa API bằng `hash_equals`, trích xuất mã nạp `NAP` và cộng số dư ví trong transaction SQL an toàn. Hai dịch vụ `vendor_payouts.php` và `wallet_withdrawals.php` quản lý yêu cầu rút tiền hai chặng và đối soát ngân hàng phía admin.",
+    "nodeIds": [
+      "file:api/sepay-webhook.php",
+      "file:app/vendor_payouts.php",
+      "file:app/wallet_withdrawals.php"
+    ]
+  },
+  {
+    "order": 7,
+    "title": "Giao diện Sàn, Kênh Người bán & CSS",
+    "description": "Toàn bộ storefront cho người mua và kênh xưởng in được render phía máy chủ qua `views/layouts/header.php`, các trang danh mục như `catalog.php` và bảng điều khiển `views/vendor/dashboard.php`. Tệp `assets/style.css` hợp nhất hệ thống design tokens, hiệu ứng 3D trang chủ và kiểu responsive cho toàn site.",
+    "nodeIds": [
+      "file:views/layouts/header.php",
+      "file:views/pages/catalog.php",
+      "file:views/vendor/dashboard.php",
+      "file:assets/style.css"
+    ]
+  },
+  {
+    "order": 8,
+    "title": "Trợ lý AI Tư vấn In 3D (Gemini)",
+    "description": "Tiện ích trò chuyện nổi ở Bước 7 giao tiếp qua điểm cuối `chatbot.php` (có kiểm tra POST, CSRF và rate limit phiên) để gọi tới `app/chatbot/engine.php`. Engine kết hợp nhận diện ý định, truy vấn dữ liệu sản phẩm/vật liệu thật từ MySQL, ước tính chi phí theo thể tích cm³ và gọi Google Gemini API.",
+    "nodeIds": [
+      "file:chatbot.php",
+      "file:app/chatbot/engine.php",
+      "file:views/partials/chatbot.php"
+    ]
+  },
+  {
+    "order": 9,
+    "title": "Bảng Quản trị React Admin & Live API",
+    "description": "Bên cạnh storefront PHP, khu vực quản trị tổng sử dụng kiến trúc hybrid: `admin.php` và `views/admin/react.php` đọc Vite manifest để nhúng SPA React kèm ngữ cảnh phiên và CSRF token, rồi giao tiếp JSON/CSV với `api/admin.php`. Trong SPA, `App.tsx` điều phối chế độ dữ liệu MySQL thực tế (`LiveDashboard`, `LiveTable`, `liveAdmin.ts`) song song với chế độ demo (`useAdmin.ts`).",
+    "nodeIds": [
+      "file:admin.php",
+      "file:api/admin.php",
+      "file:views/admin/react.php",
+      "file:react-admin/src/App.tsx",
+      "file:react-admin/src/pages/LiveTable.tsx"
+    ],
+    "languageLesson": "Kỹ thuật PHP-hosted SPA (`views/admin/react.php`) đọc `.vite/manifest.json` để chèn đúng file bundle có hash và truyền biến cấu hình + CSRF token qua thẻ `<script type=\"application/json\">`, giúp React sử dụng lại phiên đăng nhập PHP mà không cần cấp JWT rời."
+  },
+  {
+    "order": 10,
+    "title": "Kiểm thử Tự động E2E (Tier 1–4)",
+    "description": "Khép lại kiến trúc là bộ kiểm thử đầu-cuối chạy qua PHP-CGI (`tests/e2e/run.php`), cho phép chạy toàn bộ hoặc lọc theo tier/feature với cơ sở dữ liệu fixture cô lập. Bộ `Tier4_OperationalScenariosSuite.php` xác minh từ mở gian hàng, đặt hàng, thanh toán ví/webhook SePay đến tất toán chi trả và khóa tài khoản.",
+    "nodeIds": [
+      "file:tests/e2e/run.php",
+      "file:tests/e2e/suites/tier4/Tier4_OperationalScenariosSuite.php"
+    ]
+  }
+]

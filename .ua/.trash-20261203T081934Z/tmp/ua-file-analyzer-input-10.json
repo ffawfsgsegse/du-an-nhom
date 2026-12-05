@@ -1,0 +1,182 @@
+{
+  "projectRoot": "D:\\laragon\\www\\3DPrintHubDemo",
+  "batchFiles": [
+    {
+      "path": "app/repositories/vendors.php",
+      "language": "php",
+      "sizeLines": 193,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/vendor_payouts.php",
+      "language": "php",
+      "sizeLines": 207,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/viettelpost.php",
+      "language": "php",
+      "sizeLines": 139,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/wallet_withdrawals.php",
+      "language": "php",
+      "sizeLines": 151,
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/js/animations.js",
+      "language": "javascript",
+      "sizeLines": 92,
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/js/chatbot.js",
+      "language": "javascript",
+      "sizeLines": 91,
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/js/marketplace.js",
+      "language": "javascript",
+      "sizeLines": 61,
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/js/toast.js",
+      "language": "javascript",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/js/vendor_portal.js",
+      "language": "javascript",
+      "sizeLines": 179,
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/style.css",
+      "language": "css",
+      "sizeLines": 19,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "chatbot.php",
+      "language": "php",
+      "sizeLines": 56,
+      "fileCategory": "code"
+    },
+    {
+      "path": "config.php",
+      "language": "php",
+      "sizeLines": 35,
+      "fileCategory": "code"
+    },
+    {
+      "path": "index.php",
+      "language": "php",
+      "sizeLines": 74,
+      "fileCategory": "code"
+    },
+    {
+      "path": "payments.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/.htaccess",
+      "language": "unknown",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/public/_redirects",
+      "language": "unknown",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/public/product-1.webp",
+      "language": "webp",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/public/product-2.webp",
+      "language": "webp",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/public/product-3.webp",
+      "language": "webp",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/public/product-4.webp",
+      "language": "webp",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/scripts/prepare-php.mjs",
+      "language": "javascript",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/styles.css",
+      "language": "css",
+      "sizeLines": 471,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "react-admin/vite.config.ts",
+      "language": "typescript",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test_gemini.php",
+      "language": "php",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/lib/Assertions.php",
+      "language": "php",
+      "sizeLines": 225,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "app/repositories/vendors.php": [],
+    "app/vendor_payouts.php": [],
+    "app/viettelpost.php": [],
+    "app/wallet_withdrawals.php": [],
+    "assets/js/animations.js": [],
+    "assets/js/chatbot.js": [],
+    "assets/js/marketplace.js": [],
+    "assets/js/toast.js": [],
+    "assets/js/vendor_portal.js": [],
+    "assets/style.css": [],
+    "chatbot.php": [],
+    "config.php": [],
+    "index.php": [],
+    "payments.php": [],
+    "react-admin/.htaccess": [],
+    "react-admin/public/_redirects": [],
+    "react-admin/public/product-1.webp": [],
+    "react-admin/public/product-2.webp": [],
+    "react-admin/public/product-3.webp": [],
+    "react-admin/public/product-4.webp": [],
+    "react-admin/scripts/prepare-php.mjs": [],
+    "react-admin/src/styles.css": [],
+    "react-admin/vite.config.ts": [],
+    "test_gemini.php": [],
+    "tests/e2e/lib/Assertions.php": []
+  }
+}

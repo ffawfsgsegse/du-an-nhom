@@ -1,0 +1,730 @@
+{
+  "nodes": [
+    {
+      "id": "file:react-admin/src/components/common/ui.tsx",
+      "type": "file",
+      "name": "ui.tsx",
+      "filePath": "react-admin/src/components/common/ui.tsx",
+      "summary": "Cung cấp bộ component giao diện dùng chung cho toàn bộ trang quản trị React như nút bấm, tiêu đề trang, nhãn trạng thái, phân trang, hộp thoại Modal, xác nhận và thông báo Toast.",
+      "tags": ["component", "giao-dien", "modal", "phan-trang", "thong-bao"],
+      "complexity": "moderate",
+      "languageNotes": "Sử dụng phần tử HTML5 <dialog> kết hợp useId và thuộc tính ARIA để đảm bảo khả năng truy cập cho hộp thoại Modal."
+    },
+    {
+      "id": "function:react-admin/src/components/common/ui.tsx:Button",
+      "type": "function",
+      "name": "Button",
+      "filePath": "react-admin/src/components/common/ui.tsx",
+      "lineRange": [8, 10],
+      "summary": "Định nghĩa component nút bấm chuẩn hóa với type mặc định là button và hỗ trợ mở rộng class CSS.",
+      "tags": ["component", "giao-dien", "button"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/common/ui.tsx:Heading",
+      "type": "function",
+      "name": "Heading",
+      "filePath": "react-admin/src/components/common/ui.tsx",
+      "lineRange": [11, 13],
+      "summary": "Hiển thị phần đầu trang gồm tiêu đề chính, mô tả ngắn và vùng chứa các nút hành động.",
+      "tags": ["component", "giao-dien", "tieu-de"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/common/ui.tsx:Badge",
+      "type": "function",
+      "name": "Badge",
+      "filePath": "react-admin/src/components/common/ui.tsx",
+      "lineRange": [14, 16],
+      "summary": "Hiển thị nhãn trạng thái được bản địa hóa tiếng Việt dựa trên bảng ánh xạ statusLabels.",
+      "tags": ["component", "trang-thai", "giao-dien"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/common/ui.tsx:Empty",
+      "type": "function",
+      "name": "Empty",
+      "filePath": "react-admin/src/components/common/ui.tsx",
+      "lineRange": [17, 21],
+      "summary": "Hiển thị trạng thái danh sách trống kèm biểu tượng, thông điệp mặc định và nội dung hành động tùy chọn.",
+      "tags": ["component", "giao-dien", "trang-thai-trong"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/common/ui.tsx:SearchField",
+      "type": "function",
+      "name": "SearchField",
+      "filePath": "react-admin/src/components/common/ui.tsx",
+      "lineRange": [22, 24],
+      "summary": "Cung cấp ô nhập liệu tìm kiếm có nhãn aria-label và biểu tượng kính lúp.",
+      "tags": ["component", "tim-kiem", "giao-dien"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/common/ui.tsx:Select",
+      "type": "function",
+      "name": "Select",
+      "filePath": "react-admin/src/components/common/ui.tsx",
+      "lineRange": [25, 27],
+      "summary": "Cung cấp thẻ chọn danh sách thả xuống chuẩn hóa với sự kiện thay đổi giá trị trực tiếp.",
+      "tags": ["component", "bo-loc", "giao-dien"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/common/ui.tsx:Pagination",
+      "type": "function",
+      "name": "Pagination",
+      "filePath": "react-admin/src/components/common/ui.tsx",
+      "lineRange": [28, 48],
+      "summary": "Hiển thị thanh điều hướng phân trang, tính toán các trang lân cận trang hiện tại và định dạng số lượng bản ghi.",
+      "tags": ["component", "phan-trang", "dieu-huong"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/common/ui.tsx:Modal",
+      "type": "function",
+      "name": "Modal",
+      "filePath": "react-admin/src/components/common/ui.tsx",
+      "lineRange": [49, 75],
+      "summary": "Quản lý hộp thoại Modal sử dụng phần tử dialog gốc của trình duyệt, khóa cuộn nền và xử lý đóng khi nhấn Escape hoặc nền ngoài.",
+      "tags": ["component", "modal", "accessibility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/common/ui.tsx:Confirm",
+      "type": "function",
+      "name": "Confirm",
+      "filePath": "react-admin/src/components/common/ui.tsx",
+      "lineRange": [76, 80],
+      "summary": "Hiển thị hộp thoại xác nhận thao tác xóa xây dựng trên nền tảng component Modal.",
+      "tags": ["component", "modal", "xac-nhan"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/common/ui.tsx:Toasts",
+      "type": "function",
+      "name": "Toasts",
+      "filePath": "react-admin/src/components/common/ui.tsx",
+      "lineRange": [81, 88],
+      "summary": "Hiển thị danh sách thông báo nổi Toast lấy từ store useToasts với nút đóng thủ công và vùng aria-live.",
+      "tags": ["component", "thong-bao", "toast"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/components/orders/OrderDetail.tsx",
+      "type": "file",
+      "name": "OrderDetail.tsx",
+      "filePath": "react-admin/src/components/orders/OrderDetail.tsx",
+      "summary": "Định nghĩa hộp thoại xem chi tiết đơn hàng và cập nhật trạng thái xử lý đơn hàng trong trang quản trị.",
+      "tags": ["component", "don-hang", "modal", "giao-dien"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/orders/OrderDetail.tsx:OrderDetail",
+      "type": "function",
+      "name": "OrderDetail",
+      "filePath": "react-admin/src/components/orders/OrderDetail.tsx",
+      "lineRange": [9, 26],
+      "summary": "Hiển thị thông tin khách hàng, danh sách sản phẩm, tổng tiền và biểu mẫu đổi trạng thái cho một đơn hàng cụ thể.",
+      "tags": ["component", "don-hang", "modal"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/components/products/ProductForm.tsx",
+      "type": "file",
+      "name": "ProductForm.tsx",
+      "filePath": "react-admin/src/components/products/ProductForm.tsx",
+      "summary": "Cung cấp biểu mẫu thêm mới và chỉnh sửa sản phẩm kèm kiểm tra hợp lệ dữ liệu và tạo nhanh danh mục nội tuyến.",
+      "tags": ["component", "san-pham", "bieu-mau", "validation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/components/products/ProductForm.tsx:ProductForm",
+      "type": "function",
+      "name": "ProductForm",
+      "filePath": "react-admin/src/components/products/ProductForm.tsx",
+      "lineRange": [7, 96],
+      "summary": "Xử lý nhập liệu, kiểm tra mã SKU, giá VND nguyên, tồn kho và lưu thông tin sản phẩm hoặc tạo danh mục mới vào store useAdmin.",
+      "tags": ["component", "san-pham", "bieu-mau", "validation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:react-admin/src/hooks/useList.ts",
+      "type": "file",
+      "name": "useList.ts",
+      "filePath": "react-admin/src/hooks/useList.ts",
+      "summary": "Cung cấp custom hook quản lý trạng thái phân trang phía client cho danh sách dữ liệu dạng bảng.",
+      "tags": ["hook", "phan-trang", "utility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/hooks/useList.ts:useList",
+      "type": "function",
+      "name": "useList",
+      "filePath": "react-admin/src/hooks/useList.ts",
+      "lineRange": [3, 9],
+      "summary": "Tính toán tổng số trang, giới hạn trang hiện tại hợp lệ và cắt lát mảng dữ liệu theo pageSize.",
+      "tags": ["hook", "phan-trang", "utility"],
+      "complexity": "simple",
+      "languageNotes": "Sử dụng generic type <T> để tái sử dụng phân trang an toàn kiểu cho nhiều loại thực thể khác nhau."
+    },
+    {
+      "id": "file:react-admin/src/lib/status.ts",
+      "type": "file",
+      "name": "status.ts",
+      "filePath": "react-admin/src/lib/status.ts",
+      "summary": "Định nghĩa từ điển ánh xạ các mã trạng thái của đơn hàng, sản phẩm, khách hàng và danh mục sang nhãn tiếng Việt.",
+      "tags": ["utility", "trang-thai", "ban-dia-hoa"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/pages/Categories.tsx",
+      "type": "file",
+      "name": "Categories.tsx",
+      "filePath": "react-admin/src/pages/Categories.tsx",
+      "summary": "Xây dựng trang quản lý danh mục sản phẩm hỗ trợ tìm kiếm, lọc trạng thái, phân trang và thao tác CRUD.",
+      "tags": ["page", "danh-muc", "crud", "quan-tri"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/pages/Categories.tsx:CategoryForm",
+      "type": "function",
+      "name": "CategoryForm",
+      "filePath": "react-admin/src/pages/Categories.tsx",
+      "lineRange": [10, 33],
+      "summary": "Hiển thị hộp thoại biểu mẫu tạo mới hoặc cập nhật tên, mô tả và trạng thái danh mục sản phẩm.",
+      "tags": ["component", "danh-muc", "bieu-mau", "validation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/pages/Categories.tsx:Categories",
+      "type": "function",
+      "name": "Categories",
+      "filePath": "react-admin/src/pages/Categories.tsx",
+      "lineRange": [34, 69],
+      "summary": "Quản lý giao diện danh sách danh mục, thống kê số sản phẩm thuộc từng danh mục và điều phối hộp thoại thêm, sửa, xác nhận xóa.",
+      "tags": ["page", "danh-muc", "crud"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "file:react-admin/src/lib/status.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:Button",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:Heading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:Badge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:Empty",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:SearchField",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:Select",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:Pagination",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:Modal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:Confirm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:Toasts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:Button",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:Heading",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:Badge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:Empty",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:SearchField",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:Select",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:Pagination",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:Modal",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:Confirm",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/common/ui.tsx",
+      "target": "function:react-admin/src/components/common/ui.tsx:Toasts",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/common/ui.tsx:Pagination",
+      "target": "function:react-admin/src/lib/format.ts:number",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/common/ui.tsx:Toasts",
+      "target": "function:react-admin/src/store/useAdmin.ts:useToasts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/orders/OrderDetail.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/orders/OrderDetail.tsx",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/orders/OrderDetail.tsx",
+      "target": "file:react-admin/src/lib/metrics.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/orders/OrderDetail.tsx",
+      "target": "file:react-admin/src/lib/status.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/orders/OrderDetail.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/orders/OrderDetail.tsx",
+      "target": "file:react-admin/src/types/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/orders/OrderDetail.tsx",
+      "target": "function:react-admin/src/components/orders/OrderDetail.tsx:OrderDetail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/orders/OrderDetail.tsx",
+      "target": "function:react-admin/src/components/orders/OrderDetail.tsx:OrderDetail",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/orders/OrderDetail.tsx:OrderDetail",
+      "target": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/orders/OrderDetail.tsx:OrderDetail",
+      "target": "function:react-admin/src/store/useAdmin.ts:useToasts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/orders/OrderDetail.tsx:OrderDetail",
+      "target": "function:react-admin/src/lib/format.ts:dateLabel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/orders/OrderDetail.tsx:OrderDetail",
+      "target": "function:react-admin/src/lib/format.ts:money",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/orders/OrderDetail.tsx:OrderDetail",
+      "target": "function:react-admin/src/lib/format.ts:number",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/orders/OrderDetail.tsx:OrderDetail",
+      "target": "function:react-admin/src/components/common/ui.tsx:Modal",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/orders/OrderDetail.tsx:OrderDetail",
+      "target": "function:react-admin/src/components/common/ui.tsx:Badge",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/orders/OrderDetail.tsx:OrderDetail",
+      "target": "function:react-admin/src/components/common/ui.tsx:Select",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/orders/OrderDetail.tsx:OrderDetail",
+      "target": "function:react-admin/src/components/common/ui.tsx:Button",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/products/ProductForm.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/products/ProductForm.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/products/ProductForm.tsx",
+      "target": "file:react-admin/src/types/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/products/ProductForm.tsx",
+      "target": "function:react-admin/src/components/products/ProductForm.tsx:ProductForm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/products/ProductForm.tsx",
+      "target": "function:react-admin/src/components/products/ProductForm.tsx:ProductForm",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/products/ProductForm.tsx:ProductForm",
+      "target": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/products/ProductForm.tsx:ProductForm",
+      "target": "function:react-admin/src/store/useAdmin.ts:useToasts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/products/ProductForm.tsx:ProductForm",
+      "target": "function:react-admin/src/components/common/ui.tsx:Modal",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/products/ProductForm.tsx:ProductForm",
+      "target": "function:react-admin/src/components/common/ui.tsx:Button",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/hooks/useList.ts",
+      "target": "function:react-admin/src/hooks/useList.ts:useList",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/hooks/useList.ts",
+      "target": "function:react-admin/src/hooks/useList.ts:useList",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/status.ts",
+      "target": "file:react-admin/src/types/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Categories.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Categories.tsx",
+      "target": "file:react-admin/src/hooks/useList.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Categories.tsx",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Categories.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Categories.tsx",
+      "target": "file:react-admin/src/types/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Categories.tsx",
+      "target": "function:react-admin/src/pages/Categories.tsx:CategoryForm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/pages/Categories.tsx",
+      "target": "function:react-admin/src/pages/Categories.tsx:Categories",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/pages/Categories.tsx",
+      "target": "function:react-admin/src/pages/Categories.tsx:Categories",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Categories.tsx:CategoryForm",
+      "target": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Categories.tsx:CategoryForm",
+      "target": "function:react-admin/src/store/useAdmin.ts:useToasts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Categories.tsx:CategoryForm",
+      "target": "function:react-admin/src/components/common/ui.tsx:Modal",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Categories.tsx:CategoryForm",
+      "target": "function:react-admin/src/components/common/ui.tsx:Button",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Categories.tsx:Categories",
+      "target": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Categories.tsx:Categories",
+      "target": "function:react-admin/src/store/useAdmin.ts:useToasts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Categories.tsx:Categories",
+      "target": "function:react-admin/src/hooks/useList.ts:useList",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Categories.tsx:Categories",
+      "target": "function:react-admin/src/lib/format.ts:matchText",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Categories.tsx:Categories",
+      "target": "function:react-admin/src/lib/format.ts:number",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Categories.tsx:Categories",
+      "target": "function:react-admin/src/components/common/ui.tsx:Heading",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Categories.tsx:Categories",
+      "target": "function:react-admin/src/components/common/ui.tsx:Pagination",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Categories.tsx:Categories",
+      "target": "function:react-admin/src/components/common/ui.tsx:Confirm",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

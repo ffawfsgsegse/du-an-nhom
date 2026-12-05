@@ -1,0 +1,1033 @@
+{
+  "nodes": [
+    {
+      "id": "file:admin.php",
+      "type": "file",
+      "name": "admin.php",
+      "filePath": "admin.php",
+      "summary": "Cung cấp điểm vào phía máy chủ cho bảng điều khiển quản trị React, kiểm tra quyền admin, ánh xạ tham số section sang đường dẫn SPA và nạp giao diện host.",
+      "tags": [
+        "entry-point",
+        "quan-tri",
+        "routing",
+        "rbac"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Khởi tạo hằng số APP_BOOTSTRAPPED, xác thực vai trò admin qua need_role và truyền initialPath sang views/admin/react.php."
+    },
+    {
+      "id": "file:api/admin.php",
+      "type": "file",
+      "name": "admin.php",
+      "filePath": "api/admin.php",
+      "summary": "Cung cấp REST/JSON API và xuất CSV cho khu vực quản trị React, xử lý xác thực admin, kiểm tra CSRF, phân trang danh sách và điều phối thao tác POST.",
+      "tags": [
+        "api-handler",
+        "quan-tri",
+        "json",
+        "csv-export",
+        "rbac"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Thiết lập admin_json_redirect để chặn chuyển hướng HTML từ các hàm action và trả về JSON thống nhất cho giao diện React."
+    },
+    {
+      "id": "function:api/admin.php:admin_json",
+      "type": "function",
+      "name": "admin_json",
+      "filePath": "api/admin.php",
+      "lineRange": [
+        19,
+        24
+      ],
+      "summary": "Xuất phản hồi JSON chuẩn UTF-8 kèm mã trạng thái HTTP và kết thúc thực thi.",
+      "tags": [
+        "api-handler",
+        "json",
+        "response"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:api/admin.php:admin_date_range",
+      "type": "function",
+      "name": "admin_date_range",
+      "filePath": "api/admin.php",
+      "lineRange": [
+        28,
+        41
+      ],
+      "summary": "Phân tích và kiểm tra hợp lệ cặp tham số ngày lọc from/to theo định dạng YYYY-MM-DD.",
+      "tags": [
+        "validation",
+        "date-range",
+        "api-handler"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:api/admin.php:admin_mask_financial",
+      "type": "function",
+      "name": "admin_mask_financial",
+      "filePath": "api/admin.php",
+      "lineRange": [
+        42,
+        51
+      ],
+      "summary": "Ẩn thông tin tài khoản ngân hàng nhạy cảm đối với các yêu cầu chi trả hoặc rút ví chưa được admin nhận xử lý.",
+      "tags": [
+        "bao-mat",
+        "tai-chinh",
+        "masking"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:api/sepay-webhook.php",
+      "type": "file",
+      "name": "sepay-webhook.php",
+      "filePath": "api/sepay-webhook.php",
+      "summary": "Xử lý webhook thanh toán SePay cho nạp tiền ví điện tử, xác thực khóa API bằng hash_equals, trích xuất mã nạp NAP và cộng số dư ví trong giao dịch SQL an toàn.",
+      "tags": [
+        "webhook",
+        "thanh-toan",
+        "sepay",
+        "vi-dien-tu",
+        "bao-mat"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Sử dụng khóa dòng FOR UPDATE trên wallet_topups và kiểm tra trùng lặp mã tham chiếu SEPAY để đảm bảo tính lũy đẳng."
+    },
+    {
+      "id": "function:api/sepay-webhook.php:sepayResponse",
+      "type": "function",
+      "name": "sepayResponse",
+      "filePath": "api/sepay-webhook.php",
+      "lineRange": [
+        8,
+        13
+      ],
+      "summary": "Trả về phản hồi JSON chuẩn hóa cho SePay webhook với mã HTTP và trạng thái thành công/thất bại.",
+      "tags": [
+        "webhook",
+        "json",
+        "response"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/actions/admin.php",
+      "type": "file",
+      "name": "admin.php",
+      "filePath": "app/actions/admin.php",
+      "summary": "Điều phối các thao tác POST quản trị sang mô-đun rút ví, chi trả gian hàng hoặc các bộ xử lý quản trị theo tiền tố hành động.",
+      "tags": [
+        "action-handler",
+        "quan-tri",
+        "dispatcher",
+        "rbac"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Yêu cầu quyền admin qua need_role trước khi nạp động file action tương ứng."
+    },
+    {
+      "id": "function:app/actions/admin.php:admin_action",
+      "type": "function",
+      "name": "admin_action",
+      "filePath": "app/actions/admin.php",
+      "lineRange": [
+        4,
+        22
+      ],
+      "summary": "Kiểm tra quyền admin và định tuyến thao tác POST đến bộ xử lý rút ví, chi trả hoặc mô-đun quản trị tương ứng.",
+      "tags": [
+        "action-handler",
+        "dispatcher",
+        "rbac"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/actions/admin_categories.php",
+      "type": "file",
+      "name": "admin_categories.php",
+      "filePath": "app/actions/admin_categories.php",
+      "summary": "Xử lý các thao tác quản trị danh mục sản phẩm gồm tạo mới, cập nhật, bật/ẩn trạng thái và xóa danh mục khi không còn sản phẩm liên kết.",
+      "tags": [
+        "action-handler",
+        "danh-muc",
+        "quan-tri",
+        "crud"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Kiểm tra trùng slug và ràng buộc sản phẩm trong giao dịch PDO trước khi xóa vĩnh viễn danh mục."
+    },
+    {
+      "id": "function:app/actions/admin_categories.php:admin_category_action",
+      "type": "function",
+      "name": "admin_category_action",
+      "filePath": "app/actions/admin_categories.php",
+      "lineRange": [
+        5,
+        169
+      ],
+      "summary": "Thực thi các hành động admin_category_save, admin_category_toggle và admin_category_delete kèm kiểm tra hợp lệ và giao dịch SQL.",
+      "tags": [
+        "action-handler",
+        "danh-muc",
+        "crud"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/actions/admin_users.php",
+      "type": "file",
+      "name": "admin_users.php",
+      "filePath": "app/actions/admin_users.php",
+      "summary": "Quản lý thao tác tài khoản người dùng từ phía quản trị gồm tạo mới, chỉnh sửa, khóa/mở khóa và xóa an toàn khi không có dữ liệu tham chiếu.",
+      "tags": [
+        "action-handler",
+        "nguoi-dung",
+        "quan-tri",
+        "crud"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Bảo vệ tài khoản quản trị không bị tự khóa hoặc sửa đổi và đối chiếu admin_user_reference_counts trước khi xóa."
+    },
+    {
+      "id": "function:app/actions/admin_users.php:admin_user_action",
+      "type": "function",
+      "name": "admin_user_action",
+      "filePath": "app/actions/admin_users.php",
+      "lineRange": [
+        5,
+        243
+      ],
+      "summary": "Xử lý khóa/mở khóa, thêm/sửa thông tin và xóa tài khoản người dùng sau khi kiểm tra tham chiếu liên bảng.",
+      "tags": [
+        "action-handler",
+        "nguoi-dung",
+        "crud"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/actions/admin_vendors.php",
+      "type": "file",
+      "name": "admin_vendors.php",
+      "filePath": "app/actions/admin_vendors.php",
+      "summary": "Xử lý nghiệp vụ quản trị gian hàng in 3D gồm duyệt hồ sơ đăng ký, tạo/cập nhật thông tin xưởng, thông tin ngân hàng và xóa gian hàng không còn ràng buộc.",
+      "tags": [
+        "action-handler",
+        "gian-hang",
+        "quan-tri",
+        "phe-duyet"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Tự động nâng vai trò tài khoản chủ sở hữu từ client lên vendor trong giao dịch khi phê duyệt gian hàng."
+    },
+    {
+      "id": "function:app/actions/admin_vendors.php:admin_vendor_action",
+      "type": "function",
+      "name": "admin_vendor_action",
+      "filePath": "app/actions/admin_vendors.php",
+      "lineRange": [
+        5,
+        263
+      ],
+      "summary": "Xử lý duyệt hồ sơ, lưu thông tin xưởng/ngân hàng và xóa gian hàng khi không còn dữ liệu phụ thuộc.",
+      "tags": [
+        "action-handler",
+        "gian-hang",
+        "phe-duyet"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:admin.php",
+      "target": "file:config.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:admin.php",
+      "target": "file:app/helpers.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:admin.php",
+      "target": "file:app/authorization.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:admin.php",
+      "target": "file:views/admin/react.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:admin.php",
+      "target": "function:app/authorization.php:need_role",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:api/admin.php:admin_json",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:api/admin.php:admin_json",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:api/admin.php:admin_date_range",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:api/admin.php:admin_date_range",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:api/admin.php:admin_mask_financial",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:api/admin.php:admin_mask_financial",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "file:config.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "file:app/helpers.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "file:app/authorization.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "file:app/admin_registry.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "file:app/repositories/analytics.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "file:app/repositories/sales_insights.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "file:app/repositories/categories.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "file:app/repositories/products.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "file:app/repositories/orders.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "file:app/repositories/users.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "file:app/repositories/vendors.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "file:app/repositories/payouts.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "file:app/vendor_payouts.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "file:app/wallet_withdrawals.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "file:app/actions/products.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "file:app/actions/admin.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/authorization.php:user",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/helpers.php:check_csrf",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/helpers.php:positive_int",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/helpers.php:dball",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/helpers.php:dbone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/helpers.php:order_status_label",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/actions/products.php:product_action",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/actions/admin.php:admin_action",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/analytics.php:admin_pending_counts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/analytics.php:revenue_series",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/analytics.php:admin_completed_date_filter",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/analytics.php:admin_overview",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/analytics.php:admin_today_sales",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/analytics.php:admin_revenue_summary",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/analytics.php:rank_shops",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/analytics.php:rank_customers",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/sales_insights.php:admin_sales_insights",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/orders.php:admin_dashboard_orders",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/orders.php:admin_order_status_counts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/orders.php:admin_order_filter_shops",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/orders.php:admin_order_find",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/orders.php:order_items",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/orders.php:admin_orders_paginated",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/products.php:admin_product_filter_categories",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/products.php:admin_product_filter_shops",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/products.php:admin_product_detail",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/products.php:admin_products_paginated",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/categories.php:admin_category_find",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/categories.php:admin_categories_paginated",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/users.php:admin_users_paginated",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/vendors.php:admin_vendor_eligible_users",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/vendors.php:admin_vendor_find",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/vendors.php:admin_vendors_paginated",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/payouts.php:admin_payout_find",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/payouts.php:admin_wallet_withdrawal_find",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/payouts.php:admin_payouts_paginated",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/payouts.php:admin_wallet_withdrawals_paginated",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/admin.php",
+      "target": "function:app/repositories/payouts.php:admin_pending_settlement_orders_paginated",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/sepay-webhook.php",
+      "target": "function:api/sepay-webhook.php:sepayResponse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:api/sepay-webhook.php",
+      "target": "function:api/sepay-webhook.php:sepayResponse",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:api/sepay-webhook.php",
+      "target": "file:config.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:api/sepay-webhook.php",
+      "target": "file:app/helpers.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:api/sepay-webhook.php",
+      "target": "function:api/sepay-webhook.php:sepayResponse",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/actions/admin.php",
+      "target": "function:app/actions/admin.php:admin_action",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/actions/admin.php",
+      "target": "function:app/actions/admin.php:admin_action",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/actions/admin.php",
+      "target": "file:app/actions/admin_categories.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/actions/admin.php",
+      "target": "file:app/actions/admin_vendors.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/actions/admin.php",
+      "target": "file:app/actions/admin_users.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:app/actions/admin.php:admin_action",
+      "target": "function:app/authorization.php:need_role",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin.php:admin_action",
+      "target": "function:app/authorization.php:user",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin.php:admin_action",
+      "target": "function:app/wallet_withdrawals.php:wallet_withdraw_admin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin.php:admin_action",
+      "target": "function:app/vendor_payouts.php:payout_admin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin.php:admin_action",
+      "target": "function:app/actions/admin_categories.php:admin_category_action",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin.php:admin_action",
+      "target": "function:app/actions/admin_vendors.php:admin_vendor_action",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin.php:admin_action",
+      "target": "function:app/actions/admin_users.php:admin_user_action",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/actions/admin_categories.php",
+      "target": "function:app/actions/admin_categories.php:admin_category_action",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/actions/admin_categories.php",
+      "target": "function:app/actions/admin_categories.php:admin_category_action",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_categories.php:admin_category_action",
+      "target": "function:app/authorization.php:need_role",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_categories.php:admin_category_action",
+      "target": "function:app/helpers.php:utf8_len",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_categories.php:admin_category_action",
+      "target": "function:app/helpers.php:dbone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_categories.php:admin_category_action",
+      "target": "function:app/helpers.php:execsql",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_categories.php:admin_category_action",
+      "target": "function:app/helpers.php:positive_int",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_categories.php:admin_category_action",
+      "target": "function:app/helpers.php:flash",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_categories.php:admin_category_action",
+      "target": "function:app/helpers.php:go",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/actions/admin_users.php",
+      "target": "function:app/actions/admin_users.php:admin_user_action",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/actions/admin_users.php",
+      "target": "function:app/actions/admin_users.php:admin_user_action",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_users.php:admin_user_action",
+      "target": "function:app/authorization.php:need_role",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_users.php:admin_user_action",
+      "target": "function:app/helpers.php:positive_int",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_users.php:admin_user_action",
+      "target": "function:app/helpers.php:utf8_len",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_users.php:admin_user_action",
+      "target": "function:app/helpers.php:dbone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_users.php:admin_user_action",
+      "target": "function:app/helpers.php:execsql",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_users.php:admin_user_action",
+      "target": "function:app/helpers.php:flash",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_users.php:admin_user_action",
+      "target": "function:app/helpers.php:go",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_users.php:admin_user_action",
+      "target": "function:app/repositories/users.php:admin_user_reference_counts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/actions/admin_vendors.php",
+      "target": "function:app/actions/admin_vendors.php:admin_vendor_action",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/actions/admin_vendors.php",
+      "target": "function:app/actions/admin_vendors.php:admin_vendor_action",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_vendors.php:admin_vendor_action",
+      "target": "function:app/authorization.php:need_role",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_vendors.php:admin_vendor_action",
+      "target": "function:app/helpers.php:positive_int",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_vendors.php:admin_vendor_action",
+      "target": "function:app/helpers.php:utf8_len",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_vendors.php:admin_vendor_action",
+      "target": "function:app/helpers.php:dbone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_vendors.php:admin_vendor_action",
+      "target": "function:app/helpers.php:execsql",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_vendors.php:admin_vendor_action",
+      "target": "function:app/helpers.php:flash",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_vendors.php:admin_vendor_action",
+      "target": "function:app/helpers.php:go",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_vendors.php:admin_vendor_action",
+      "target": "function:app/admin_registry.php:admin_status_options",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/admin_vendors.php:admin_vendor_action",
+      "target": "function:app/repositories/vendors.php:admin_vendor_ref_counts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

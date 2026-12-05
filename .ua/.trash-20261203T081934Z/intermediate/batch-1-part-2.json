@@ -1,0 +1,624 @@
+{
+  "nodes": [
+    {
+      "id": "file:react-admin/src/lib/liveTables.ts",
+      "type": "file",
+      "name": "liveTables.ts",
+      "filePath": "react-admin/src/lib/liveTables.ts",
+      "summary": "Định nghĩa cấu hình cột, bộ lọc trạng thái, biểu mẫu tạo/sửa và hành động cho toàn bộ 8 bảng quản trị dữ liệu MySQL trực tiếp.",
+      "tags": [
+        "config",
+        "data-model",
+        "quan-tri",
+        "live-data"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Sử dụng kiểu union LiveView và bản đồ tables: Record<LiveView, Table> để khai báo tập trung cấu hình CRUD cho từng tài nguyên."
+    },
+    {
+      "id": "function:react-admin/src/lib/liveTables.ts:statusName",
+      "type": "function",
+      "name": "statusName",
+      "filePath": "react-admin/src/lib/liveTables.ts",
+      "lineRange": [
+        19,
+        19
+      ],
+      "summary": "Tra cứu nhãn hiển thị tiếng Việt tương ứng với mã trạng thái trong danh sách tùy chọn.",
+      "tags": [
+        "utility",
+        "lookup",
+        "trang-thai"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/lib/navigation.ts",
+      "type": "file",
+      "name": "navigation.ts",
+      "filePath": "react-admin/src/lib/navigation.ts",
+      "summary": "Khai báo danh sách mục điều hướng thanh bên cho cả chế độ dữ liệu mẫu (navigation) và chế độ quản trị trực tiếp (liveNavigation).",
+      "tags": [
+        "config",
+        "navigation",
+        "routing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/lib/phpHost.ts",
+      "type": "file",
+      "name": "phpHost.ts",
+      "filePath": "react-admin/src/lib/phpHost.ts",
+      "summary": "Đọc cấu hình ngữ cảnh PHP nhúng trong DOM (#3dprinthub-admin-host), xác định chế độ liveAdmin và chuẩn hóa đường dẫn ảnh mẫu.",
+      "tags": [
+        "config",
+        "php-bridge",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/phpHost.ts:demoImageUrl",
+      "type": "function",
+      "name": "demoImageUrl",
+      "filePath": "react-admin/src/lib/phpHost.ts",
+      "lineRange": [
+        19,
+        21
+      ],
+      "summary": "Gắn tiền tố phpHost.assetsBase cho các đường dẫn ảnh sản phẩm mẫu dạng /product-*.webp khi chạy dưới host PHP.",
+      "tags": [
+        "utility",
+        "url",
+        "image"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/lib/validation.ts",
+      "type": "file",
+      "name": "validation.ts",
+      "filePath": "react-admin/src/lib/validation.ts",
+      "summary": "Cung cấp bộ xử lý sự kiện kiểm tra tính hợp lệ HTML5 để hiển thị và xóa thông báo lỗi biểu mẫu bằng tiếng Việt.",
+      "tags": [
+        "validation",
+        "utility",
+        "form"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/validation.ts:localizeValidation",
+      "type": "function",
+      "name": "localizeValidation",
+      "filePath": "react-admin/src/lib/validation.ts",
+      "lineRange": [
+        9,
+        27
+      ],
+      "summary": "Chuyển đổi trạng thái ValidityState của trường nhập liệu (thiếu giá trị, sai email, vượt giới hạn, sai bước) sang thông báo customValidity tiếng Việt.",
+      "tags": [
+        "validation",
+        "event-handler",
+        "i18n"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/validation.ts:clearValidation",
+      "type": "function",
+      "name": "clearValidation",
+      "filePath": "react-admin/src/lib/validation.ts",
+      "lineRange": [
+        29,
+        31
+      ],
+      "summary": "Đặt lại thông báo customValidity về rỗng khi người dùng thay đổi giá trị trường nhập.",
+      "tags": [
+        "validation",
+        "event-handler"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/main.tsx",
+      "type": "file",
+      "name": "main.tsx",
+      "filePath": "react-admin/src/main.tsx",
+      "summary": "Điểm khởi chạy của ứng dụng React admin, nạp font Inter, stylesheet và gắn App vào phần tử #root với HashRouter (khi có PHP host) hoặc BrowserRouter.",
+      "tags": [
+        "entry-point",
+        "bootstrap",
+        "routing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/pages/LiveTable.tsx",
+      "type": "file",
+      "name": "LiveTable.tsx",
+      "filePath": "react-admin/src/pages/LiveTable.tsx",
+      "summary": "Trang quản lý bảng dữ liệu tổng quát cho chế độ MySQL trực tiếp, hỗ trợ tìm kiếm, lọc theo URL, phân trang, xem chi tiết, thêm/sửa, xóa và duyệt nghiệp vụ.",
+      "tags": [
+        "component",
+        "crud",
+        "quan-tri",
+        "live-data"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Điều khiển toàn bộ bộ lọc và modal chi tiết thông qua URLSearchParams để đồng bộ trạng thái với lịch sử trình duyệt."
+    },
+    {
+      "id": "function:react-admin/src/pages/LiveTable.tsx:EditModal",
+      "type": "function",
+      "name": "EditModal",
+      "filePath": "react-admin/src/pages/LiveTable.tsx",
+      "lineRange": [
+        18,
+        134
+      ],
+      "summary": "Hiển thị modal thêm mới, chỉnh sửa hoặc xác nhận thao tác duyệt/đối soát, hỗ trợ nạp tùy chọn động, lọc vật liệu theo gian hàng và tạo nhanh danh mục mới.",
+      "tags": [
+        "component",
+        "modal",
+        "form",
+        "crud"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/pages/LiveTable.tsx:OrderDetail",
+      "type": "function",
+      "name": "OrderDetail",
+      "filePath": "react-admin/src/pages/LiveTable.tsx",
+      "lineRange": [
+        136,
+        153
+      ],
+      "summary": "Tải và hiển thị chi tiết đơn hàng trực tiếp gồm thông tin người nhận, phương thức thanh toán, danh sách sản phẩm và tổng tiền.",
+      "tags": [
+        "component",
+        "modal",
+        "don-hang"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/pages/LiveTable.tsx:RecordDetail",
+      "type": "function",
+      "name": "RecordDetail",
+      "filePath": "react-admin/src/pages/LiveTable.tsx",
+      "lineRange": [
+        155,
+        169
+      ],
+      "summary": "Tải và hiển thị chi tiết một bản ghi tổng quát theo cấu hình cột của bảng hiện tại cùng mô tả, mã giao dịch hoặc lý do từ chối.",
+      "tags": [
+        "component",
+        "modal",
+        "chi-tiet"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/pages/LiveTable.tsx:LiveTable",
+      "type": "function",
+      "name": "LiveTable",
+      "filePath": "react-admin/src/pages/LiveTable.tsx",
+      "lineRange": [
+        171,
+        274
+      ],
+      "summary": "Quản lý danh sách tài nguyên trực tiếp theo view, render thanh công cụ lọc, bảng dữ liệu với các nút duyệt/khôi phục/chi trả/xóa và hộp thoại xác nhận.",
+      "tags": [
+        "component",
+        "page",
+        "crud",
+        "data-table"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:react-admin/src/lib/liveTables.ts",
+      "target": "function:react-admin/src/lib/liveTables.ts:statusName",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/liveTables.ts",
+      "target": "function:react-admin/src/lib/liveTables.ts:statusName",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/liveTables.ts",
+      "target": "file:react-admin/src/lib/liveAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/lib/phpHost.ts",
+      "target": "function:react-admin/src/lib/phpHost.ts:demoImageUrl",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/phpHost.ts",
+      "target": "function:react-admin/src/lib/phpHost.ts:demoImageUrl",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/validation.ts",
+      "target": "function:react-admin/src/lib/validation.ts:localizeValidation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/validation.ts",
+      "target": "function:react-admin/src/lib/validation.ts:clearValidation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/validation.ts",
+      "target": "function:react-admin/src/lib/validation.ts:localizeValidation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/validation.ts",
+      "target": "function:react-admin/src/lib/validation.ts:clearValidation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/validation.ts",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:react-admin/src/lib/validation.ts:localizeValidation",
+      "target": "function:react-admin/src/lib/format.ts:number",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/main.tsx",
+      "target": "file:react-admin/src/App.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/main.tsx",
+      "target": "file:react-admin/src/lib/phpHost.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/main.tsx",
+      "target": "file:react-admin/src/styles.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveTable.tsx",
+      "target": "function:react-admin/src/pages/LiveTable.tsx:EditModal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveTable.tsx",
+      "target": "function:react-admin/src/pages/LiveTable.tsx:OrderDetail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveTable.tsx",
+      "target": "function:react-admin/src/pages/LiveTable.tsx:RecordDetail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveTable.tsx",
+      "target": "function:react-admin/src/pages/LiveTable.tsx:LiveTable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveTable.tsx",
+      "target": "function:react-admin/src/pages/LiveTable.tsx:LiveTable",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveTable.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveTable.tsx",
+      "target": "file:react-admin/src/hooks/useLiveResource.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveTable.tsx",
+      "target": "file:react-admin/src/lib/liveAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveTable.tsx",
+      "target": "file:react-admin/src/lib/liveTables.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveTable.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveTable.tsx",
+      "target": "file:react-admin/src/hooks/useLiveResource.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveTable.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:EditModal",
+      "target": "function:react-admin/src/hooks/useLiveResource.ts:useLiveResource",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:EditModal",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveUrl",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:EditModal",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveWrite",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:EditModal",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveError",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:EditModal",
+      "target": "function:react-admin/src/store/useAdmin.ts:useToasts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:EditModal",
+      "target": "function:react-admin/src/components/common/ui.tsx:Modal",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:EditModal",
+      "target": "function:react-admin/src/components/common/ui.tsx:Button",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:OrderDetail",
+      "target": "function:react-admin/src/hooks/useLiveResource.ts:useLiveResource",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:OrderDetail",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveUrl",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:OrderDetail",
+      "target": "function:react-admin/src/lib/liveTables.ts:statusName",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:OrderDetail",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveDate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:OrderDetail",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:dong",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:OrderDetail",
+      "target": "function:react-admin/src/components/common/ui.tsx:Modal",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:RecordDetail",
+      "target": "function:react-admin/src/hooks/useLiveResource.ts:useLiveResource",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:RecordDetail",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveUrl",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:RecordDetail",
+      "target": "function:react-admin/src/components/common/ui.tsx:Modal",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:LiveTable",
+      "target": "function:react-admin/src/hooks/useLiveResource.ts:useLiveResource",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:LiveTable",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveUrl",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:LiveTable",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveWrite",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:LiveTable",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveError",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:LiveTable",
+      "target": "function:react-admin/src/store/useAdmin.ts:useToasts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:LiveTable",
+      "target": "function:react-admin/src/pages/LiveTable.tsx:EditModal",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:LiveTable",
+      "target": "function:react-admin/src/pages/LiveTable.tsx:OrderDetail",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:LiveTable",
+      "target": "function:react-admin/src/pages/LiveTable.tsx:RecordDetail",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:LiveTable",
+      "target": "function:react-admin/src/components/common/ui.tsx:Heading",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:LiveTable",
+      "target": "function:react-admin/src/components/common/ui.tsx:SearchField",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:LiveTable",
+      "target": "function:react-admin/src/components/common/ui.tsx:Select",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:LiveTable",
+      "target": "function:react-admin/src/components/common/ui.tsx:Button",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:LiveTable",
+      "target": "function:react-admin/src/components/common/ui.tsx:Empty",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:LiveTable",
+      "target": "function:react-admin/src/components/common/ui.tsx:Pagination",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveTable.tsx:LiveTable",
+      "target": "function:react-admin/src/components/common/ui.tsx:Confirm",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

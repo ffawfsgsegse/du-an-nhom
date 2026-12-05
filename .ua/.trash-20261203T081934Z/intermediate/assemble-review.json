@@ -1,0 +1,13 @@
+{
+  "fixedSectionOk": true,
+  "nodesRecovered": 0,
+  "edgesRestored": 2,
+  "crossBatchEdgesAdded": 0,
+  "typesRemapped": 0,
+  "complexityRemapped": 0,
+  "notes": [
+    "Toàn bộ 162 tệp trong scan-result.json đều khớp 1:1 với 162 node cấp tệp (150 file, 5 table SQL file, 4 document, 3 config), kèm 278 function, 5 class và 23 table schema con.",
+    "Kiểm tra importMap (162 mục) xác nhận 0 cạnh imports liên batch bị thiếu.",
+    "7 cạnh gọi/tài liệu hóa các hàm tiện ích nhỏ (csrf_token, csrf_field, cart_count, chat_is_3d_topic) bị drop do bộ lọc significance ở Batch 9; đã bổ sung cạnh depends_on cấp tệp còn thiếu tới file:app/helpers.php cho views/admin/react.php và views/layouts/header.php."
+  ]
+}

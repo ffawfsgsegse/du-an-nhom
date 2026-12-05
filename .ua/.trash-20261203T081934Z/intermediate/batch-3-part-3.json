@@ -1,0 +1,750 @@
+{
+  "nodes": [
+    {
+      "id": "file:react-admin/src/pages/Analytics.tsx",
+      "type": "file",
+      "name": "Analytics.tsx",
+      "filePath": "react-admin/src/pages/Analytics.tsx",
+      "summary": "Trang phân tích kinh doanh chế độ demo, hiển thị doanh số trực tiếp trong ngày, bộ lọc thời gian đa cấp, biểu đồ và bảng chi tiết.",
+      "tags": [
+        "trang",
+        "phân-tích",
+        "dashboard",
+        "component"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "type": "function",
+      "name": "Analytics",
+      "filePath": "react-admin/src/pages/Analytics.tsx",
+      "lineRange": [
+        13,
+        70
+      ],
+      "summary": "Quản lý trạng thái bộ lọc thời gian, đồng hồ làm mới định kỳ 10 giây và kết xuất toàn bộ báo cáo phân tích từ store cục bộ.",
+      "tags": [
+        "component",
+        "phân-tích",
+        "trạng-thái"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:react-admin/src/pages/Dashboard.tsx",
+      "type": "file",
+      "name": "Dashboard.tsx",
+      "filePath": "react-admin/src/pages/Dashboard.tsx",
+      "summary": "Trang tổng quan quản trị chế độ demo, hiển thị các thẻ KPI, biểu đồ doanh thu, sản phẩm bán chạy, đơn gần đây và xuất báo cáo CSV.",
+      "tags": [
+        "trang",
+        "tổng-quan",
+        "dashboard",
+        "component"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/pages/Dashboard.tsx:Dashboard",
+      "type": "function",
+      "name": "Dashboard",
+      "filePath": "react-admin/src/pages/Dashboard.tsx",
+      "lineRange": [
+        14,
+        57
+      ],
+      "summary": "Tính toán số liệu tổng quan theo kỳ đã chọn, cung cấp chức năng xuất CSV kèm thông báo toast và kết xuất giao diện tổng quan.",
+      "tags": [
+        "component",
+        "tổng-quan",
+        "xuất-csv"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:react-admin/src/pages/LiveDashboard.tsx",
+      "type": "file",
+      "name": "LiveDashboard.tsx",
+      "filePath": "react-admin/src/pages/LiveDashboard.tsx",
+      "summary": "Trang tổng quan và phân tích kết nối dữ liệu MySQL thực tế từ PHP API, hỗ trợ hai chế độ hiển thị tổng quan và phân tích chuyên sâu.",
+      "tags": [
+        "trang",
+        "dashboard",
+        "thời-gian-thực",
+        "component"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "type": "function",
+      "name": "LiveDashboard",
+      "filePath": "react-admin/src/pages/LiveDashboard.tsx",
+      "lineRange": [
+        46,
+        158
+      ],
+      "summary": "Tải dữ liệu báo cáo từ API qua hook useLiveResource, tự động làm mới mỗi 10 giây khi bật chế độ trực tiếp và kết xuất giao diện tổng quan hoặc phân tích.",
+      "tags": [
+        "component",
+        "thời-gian-thực",
+        "phân-tích"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:react-admin/src/pages/Analytics.tsx",
+      "target": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/pages/Analytics.tsx",
+      "target": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/pages/Analytics.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Analytics.tsx",
+      "target": "file:react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Analytics.tsx",
+      "target": "file:react-admin/src/components/dashboard/Charts.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Analytics.tsx",
+      "target": "file:react-admin/src/components/dashboard/OverviewParts.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Analytics.tsx",
+      "target": "file:react-admin/src/lib/analyticsRange.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Analytics.tsx",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Analytics.tsx",
+      "target": "file:react-admin/src/lib/metrics.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Analytics.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Analytics.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:defaultSelection",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:resolveRange",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "target": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "target": "function:react-admin/src/lib/metrics.ts:getTodayDemoSales",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "target": "function:react-admin/src/lib/metrics.ts:getAnalyticsRangeSummary",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "target": "function:react-admin/src/lib/metrics.ts:percentChange",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "target": "function:react-admin/src/lib/format.ts:money",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "target": "function:react-admin/src/lib/format.ts:number",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "target": "function:react-admin/src/components/common/ui.tsx:Heading",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "target": "function:react-admin/src/components/common/ui.tsx:Empty",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "target": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:TodaySalesBar",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "target": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:AnalyticsToolbar",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "target": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:SeriesBreakdownTable",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "target": "function:react-admin/src/components/dashboard/Charts.tsx:RevenueChart",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "target": "function:react-admin/src/components/dashboard/Charts.tsx:CustomerChart",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "target": "function:react-admin/src/components/dashboard/Charts.tsx:Breakdown",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "target": "function:react-admin/src/components/dashboard/OverviewParts.tsx:StatCard",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Analytics.tsx:Analytics",
+      "target": "function:react-admin/src/components/dashboard/OverviewParts.tsx:TopProducts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/pages/Dashboard.tsx",
+      "target": "function:react-admin/src/pages/Dashboard.tsx:Dashboard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/pages/Dashboard.tsx",
+      "target": "function:react-admin/src/pages/Dashboard.tsx:Dashboard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/pages/Dashboard.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Dashboard.tsx",
+      "target": "file:react-admin/src/components/dashboard/Charts.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Dashboard.tsx",
+      "target": "file:react-admin/src/components/dashboard/OverviewParts.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Dashboard.tsx",
+      "target": "file:react-admin/src/components/orders/OrderTable.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Dashboard.tsx",
+      "target": "file:react-admin/src/lib/export.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Dashboard.tsx",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Dashboard.tsx",
+      "target": "file:react-admin/src/lib/metrics.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Dashboard.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Dashboard.tsx",
+      "target": "file:react-admin/src/types/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Dashboard.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:react-admin/src/pages/Dashboard.tsx:Dashboard",
+      "target": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Dashboard.tsx:Dashboard",
+      "target": "function:react-admin/src/store/useAdmin.ts:useToasts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Dashboard.tsx:Dashboard",
+      "target": "function:react-admin/src/lib/metrics.ts:getSummary",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Dashboard.tsx:Dashboard",
+      "target": "function:react-admin/src/lib/metrics.ts:percentChange",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Dashboard.tsx:Dashboard",
+      "target": "function:react-admin/src/lib/export.ts:exportCsv",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Dashboard.tsx:Dashboard",
+      "target": "function:react-admin/src/lib/format.ts:money",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Dashboard.tsx:Dashboard",
+      "target": "function:react-admin/src/lib/format.ts:number",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Dashboard.tsx:Dashboard",
+      "target": "function:react-admin/src/components/common/ui.tsx:Heading",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Dashboard.tsx:Dashboard",
+      "target": "function:react-admin/src/components/common/ui.tsx:Button",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Dashboard.tsx:Dashboard",
+      "target": "function:react-admin/src/components/common/ui.tsx:Empty",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Dashboard.tsx:Dashboard",
+      "target": "function:react-admin/src/components/dashboard/OverviewParts.tsx:PeriodPicker",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Dashboard.tsx:Dashboard",
+      "target": "function:react-admin/src/components/dashboard/OverviewParts.tsx:StatCard",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Dashboard.tsx:Dashboard",
+      "target": "function:react-admin/src/components/dashboard/OverviewParts.tsx:TopProducts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Dashboard.tsx:Dashboard",
+      "target": "function:react-admin/src/components/dashboard/Charts.tsx:RevenueChart",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Dashboard.tsx:Dashboard",
+      "target": "function:react-admin/src/components/orders/OrderTable.tsx:OrderTable",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveDashboard.tsx",
+      "target": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveDashboard.tsx",
+      "target": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveDashboard.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveDashboard.tsx",
+      "target": "file:react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveDashboard.tsx",
+      "target": "file:react-admin/src/components/dashboard/Charts.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveDashboard.tsx",
+      "target": "file:react-admin/src/components/dashboard/OverviewParts.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveDashboard.tsx",
+      "target": "file:react-admin/src/hooks/useLiveResource.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveDashboard.tsx",
+      "target": "file:react-admin/src/lib/analyticsRange.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveDashboard.tsx",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveDashboard.tsx",
+      "target": "file:react-admin/src/lib/liveAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveDashboard.tsx",
+      "target": "file:react-admin/src/lib/liveTables.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveDashboard.tsx",
+      "target": "file:react-admin/src/lib/metrics.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveDashboard.tsx",
+      "target": "file:react-admin/src/types/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveDashboard.tsx",
+      "target": "file:react-admin/src/hooks/useLiveResource.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:defaultSelection",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:resolveRange",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:formatSeriesLabel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveUrl",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:dong",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveDate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/lib/format.ts:isoDay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/lib/format.ts:shiftDays",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/lib/format.ts:number",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/hooks/useLiveResource.ts:useLiveResource",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/lib/liveTables.ts:statusName",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/components/common/ui.tsx:Heading",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/components/common/ui.tsx:Button",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/components/common/ui.tsx:Empty",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/components/common/ui.tsx:Badge",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/components/dashboard/OverviewParts.tsx:PeriodPicker",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/components/dashboard/OverviewParts.tsx:StatCard",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/components/dashboard/OverviewParts.tsx:TopProducts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:TodaySalesBar",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:AnalyticsToolbar",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/components/dashboard/AnalyticsControls.tsx:SeriesBreakdownTable",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/components/dashboard/Charts.tsx:RevenueChart",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveDashboard.tsx:LiveDashboard",
+      "target": "function:react-admin/src/components/dashboard/Charts.tsx:Breakdown",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

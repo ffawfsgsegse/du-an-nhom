@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-03T08:16:00Z",
+  "files": {
+    "app/repositories/payouts.php": {
+      "overview": "Tệp repository này đóng gói toàn bộ các truy vấn PDO phục vụ đối soát doanh thu xưởng in và quản lý yêu cầu rút tiền/rút ví cho khu vực quản trị. Nhờ tách riêng truy vấn lọc, tìm kiếm và sắp xếp ưu tiên theo trạng thái, tầng xử lý và API quản trị ở Bước 4 có thể dùng chung logic phân trang nhất quán trên lược đồ bảng ở Bước 3.",
+      "sections": [
+        {
+          "title": "Truy vấn đơn chờ đối soát",
+          "lineRange": [1, 17],
+          "tourOrder": 4,
+          "explanation": "Khối mở đầu kiểm tra hằng số `APP_BOOTSTRAPPED` để chặn truy cập trực tiếp tệp PHP, sau đó định nghĩa hàm `admin_pending_settlement_orders()` lấy tối đa 500 đơn hàng đã hoàn tất thanh toán qua COD hoặc ví. Truy vấn thực hiện `LEFT JOIN` sang `vendor_order_settlements` và `vendor_earnings` nhằm lọc đúng những đơn chưa được ghi nhận tất toán tiền thật cho xưởng."
+        },
+        {
+          "title": "Phân trang đơn chờ đối soát",
+          "lineRange": [19, 33],
+          "tourOrder": 4,
+          "explanation": "Hàm `admin_pending_settlement_orders_paginated()` tái sử dụng cùng điều kiện lọc đơn hoàn tất chưa tất toán nhưng tách phần đếm tổng bản ghi và câu lệnh lấy dữ liệu cho hàm `admin_paginate()`. Cách làm này giúp giao diện quản trị và API phân trang đồng bộ số lượng bản ghi mà không lặp logic lọc."
+        },
+        {
+          "title": "Lọc và phân trang rút tiền xưởng",
+          "lineRange": [35, 60],
+          "tourOrder": 4,
+          "explanation": "Hàm `admin_payouts_paginated()` xây dựng mệnh đề `WHERE` động theo từ khóa tìm kiếm (hỗ trợ khớp ID số nguyên hoặc tên shop, thông tin ngân hàng qua `admin_like_escape()`) và danh sách trạng thái hợp lệ. Kết quả được sắp xếp ưu tiên theo thứ tự `FIELD(p.status, 'processing', 'pending', 'paid', 'rejected')` để admin luôn thấy các phiếu cần xử lý trước."
+        },
+        {
+          "title": "Lọc và phân trang rút ví người dùng",
+          "lineRange": [62, 87],
+          "tourOrder": 4,
+          "explanation": "Tương tự luồng chi trả xưởng, `admin_wallet_withdrawals_paginated()` kết nối bảng `wallet_withdrawals` với `users` để tìm kiếm theo mã phiếu, họ tên, email hoặc thông tin tài khoản nhận tiền. Truy vấn giữ cơ chế lọc trạng thái chuẩn và sắp xếp ưu tiên các yêu cầu đang xử lý hoặc chờ duyệt lên đầu danh sách."
+        },
+        {
+          "title": "Tra cứu chi tiết phiếu rút tiền",
+          "lineRange": [89, 111],
+          "tourOrder": 4,
+          "explanation": "Hai hàm `admin_payout_find()` và `admin_wallet_withdrawal_find()` truy vấn chi tiết một yêu cầu rút tiền theo ID, đồng thời `LEFT JOIN` sang bảng `users` theo cột `handled_by` để lấy tên và email của quản trị viên phụ trách. Thông tin này phục vụ hiển thị chi tiết hồ sơ đối soát và kiểm tra quyền sở hữu khi xử lý ở Bước 6."
+        }
+      ]
+    },
+    "app/actions/checkout.php": {
+      "overview": "Tệp action này điều phối toàn bộ quy trình đặt hàng đa xưởng (multi-vendor), xác nhận thanh toán demo trên môi trường nội bộ và hủy đơn hoàn tồn kho/hoàn ví. Nối tiếp tầng dữ liệu ở Bước 4, `checkout.php` gọi `viettelpost.php` để tính phí vận chuyển theo từng kiện của mỗi xưởng và ghi đơn hàng nguyên tử trong transaction SQL thuộc Bước 5.",
+      "sections": [
+        {
+          "title": "Chuẩn hóa tiền đồng và dữ liệu POST",
+          "lineRange": [1, 21],
+          "tourOrder": 5,
+          "explanation": "Đoạn đầu nạp bộ tính cước `viettelpost.php` và cung cấp hàm `checkout_dong()` nhằm ép giá tiền từ MySQL hoặc số dư ví về số nguyên VNĐ, loại bỏ sai số dấu phẩy động khi cộng trừ tiền tệ. Hàm `checkout_post_text()` lấy và cắt khoảng trắng an toàn cho chuỗi đầu vào từ `$_POST`."
+        },
+        {
+          "title": "Tách giỏ hàng theo từng xưởng",
+          "lineRange": [23, 87],
+          "tourOrder": 5,
+          "explanation": "Hàm `checkout_groups()` truy vấn danh sách sản phẩm trong giỏ (hỗ trợ `FOR UPDATE` khi khóa giao dịch đặt hàng), xác minh sản phẩm còn bán, xưởng đã được duyệt và đủ tồn kho. Sau đó hàm gom nhóm sản phẩm theo `vendor_id`, áp dụng kích thước/khối lượng mặc định nếu thiếu và cộng dồn thành một kiện hàng riêng cho mỗi xưởng."
+        },
+        {
+          "title": "Xác thực địa chỉ và tính báo giá",
+          "lineRange": [89, 133],
+          "tourOrder": 5,
+          "explanation": "Trong bước đầu của `checkout_action()` khi `checkout_step !== 'confirm'`, hệ thống kiểm tra quyền `client`/`vendor`, xác thực tên, số điện thoại, địa chỉ và phương thức thanh toán (`cod` hoặc `wallet`). Với mỗi nhóm xưởng, hàm gọi `viettelpost_quote()` tính cước giao hàng và lưu ảnh chụp báo giá kèm mã `quote_id` vào `$_SESSION['checkout_quote']`."
+        },
+        {
+          "title": "Xác nhận đặt hàng và trừ ví nguyên tử",
+          "lineRange": [135, 214],
+          "tourOrder": 5,
+          "explanation": "Khi người dùng xác nhận (`confirm`), hàm kiểm tra hạn báo giá 600 giây, khớp `quote_id` bằng `hash_equals` và mở transaction SQL khóa các sản phẩm để đảm bảo giỏ hàng và giá không đổi. Nếu chọn ví, hệ thống khóa `wallet_accounts`, trừ số dư và ghi bút toán `order_payment` cùng lúc với việc tạo từng đơn hàng `orders`, `order_items` và trừ `stock`."
+        },
+        {
+          "title": "Xác nhận thanh toán QR DEMO",
+          "lineRange": [216, 244],
+          "tourOrder": 5,
+          "explanation": "Nhánh `demo_confirm` chỉ cho phép chạy trên `localhost` hoặc `127.0.0.1` để phục vụ kiểm thử thanh toán chuyển khoản giả lập. Trong transaction khóa dòng `orders` và `demo_payments`, hệ thống kiểm tra thời hạn mã QR và cập nhật đồng thời hai bảng thanh toán sang trạng thái đã xác nhận."
+        },
+        {
+          "title": "Hủy đơn và hoàn kho hoàn ví",
+          "lineRange": [246, 300],
+          "tourOrder": 5,
+          "explanation": "Nhánh `cancel_order` chỉ cho hủy đơn đang ở trạng thái `pending` và chưa có xác nhận thanh toán ngân hàng ngoài ví. Hệ thống cập nhật trạng thái `cancelled`, hoàn lại số lượng `stock` theo thứ tự ID sản phẩm tăng dần để tránh deadlock, và nếu đơn trả bằng ví thì đối chiếu giao dịch trừ tiền gốc để hoàn lại `balance` kèm bút toán `order_refund`."
+        }
+      ]
+    },
+    "app/viettelpost.php": {
+      "overview": "Tệp tích hợp này kết nối API báo giá cước vận chuyển của đối tác Viettel Post và cung cấp cơ chế ước tính nội bộ khi chạy demo không có token trên localhost. Đây là thành phần cốt lõi giúp luồng đặt hàng ở Bước 5 tính phí vận chuyển theo khoảng cách, khối lượng, kích thước kiện hàng và tiền thu hộ COD cho từng xưởng in.",
+      "sections": [
+        {
+          "title": "Gửi yêu cầu HTTP tới Viettel Post",
+          "lineRange": [1, 44],
+          "tourOrder": 5,
+          "explanation": "Hàm `viettelpost_request()` đọc `VIETTEL_POST_TOKEN` từ hằng cấu hình hoặc biến môi trường, kiểm tra tiện ích cURL và gửi yêu cầu `POST` JSON tới `partner.viettelpost.vn` với timeout kết nối 4 giây và tổng timeout 10 giây. Mọi mã HTTP ngoài khoảng 2xx hoặc phản hồi báo lỗi đều bị ghi log và ném ngoại lệ an toàn."
+        },
+        {
+          "title": "Kiểm tra đầu vào và ước tính nội bộ",
+          "lineRange": [46, 75],
+          "tourOrder": 5,
+          "explanation": "Hàm `viettelpost_quote()` kiểm tra địa chỉ gửi, địa chỉ nhận, khối lượng dương và giá trị hàng không âm trước khi gọi mạng. Nếu hệ thống chưa cấu hình token và đang chạy trên `localhost` hoặc `127.0.0.1`, hàm trả về mức cước ước tính nội bộ (`LOCAL_STD`) theo nấc 500g để quy trình checkout vẫn chạy thông suốt."
+        },
+        {
+          "title": "Đóng gói thông số và kích thước kiện",
+          "lineRange": [77, 95],
+          "tourOrder": 5,
+          "explanation": "Khi gọi API thật, khối dữ liệu `$parcel` ánh xạ địa chỉ, khối lượng gram, giá trị hàng hóa và số tiền thu hộ (`MONEY_COLLECTION`) nếu đơn dùng phương thức COD. Nếu người gọi truyền mảng `$dimensions`, vòng lặp xác thực cả ba kích thước dài, rộng, cao đều là số nguyên dương tính bằng centimet."
+        },
+        {
+          "title": "Chọn dịch vụ tối ưu và tính tổng cước",
+          "lineRange": [97, 139],
+          "tourOrder": 5,
+          "explanation": "Hàm gọi `/v2/order/getPriceAllNlp` để lấy danh sách dịch vụ khả dụng và chọn dịch vụ có `GIA_CUOC` thấp nhất làm phương án mặc định. Sau đó hàm tiếp tục gọi `/v2/order/getPriceNlp` với mã dịch vụ đã chọn nhằm lấy `MONEY_TOTAL` chính xác đã bao gồm phụ phí thu hộ để trả về cho `checkout.php`."
+        }
+      ]
+    },
+    "payments.php": {
+      "overview": "Tệp tiện ích gọn nhẹ này chịu trách nhiệm sinh đường dẫn hình ảnh mã QR chuyển khoản chuẩn VietQR để phục vụ màn hình nạp ví và thanh toán đơn hàng. Trong Bước 5, hàm được dùng như điểm tạo mã QR động gắn sẵn mã ngân hàng, số tài khoản, số tiền và nội dung chuyển khoản.",
+      "sections": [
+        {
+          "title": "Khai báo kiểu và mô tả hàm",
+          "lineRange": [1, 6],
+          "tourOrder": 5,
+          "explanation": "Phần đầu bật chế độ kiểm tra kiểu nghiêm ngặt `declare(strict_types=1)` và ghi chú PHPDoc xác định mục đích tạo URL mã QR VietQR động cho nạp tiền ví và thanh toán. Dù tệp ngắn, việc khai báo `strict_types` giúp đồng bộ quy chuẩn kiểu dữ liệu với các module tài chính khác."
+        },
+        {
+          "title": "Sinh đường dẫn VietQR QuickLink",
+          "lineRange": [7, 14],
+          "tourOrder": 5,
+          "explanation": "Hàm `vietqr_image()` chuẩn hóa mã ngân hàng sang chữ in hoa (`MB`, `VCB`, `TCB`...), dùng template `compact` và ghép thành URL dịch vụ công khai `img.vietqr.io`. Các tham số `addInfo` và `accountName` được mã hóa bằng `urlencode()` nhằm đảm bảo nội dung chứa mã nạp `NAP` hoặc dấu tiếng Việt không làm hỏng đường dẫn ảnh QR."
+        }
+      ]
+    },
+    "api/sepay-webhook.php": {
+      "overview": "Điểm cuối webhook độc lập này tiếp nhận thông báo biến động số dư từ SePay để tự động ghi có tiền vào ví người dùng theo thời gian thực. Thuộc trọng tâm Bước 6, tệp kết hợp xác thực API key an toàn, lọc giao dịch tiền vào, đối chiếu mã nạp `NAP` và cộng số dư ví trong transaction SQL chống ghi trùng (idempotent).",
+      "sections": [
+        {
+          "title": "Thiết lập JSON và ép phương thức POST",
+          "lineRange": [1, 18],
+          "tourOrder": 6,
+          "explanation": "Tệp tắt hiển thị lỗi PHP ra ngoài (`display_errors = 0`), gắn header JSON cùng header nhận diện webhook, đồng thời cung cấp hàm `sepayResponse()` trả mã HTTP thống nhất. Mọi request không dùng phương thức `POST` bị từ chối ngay với mã 405 và header `Allow: POST`."
+        },
+        {
+          "title": "Nạp cấu hình và xác thực API key",
+          "lineRange": [20, 60],
+          "tourOrder": 6,
+          "explanation": "Endpoint tự định nghĩa `APP_BOOTSTRAPPED` để nạp `config.php` và `helpers.php`, sau đó đọc `Authorization` header từ nhiều biến máy chủ (`HTTP_AUTHORIZATION`, `REDIRECT_HTTP_AUTHORIZATION` hoặc `getallheaders()`). Chuỗi khóa định dạng `Apikey <token>` được đối chiếu bằng `hash_equals()` để chống tấn công dò thời gian (timing attack)."
+        },
+        {
+          "title": "Xác thực payload và thông số giao dịch",
+          "lineRange": [62, 103],
+          "tourOrder": 6,
+          "explanation": "Webhook giới hạn kích thước body tối đa 16KB, giải mã JSON với `JSON_BIGINT_AS_STRING`, bỏ qua an toàn các giao dịch chuyển ra (`transferType === 'out'`) và chỉ chấp nhận giao dịch tiền vào đúng số tài khoản `3555441`. Mã giao dịch SePay và số tiền chuyển đều được kiểm tra bằng regex số nguyên dương trước khi tạo khóa tham chiếu `SEPAY:<id>`."
+        },
+        {
+          "title": "Trích xuất mã nạp NAP từ nội dung",
+          "lineRange": [105, 131],
+          "tourOrder": 6,
+          "explanation": "Biểu thức chính quy `/NAP([1-9][0-9]{0,9})X(?:A[0-9A-F]{12}|[0-9A-F]{4})/i` quét qua các trường `code`, `content` và `description` để tách chính xác mã nạp ví và `user_id` tương ứng ngay cả khi ngân hàng nối thêm ghi chú. Số lượng mã trong một webhook bị chặn ở tối đa 20 trước khi mở transaction PDO."
+        },
+        {
+          "title": "Chống cộng trùng và định vị đơn nạp",
+          "lineRange": [132, 171],
+          "tourOrder": 6,
+          "explanation": "Trong transaction, hệ thống kiểm tra `wallet_topups` xem `SEPAY:<id>` hoặc mã tham chiếu ngân hàng cũ đã được ghi nhận `paid` trước đó chưa; nếu rồi thì trả HTTP 200 idempotent để SePay ngừng gửi lại. Nếu chưa, truy vấn đối chiếu cặp `(user_id, payment_link_id)` và yêu cầu tìm thấy đúng 1 bản ghi duy nhất."
+        },
+        {
+          "title": "Khóa dòng FOR UPDATE và đối chiếu tiền",
+          "lineRange": [173, 200],
+          "tourOrder": 6,
+          "explanation": "Dòng `wallet_topups` được khóa bằng `SELECT ... FOR UPDATE` để chặn race condition khi nhiều webhook đến đồng thời. Hệ thống xác minh lại chủ sở hữu mã nạp, kiểm tra trạng thái phải đang là `pending`, chưa có `bank_reference` và số tiền chuyển khớp tuyệt đối với `topup['amount']`."
+        },
+        {
+          "title": "Ghi nhận đã nạp và cộng sổ cái ví",
+          "lineRange": [201, 240],
+          "tourOrder": 6,
+          "explanation": "Sau khi vượt qua mọi kiểm tra, webhook cập nhật `wallet_topups` sang `paid`, cộng số dư vào `wallet_accounts` (`ON DUPLICATE KEY UPDATE`), đọc lại số dư mới và chèn bút toán `credit` loại `topup` vào `wallet_transactions`. Nếu có bất kỳ ngoại lệ nào xảy ra, khối `catch` rollback transaction, ghi `error_log` và trả mã 500."
+        }
+      ]
+    },
+    "app/vendor_payouts.php": {
+      "overview": "Module nghiệp vụ này quản lý trọn vòng đời doanh thu của xưởng in: ghi nhận tiền giữ khi đơn hoàn tất, tính toán số dư đủ điều kiện rút, tiếp nhận yêu cầu rút tiền và đối soát chi trả phía admin. Đây là trụ cột xử lý chi trả người bán trong Bước 6, đảm bảo chỉ doanh thu đã thu tiền thật và chưa bị trừ hết mới được giải ngân.",
+      "sections": [
+        {
+          "title": "Kiểm tra ví và ghi nhận doanh thu giữ",
+          "lineRange": [1, 37],
+          "tourOrder": 6,
+          "explanation": "Đoạn đầu khai báo phí rút tiền cố định `VENDOR_PAYOUT_FEE = 5000` và hàm `payout_has_wallet_payment()` xác minh đơn thanh toán bằng ví thực sự có bút toán trừ tiền và chưa hoàn tiền. Hàm `payout_record_completed_order()` tính phí sàn 5% làm tròn chuẩn và chèn bản ghi `held` vào `vendor_earnings` bằng `INSERT IGNORE`."
+        },
+        {
+          "title": "Tính doanh thu khả dụng từng đơn hàng",
+          "lineRange": [39, 65],
+          "tourOrder": 6,
+          "explanation": "Hàm `payout_available_orders()` truy vấn các đơn đã được admin xác nhận tất toán (`vendor_order_settlements`) và có `vendor_earnings.status = 'eligible'`. Với mỗi đơn, câu SQL trừ đi tổng tiền đã phân bổ vào các phiếu rút `pending`, `processing` hoặc `paid` trong `vendor_payout_lines` để chỉ trả về phần `available > 0`."
+        },
+        {
+          "title": "Gửi yêu cầu rút tiền và phân bổ theo đơn",
+          "lineRange": [67, 130],
+          "tourOrder": 6,
+          "explanation": "Hàm `payout_submit()` xác thực số tiền lớn hơn 5.000 đ, `request_key` hex 32 ký tự và thông tin ngân hàng, rồi mở transaction khóa gian hàng `approved`. Cơ chế idempotent theo `request_key` chống gửi trùng form; sau đó phiếu `vendor_payouts` được tạo và số tiền rút được phân bổ tuần tự vào `vendor_payout_lines` theo các đơn khả dụng."
+        },
+        {
+          "title": "Đối soát đơn hoàn tất sang đủ điều kiện",
+          "lineRange": [132, 161],
+          "tourOrder": 6,
+          "explanation": "Trong `payout_admin()`, nhánh `admin_payout_settle` khóa đơn hàng đã hoàn tất (`cod` hoặc `wallet`), xác minh giao dịch ví (nếu dùng ví) và mã tham chiếu tiền thật `bank_reference`. Hệ thống ghi nhận bản ghi bất biến vào `vendor_order_settlements`, đảm bảo có bản ghi `vendor_earnings` và chuyển trạng thái thu nhập sang `eligible`."
+        },
+        {
+          "title": "Quy trình duyệt và chi trả phiếu rút",
+          "lineRange": [162, 207],
+          "tourOrder": 6,
+          "explanation": "Với các thao tác xử lý phiếu rút, admin khóa dòng `vendors` và `vendor_payouts` để điều phối hai chặng: `claim` nhận xử lý (`processing`), `paid` chèn chứng từ chống trùng `withdrawal_bank_receipts` và cập nhật `vendor_earnings` sang `paid` khi đã rút đủ 100% `net_amount`, hoặc `reject` kèm lý do bắt buộc."
+        }
+      ]
+    },
+    "app/wallet_withdrawals.php": {
+      "overview": "Tệp này triển khai luồng rút tiền từ ví nội bộ về tài khoản ngân hàng cho người dùng cuối, kết hợp thuật toán truy vết nguồn tiền nạp SePay hợp lệ và quy trình duyệt hai chặng của admin. Cùng với `vendor_payouts.php` trong Bước 6, module này bảo vệ sổ cái ví bằng cơ chế giữ tiền ngay khi tạo yêu cầu và hoàn trả minh bạch nếu bị từ chối.",
+      "sections": [
+        {
+          "title": "Tính số dư khả dụng có chứng từ SePay",
+          "lineRange": [1, 41],
+          "tourOrder": 6,
+          "explanation": "Hàm `wallet_withdrawable()` duyệt toàn bộ lịch sử `wallet_transactions` của người dùng theo thứ tự `id` tăng dần và chỉ cộng vào quỹ tiền mặt rút được (`$cash`) các khoản `topup` khớp với `wallet_topups` đã `paid` có `bank_reference` dạng `SEPAY:<id>`. Khi có giao dịch chi tiêu hoặc hoàn tiền/hoàn rút ví, hàm theo dõi chính xác phần tiền mặt đã tiêu để không cho phép rút các khoản khuyến mãi hoặc tiền không qua SePay."
+        },
+        {
+          "title": "Tạo yêu cầu rút ví và giữ tiền ngay",
+          "lineRange": [43, 92],
+          "tourOrder": 6,
+          "explanation": "Hàm `wallet_withdraw_request()` kiểm tra số tiền lớn hơn `VENDOR_PAYOUT_FEE`, mã `request_key` chống gửi đúp và thông tin tài khoản nhận. Trong transaction khóa dòng `wallet_accounts`, hàm đối chiếu hạn mức qua `wallet_withdrawable()`, tạo bản ghi `wallet_withdrawals`, trừ ngay `balance` và ghi bút toán `debit` loại `wallet_withdrawal` để khóa khoản tiền đang chờ duyệt."
+        },
+        {
+          "title": "Xác minh khoản tiền giữ trước khi duyệt",
+          "lineRange": [94, 119],
+          "tourOrder": 6,
+          "explanation": "Hàm `wallet_withdraw_admin()` mở đầu bằng việc xác định chủ yêu cầu, sau đó khóa đồng thời `wallet_accounts` và `wallet_withdrawals` trong transaction. Điểm kiểm tra quan trọng là xác nhận tồn tại bút toán giữ tiền `wallet_withdrawal` khớp số tiền trong `wallet_transactions` và xác định xem admin hiện tại đã `claim` phiếu hay chưa."
+        },
+        {
+          "title": "Nhận xử lý, chi trả hoặc hoàn tiền từ chối",
+          "lineRange": [120, 151],
+          "tourOrder": 6,
+          "explanation": "Ba nhánh quản trị kiểm soát chặt chẽ trạng thái: `claim` chuyển phiếu `pending` sang `processing`; `paid` ghi mã chuyển khoản vào bảng chống trùng `withdrawal_bank_receipts` và chốt trạng thái `paid`; còn `reject` bắt buộc có lý do, cộng trả lại `balance` vào `wallet_accounts` và ghi bút toán `credit` loại `wallet_withdrawal_return`."
+        }
+      ]
+    },
+    "views/layouts/header.php": {
+      "overview": "Tệp layout đầu trang dùng chung cho toàn bộ storefront PHP, đảm nhận hiển thị thanh điều hướng thích ứng theo vai trò, số dư ví trực tiếp, bộ đếm giỏ hàng và màn hình giới thiệu 3D riêng cho trang chủ. Thuộc Bước 7, tệp này kết nối dữ liệu phiên đăng nhập và ví từ các bước trước lên giao diện người mua và xưởng in.",
+      "sections": [
+        {
+          "title": "Tải số dư ví và thông tin tài khoản",
+          "lineRange": [1, 28],
+          "tourOrder": 7,
+          "explanation": "Khối PHP đầu tệp kiểm tra `APP_BOOTSTRAPPED`, lấy thông tin người dùng đăng nhập qua `user()` và truy vấn trực tiếp số dư hiện tại từ `wallet_accounts` (bắt lỗi an toàn về 0 nếu truy vấn gặp sự cố). Đồng thời, tệp tính số lượng giỏ hàng `cart_count()`, tạo helper `$navLink` đánh dấu trang hiện hành và trích chữ viết tắt `$userInitials` hỗ trợ Unicode để làm avatar."
+        },
+        {
+          "title": "Khai báo tài nguyên và cờ bỏ qua intro",
+          "lineRange": [29, 36],
+          "tourOrder": 7,
+          "explanation": "Phần `<head>` nạp bộ CSS hợp nhất `assets/style.css` cùng stylesheet của trợ lý AI `chatbot.css`. Riêng ở trang chủ (`$curPage === 'home'`), một đoạn script nội tuyến kiểm tra `sessionStorage` (`3dph_intro_seen`) và tùy chọn hệ điều hành `prefers-reduced-motion` để gắn lớp `intro-skip` ngay trước khi vẽ DOM, tránh nhấp nháy giao diện."
+        },
+        {
+          "title": "Màn hình chào mừng khối lập phương 3D",
+          "lineRange": [37, 60],
+          "tourOrder": 7,
+          "explanation": "Khi ở trang chủ, khối `<div class=\"intro-3d\">` render sân khấu CSS 3D gồm lưới nền, hai vòng xoay đồng tâm, khối lập phương 6 mặt mang thương hiệu 3DPrintHub và nút `Bỏ qua →`. Đây là điểm nhấn nhận diện chủ đề in 3D ngay khi người dùng vừa truy cập sàn."
+        },
+        {
+          "title": "Thanh điều hướng chính theo vai trò",
+          "lineRange": [61, 72],
+          "tourOrder": 7,
+          "explanation": "Thẻ `<header class=\"topbar\">` chứa logo SVG/text, nhóm liên kết Trang chủ, Khám phá và Bán hàng, đồng thời chỉ hiển thị mục Nạp ví khi đã đăng nhập. Mục Rút ví được giới hạn hiển thị riêng cho vai trò `client` và `vendor`, kết hợp thuộc tính `aria-current=\"page\"` phục vụ trợ năng."
+        },
+        {
+          "title": "Tiện ích ví, giỏ hàng, tài khoản và thông báo",
+          "lineRange": [73, 98],
+          "tourOrder": 7,
+          "explanation": "Cụm `.nav-actions` hiển thị chip số dư ví bấm nhanh sang trang nạp tiền, biểu tượng giỏ hàng kèm badge số lượng, nút chuyển nhanh sang Quản trị/Kênh bán theo vai trò và biểu mẫu `POST` đăng xuất có `csrf_field()`. Cuối header là nút menu mobile `#navToggle`, thông báo `#toast`, khối lỗi `.site-error` và thẻ mở `<main>`."
+        }
+      ]
+    },
+    "views/pages/catalog.php": {
+      "overview": "Trang danh mục sản phẩm công khai cho phép người mua duyệt, tìm kiếm từ khóa và lọc sản phẩm in 3D theo danh mục với phân trang 12 mục mỗi trang. Nằm trong nhóm giao diện storefront ở Bước 7, tệp nối trực tiếp dữ liệu từ tầng repository (`public_products_paginated`) ra lưới thẻ sản phẩm và thanh điều hướng trang.",
+      "sections": [
+        {
+          "title": "Đọc bộ lọc URL và truy vấn phân trang",
+          "lineRange": [1, 1],
+          "tourOrder": 7,
+          "explanation": "Dòng đầu kiểm tra hằng bảo vệ `APP_BOOTSTRAPPED`, đọc và ép kiểu an toàn tham số `category`, cắt gọn từ khóa `q` tối đa 80 ký tự hỗ trợ UTF-8 và xác định số trang `p`. Sau đó view gọi `categories()` cùng `public_products_paginated($cat, $q, $pg, 12)` để lấy danh sách sản phẩm đã được Admin duyệt và chuẩn bị mảng tham số giữ bộ lọc cho phân trang."
+        },
+        {
+          "title": "Render thanh tìm kiếm và lưới sản phẩm",
+          "lineRange": [2, 5],
+          "tourOrder": 7,
+          "explanation": "Phần HTML hiển thị tiêu đề khu vực marketplace, biểu mẫu `GET` chứa ô tìm kiếm và dropdown danh mục giữ lại giá trị đã chọn qua `h()`. Tiếp theo là dòng tổng số kết quả, vòng lặp nhúng partial `product_card.php` trong `.product-grid` kèm `render_pagination()`, hoặc khối `.empty-state` có liên kết xóa bộ lọc khi không có sản phẩm khớp."
+        }
+      ]
+    },
+    "views/vendor/dashboard.php": {
+      "overview": "Tệp view này dựng bảng điều khiển trung tâm cho người bán (xưởng in 3D), tổng hợp các chỉ số doanh thu, tiến độ đơn hàng, biểu đồ 6 tháng và cảnh báo tồn kho. Trong Bước 7, đây là giao diện chính của kênh người bán, lấy dữ liệu tổng hợp từ `app/repositories/vendor_insights.php` và liên kết sang quản lý kho, đơn hàng và rút tiền.",
+      "sections": [
+        {
+          "title": "Kiểm tra gian hàng và nạp số liệu phân tích",
+          "lineRange": [1, 15],
+          "tourOrder": 7,
+          "explanation": "Khối PHP đầu kiểm tra thông tin gian hàng của người dùng qua `vendor_of_user()`; nếu chưa đăng ký gian hàng thì hiển thị trạng thái trống mời mở shop. Khi đã có gian hàng và trạng thái là `approved`, tệp nạp `vendor_insights.php`, lấy dữ liệu thống kê tổng quan và tính `$maxRevenue` làm chuẩn tỷ lệ cho biểu đồ doanh thu 6 tháng."
+        },
+        {
+          "title": "Bố cục cổng người bán và thẻ KPI",
+          "lineRange": [16, 33],
+          "tourOrder": 7,
+          "explanation": "Khi gian hàng tồn tại, layout hai cột `.dash-layout` nhúng thanh điều hướng bên `side_nav.php` và hiển thị tên shop, địa chỉ cùng nút đăng sản phẩm nếu đã được duyệt. Nếu shop đã duyệt, lưới `.seller-metric-grid` trình bày 4 thẻ KPI (doanh thu tháng, tổng đơn, sản phẩm đang bán, cảnh báo tồn kho thấp/hết hàng) kèm 3 nút lối tắt thao tác nhanh."
+        },
+        {
+          "title": "Biểu đồ doanh thu 6 tháng và tiến độ đơn",
+          "lineRange": [34, 51],
+          "tourOrder": 7,
+          "explanation": "Cặp panel đầu tiên hiển thị biểu đồ cột CSS tính chiều cao phần trăm dựa trên `$maxRevenue` cho 6 tháng gần nhất kèm `title` chi tiết số tiền từng tháng. Panel bên cạnh liệt kê số lượng đơn hàng theo 4 chặng xử lý (`pending`, `printing`, `shipping`, `completed`) cùng liên kết đi thẳng tới trang xử lý đơn."
+        },
+        {
+          "title": "Xếp hạng sản phẩm, tồn kho và đơn gần đây",
+          "lineRange": [52, 80],
+          "tourOrder": 7,
+          "explanation": "Hai cặp panel còn lại giúp chủ xưởng theo dõi sản phẩm bán chạy nhất/bán chậm nhất (kèm link chỉnh sửa nhanh từng sản phẩm), danh sách sản phẩm hết hàng hoặc sắp hết (`is-out`), và danh sách đơn hàng gần đây hiển thị mã đơn, tên khách, tổng tiền cùng nhãn trạng thái."
+        }
+      ]
+    },
+    "assets/style.css": {
+      "overview": "Tệp CSS gốc này đóng vai trò điểm tập kết duy nhất (entry stylesheet) của toàn bộ giao diện storefront và kênh người bán trên 3DPrintHub. Thuộc Bước 7, tệp tổ chức kiến trúc CSS theo từng phân hệ chức năng và đảm bảo các quy tắc responsive luôn được nạp sau cùng để không bị ghi đè.",
+      "sections": [
+        {
+          "title": "Quy ước kiến trúc và nạp Google Fonts",
+          "lineRange": [1, 5],
+          "tourOrder": 7,
+          "explanation": "Phần chú thích đầu tệp giải thích cấu trúc phân tách CSS theo từng khu vực (trang chủ, header, auth...) và nhấn mạnh nguyên tắc giữ các tệp responsive ở cuối chuỗi import. Dòng 5 nạp hai bộ chữ `DM Sans` và `Space Grotesk` từ Google Fonts để định hình phong cách hiển thị kỹ thuật hiện đại cho toàn sàn."
+        },
+        {
+          "title": "Nạp CSS nền tảng và từng phân hệ trang",
+          "lineRange": [6, 16],
+          "tourOrder": 7,
+          "explanation": "Nhóm `@import` từ dòng 6 đến 16 lần lượt nạp design tokens và reset (`base.css`), thành phần UI dùng chung (`components.css`), đầu/chân trang, hiệu ứng 3D (`animations.css`) và kiểu dáng riêng cho từng trang (`home`, `catalog`, `product`, `auth`, `marketplace`, `dashboard`). Cách chia module này giúp chỉnh sửa từng màn hình mà ít gây xung đột chéo."
+        },
+        {
+          "title": "Nạp CSS responsive và cổng người bán cuối",
+          "lineRange": [17, 19],
+          "tourOrder": 7,
+          "explanation": "Ba dòng cuối nạp `responsive.css`, `responsive_marketplace.css` và `vendor_portal.css` sau toàn bộ stylesheet nền để các media query và tùy biến kênh người bán có độ ưu tiên ghi đè đúng ý định thiết kế trên màn hình nhỏ."
+        }
+      ]
+    }
+  }
+}

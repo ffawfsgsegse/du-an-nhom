@@ -1,0 +1,538 @@
+{
+  "nodes": [
+    {
+      "id": "file:assets/css/animations.css",
+      "type": "file",
+      "name": "animations.css",
+      "filePath": "assets/css/animations.css",
+      "summary": "Định nghĩa các keyframe hoạt ảnh CSS, màn hình chào mừng holographic 3D (intro-3d), hiệu ứng parallax theo chuột cho hero và chuyển động lật nghiêng thẻ sản phẩm khi cuộn (.reveal-3d).",
+      "tags": [
+        "css",
+        "hoạt-ảnh",
+        "hiệu-ứng-3d",
+        "parallax",
+        "giao-diện"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Hỗ trợ truy vấn @media (prefers-reduced-motion: reduce) và lớp .intro-skip để tắt hiệu ứng chuyển động khi người dùng ưu tiên giảm chuyển động."
+    },
+    {
+      "id": "file:assets/css/auth.css",
+      "type": "file",
+      "name": "auth.css",
+      "filePath": "assets/css/auth.css",
+      "summary": "Cung cấp bố cục căn giữa và kiểu dáng thẻ biểu mẫu xác thực cho các trang đăng nhập, đăng ký và đăng ký gian hàng.",
+      "tags": [
+        "css",
+        "xác-thực",
+        "biểu-mẫu",
+        "đăng-nhập",
+        "giao-diện"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:assets/css/base.css",
+      "type": "file",
+      "name": "base.css",
+      "filePath": "assets/css/base.css",
+      "summary": "Thiết lập các biến màu CSS gốc (:root), kiểu chữ nền tảng (DM Sans, Space Grotesk), khung .container, ánh sáng nền ambient, thông báo toast và vòng focus trợ năng.",
+      "tags": [
+        "css",
+        "design-tokens",
+        "nền-tảng",
+        "typography",
+        "trợ-năng"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Sử dụng CSS custom properties trong :root để đồng bộ bảng màu tối tím/xanh lam trên toàn bộ storefront."
+    },
+    {
+      "id": "file:assets/css/catalog.css",
+      "type": "file",
+      "name": "catalog.css",
+      "filePath": "assets/css/catalog.css",
+      "summary": "Định kiểu bộ lọc danh mục dạng thẻ pill (.ui-pills) và trạng thái không có kết quả (.no-results) cho trang khám phá sản phẩm.",
+      "tags": [
+        "css",
+        "danh-mục",
+        "bộ-lọc",
+        "giao-diện"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:assets/css/chatbot.css",
+      "type": "file",
+      "name": "chatbot.css",
+      "filePath": "assets/css/chatbot.css",
+      "summary": "Định kiểu widget trợ lý tư vấn AI nổi ở góc màn hình (.chatbot-3d), nút kích hoạt phát sáng, hộp thoại chat, thẻ gợi ý sản phẩm và đáp ứng di động.",
+      "tags": [
+        "css",
+        "chatbot",
+        "widget",
+        "hoạt-ảnh",
+        "giao-diện"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Được nạp độc lập trong header.php để tách biệt hệ thống màu sáng của hộp thoại chat khỏi nền tối của sàn."
+    },
+    {
+      "id": "file:assets/css/components.css",
+      "type": "file",
+      "name": "components.css",
+      "filePath": "assets/css/components.css",
+      "summary": "Cung cấp các thành phần giao diện tái sử dụng gồm hệ thống nút bấm (.btn và các biến thể), lưới thẻ sản phẩm (.product-grid, .product-card) và khung ghi chú tĩnh.",
+      "tags": [
+        "css",
+        "component",
+        "nút-bấm",
+        "thẻ-sản-phẩm",
+        "giao-diện"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:assets/css/dashboard.css",
+      "type": "file",
+      "name": "dashboard.css",
+      "filePath": "assets/css/dashboard.css",
+      "summary": "Định nghĩa bố cục bảng điều khiển dùng chung cho kênh người bán và quản trị gồm thanh điều hướng bên (.dash-sidebar), thẻ thống kê, bảng dữ liệu và biểu mẫu chỉnh sửa.",
+      "tags": [
+        "css",
+        "dashboard",
+        "bố-cục",
+        "bảng-dữ-liệu",
+        "responsive"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:assets/css/footer.css",
+      "type": "file",
+      "name": "footer.css",
+      "filePath": "assets/css/footer.css",
+      "summary": "Định kiểu phần chân trang (.footer-inner) với bố cục lưới 3 cột, liên kết điều hướng và dòng bản quyền.",
+      "tags": [
+        "css",
+        "footer",
+        "bố-cục",
+        "giao-diện"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:assets/css/header.css",
+      "type": "file",
+      "name": "header.css",
+      "filePath": "assets/css/header.css",
+      "summary": "Định kiểu thanh điều hướng dính đầu trang (.topbar) hiệu ứng glassmorphism, trạng thái cuộn (.is-scrolled), chip ví, huy hiệu giỏ hàng, nút vai trò và ngăn kéo menu di động.",
+      "tags": [
+        "css",
+        "header",
+        "điều-hướng",
+        "responsive",
+        "glassmorphism"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Bao gồm 3 điểm ngắt responsive (1024px, 900px, 520px) và hỗ trợ tắt chuyển tiếp khi prefers-reduced-motion: reduce."
+    },
+    {
+      "id": "file:assets/css/home.css",
+      "type": "file",
+      "name": "home.css",
+      "filePath": "assets/css/home.css",
+      "summary": "Định kiểu trang chủ gồm khối banner hero 3D với quỹ đạo xoay, dải chữ chạy ticker, lưới danh mục nổi bật và khối kêu gọi mở gian hàng (.cta).",
+      "tags": [
+        "css",
+        "trang-chủ",
+        "hero",
+        "danh-mục",
+        "giao-diện"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:assets/css/marketplace.css",
+      "type": "file",
+      "name": "marketplace.css",
+      "filePath": "assets/css/marketplace.css",
+      "summary": "Định kiểu các luồng thương mại điện tử cốt lõi gồm thanh tìm kiếm, giỏ hàng, thanh toán, đơn hàng, phân trang, nạp ví và mã QR thanh toán mô phỏng.",
+      "tags": [
+        "css",
+        "marketplace",
+        "giỏ-hàng",
+        "thanh-toán",
+        "nạp-ví"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:assets/css/product.css",
+      "type": "file",
+      "name": "product.css",
+      "filePath": "assets/css/product.css",
+      "summary": "Định kiểu trang chi tiết sản phẩm gồm bố cục 2 cột (.detail), khung ảnh minh họa, hiển thị giá nổi bật (.big-price) và thẻ thông số vật liệu.",
+      "tags": [
+        "css",
+        "sản-phẩm",
+        "chi-tiết",
+        "giao-diện"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:assets/css/responsive.css",
+      "type": "file",
+      "name": "responsive.css",
+      "filePath": "assets/css/responsive.css",
+      "summary": "Cung cấp các quy tắc media query đáp ứng trên máy tính bảng và điện thoại (1000px, 760px, 460px) cho trang chủ, lưới sản phẩm, chi tiết sản phẩm, xác thực và chân trang.",
+      "tags": [
+        "css",
+        "responsive",
+        "media-query",
+        "di-động"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:assets/css/responsive_marketplace.css",
+      "type": "file",
+      "name": "responsive_marketplace.css",
+      "filePath": "assets/css/responsive_marketplace.css",
+      "summary": "Điều chỉnh bố cục đáp ứng (1050px, 690px) cho thanh tìm kiếm, giỏ hàng, trang thanh toán và danh sách đơn hàng trên màn hình nhỏ.",
+      "tags": [
+        "css",
+        "responsive",
+        "marketplace",
+        "media-query"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:assets/css/vendor_portal.css",
+      "type": "file",
+      "name": "vendor_portal.css",
+      "filePath": "assets/css/vendor_portal.css",
+      "summary": "Định kiểu độc lập cho kênh người bán (.seller-portal) bao gồm thẻ chỉ số, biểu đồ cột doanh thu, bộ lọc sản phẩm/đơn hàng, công cụ tính chi phí và huy hiệu tồn kho.",
+      "tags": [
+        "css",
+        "người-bán",
+        "dashboard",
+        "biểu-đồ",
+        "responsive"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:assets/css/animations.css",
+      "target": "file:assets/style.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/animations.css",
+      "target": "file:assets/js/animations.js",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/animations.css",
+      "target": "file:views/layouts/header.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/auth.css",
+      "target": "file:assets/style.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/auth.css",
+      "target": "file:views/pages/login.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/auth.css",
+      "target": "file:views/pages/register.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/base.css",
+      "target": "file:assets/style.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/base.css",
+      "target": "file:assets/css/animations.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:assets/css/base.css",
+      "target": "file:views/layouts/header.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/catalog.css",
+      "target": "file:assets/style.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/chatbot.css",
+      "target": "file:views/layouts/header.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/chatbot.css",
+      "target": "file:views/partials/chatbot.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/chatbot.css",
+      "target": "file:assets/js/chatbot.js",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/components.css",
+      "target": "file:assets/style.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/components.css",
+      "target": "file:views/pages/home.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/components.css",
+      "target": "file:views/pages/catalog.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/dashboard.css",
+      "target": "file:assets/style.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/dashboard.css",
+      "target": "file:views/partials/side_nav.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/dashboard.css",
+      "target": "file:views/vendor/dashboard.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/footer.css",
+      "target": "file:assets/style.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/footer.css",
+      "target": "file:views/layouts/footer.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/header.css",
+      "target": "file:assets/style.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/header.css",
+      "target": "file:views/layouts/header.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/header.css",
+      "target": "file:assets/js/marketplace.js",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/home.css",
+      "target": "file:assets/style.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/home.css",
+      "target": "file:assets/css/animations.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:assets/css/home.css",
+      "target": "file:views/pages/home.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/marketplace.css",
+      "target": "file:assets/style.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/marketplace.css",
+      "target": "file:views/pages/catalog.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/product.css",
+      "target": "file:assets/style.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/product.css",
+      "target": "file:views/pages/product.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/responsive.css",
+      "target": "file:assets/style.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/responsive.css",
+      "target": "file:assets/css/home.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/responsive.css",
+      "target": "file:assets/css/components.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/responsive.css",
+      "target": "file:assets/css/product.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/responsive.css",
+      "target": "file:assets/css/auth.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/responsive.css",
+      "target": "file:assets/css/footer.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/responsive.css",
+      "target": "file:assets/css/catalog.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/responsive_marketplace.css",
+      "target": "file:assets/style.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/responsive_marketplace.css",
+      "target": "file:assets/css/marketplace.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/responsive_marketplace.css",
+      "target": "file:assets/css/dashboard.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/vendor_portal.css",
+      "target": "file:assets/style.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/vendor_portal.css",
+      "target": "file:views/vendor/dashboard.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/css/vendor_portal.css",
+      "target": "file:assets/js/vendor_portal.js",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

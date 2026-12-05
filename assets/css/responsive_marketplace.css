@@ -1,0 +1,2 @@
+@media(max-width:1050px){.cart-layout,.checkout-grid{grid-template-columns:1fr}}
+@media(max-width:690px){.market-search{flex-direction:column}.market-search select{width:100%}.cart-item{align-items:flex-start;flex-wrap:wrap}.cart-qty{margin-left:auto}.checkout-grid,.cart-layout{display:block}.cart-layout>.panel,.checkout-grid>.panel{margin-bottom:16px}.market-form-row{grid-template-columns:1fr}.order-foot{align-items:start}.order-items>div{flex-wrap:wrap}}

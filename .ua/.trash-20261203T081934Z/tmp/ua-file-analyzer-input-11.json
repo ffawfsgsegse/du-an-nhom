@@ -1,0 +1,182 @@
+{
+  "projectRoot": "D:\\laragon\\www\\3DPrintHubDemo",
+  "batchFiles": [
+    {
+      "path": "tests/e2e/lib/CgiClient.php",
+      "language": "php",
+      "sizeLines": 823,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/lib/DbFixture.php",
+      "language": "php",
+      "sizeLines": 1023,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/lib/TestRegistry.php",
+      "language": "php",
+      "sizeLines": 148,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/run.php",
+      "language": "php",
+      "sizeLines": 357,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier1/Tier1_AccountsOrdersSuite.php",
+      "language": "php",
+      "sizeLines": 990,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier1/Tier1_AuthNavSuite.php",
+      "language": "php",
+      "sizeLines": 488,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier1/Tier1_CatalogSuite.php",
+      "language": "php",
+      "sizeLines": 580,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier1/Tier1_FinanceSuite.php",
+      "language": "php",
+      "sizeLines": 702,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier2/Tier2_AccountsOrdersBoundsSuite.php",
+      "language": "php",
+      "sizeLines": 974,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier2/Tier2_AuthNavBoundsSuite.php",
+      "language": "php",
+      "sizeLines": 473,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier2/Tier2_CatalogBoundsSuite.php",
+      "language": "php",
+      "sizeLines": 742,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier2/Tier2_FinanceBoundsSuite.php",
+      "language": "php",
+      "sizeLines": 652,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier3/Tier3_CrossFeatureSuite.php",
+      "language": "php",
+      "sizeLines": 984,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/e2e/suites/tier4/Tier4_OperationalScenariosSuite.php",
+      "language": "php",
+      "sizeLines": 936,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tools/create_admin.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "uploads/.htaccess",
+      "language": "unknown",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "uploads/products/.htaccess",
+      "language": "unknown",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/admin/react.php",
+      "language": "php",
+      "sizeLines": 64,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/layouts/footer.php",
+      "language": "php",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/layouts/header.php",
+      "language": "php",
+      "sizeLines": 98,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/apply.php",
+      "language": "php",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/cart.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/catalog.php",
+      "language": "php",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/checkout.php",
+      "language": "php",
+      "sizeLines": 98,
+      "fileCategory": "code"
+    },
+    {
+      "path": "views/pages/demo_payment.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "tests/e2e/lib/CgiClient.php": [],
+    "tests/e2e/lib/DbFixture.php": [],
+    "tests/e2e/lib/TestRegistry.php": [],
+    "tests/e2e/run.php": [],
+    "tests/e2e/suites/tier1/Tier1_AccountsOrdersSuite.php": [],
+    "tests/e2e/suites/tier1/Tier1_AuthNavSuite.php": [],
+    "tests/e2e/suites/tier1/Tier1_CatalogSuite.php": [],
+    "tests/e2e/suites/tier1/Tier1_FinanceSuite.php": [],
+    "tests/e2e/suites/tier2/Tier2_AccountsOrdersBoundsSuite.php": [],
+    "tests/e2e/suites/tier2/Tier2_AuthNavBoundsSuite.php": [],
+    "tests/e2e/suites/tier2/Tier2_CatalogBoundsSuite.php": [],
+    "tests/e2e/suites/tier2/Tier2_FinanceBoundsSuite.php": [],
+    "tests/e2e/suites/tier3/Tier3_CrossFeatureSuite.php": [],
+    "tests/e2e/suites/tier4/Tier4_OperationalScenariosSuite.php": [],
+    "tools/create_admin.php": [],
+    "uploads/.htaccess": [],
+    "uploads/products/.htaccess": [],
+    "views/admin/react.php": [],
+    "views/layouts/footer.php": [],
+    "views/layouts/header.php": [],
+    "views/pages/apply.php": [],
+    "views/pages/cart.php": [],
+    "views/pages/catalog.php": [],
+    "views/pages/checkout.php": [],
+    "views/pages/demo_payment.php": []
+  }
+}

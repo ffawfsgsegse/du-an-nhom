@@ -1,0 +1,1638 @@
+{
+  "nodes": [
+    {
+      "id": "file:app/repositories/vendors.php",
+      "type": "file",
+      "name": "vendors.php",
+      "filePath": "app/repositories/vendors.php",
+      "summary": "Cung cấp các hàm truy vấn cơ sở dữ liệu cho quản trị viên về danh sách, chi tiết, thống kê doanh thu và dữ liệu tham chiếu của gian hàng.",
+      "tags": [
+        "repository",
+        "nha-ban-hang",
+        "quan-tri",
+        "truy-van-sql"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Sử dụng các truy vấn PDO chuẩn hóa kết hợp đếm tham chiếu trên nhiều bảng liên quan trước khi xử lý dữ liệu gian hàng."
+    },
+    {
+      "id": "function:app/repositories/vendors.php:admin_vendors_paginated",
+      "type": "function",
+      "name": "admin_vendors_paginated",
+      "filePath": "app/repositories/vendors.php",
+      "lineRange": [
+        5,
+        39
+      ],
+      "summary": "Truy vấn danh sách gian hàng có lọc theo từ khóa, trạng thái và phân trang cùng số lượng bản ghi liên quan.",
+      "tags": [
+        "repository",
+        "phan-trang",
+        "nha-ban-hang"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/repositories/vendors.php:admin_vendors_approved",
+      "type": "function",
+      "name": "admin_vendors_approved",
+      "filePath": "app/repositories/vendors.php",
+      "lineRange": [
+        41,
+        44
+      ],
+      "summary": "Lấy toàn bộ danh sách gian hàng đã được phê duyệt, sắp xếp theo tên cửa hàng.",
+      "tags": [
+        "repository",
+        "nha-ban-hang",
+        "truy-van-sql"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/repositories/vendors.php:admin_vendor_find",
+      "type": "function",
+      "name": "admin_vendor_find",
+      "filePath": "app/repositories/vendors.php",
+      "lineRange": [
+        46,
+        56
+      ],
+      "summary": "Tìm thông tin một gian hàng theo ID kèm dữ liệu tài khoản người dùng sở hữu.",
+      "tags": [
+        "repository",
+        "nha-ban-hang",
+        "tim-kiem"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/repositories/vendors.php:admin_vendor_eligible_users",
+      "type": "function",
+      "name": "admin_vendor_eligible_users",
+      "filePath": "app/repositories/vendors.php",
+      "lineRange": [
+        58,
+        66
+      ],
+      "summary": "Lấy danh sách người dùng đang hoạt động và chưa gắn với gian hàng nào để gán quyền người bán.",
+      "tags": [
+        "repository",
+        "nguoi-dung",
+        "nha-ban-hang"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/repositories/vendors.php:admin_pending_vendors_preview",
+      "type": "function",
+      "name": "admin_pending_vendors_preview",
+      "filePath": "app/repositories/vendors.php",
+      "lineRange": [
+        68,
+        72
+      ],
+      "summary": "Lấy danh sách rút gọn các gian hàng đang chờ duyệt để hiển thị xem trước trên trang quản trị.",
+      "tags": [
+        "repository",
+        "cho-duyet",
+        "quan-tri"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/repositories/vendors.php:admin_vendor_ref_counts",
+      "type": "function",
+      "name": "admin_vendor_ref_counts",
+      "filePath": "app/repositories/vendors.php",
+      "lineRange": [
+        74,
+        123
+      ],
+      "summary": "Thống kê số lượng vật liệu, sản phẩm, báo giá tùy chỉnh, đơn hàng, thu nhập và yêu cầu rút tiền gắn với một gian hàng.",
+      "tags": [
+        "repository",
+        "thong-ke",
+        "nha-ban-hang"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/repositories/vendors.php:admin_vendor_detail",
+      "type": "function",
+      "name": "admin_vendor_detail",
+      "filePath": "app/repositories/vendors.php",
+      "lineRange": [
+        125,
+        193
+      ],
+      "summary": "Tổng hợp hồ sơ chi tiết gian hàng bao gồm thông tin chủ shop, vật liệu, sản phẩm gần nhất và thống kê tài chính.",
+      "tags": [
+        "repository",
+        "chi-tiet",
+        "thong-ke"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/vendor_payouts.php",
+      "type": "file",
+      "name": "vendor_payouts.php",
+      "filePath": "app/vendor_payouts.php",
+      "summary": "Quản lý nghiệp vụ ghi nhận doanh thu đơn hoàn tất, gửi yêu cầu rút tiền của nhà bán hàng và đối soát phê duyệt thanh toán phía quản trị.",
+      "tags": [
+        "service",
+        "rut-tien",
+        "nha-ban-hang",
+        "doi-soat"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Sử dụng giao dịch cơ sở dữ liệu với khóa SELECT ... FOR UPDATE và request_key để đảm bảo tính toàn vẹn và chống trùng lặp yêu cầu rút tiền."
+    },
+    {
+      "id": "function:app/vendor_payouts.php:payout_text",
+      "type": "function",
+      "name": "payout_text",
+      "filePath": "app/vendor_payouts.php",
+      "lineRange": [
+        8,
+        12
+      ],
+      "summary": "Đọc và chuẩn hóa chuỗi dữ liệu biểu mẫu POST theo tên trường phục vụ các luồng rút tiền.",
+      "tags": [
+        "utility",
+        "validation",
+        "du-lieu-dau-vao"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/vendor_payouts.php:payout_has_wallet_payment",
+      "type": "function",
+      "name": "payout_has_wallet_payment",
+      "filePath": "app/vendor_payouts.php",
+      "lineRange": [
+        14,
+        25
+      ],
+      "summary": "Kiểm tra đơn hàng thanh toán qua ví đã có giao dịch trừ ví hợp lệ và chưa bị hoàn tiền hay chưa.",
+      "tags": [
+        "validation",
+        "vi-dien-tu",
+        "doi-soat"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/vendor_payouts.php:payout_record_completed_order",
+      "type": "function",
+      "name": "payout_record_completed_order",
+      "filePath": "app/vendor_payouts.php",
+      "lineRange": [
+        27,
+        37
+      ],
+      "summary": "Tính phí nền tảng 5% và ghi nhận khoản doanh thu ròng của đơn hàng đã hoàn tất vào bảng vendor_earnings.",
+      "tags": [
+        "service",
+        "doanh-thu",
+        "nha-ban-hang"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/vendor_payouts.php:payout_available_orders",
+      "type": "function",
+      "name": "payout_available_orders",
+      "filePath": "app/vendor_payouts.php",
+      "lineRange": [
+        39,
+        65
+      ],
+      "summary": "Liệt kê các đơn hàng đã đối soát hợp lệ và số dư doanh thu còn lại có thể rút của một gian hàng.",
+      "tags": [
+        "truy-van-sql",
+        "rut-tien",
+        "doi-soat"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/vendor_payouts.php:payout_submit",
+      "type": "function",
+      "name": "payout_submit",
+      "filePath": "app/vendor_payouts.php",
+      "lineRange": [
+        67,
+        130
+      ],
+      "summary": "Xác thực thông tin ngân hàng, kiểm tra số dư khả dụng và tạo yêu cầu rút tiền kèm phân bổ chi tiết theo từng đơn hàng.",
+      "tags": [
+        "service",
+        "validation",
+        "rut-tien"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:app/vendor_payouts.php:payout_admin",
+      "type": "function",
+      "name": "payout_admin",
+      "filePath": "app/vendor_payouts.php",
+      "lineRange": [
+        132,
+        207
+      ],
+      "summary": "Xử lý các thao tác quản trị đối với đối soát đơn hàng, nhận xử lý, xác nhận đã chuyển khoản hoặc từ chối yêu cầu rút tiền.",
+      "tags": [
+        "quan-tri",
+        "doi-soat",
+        "rut-tien"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/viettelpost.php",
+      "type": "file",
+      "name": "viettelpost.php",
+      "filePath": "app/viettelpost.php",
+      "summary": "Tích hợp API Viettel Post để tính phí giao hàng theo địa chỉ, khối lượng, kích thước kiện hàng và hỗ trợ ước tính nội bộ khi chạy localhost.",
+      "tags": [
+        "service",
+        "van-chuyen",
+        "tich-hop-api"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Sử dụng cURL gọi API đối tác với cơ chế fallback tính cước nội bộ khi không có token trên môi trường cục bộ."
+    },
+    {
+      "id": "function:app/viettelpost.php:viettelpost_request",
+      "type": "function",
+      "name": "viettelpost_request",
+      "filePath": "app/viettelpost.php",
+      "lineRange": [
+        6,
+        44
+      ],
+      "summary": "Gửi yêu cầu HTTP POST JSON kèm token xác thực tới API Viettel Post và kiểm tra mã phản hồi trả về.",
+      "tags": [
+        "tich-hop-api",
+        "http-client",
+        "van-chuyen"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/viettelpost.php:viettelpost_quote",
+      "type": "function",
+      "name": "viettelpost_quote",
+      "filePath": "app/viettelpost.php",
+      "lineRange": [
+        50,
+        139
+      ],
+      "summary": "Tính báo giá cước vận chuyển tối ưu giữa địa chỉ gửi và nhận dựa trên khối lượng, giá trị hàng, COD và kích thước kiện.",
+      "tags": [
+        "service",
+        "van-chuyen",
+        "bao-gia"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/wallet_withdrawals.php",
+      "type": "file",
+      "name": "wallet_withdrawals.php",
+      "filePath": "app/wallet_withdrawals.php",
+      "summary": "Xử lý tính toán số dư ví khả dụng theo nguồn nạp SePay, tiếp nhận yêu cầu rút ví của người dùng và duyệt/hoàn tiền phía quản trị.",
+      "tags": [
+        "service",
+        "vi-dien-tu",
+        "rut-tien"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Truy vết dòng tiền trong sổ ví theo thứ tự thời gian và dùng khóa FOR UPDATE để bảo đảm số dư không âm."
+    },
+    {
+      "id": "function:app/wallet_withdrawals.php:wallet_withdrawable",
+      "type": "function",
+      "name": "wallet_withdrawable",
+      "filePath": "app/wallet_withdrawals.php",
+      "lineRange": [
+        7,
+        41
+      ],
+      "summary": "Tính phần số dư ví có thể rút dựa trên lịch sử các giao dịch nạp tiền SePay đã xác minh và các khoản chi/hoàn trước đó.",
+      "tags": [
+        "vi-dien-tu",
+        "doi-soat",
+        "rut-tien"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/wallet_withdrawals.php:wallet_withdraw_request",
+      "type": "function",
+      "name": "wallet_withdraw_request",
+      "filePath": "app/wallet_withdrawals.php",
+      "lineRange": [
+        43,
+        92
+      ],
+      "summary": "Kiểm tra thông tin ngân hàng, tạm giữ tiền trong ví và tạo yêu cầu rút ví mới cho người dùng.",
+      "tags": [
+        "vi-dien-tu",
+        "validation",
+        "rut-tien"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/wallet_withdrawals.php:wallet_withdraw_admin",
+      "type": "function",
+      "name": "wallet_withdraw_admin",
+      "filePath": "app/wallet_withdrawals.php",
+      "lineRange": [
+        94,
+        151
+      ],
+      "summary": "Thực hiện quy trình quản trị gồm nhận xử lý, ghi nhận mã chuyển khoản đã trả hoặc từ chối và hoàn tiền lại vào ví.",
+      "tags": [
+        "quan-tri",
+        "vi-dien-tu",
+        "rut-tien"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:assets/js/animations.js",
+      "type": "file",
+      "name": "animations.js",
+      "filePath": "assets/js/animations.js",
+      "summary": "Cài đặt màn hình mở đầu 3D theo phiên, hiệu ứng xuất hiện thẻ sản phẩm khi cuộn bằng IntersectionObserver và hiệu ứng nghiêng 3D theo chuột.",
+      "tags": [
+        "giao-dien",
+        "hieu-ung",
+        "javascript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:assets/js/chatbot.js",
+      "type": "file",
+      "name": "chatbot.js",
+      "filePath": "assets/js/chatbot.js",
+      "summary": "Quản lý hộp thoại chatbot trên trình duyệt, gửi câu hỏi JSON kèm CSRF tới chatbot.php và hiển thị phản hồi cùng thẻ gợi ý sản phẩm.",
+      "tags": [
+        "giao-dien",
+        "chatbot",
+        "javascript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:assets/js/marketplace.js",
+      "type": "file",
+      "name": "marketplace.js",
+      "filePath": "assets/js/marketplace.js",
+      "summary": "Xử lý các tương tác giao diện marketplace gồm hộp thoại xác nhận, lọc vật liệu theo xưởng, menu điều hướng và đồng hồ đếm ngược QR demo.",
+      "tags": [
+        "giao-dien",
+        "marketplace",
+        "javascript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:assets/js/toast.js",
+      "type": "file",
+      "name": "toast.js",
+      "filePath": "assets/js/toast.js",
+      "summary": "Tự động làm mờ và gỡ bỏ phần tử thông báo toast trên giao diện sau khoảng thời gian hiển thị ngắn.",
+      "tags": [
+        "giao-dien",
+        "thong-bao",
+        "javascript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:assets/js/vendor_portal.js",
+      "type": "file",
+      "name": "vendor_portal.js",
+      "filePath": "assets/js/vendor_portal.js",
+      "summary": "Cung cấp bộ lọc, tìm kiếm tiếng Việt không dấu, sắp xếp, phân trang phía trình duyệt cho bảng sản phẩm/đơn hàng và tính nhẩm chi phí in của nhà bán hàng.",
+      "tags": [
+        "giao-dien",
+        "nha-ban-hang",
+        "phan-trang"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:assets/style.css",
+      "type": "file",
+      "name": "style.css",
+      "filePath": "assets/style.css",
+      "summary": "Tệp CSS tổng hợp nạp phông chữ Google Fonts và toàn bộ các bảng định kiểu thành phần, trang, hiệu ứng và responsive theo thứ tự ưu tiên.",
+      "tags": [
+        "css",
+        "giao-dien",
+        "barrel"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:chatbot.php",
+      "type": "file",
+      "name": "chatbot.php",
+      "filePath": "chatbot.php",
+      "summary": "Điểm cuối API JSON xử lý yêu cầu chat của người dùng với kiểm tra phương thức POST, CSRF, giới hạn độ dài, rate limit phiên và gọi engine chatbot.",
+      "tags": [
+        "api-handler",
+        "chatbot",
+        "bao-mat"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:chatbot.php:chatbot_json",
+      "type": "function",
+      "name": "chatbot_json",
+      "filePath": "chatbot.php",
+      "lineRange": [
+        12,
+        17
+      ],
+      "summary": "Xóa bộ đệm đầu ra, thiết lập mã trạng thái HTTP và trả về phản hồi JSON UTF-8 trước khi kết thúc tiến trình.",
+      "tags": [
+        "api-handler",
+        "serialization",
+        "chatbot"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:config.php",
+      "type": "file",
+      "name": "config.php",
+      "filePath": "config.php",
+      "summary": "Khởi tạo cấu hình kết nối cơ sở dữ liệu MySQL qua PDO, thiết lập cookie phiên an toàn và đọc các biến môi trường tích hợp thanh toán/vận chuyển.",
+      "tags": [
+        "config",
+        "co-so-du-lieu",
+        "khoi-dong"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:index.php",
+      "type": "file",
+      "name": "index.php",
+      "filePath": "index.php",
+      "summary": "Điểm vào chính của ứng dụng PHP thực hiện nạp cấu hình, định tuyến trang GET, phân phối hành động POST kèm kiểm tra CSRF/phân quyền và kết xuất giao diện.",
+      "tags": [
+        "entry-point",
+        "router",
+        "php"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:payments.php",
+      "type": "file",
+      "name": "payments.php",
+      "filePath": "payments.php",
+      "summary": "Cung cấp hàm tạo liên kết hình ảnh mã QR VietQR động phục vụ luồng nạp tiền ví và thanh toán đơn hàng.",
+      "tags": [
+        "thanh-toan",
+        "vietqr",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:payments.php:vietqr_image",
+      "type": "function",
+      "name": "vietqr_image",
+      "filePath": "payments.php",
+      "lineRange": [
+        7,
+        14
+      ],
+      "summary": "Tạo URL ảnh QR chuẩn VietQR QuickLink từ mã ngân hàng, số tài khoản, số tiền, nội dung chuyển khoản và tên tài khoản.",
+      "tags": [
+        "thanh-toan",
+        "vietqr",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/.htaccess",
+      "type": "file",
+      "name": ".htaccess",
+      "filePath": "react-admin/.htaccess",
+      "summary": "Cấu hình Apache từ chối mọi truy cập HTTP trực tiếp vào thư mục mã nguồn giao diện quản trị React.",
+      "tags": [
+        "config",
+        "bao-mat",
+        "apache"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/public/_redirects",
+      "type": "file",
+      "name": "_redirects",
+      "filePath": "react-admin/public/_redirects",
+      "summary": "Khai báo quy tắc điều hướng SPA chuyển mọi đường dẫn về index.html khi triển khai độc lập bản dựng React admin.",
+      "tags": [
+        "config",
+        "deployment",
+        "spa-routing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/public/product-1.webp",
+      "type": "file",
+      "name": "product-1.webp",
+      "filePath": "react-admin/public/product-1.webp",
+      "summary": "Tệp hình ảnh tĩnh định dạng WebP làm ảnh minh họa sản phẩm mẫu số 1 cho giao diện quản trị React.",
+      "tags": [
+        "asset",
+        "hinh-anh",
+        "react-admin"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/public/product-2.webp",
+      "type": "file",
+      "name": "product-2.webp",
+      "filePath": "react-admin/public/product-2.webp",
+      "summary": "Tệp hình ảnh tĩnh định dạng WebP làm ảnh minh họa sản phẩm mẫu số 2 cho giao diện quản trị React.",
+      "tags": [
+        "asset",
+        "hinh-anh",
+        "react-admin"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/public/product-3.webp",
+      "type": "file",
+      "name": "product-3.webp",
+      "filePath": "react-admin/public/product-3.webp",
+      "summary": "Tệp hình ảnh tĩnh định dạng WebP làm ảnh minh họa sản phẩm mẫu số 3 cho giao diện quản trị React.",
+      "tags": [
+        "asset",
+        "hinh-anh",
+        "react-admin"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/public/product-4.webp",
+      "type": "file",
+      "name": "product-4.webp",
+      "filePath": "react-admin/public/product-4.webp",
+      "summary": "Tệp hình ảnh tĩnh định dạng WebP làm ảnh minh họa sản phẩm mẫu số 4 cho giao diện quản trị React.",
+      "tags": [
+        "asset",
+        "hinh-anh",
+        "react-admin"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/scripts/prepare-php.mjs",
+      "type": "file",
+      "name": "prepare-php.mjs",
+      "filePath": "react-admin/scripts/prepare-php.mjs",
+      "summary": "Script hậu xử lý sau khi build Vite nhằm xác nhận manifest tồn tại và xóa index.html cùng _redirects để PHP làm điểm vào quản trị.",
+      "tags": [
+        "build-system",
+        "deployment",
+        "react-admin"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/styles.css",
+      "type": "file",
+      "name": "styles.css",
+      "filePath": "react-admin/src/styles.css",
+      "summary": "Định nghĩa hệ thống biến màu sáng/tối, Tailwind CSS và toàn bộ kiểu dáng bố cục, bảng biểu, thẻ và biểu đồ cho trang quản trị React.",
+      "tags": [
+        "css",
+        "giao-dien",
+        "react-admin"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:react-admin/vite.config.ts",
+      "type": "file",
+      "name": "vite.config.ts",
+      "filePath": "react-admin/vite.config.ts",
+      "summary": "Cấu hình công cụ đóng gói Vite tích hợp plugin React, Tailwind CSS và tách riêng chunk thư viện biểu đồ recharts.",
+      "tags": [
+        "config",
+        "build-system",
+        "vite"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test_gemini.php",
+      "type": "file",
+      "name": "test_gemini.php",
+      "filePath": "test_gemini.php",
+      "summary": "Công cụ dòng lệnh CLI kiểm tra cấu hình và kết nối thực tế tới Google Gemini API thông qua engine chatbot.",
+      "tags": [
+        "cli",
+        "chatbot",
+        "kiem-tra"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/e2e/lib/Assertions.php",
+      "type": "file",
+      "name": "Assertions.php",
+      "filePath": "tests/e2e/lib/Assertions.php",
+      "summary": "Cung cấp lớp ngoại lệ và bộ phương thức kiểm chứng chuyên dụng cho kiểm thử E2E gồm HTTP status, redirect, flash banner, JSON và truy vấn MySQL.",
+      "tags": [
+        "test",
+        "e2e-test",
+        "validation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:tests/e2e/lib/Assertions.php:AssertionFailedException",
+      "type": "class",
+      "name": "AssertionFailedException",
+      "filePath": "tests/e2e/lib/Assertions.php",
+      "lineRange": [
+        4,
+        6
+      ],
+      "summary": "Lớp ngoại lệ đại diện cho lỗi xác nhận điều kiện trong quá trình chạy bộ kiểm thử E2E.",
+      "tags": [
+        "test",
+        "ngoai-le",
+        "e2e-test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:tests/e2e/lib/Assertions.php:Assertions",
+      "type": "class",
+      "name": "Assertions",
+      "filePath": "tests/e2e/lib/Assertions.php",
+      "lineRange": [
+        8,
+        225
+      ],
+      "summary": "Tập hợp các phương thức tĩnh kiểm tra điều kiện logic, phản hồi HTTP/HTML/JSON và trạng thái bản ghi cơ sở dữ liệu cho E2E test.",
+      "tags": [
+        "test",
+        "e2e-test",
+        "utility"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/e2e/lib/Assertions.php:assertHttpStatus",
+      "type": "function",
+      "name": "assertHttpStatus",
+      "filePath": "tests/e2e/lib/Assertions.php",
+      "lineRange": [
+        70,
+        81
+      ],
+      "summary": "Kiểm tra mã trạng thái HTTP trả về có khớp với giá trị kỳ vọng hay không.",
+      "tags": [
+        "test",
+        "http",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/e2e/lib/Assertions.php:assertRedirectTo",
+      "type": "function",
+      "name": "assertRedirectTo",
+      "filePath": "tests/e2e/lib/Assertions.php",
+      "lineRange": [
+        83,
+        94
+      ],
+      "summary": "Xác nhận phản hồi là mã chuyển hướng 30x và header Location chứa đường dẫn đích mong muốn.",
+      "tags": [
+        "test",
+        "http",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/e2e/lib/Assertions.php:assertFlashSuccess",
+      "type": "function",
+      "name": "assertFlashSuccess",
+      "filePath": "tests/e2e/lib/Assertions.php",
+      "lineRange": [
+        96,
+        110
+      ],
+      "summary": "Kiểm tra HTML trả về có chứa thông báo flash thành công và nội dung kỳ vọng.",
+      "tags": [
+        "test",
+        "html",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/e2e/lib/Assertions.php:assertErrorBanner",
+      "type": "function",
+      "name": "assertErrorBanner",
+      "filePath": "tests/e2e/lib/Assertions.php",
+      "lineRange": [
+        112,
+        126
+      ],
+      "summary": "Kiểm tra HTML trả về có chứa biểu ngữ lỗi với thông điệp mong đợi hay không.",
+      "tags": [
+        "test",
+        "html",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/e2e/lib/Assertions.php:assertDbRow",
+      "type": "function",
+      "name": "assertDbRow",
+      "filePath": "tests/e2e/lib/Assertions.php",
+      "lineRange": [
+        144,
+        154
+      ],
+      "summary": "Thực thi câu truy vấn PDO và xác nhận tồn tại ít nhất một bản ghi phù hợp trong cơ sở dữ liệu.",
+      "tags": [
+        "test",
+        "co-so-du-lieu",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/e2e/lib/Assertions.php:assertDbMissing",
+      "type": "function",
+      "name": "assertDbMissing",
+      "filePath": "tests/e2e/lib/Assertions.php",
+      "lineRange": [
+        156,
+        165
+      ],
+      "summary": "Thực thi câu truy vấn PDO và xác nhận không tồn tại bản ghi khớp điều kiện trong cơ sở dữ liệu.",
+      "tags": [
+        "test",
+        "co-so-du-lieu",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/e2e/lib/Assertions.php:queryBannerTexts",
+      "type": "function",
+      "name": "queryBannerTexts",
+      "filePath": "tests/e2e/lib/Assertions.php",
+      "lineRange": [
+        170,
+        197
+      ],
+      "summary": "Phân tích DOM HTML bằng XPath để trích xuất nội dung văn bản các thông báo flash hoặc lỗi đang hiển thị.",
+      "tags": [
+        "test",
+        "html",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/e2e/lib/Assertions.php:formatValue",
+      "type": "function",
+      "name": "formatValue",
+      "filePath": "tests/e2e/lib/Assertions.php",
+      "lineRange": [
+        208,
+        224
+      ],
+      "summary": "Định dạng giá trị kỳ vọng và thực tế thành chuỗi ngắn gọn để hiển thị trong thông báo lỗi assertion.",
+      "tags": [
+        "test",
+        "utility",
+        "serialization"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:app/repositories/vendors.php",
+      "target": "function:app/repositories/vendors.php:admin_vendors_paginated",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/repositories/vendors.php",
+      "target": "function:app/repositories/vendors.php:admin_vendors_paginated",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/vendors.php",
+      "target": "function:app/repositories/vendors.php:admin_vendors_approved",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/repositories/vendors.php",
+      "target": "function:app/repositories/vendors.php:admin_vendors_approved",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/vendors.php",
+      "target": "function:app/repositories/vendors.php:admin_vendor_find",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/repositories/vendors.php",
+      "target": "function:app/repositories/vendors.php:admin_vendor_find",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/vendors.php",
+      "target": "function:app/repositories/vendors.php:admin_vendor_eligible_users",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/repositories/vendors.php",
+      "target": "function:app/repositories/vendors.php:admin_vendor_eligible_users",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/vendors.php",
+      "target": "function:app/repositories/vendors.php:admin_pending_vendors_preview",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/repositories/vendors.php",
+      "target": "function:app/repositories/vendors.php:admin_pending_vendors_preview",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/vendors.php",
+      "target": "function:app/repositories/vendors.php:admin_vendor_ref_counts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/repositories/vendors.php",
+      "target": "function:app/repositories/vendors.php:admin_vendor_ref_counts",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/vendors.php",
+      "target": "function:app/repositories/vendors.php:admin_vendor_detail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/repositories/vendors.php",
+      "target": "function:app/repositories/vendors.php:admin_vendor_detail",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/repositories/vendors.php:admin_vendor_detail",
+      "target": "function:app/repositories/vendors.php:admin_vendor_ref_counts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/repositories/vendors.php",
+      "target": "file:app/helpers.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/vendor_payouts.php",
+      "target": "function:app/vendor_payouts.php:payout_text",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/vendor_payouts.php",
+      "target": "function:app/vendor_payouts.php:payout_text",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/vendor_payouts.php",
+      "target": "function:app/vendor_payouts.php:payout_has_wallet_payment",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/vendor_payouts.php",
+      "target": "function:app/vendor_payouts.php:payout_has_wallet_payment",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/vendor_payouts.php",
+      "target": "function:app/vendor_payouts.php:payout_record_completed_order",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/vendor_payouts.php",
+      "target": "function:app/vendor_payouts.php:payout_record_completed_order",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/vendor_payouts.php",
+      "target": "function:app/vendor_payouts.php:payout_available_orders",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/vendor_payouts.php",
+      "target": "function:app/vendor_payouts.php:payout_available_orders",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/vendor_payouts.php",
+      "target": "function:app/vendor_payouts.php:payout_submit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/vendor_payouts.php",
+      "target": "function:app/vendor_payouts.php:payout_submit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/vendor_payouts.php",
+      "target": "function:app/vendor_payouts.php:payout_admin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/vendor_payouts.php",
+      "target": "function:app/vendor_payouts.php:payout_admin",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/vendor_payouts.php:payout_submit",
+      "target": "function:app/vendor_payouts.php:payout_text",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/vendor_payouts.php:payout_submit",
+      "target": "function:app/vendor_payouts.php:payout_available_orders",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/vendor_payouts.php:payout_admin",
+      "target": "function:app/vendor_payouts.php:payout_text",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/vendor_payouts.php:payout_admin",
+      "target": "function:app/vendor_payouts.php:payout_has_wallet_payment",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/vendor_payouts.php:payout_admin",
+      "target": "function:app/vendor_payouts.php:payout_record_completed_order",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/vendor_payouts.php",
+      "target": "file:app/helpers.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/viettelpost.php",
+      "target": "function:app/viettelpost.php:viettelpost_request",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/viettelpost.php",
+      "target": "function:app/viettelpost.php:viettelpost_request",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/viettelpost.php",
+      "target": "function:app/viettelpost.php:viettelpost_quote",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/viettelpost.php",
+      "target": "function:app/viettelpost.php:viettelpost_quote",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/viettelpost.php:viettelpost_quote",
+      "target": "function:app/viettelpost.php:viettelpost_request",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/viettelpost.php",
+      "target": "file:config.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/wallet_withdrawals.php",
+      "target": "function:app/wallet_withdrawals.php:wallet_withdrawable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/wallet_withdrawals.php",
+      "target": "function:app/wallet_withdrawals.php:wallet_withdrawable",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/wallet_withdrawals.php",
+      "target": "function:app/wallet_withdrawals.php:wallet_withdraw_request",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/wallet_withdrawals.php",
+      "target": "function:app/wallet_withdrawals.php:wallet_withdraw_request",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/wallet_withdrawals.php",
+      "target": "function:app/wallet_withdrawals.php:wallet_withdraw_admin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/wallet_withdrawals.php",
+      "target": "function:app/wallet_withdrawals.php:wallet_withdraw_admin",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/wallet_withdrawals.php:wallet_withdraw_request",
+      "target": "function:app/wallet_withdrawals.php:wallet_withdrawable",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/wallet_withdrawals.php:wallet_withdraw_request",
+      "target": "function:app/vendor_payouts.php:payout_text",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/wallet_withdrawals.php:wallet_withdraw_admin",
+      "target": "function:app/vendor_payouts.php:payout_text",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/wallet_withdrawals.php",
+      "target": "file:app/vendor_payouts.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/wallet_withdrawals.php",
+      "target": "file:app/helpers.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:assets/js/animations.js",
+      "target": "file:views/pages/home.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/js/chatbot.js",
+      "target": "file:chatbot.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:assets/js/marketplace.js",
+      "target": "file:views/pages/demo_payment.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/js/toast.js",
+      "target": "file:views/layouts/footer.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/js/vendor_portal.js",
+      "target": "file:views/vendor/products.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/js/vendor_portal.js",
+      "target": "file:views/vendor/orders.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:assets/style.css",
+      "target": "file:assets/css/base.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:assets/style.css",
+      "target": "file:assets/css/components.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:assets/style.css",
+      "target": "file:assets/css/marketplace.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:assets/style.css",
+      "target": "file:assets/css/responsive.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:assets/style.css",
+      "target": "file:assets/css/vendor_portal.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:chatbot.php",
+      "target": "function:chatbot.php:chatbot_json",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:chatbot.php",
+      "target": "function:chatbot.php:chatbot_json",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:chatbot.php",
+      "target": "file:config.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:chatbot.php",
+      "target": "file:app/helpers.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:chatbot.php",
+      "target": "file:app/chatbot/engine.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:chatbot.php",
+      "target": "function:app/chatbot/engine.php:chat_reply",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:config.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:app/admin_registry.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:app/helpers.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:app/authorization.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:app/repositories/products.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:app/repositories/categories.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:app/repositories/vendors.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:app/repositories/users.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:app/repositories/orders.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:app/repositories/payouts.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:app/vendor_payouts.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:app/wallet_withdrawals.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:app/repositories/analytics.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:app/repositories/sales_insights.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:payments.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:app/actions/auth.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:app/actions/cart.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:app/actions/checkout.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:app/actions/products.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:app/actions/vendor.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:app/actions/admin.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:views/layouts/header.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.php",
+      "target": "file:views/layouts/footer.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:payments.php",
+      "target": "function:payments.php:vietqr_image",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:payments.php",
+      "target": "function:payments.php:vietqr_image",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/.htaccess",
+      "target": "file:react-admin/vite.config.ts",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:react-admin/public/_redirects",
+      "target": "file:react-admin/scripts/prepare-php.mjs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:react-admin/scripts/prepare-php.mjs",
+      "target": "file:views/admin/react.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:react-admin/vite.config.ts",
+      "target": "config:react-admin/package.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:test_gemini.php",
+      "target": "file:app/chatbot/engine.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:test_gemini.php",
+      "target": "function:app/chatbot/engine.php:chat_ai_settings",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:test_gemini.php",
+      "target": "function:app/chatbot/engine.php:chat_ai_answer",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/e2e/lib/Assertions.php",
+      "target": "class:tests/e2e/lib/Assertions.php:AssertionFailedException",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/e2e/lib/Assertions.php",
+      "target": "class:tests/e2e/lib/Assertions.php:AssertionFailedException",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/e2e/lib/Assertions.php",
+      "target": "class:tests/e2e/lib/Assertions.php:Assertions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/e2e/lib/Assertions.php",
+      "target": "class:tests/e2e/lib/Assertions.php:Assertions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/e2e/lib/Assertions.php",
+      "target": "function:tests/e2e/lib/Assertions.php:assertHttpStatus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/e2e/lib/Assertions.php",
+      "target": "function:tests/e2e/lib/Assertions.php:assertRedirectTo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/e2e/lib/Assertions.php",
+      "target": "function:tests/e2e/lib/Assertions.php:assertFlashSuccess",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/e2e/lib/Assertions.php",
+      "target": "function:tests/e2e/lib/Assertions.php:assertErrorBanner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/e2e/lib/Assertions.php",
+      "target": "function:tests/e2e/lib/Assertions.php:assertDbRow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/e2e/lib/Assertions.php",
+      "target": "function:tests/e2e/lib/Assertions.php:assertDbMissing",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/e2e/lib/Assertions.php",
+      "target": "function:tests/e2e/lib/Assertions.php:queryBannerTexts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/e2e/lib/Assertions.php",
+      "target": "function:tests/e2e/lib/Assertions.php:formatValue",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/e2e/lib/Assertions.php",
+      "target": "file:tests/e2e/run.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

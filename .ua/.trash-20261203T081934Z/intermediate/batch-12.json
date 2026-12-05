@@ -1,0 +1,377 @@
+{
+  "nodes": [
+    {
+      "id": "file:views/pages/home.php",
+      "type": "file",
+      "name": "home.php",
+      "filePath": "views/pages/home.php",
+      "summary": "Trang chủ hiển thị banner giới thiệu sàn 3DPrintHub, 3 danh mục nổi bật và lưới 8 sản phẩm mới nhất kèm khối kêu gọi đăng ký mở gian hàng.",
+      "tags": [
+        "trang-chủ",
+        "giao-diện",
+        "sản-phẩm-nổi-bật",
+        "danh-mục"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:views/pages/login.php",
+      "type": "file",
+      "name": "login.php",
+      "filePath": "views/pages/login.php",
+      "summary": "Trang biểu mẫu đăng nhập tài khoản qua email và mật khẩu có bảo vệ CSRF và liên kết chuyển sang trang đăng ký.",
+      "tags": [
+        "đăng-nhập",
+        "xác-thực",
+        "giao-diện",
+        "biểu-mẫu"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:views/pages/not_found.php",
+      "type": "file",
+      "name": "not_found.php",
+      "filePath": "views/pages/not_found.php",
+      "summary": "Trang thông báo lỗi 404 khi không tìm thấy tuyến đường yêu cầu kèm nút điều hướng quay lại trang chủ.",
+      "tags": [
+        "lỗi-404",
+        "giao-diện",
+        "điều-hướng"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:views/pages/orders.php",
+      "type": "file",
+      "name": "orders.php",
+      "filePath": "views/pages/orders.php",
+      "summary": "Trang lịch sử đơn hàng của người mua, hiển thị chi tiết sản phẩm, trạng thái thanh toán QR DEMO, phân trang và nút hủy đơn đang chờ xác nhận.",
+      "tags": [
+        "đơn-hàng",
+        "khách-hàng",
+        "lịch-sử-mua",
+        "giao-diện"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:views/pages/product.php",
+      "type": "file",
+      "name": "product.php",
+      "filePath": "views/pages/product.php",
+      "summary": "Trang chi tiết sản phẩm in 3D hiển thị hình ảnh, thông tin xưởng cung cấp, vật liệu, kích thước, tồn kho và biểu mẫu thêm vào giỏ hàng.",
+      "tags": [
+        "sản-phẩm",
+        "chi-tiết",
+        "giỏ-hàng",
+        "giao-diện"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:views/pages/register.php",
+      "type": "file",
+      "name": "register.php",
+      "filePath": "views/pages/register.php",
+      "summary": "Trang biểu mẫu đăng ký tài khoản mới gồm họ tên, email, mật khẩu xác nhận, bảo vệ CSRF và liên kết quay lại đăng nhập.",
+      "tags": [
+        "đăng-ký",
+        "xác-thực",
+        "giao-diện",
+        "biểu-mẫu"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:views/pages/topup.php",
+      "type": "file",
+      "name": "topup.php",
+      "filePath": "views/pages/topup.php",
+      "summary": "Trang nạp tiền vào ví nội bộ qua SePay: tạo lệnh nạp trong wallet_topups, hiển thị số dư ví, sinh mã QR VietQR và tự động thăm dò trạng thái thanh toán bằng JS.",
+      "tags": [
+        "nạp-tiền",
+        "ví-điện-tử",
+        "sepay",
+        "vietqr",
+        "giao-diện"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Xử lý trực tiếp cả POST tạo lệnh nạp vào wallet_topups và GET tra cứu theo mã code, đồng thời nhúng script fetch kiểm tra trạng thái định kỳ 5 giây trong tối đa 120 giây."
+    },
+    {
+      "id": "file:views/pages/vendor_payouts.php",
+      "type": "file",
+      "name": "vendor_payouts.php",
+      "filePath": "views/pages/vendor_payouts.php",
+      "summary": "Trang rút doanh thu của người bán đã duyệt, hiển thị số dư khả dụng từ đơn đối soát, biểu mẫu gửi yêu cầu rút về ngân hàng và lịch sử chi trả phân trang.",
+      "tags": [
+        "chi-trả-xưởng",
+        "rút-tiền",
+        "doanh-thu",
+        "người-bán",
+        "giao-diện"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:views/pages/wallet_withdrawals.php",
+      "type": "file",
+      "name": "wallet_withdrawals.php",
+      "filePath": "views/pages/wallet_withdrawals.php",
+      "summary": "Trang rút tiền từ ví cá nhân về tài khoản ngân hàng cho client và vendor, tính số dư rút được theo nguồn nạp SePay và hiển thị lịch sử yêu cầu phân trang.",
+      "tags": [
+        "rút-tiền-ví",
+        "ví-điện-tử",
+        "ngân-hàng",
+        "giao-diện"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:views/partials/chatbot.php",
+      "type": "file",
+      "name": "chatbot.php",
+      "filePath": "views/partials/chatbot.php",
+      "summary": "Component giao diện nổi trợ lý tư vấn in 3D AI kèm các nút gợi ý nhanh, truyền CSRF token và ID sản phẩm hiện tại cho script phía client.",
+      "tags": [
+        "chatbot",
+        "trợ-lý-ai",
+        "partial",
+        "giao-diện"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:views/partials/product_card.php",
+      "type": "file",
+      "name": "product_card.php",
+      "filePath": "views/partials/product_card.php",
+      "summary": "Thẻ hiển thị tóm tắt một sản phẩm in 3D (ảnh đại diện, danh mục, tên xưởng, vật liệu, giá bán) dùng chung trong trang chủ và danh mục.",
+      "tags": [
+        "thẻ-sản-phẩm",
+        "partial",
+        "giao-diện",
+        "tái-sử-dụng"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:views/partials/product_form.php",
+      "type": "file",
+      "name": "product_form.php",
+      "filePath": "views/partials/product_form.php",
+      "summary": "Biểu mẫu tạo mới và chỉnh sửa sản phẩm in 3D của người bán gồm giá bán, danh mục động, vật liệu, tồn kho, thông số đóng gói Viettel Post và ảnh tải lên.",
+      "tags": [
+        "biểu-mẫu",
+        "sản-phẩm",
+        "vận-chuyển",
+        "viettelpost",
+        "partial"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:views/partials/side_nav.php",
+      "type": "file",
+      "name": "side_nav.php",
+      "filePath": "views/partials/side_nav.php",
+      "summary": "Thanh điều hướng bên trái cho khu vực kênh người bán, đánh dấu mục đang hoạt động giữa Tổng quan, Sản phẩm / vật liệu và Đơn hàng.",
+      "tags": [
+        "điều-hướng",
+        "sidebar",
+        "kênh-người-bán",
+        "partial"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:views/vendor/dashboard.php",
+      "type": "file",
+      "name": "dashboard.php",
+      "filePath": "views/vendor/dashboard.php",
+      "summary": "Bảng điều khiển tổng quan gian hàng người bán: hiển thị KPI tháng, biểu đồ doanh thu 6 tháng, tiến độ đơn hàng, top sản phẩm bán chạy/chậm và cảnh báo tồn kho.",
+      "tags": [
+        "dashboard",
+        "kênh-người-bán",
+        "thống-kê",
+        "doanh-thu",
+        "giao-diện"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:views/vendor/orders.php",
+      "type": "file",
+      "name": "orders.php",
+      "filePath": "views/vendor/orders.php",
+      "summary": "Trang quản lý và chuyển trạng thái đơn hàng của gian hàng người bán theo quy trình từ chờ xác nhận đến hoàn tất, tích hợp bộ lọc client-side.",
+      "tags": [
+        "đơn-hàng",
+        "kênh-người-bán",
+        "quản-lý-đơn",
+        "giao-diện"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:views/vendor/product_form.php",
+      "type": "file",
+      "name": "product_form.php",
+      "filePath": "views/vendor/product_form.php",
+      "summary": "Trang bao bọc biểu mẫu đăng mới hoặc chỉnh sửa sản phẩm của người bán, kiểm tra điều kiện gian hàng có vật liệu hợp lệ trước khi nhúng product_form.",
+      "tags": [
+        "sản-phẩm",
+        "biểu-mẫu",
+        "kênh-người-bán",
+        "giao-diện"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:views/vendor/products.php",
+      "type": "file",
+      "name": "products.php",
+      "filePath": "views/vendor/products.php",
+      "summary": "Trang quản lý kho sản phẩm, cập nhật nhanh tồn kho/ẩn/xóa mềm, thêm vật liệu in 3D và công cụ ước tính chi phí vật liệu theo cm3 cho người bán.",
+      "tags": [
+        "sản-phẩm",
+        "tồn-kho",
+        "vật-liệu",
+        "kênh-người-bán",
+        "giao-diện"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    { "source": "file:views/pages/home.php", "target": "function:app/repositories/products.php:public_products", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/home.php", "target": "function:app/repositories/products.php:categories", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/home.php", "target": "file:app/repositories/products.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/home.php", "target": "file:app/helpers.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/home.php", "target": "file:views/partials/product_card.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+
+    { "source": "file:views/pages/login.php", "target": "function:app/helpers.php:csrf_field", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/login.php", "target": "file:app/helpers.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/login.php", "target": "file:app/actions/auth.php", "type": "related", "direction": "forward", "weight": 0.5 },
+    { "source": "file:views/pages/login.php", "target": "file:views/pages/register.php", "type": "related", "direction": "forward", "weight": 0.5 },
+
+    { "source": "file:views/pages/not_found.php", "target": "function:app/helpers.php:url", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/not_found.php", "target": "file:app/helpers.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+
+    { "source": "file:views/pages/orders.php", "target": "function:app/repositories/orders.php:customer_orders_paginated", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/orders.php", "target": "function:app/repositories/orders.php:order_items", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/orders.php", "target": "function:app/authorization.php:user", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/orders.php", "target": "function:app/helpers.php:order_status_label", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/orders.php", "target": "function:app/helpers.php:render_pagination", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/orders.php", "target": "file:app/repositories/orders.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/orders.php", "target": "file:app/authorization.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/orders.php", "target": "file:app/helpers.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/orders.php", "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:order_payments", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/orders.php", "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:demo_payments", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/orders.php", "target": "file:app/actions/checkout.php", "type": "related", "direction": "forward", "weight": 0.5 },
+
+    { "source": "file:views/pages/product.php", "target": "function:app/repositories/products.php:public_product", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/product.php", "target": "function:app/helpers.php:money", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/product.php", "target": "file:app/repositories/products.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/product.php", "target": "file:app/helpers.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/product.php", "target": "file:app/actions/cart.php", "type": "related", "direction": "forward", "weight": 0.5 },
+
+    { "source": "file:views/pages/register.php", "target": "function:app/helpers.php:csrf_field", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/register.php", "target": "file:app/helpers.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/register.php", "target": "file:app/actions/auth.php", "type": "related", "direction": "forward", "weight": 0.5 },
+
+    { "source": "file:views/pages/topup.php", "target": "function:app/authorization.php:need_login", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/topup.php", "target": "function:app/authorization.php:user", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/topup.php", "target": "function:payments.php:vietqr_image", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/topup.php", "target": "function:app/helpers.php:check_csrf", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/topup.php", "target": "file:app/authorization.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/topup.php", "target": "file:payments.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/topup.php", "target": "file:app/helpers.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/topup.php", "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:wallet_topups", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/topup.php", "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:wallet_accounts", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/topup.php", "target": "file:api/sepay-webhook.php", "type": "related", "direction": "forward", "weight": 0.5 },
+
+    { "source": "file:views/pages/vendor_payouts.php", "target": "function:app/authorization.php:approved_vendor", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/vendor_payouts.php", "target": "function:app/vendor_payouts.php:payout_available_orders", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/vendor_payouts.php", "target": "function:app/helpers.php:admin_paginate", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/vendor_payouts.php", "target": "function:app/helpers.php:render_pagination", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/vendor_payouts.php", "target": "file:app/authorization.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/vendor_payouts.php", "target": "file:app/vendor_payouts.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/vendor_payouts.php", "target": "file:app/helpers.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/vendor_payouts.php", "target": "table:database/vendor_payouts.sql:vendor_payouts", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/vendor_payouts.php", "target": "file:app/actions/vendor.php", "type": "related", "direction": "forward", "weight": 0.5 },
+
+    { "source": "file:views/pages/wallet_withdrawals.php", "target": "function:app/authorization.php:need_role", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/wallet_withdrawals.php", "target": "function:app/wallet_withdrawals.php:wallet_withdrawable", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/wallet_withdrawals.php", "target": "function:app/helpers.php:dbone", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/wallet_withdrawals.php", "target": "function:app/helpers.php:admin_paginate", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/pages/wallet_withdrawals.php", "target": "file:app/authorization.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/wallet_withdrawals.php", "target": "file:app/wallet_withdrawals.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/wallet_withdrawals.php", "target": "file:app/helpers.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/wallet_withdrawals.php", "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:wallet_accounts", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/pages/wallet_withdrawals.php", "target": "table:database/wallet_withdrawals.sql:wallet_withdrawals", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+
+    { "source": "file:views/partials/chatbot.php", "target": "function:app/helpers.php:csrf_token", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/partials/chatbot.php", "target": "file:app/helpers.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/partials/chatbot.php", "target": "file:assets/js/chatbot.js", "type": "related", "direction": "forward", "weight": 0.5 },
+    { "source": "file:views/partials/chatbot.php", "target": "file:chatbot.php", "type": "related", "direction": "forward", "weight": 0.5 },
+
+    { "source": "file:views/partials/product_card.php", "target": "function:app/helpers.php:money", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/partials/product_card.php", "target": "function:app/helpers.php:url", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/partials/product_card.php", "target": "file:app/helpers.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+
+    { "source": "file:views/partials/product_form.php", "target": "function:app/admin_registry.php:admin_shipping_limits", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/partials/product_form.php", "target": "function:app/helpers.php:csrf_field", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/partials/product_form.php", "target": "file:app/admin_registry.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/partials/product_form.php", "target": "file:app/helpers.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/partials/product_form.php", "target": "file:app/actions/products.php", "type": "related", "direction": "forward", "weight": 0.5 },
+
+    { "source": "file:views/partials/side_nav.php", "target": "function:app/helpers.php:url", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/partials/side_nav.php", "target": "file:app/helpers.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+
+    { "source": "file:views/vendor/dashboard.php", "target": "function:app/authorization.php:vendor_of_user", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/vendor/dashboard.php", "target": "function:app/repositories/vendor_insights.php:vendor_dashboard_insights", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/vendor/dashboard.php", "target": "function:app/helpers.php:order_status_label", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/vendor/dashboard.php", "target": "file:app/authorization.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/dashboard.php", "target": "file:app/repositories/vendor_insights.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/dashboard.php", "target": "file:app/helpers.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/dashboard.php", "target": "file:views/partials/side_nav.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+
+    { "source": "file:views/vendor/orders.php", "target": "function:app/authorization.php:approved_vendor", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/vendor/orders.php", "target": "function:app/repositories/orders.php:vendor_orders", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/vendor/orders.php", "target": "function:app/repositories/orders.php:order_items", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/vendor/orders.php", "target": "function:app/helpers.php:order_status_label", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/vendor/orders.php", "target": "file:app/authorization.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/orders.php", "target": "file:app/repositories/orders.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/orders.php", "target": "file:app/helpers.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/orders.php", "target": "file:views/partials/side_nav.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/orders.php", "target": "file:assets/js/vendor_portal.js", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/orders.php", "target": "file:app/actions/vendor.php", "type": "related", "direction": "forward", "weight": 0.5 },
+
+    { "source": "file:views/vendor/product_form.php", "target": "function:app/authorization.php:approved_vendor", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/vendor/product_form.php", "target": "function:app/repositories/products.php:categories", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/vendor/product_form.php", "target": "function:app/helpers.php:dbone", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/vendor/product_form.php", "target": "function:app/helpers.php:dball", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/vendor/product_form.php", "target": "file:app/authorization.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/product_form.php", "target": "file:app/repositories/products.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/product_form.php", "target": "file:app/helpers.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/product_form.php", "target": "file:views/partials/side_nav.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/product_form.php", "target": "file:views/partials/product_form.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/product_form.php", "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:products", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/product_form.php", "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:materials", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+
+    { "source": "file:views/vendor/products.php", "target": "function:app/authorization.php:approved_vendor", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/vendor/products.php", "target": "function:app/repositories/products.php:vendor_products", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/vendor/products.php", "target": "function:app/helpers.php:dball", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/vendor/products.php", "target": "function:app/helpers.php:money", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:views/vendor/products.php", "target": "file:app/authorization.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/products.php", "target": "file:app/repositories/products.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/products.php", "target": "file:app/helpers.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/products.php", "target": "file:views/partials/side_nav.php", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/products.php", "target": "file:assets/js/vendor_portal.js", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/products.php", "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:materials", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "file:views/vendor/products.php", "target": "file:app/actions/products.php", "type": "related", "direction": "forward", "weight": 0.5 },
+    { "source": "file:views/vendor/products.php", "target": "file:app/actions/vendor.php", "type": "related", "direction": "forward", "weight": 0.5 }
+  ]
+}

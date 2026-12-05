@@ -1,0 +1,34 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 0,
+  "filesSkipped": [
+    "assets/css/animations.css",
+    "assets/css/auth.css",
+    "assets/css/base.css",
+    "assets/css/catalog.css",
+    "assets/css/chatbot.css",
+    "assets/css/components.css",
+    "assets/css/dashboard.css",
+    "assets/css/footer.css",
+    "assets/css/header.css",
+    "assets/css/home.css",
+    "assets/css/marketplace.css",
+    "assets/css/product.css",
+    "assets/css/responsive.css",
+    "assets/css/responsive_marketplace.css",
+    "assets/css/vendor_portal.css"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 0,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": []
+}

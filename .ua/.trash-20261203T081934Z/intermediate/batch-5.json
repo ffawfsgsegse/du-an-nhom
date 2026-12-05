@@ -1,0 +1,512 @@
+{
+  "nodes": [
+    {
+      "id": "document:HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "type": "document",
+      "name": "HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "filePath": "HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "summary": "Hướng dẫn cài đặt, cấu hình Google Gemini API, luồng truy vấn sản phẩm MySQL, cơ chế trả lời FAQ kỹ thuật in 3D và quy trình bảo mật khóa API cho chatbot tư vấn của 3DPrintHub.",
+      "tags": [
+        "tài-liệu",
+        "chatbot",
+        "gemini-ai",
+        "hướng-dẫn",
+        "bảo-mật"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Tài liệu tổng quan dự án 3DPrintHub Marketplace hướng dẫn triển khai nhanh trên Laragon, thứ tự nhập các tệp SQL, cấu hình tích hợp và biên dịch lại giao diện React Admin.",
+      "tags": [
+        "tài-liệu",
+        "entry-point",
+        "laragon",
+        "triển-khai"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README_HUONG_DAN.md",
+      "type": "document",
+      "name": "README_HUONG_DAN.md",
+      "filePath": "README_HUONG_DAN.md",
+      "summary": "Tài liệu hướng dẫn chi tiết hệ thống 3DPrintHub bao gồm cài đặt cơ sở dữ liệu, tài khoản mẫu, phân quyền 3 vai trò, bản đồ tệp chức năng, quy trình kiểm thử và cơ chế bảo vệ dữ liệu.",
+      "tags": [
+        "tài-liệu",
+        "hướng-dẫn",
+        "phân-quyền",
+        "kiểm-thử",
+        "kiến-trúc"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "target": "file:chatbot.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "target": "file:app/chatbot/engine.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "target": "function:app/chatbot/engine.php:chat_ai_answer",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "target": "function:app/chatbot/engine.php:chat_faq_reply",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "target": "function:app/chatbot/engine.php:chat_search_products",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "target": "function:app/chatbot/engine.php:chat_is_3d_topic",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "target": "file:app/chatbot/config.example.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "target": "file:views/partials/chatbot.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "target": "file:assets/css/chatbot.css",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "target": "file:assets/js/chatbot.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "target": "file:views/layouts/footer.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "target": "file:assets/style.css",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "target": "file:config.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "target": "file:index.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "target": "file:admin.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "target": "file:test_gemini.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:admin.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:api/admin.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:app/chatbot/config.example.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "table:database/viettelpost_shipping.sql",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "table:database/vendor_payouts.sql",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "table:database/wallet_withdrawals.sql",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:README_HUONG_DAN.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:config.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:tools/create_admin.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:app/authorization.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:index.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:app/actions/auth.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:views/pages/login.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:views/pages/register.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:views/pages/apply.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:views/layouts/header.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:assets/css/header.css",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:views/pages/home.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:assets/css/home.css",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:views/pages/catalog.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:views/pages/product.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:views/partials/product_card.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:views/pages/cart.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:app/actions/cart.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:views/pages/checkout.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:views/pages/demo_payment.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:app/actions/checkout.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:views/pages/orders.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:views/vendor/dashboard.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:views/vendor/products.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:views/vendor/product_form.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:views/partials/product_form.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:views/vendor/orders.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:app/actions/vendor.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:app/actions/products.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:react-admin/src/pages/LiveDashboard.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:react-admin/src/pages/LiveTable.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:app/actions/admin.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:app/repositories/analytics.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:app/repositories/products.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:app/repositories/orders.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:assets/css/marketplace.css",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:assets/css/dashboard.css",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:assets/js/marketplace.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:app/helpers.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:uploads/products/.htaccess",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "file:admin.php",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README_HUONG_DAN.md",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

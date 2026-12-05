@@ -1,0 +1,893 @@
+{
+  "nodes": [
+    {
+      "id": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "type": "table",
+      "name": "3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "summary": "Định nghĩa lược đồ cơ sở dữ liệu lõi 3dprinthub_db gồm 18 bảng chuẩn hóa 3NF, các bản nâng cấp thanh toán chuyển khoản, PayOS, ví nội bộ, MoMo/QR demo, xóa mềm sản phẩm và dữ liệu mẫu khởi tạo.",
+      "tags": [
+        "sql",
+        "schema",
+        "cơ-sở-dữ-liệu",
+        "migration",
+        "dữ-liệu-mẫu"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Gộp 7 bước tạo và nâng cấp bảng MySQL 8.4 theo kiểu không phá hủy dữ liệu, kiểm tra information_schema trước khi ALTER TABLE và chỉ chèn dữ liệu mẫu khi bảng users trống."
+    },
+    {
+      "id": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:users",
+      "type": "table",
+      "name": "users",
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "lineRange": [35, 44],
+      "summary": "Lưu trữ tài khoản người dùng toàn sàn theo ba vai trò client, vendor và admin cùng trạng thái hoạt động hoặc khóa.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "người-dùng",
+        "xác-thực",
+        "phân-quyền"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:vendors",
+      "type": "table",
+      "name": "vendors",
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "lineRange": [47, 58],
+      "summary": "Lưu trữ hồ sơ gian hàng và xưởng in 3D liên kết với users gồm tên xưởng, địa chỉ, năng lực máy in, thông tin ngân hàng và trạng thái duyệt.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "xưởng-in",
+        "gian-hàng",
+        "đa-nhà-bán"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:categories",
+      "type": "table",
+      "name": "categories",
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "lineRange": [61, 67],
+      "summary": "Lưu trữ danh mục sản phẩm in 3D toàn sàn với tên, đường dẫn slug duy nhất, mô tả và trạng thái hiển thị.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "danh-mục",
+        "sản-phẩm"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:materials",
+      "type": "table",
+      "name": "materials",
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "lineRange": [70, 78],
+      "summary": "Lưu trữ danh sách vật liệu in 3D như PLA+, ABS, Resin 8K kèm đơn giá theo cm3 và màu sắc của từng xưởng.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "vật-liệu",
+        "báo-giá",
+        "in-3d"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:products",
+      "type": "table",
+      "name": "products",
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "lineRange": [81, 96],
+      "summary": "Lưu trữ sản phẩm mẫu in 3D sẵn có của xưởng gồm giá bán, tồn kho, kích thước, tệp xem trước, trạng thái duyệt và cột xóa mềm deleted_at.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "sản-phẩm",
+        "kho-hàng",
+        "xóa-mềm"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:custom_quotes",
+      "type": "table",
+      "name": "custom_quotes",
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "lineRange": [99, 115],
+      "summary": "Lưu trữ yêu cầu báo giá và đặt in 3D theo tệp .STL/.OBJ với thể tích cm3, độ đặc infill, chiều cao lớp, số lượng và giá ước tính.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "báo-giá",
+        "in-3d-tùy-chỉnh",
+        "stl"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:orders",
+      "type": "table",
+      "name": "orders",
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "lineRange": [118, 132],
+      "summary": "Lưu trữ đơn hàng tổng của khách với mã đơn, thông tin người nhận, tổng tiền, phương thức thanh toán (cod, banking, wallet), trạng thái xử lý và thời điểm hoàn tất.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "đơn-hàng",
+        "thanh-toán",
+        "trạng-thái"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:order_items",
+      "type": "table",
+      "name": "order_items",
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "lineRange": [135, 145],
+      "summary": "Lưu trữ từng dòng sản phẩm hoặc báo giá in 3D tùy chỉnh thuộc một đơn hàng cùng số lượng và đơn giá tại thời điểm mua.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "chi-tiết-đơn-hàng",
+        "đơn-hàng"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:reviews",
+      "type": "table",
+      "name": "reviews",
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "lineRange": [148, 157],
+      "summary": "Lưu trữ đánh giá sao và nhận xét của khách hàng đối với sản phẩm in 3D.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "đánh-giá",
+        "sản-phẩm"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:product_images",
+      "type": "table",
+      "name": "product_images",
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "lineRange": [163, 167],
+      "summary": "Lưu trữ đường dẫn ảnh đại diện gắn với từng sản phẩm theo quan hệ 1-1.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "hình-ảnh",
+        "sản-phẩm"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:order_payments",
+      "type": "table",
+      "name": "order_payments",
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "lineRange": [190, 205],
+      "summary": "Lưu trữ trạng thái thanh toán chuyển khoản của đơn hàng, nhà cung cấp thanh toán (manual, payos, demo_momo, demo_bank), thông tin tài khoản nhận và biên lai ảnh.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "thanh-toán",
+        "chuyển-khoản",
+        "đối-soát"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:payos_transactions",
+      "type": "table",
+      "name": "payos_transactions",
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "lineRange": [230, 243],
+      "summary": "Lưu trữ giao dịch thanh toán đơn hàng qua cổng PayOS gồm mã đơn PayOS, liên kết thanh toán, số tiền, trạng thái và mã tham chiếu ngân hàng.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "payos",
+        "thanh-toán",
+        "giao-dịch"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:wallet_accounts",
+      "type": "table",
+      "name": "wallet_accounts",
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "lineRange": [254, 260],
+      "summary": "Lưu trữ số dư ví trả trước hiện tại của từng tài khoản người dùng.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "ví-điện-tử",
+        "số-dư"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:wallet_transactions",
+      "type": "table",
+      "name": "wallet_transactions",
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "lineRange": [262, 276],
+      "summary": "Lưu trữ sổ cái biến động số dư ví (nạp tiền, thanh toán đơn, hoàn tiền, demo credit) với khóa duy nhất chống ghi trùng sự kiện.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "ví-điện-tử",
+        "sổ-cái",
+        "giao-dịch"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:wallet_topups",
+      "type": "table",
+      "name": "wallet_topups",
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "lineRange": [278, 291],
+      "summary": "Lưu trữ yêu cầu nạp tiền vào ví qua PayOS hoặc chuyển khoản ngân hàng cùng trạng thái và mã đối chiếu ngân hàng duy nhất.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "ví-điện-tử",
+        "nạp-tiền",
+        "payos"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:cod_collections",
+      "type": "table",
+      "name": "cod_collections",
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "lineRange": [293, 300],
+      "summary": "Lưu trữ ghi nhận thu hộ tiền mặt COD cho đơn hàng đã giao kèm người xác nhận và ghi chú đối soát.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "cod",
+        "đối-soát",
+        "đơn-hàng"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:vendor_earnings",
+      "type": "table",
+      "name": "vendor_earnings",
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "lineRange": [302, 315],
+      "summary": "Lưu trữ doanh thu theo từng đơn hàng của xưởng in gồm tổng tiền, phí sàn, thực nhận và vòng đời giải ngân (held, eligible, cancelled, paid).",
+      "tags": [
+        "bảng-dữ-liệu",
+        "doanh-thu",
+        "xưởng-in",
+        "giải-ngân"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:demo_payments",
+      "type": "table",
+      "name": "demo_payments",
+      "filePath": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "lineRange": [329, 341],
+      "summary": "Lưu trữ phiên thanh toán mô phỏng MoMo DEMO hoặc QR ngân hàng DEMO gắn với đơn hàng hoặc giao dịch nạp ví kèm thời hạn hết hiệu lực.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "demo",
+        "thanh-toán",
+        "qr"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:database/admin_analytics_demo.sql",
+      "type": "table",
+      "name": "admin_analytics_demo.sql",
+      "filePath": "database/admin_analytics_demo.sql",
+      "summary": "Bổ sung dữ liệu mẫu an toàn và không trùng lặp (6 xưởng in, 10 người mua bị khóa đăng nhập, 12 sản phẩm và 240 đơn hàng trong gần 12 tháng) phục vụ kiểm thử trang thống kê quản trị.",
+      "tags": [
+        "sql",
+        "dữ-liệu-mẫu",
+        "thống-kê",
+        "demo"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Dùng bảng tạm và CTE đệ quy sinh chuỗi 240 đơn hàng trải theo ngày tương đối, kèm kiểm tra NOT EXISTS để chạy lại nhiều lần không nhân đôi."
+    },
+    {
+      "id": "table:database/vendor_payouts.sql",
+      "type": "table",
+      "name": "vendor_payouts.sql",
+      "filePath": "database/vendor_payouts.sql",
+      "summary": "Định nghĩa lược đồ chi trả doanh thu cho xưởng in gồm 3 bảng quản lý yêu cầu rút tiền, chi tiết đơn hàng trong đợt chi trả và xác nhận đối soát đơn hàng.",
+      "tags": [
+        "sql",
+        "schema",
+        "chi-trả-xưởng",
+        "đối-soát"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:database/vendor_payouts.sql:vendor_payouts",
+      "type": "table",
+      "name": "vendor_payouts",
+      "filePath": "database/vendor_payouts.sql",
+      "lineRange": [2, 23],
+      "summary": "Lưu trữ yêu cầu chi trả doanh thu của xưởng in gồm số tiền, phí, thực chuyển, thông tin ngân hàng, mã khóa chống gửi trùng và trạng thái duyệt của admin.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "chi-trả-xưởng",
+        "ngân-hàng"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:database/vendor_payouts.sql:vendor_payout_lines",
+      "type": "table",
+      "name": "vendor_payout_lines",
+      "filePath": "database/vendor_payouts.sql",
+      "lineRange": [25, 33],
+      "summary": "Lưu trữ chi tiết liên kết từng đơn hàng trong vendor_earnings vào một phiếu chi trả vendor_payouts.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "chi-trả-xưởng",
+        "đơn-hàng"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:database/vendor_payouts.sql:vendor_order_settlements",
+      "type": "table",
+      "name": "vendor_order_settlements",
+      "filePath": "database/vendor_payouts.sql",
+      "lineRange": [35, 43],
+      "summary": "Lưu trữ xác nhận đối soát tiền thu hộ của đơn hàng bởi admin kèm mã giao dịch ngân hàng để mở khóa doanh thu cho xưởng.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "đối-soát",
+        "cod",
+        "xưởng-in"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:database/viettelpost_shipping.sql",
+      "type": "table",
+      "name": "viettelpost_shipping.sql",
+      "filePath": "database/viettelpost_shipping.sql",
+      "summary": "Thực hiện migration bổ sung các cột trọng lượng và kích thước vận chuyển vào bảng products cùng cột phí vận chuyển và mã dịch vụ vào bảng orders cho tích hợp ViettelPost.",
+      "tags": [
+        "sql",
+        "migration",
+        "viettelpost",
+        "vận-chuyển"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Kiểm tra information_schema.COLUMNS và dùng GROUP_CONCAT tạo câu lệnh ALTER TABLE động an toàn cho MySQL 8.4."
+    },
+    {
+      "id": "table:database/wallet_withdrawals.sql",
+      "type": "table",
+      "name": "wallet_withdrawals.sql",
+      "filePath": "database/wallet_withdrawals.sql",
+      "summary": "Định nghĩa lược đồ rút tiền từ ví người dùng về ngân hàng, sổ chống trùng mã giao dịch ngân hàng và mở rộng ENUM loại giao dịch ví.",
+      "tags": [
+        "sql",
+        "schema",
+        "migration",
+        "rút-tiền-ví"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:database/wallet_withdrawals.sql:wallet_withdrawals",
+      "type": "table",
+      "name": "wallet_withdrawals",
+      "filePath": "database/wallet_withdrawals.sql",
+      "lineRange": [3, 23],
+      "summary": "Lưu trữ yêu cầu rút tiền từ ví người dùng về ngân hàng gồm số tiền, phí, thực nhận, request_key chống gửi trùng và trạng thái xử lý của admin.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "rút-tiền-ví",
+        "ví-điện-tử"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:database/wallet_withdrawals.sql:withdrawal_bank_receipts",
+      "type": "table",
+      "name": "withdrawal_bank_receipts",
+      "filePath": "database/wallet_withdrawals.sql",
+      "lineRange": [25, 30],
+      "summary": "Lưu trữ mã tham chiếu ngân hàng duy nhất cho cả phiếu rút ví và phiếu chi trả xưởng để ngăn sử dụng trùng biên lai chuyển khoản.",
+      "tags": [
+        "bảng-dữ-liệu",
+        "đối-soát",
+        "ngân-hàng",
+        "chống-trùng"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:users",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:vendors",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:categories",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:materials",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:products",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:custom_quotes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:orders",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:order_items",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:reviews",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:product_images",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:order_payments",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:payos_transactions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:wallet_accounts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:wallet_transactions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:wallet_topups",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:cod_collections",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:vendor_earnings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:demo_payments",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/vendor_payouts.sql",
+      "target": "table:database/vendor_payouts.sql:vendor_payouts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/vendor_payouts.sql",
+      "target": "table:database/vendor_payouts.sql:vendor_payout_lines",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/vendor_payouts.sql",
+      "target": "table:database/vendor_payouts.sql:vendor_order_settlements",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/wallet_withdrawals.sql",
+      "target": "table:database/wallet_withdrawals.sql:wallet_withdrawals",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/wallet_withdrawals.sql",
+      "target": "table:database/wallet_withdrawals.sql:withdrawal_bank_receipts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:database/admin_analytics_demo.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "table:database/vendor_payouts.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:database/viettelpost_shipping.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:database/wallet_withdrawals.sql",
+      "target": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:database/wallet_withdrawals.sql",
+      "target": "table:database/vendor_payouts.sql",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:config.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:app/repositories/analytics.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:app/repositories/categories.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:app/repositories/orders.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:app/repositories/payouts.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:app/repositories/products.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:app/repositories/sales_insights.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:app/repositories/users.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:app/repositories/vendor_insights.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:app/repositories/vendors.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:app/vendor_payouts.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:app/wallet_withdrawals.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:api/sepay-webhook.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:api/admin.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:app/actions/checkout.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:app/actions/products.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:app/actions/vendor.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:app/actions/admin_vendors.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:app/actions/admin_users.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:app/actions/admin_categories.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:app/actions/auth.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "target": "file:app/chatbot/engine.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/vendor_payouts.sql",
+      "target": "file:app/vendor_payouts.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/vendor_payouts.sql",
+      "target": "file:app/repositories/payouts.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/vendor_payouts.sql",
+      "target": "file:app/repositories/analytics.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/vendor_payouts.sql",
+      "target": "file:app/repositories/users.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/vendor_payouts.sql",
+      "target": "file:app/repositories/vendors.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/vendor_payouts.sql",
+      "target": "file:app/actions/admin_vendors.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/vendor_payouts.sql",
+      "target": "file:api/admin.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/wallet_withdrawals.sql",
+      "target": "file:app/wallet_withdrawals.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/wallet_withdrawals.sql",
+      "target": "file:app/vendor_payouts.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/wallet_withdrawals.sql",
+      "target": "file:app/repositories/payouts.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/wallet_withdrawals.sql",
+      "target": "file:app/repositories/analytics.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/wallet_withdrawals.sql",
+      "target": "file:app/repositories/users.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/wallet_withdrawals.sql",
+      "target": "file:api/admin.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/viettelpost_shipping.sql",
+      "target": "file:app/actions/checkout.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/viettelpost_shipping.sql",
+      "target": "file:app/actions/products.php",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:database/viettelpost_shipping.sql",
+      "target": "file:app/viettelpost.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "table:database/admin_analytics_demo.sql",
+      "target": "file:app/repositories/analytics.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "table:database/admin_analytics_demo.sql",
+      "target": "file:app/repositories/sales_insights.php",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

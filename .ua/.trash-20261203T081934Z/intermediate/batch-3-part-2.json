@@ -1,0 +1,822 @@
+{
+  "nodes": [
+    {
+      "id": "file:react-admin/src/lib/analyticsRange.ts",
+      "type": "file",
+      "name": "analyticsRange.ts",
+      "filePath": "react-admin/src/lib/analyticsRange.ts",
+      "summary": "Cung cấp các hàm tính toán, điều hướng và định dạng khoảng thời gian phân tích theo ngày, tuần ISO, tháng, quý và năm.",
+      "tags": [
+        "tiện-ích",
+        "thời-gian",
+        "phân-tích",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/lib/analyticsRange.ts:isoWeekString",
+      "type": "function",
+      "name": "isoWeekString",
+      "filePath": "react-admin/src/lib/analyticsRange.ts",
+      "lineRange": [
+        35,
+        42
+      ],
+      "summary": "Chuyển đổi đối tượng Date sang chuỗi tuần theo chuẩn ISO (YYYY-Www).",
+      "tags": [
+        "tiện-ích",
+        "thời-gian",
+        "iso-week"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/analyticsRange.ts:isoWeekMonday",
+      "type": "function",
+      "name": "isoWeekMonday",
+      "filePath": "react-admin/src/lib/analyticsRange.ts",
+      "lineRange": [
+        44,
+        53
+      ],
+      "summary": "Tính ngày thứ Hai đầu tuần từ chuỗi tuần chuẩn ISO.",
+      "tags": [
+        "tiện-ích",
+        "thời-gian",
+        "iso-week"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/analyticsRange.ts:defaultSelection",
+      "type": "function",
+      "name": "defaultSelection",
+      "filePath": "react-admin/src/lib/analyticsRange.ts",
+      "lineRange": [
+        55,
+        65
+      ],
+      "summary": "Khởi tạo lựa chọn khoảng thời gian phân tích mặc định dựa trên ngày hiện tại.",
+      "tags": [
+        "tiện-ích",
+        "bộ-lọc",
+        "mặc-định"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/analyticsRange.ts:stepSelection",
+      "type": "function",
+      "name": "stepSelection",
+      "filePath": "react-admin/src/lib/analyticsRange.ts",
+      "lineRange": [
+        67,
+        83
+      ],
+      "summary": "Dịch chuyển lựa chọn khoảng thời gian tiến hoặc lùi theo đơn vị ngày, tuần, tháng, quý hoặc năm.",
+      "tags": [
+        "tiện-ích",
+        "điều-hướng",
+        "thời-gian"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/analyticsRange.ts:resolveRange",
+      "type": "function",
+      "name": "resolveRange",
+      "filePath": "react-admin/src/lib/analyticsRange.ts",
+      "lineRange": [
+        85,
+        153
+      ],
+      "summary": "Phân giải lựa chọn thời gian thành mốc bắt đầu/kết thúc, kỳ so sánh trước, kiểu nhóm chuỗi dữ liệu và nhãn hiển thị.",
+      "tags": [
+        "tiện-ích",
+        "phân-tích",
+        "khoảng-thời-gian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/lib/analyticsRange.ts:formatSeriesLabel",
+      "type": "function",
+      "name": "formatSeriesLabel",
+      "filePath": "react-admin/src/lib/analyticsRange.ts",
+      "lineRange": [
+        155,
+        174
+      ],
+      "summary": "Định dạng nhãn trục biểu đồ và bảng chi tiết từ khóa thời gian thô theo nhóm ngày, tháng hoặc quý.",
+      "tags": [
+        "tiện-ích",
+        "định-dạng",
+        "biểu-đồ"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/lib/export.ts",
+      "type": "file",
+      "name": "export.ts",
+      "filePath": "react-admin/src/lib/export.ts",
+      "summary": "Cung cấp tiện ích xuất dữ liệu bảng sang tệp CSV có xử lý bảo vệ công thức bảng tính và mã hóa UTF-8 BOM.",
+      "tags": [
+        "tiện-ích",
+        "xuất-csv",
+        "utility",
+        "bảo-mật"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/export.ts:exportCsv",
+      "type": "function",
+      "name": "exportCsv",
+      "filePath": "react-admin/src/lib/export.ts",
+      "lineRange": [
+        8,
+        16
+      ],
+      "summary": "Tạo tệp CSV từ mảng hai chiều với các ô đã được làm sạch ký tự công thức và tự động kích hoạt tải xuống trên trình duyệt.",
+      "tags": [
+        "tiện-ích",
+        "xuất-csv",
+        "trình-duyệt"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/lib/format.ts",
+      "type": "file",
+      "name": "format.ts",
+      "filePath": "react-admin/src/lib/format.ts",
+      "summary": "Cung cấp các hàm định dạng số, tiền tệ VND, phần trăm, ngày tháng tiếng Việt và chuẩn hóa chuỗi tìm kiếm không dấu.",
+      "tags": [
+        "tiện-ích",
+        "định-dạng",
+        "vi-vn",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/format.ts:number",
+      "type": "function",
+      "name": "number",
+      "filePath": "react-admin/src/lib/format.ts",
+      "lineRange": [
+        10,
+        10
+      ],
+      "summary": "Định dạng giá trị số theo chuẩn phân cách của locale vi-VN.",
+      "tags": [
+        "tiện-ích",
+        "định-dạng",
+        "số"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/format.ts:money",
+      "type": "function",
+      "name": "money",
+      "filePath": "react-admin/src/lib/format.ts",
+      "lineRange": [
+        11,
+        11
+      ],
+      "summary": "Định dạng giá trị tiền tệ theo đơn vị VND với ký hiệu hẹp của locale vi-VN.",
+      "tags": [
+        "tiện-ích",
+        "định-dạng",
+        "tiền-tệ"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/format.ts:compactMoney",
+      "type": "function",
+      "name": "compactMoney",
+      "filePath": "react-admin/src/lib/format.ts",
+      "lineRange": [
+        12,
+        12
+      ],
+      "summary": "Định dạng rút gọn giá trị tiền tệ VND dùng cho nhãn trục tung trên biểu đồ.",
+      "tags": [
+        "tiện-ích",
+        "định-dạng",
+        "tiền-tệ"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/format.ts:percent",
+      "type": "function",
+      "name": "percent",
+      "filePath": "react-admin/src/lib/format.ts",
+      "lineRange": [
+        13,
+        15
+      ],
+      "summary": "Định dạng giá trị phần trăm với số chữ số thập phân tùy chọn theo chuẩn vi-VN.",
+      "tags": [
+        "tiện-ích",
+        "định-dạng",
+        "phần-trăm"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/format.ts:initials",
+      "type": "function",
+      "name": "initials",
+      "filePath": "react-admin/src/lib/format.ts",
+      "lineRange": [
+        16,
+        16
+      ],
+      "summary": "Trích xuất tối đa hai chữ cái đầu viết hoa từ tên người dùng để hiển thị ảnh đại diện chữ.",
+      "tags": [
+        "tiện-ích",
+        "chuỗi",
+        "giao-diện"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/format.ts:dateLabel",
+      "type": "function",
+      "name": "dateLabel",
+      "filePath": "react-admin/src/lib/format.ts",
+      "lineRange": [
+        17,
+        18
+      ],
+      "summary": "Định dạng chuỗi ngày ISO thành nhãn ngày hiển thị theo locale vi-VN.",
+      "tags": [
+        "tiện-ích",
+        "định-dạng",
+        "ngày-tháng"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/format.ts:isoDay",
+      "type": "function",
+      "name": "isoDay",
+      "filePath": "react-admin/src/lib/format.ts",
+      "lineRange": [
+        19,
+        20
+      ],
+      "summary": "Chuyển đổi đối tượng Date sang chuỗi ngày chuẩn YYYY-MM-DD.",
+      "tags": [
+        "tiện-ích",
+        "ngày-tháng",
+        "iso"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/format.ts:shiftDays",
+      "type": "function",
+      "name": "shiftDays",
+      "filePath": "react-admin/src/lib/format.ts",
+      "lineRange": [
+        21,
+        25
+      ],
+      "summary": "Tạo đối tượng Date mới bằng cách cộng hoặc trừ một số ngày xác định.",
+      "tags": [
+        "tiện-ích",
+        "ngày-tháng",
+        "tính-toán"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/format.ts:matchText",
+      "type": "function",
+      "name": "matchText",
+      "filePath": "react-admin/src/lib/format.ts",
+      "lineRange": [
+        27,
+        27
+      ],
+      "summary": "Kiểm tra chuỗi nguồn có chứa từ khóa tìm kiếm sau khi chuẩn hóa tiếng Việt không dấu và chữ thường.",
+      "tags": [
+        "tiện-ích",
+        "tìm-kiếm",
+        "tiếng-việt"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/lib/metrics.ts",
+      "type": "file",
+      "name": "metrics.ts",
+      "filePath": "react-admin/src/lib/metrics.ts",
+      "summary": "Tổng hợp số liệu kinh doanh, chuỗi doanh thu, sản phẩm bán chạy và thống kê theo kỳ cho bảng điều khiển quản trị.",
+      "tags": [
+        "thống-kê",
+        "doanh-thu",
+        "phân-tích",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/lib/metrics.ts:percentChange",
+      "type": "function",
+      "name": "percentChange",
+      "filePath": "react-admin/src/lib/metrics.ts",
+      "lineRange": [
+        17,
+        17
+      ],
+      "summary": "Tính phần trăm tăng trưởng giữa giá trị kỳ hiện tại và kỳ trước.",
+      "tags": [
+        "thống-kê",
+        "tính-toán",
+        "tăng-trưởng"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/metrics.ts:getSummary",
+      "type": "function",
+      "name": "getSummary",
+      "filePath": "react-admin/src/lib/metrics.ts",
+      "lineRange": [
+        19,
+        67
+      ],
+      "summary": "Tổng hợp báo cáo tổng quan theo kỳ cố định gồm doanh thu, đơn hàng, khách hàng mới, chuỗi biểu đồ và xếp hạng sản phẩm.",
+      "tags": [
+        "thống-kê",
+        "tổng-quan",
+        "báo-cáo"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/lib/metrics.ts:getTodayDemoSales",
+      "type": "function",
+      "name": "getTodayDemoSales",
+      "filePath": "react-admin/src/lib/metrics.ts",
+      "lineRange": [
+        69,
+        84
+      ],
+      "summary": "Tính toán nhanh doanh số, số đơn hoàn tất, đơn mới và doanh thu đang xử lý trong ngày hiện tại từ dữ liệu mẫu.",
+      "tags": [
+        "thống-kê",
+        "doanh-số",
+        "hôm-nay"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/metrics.ts:getAnalyticsRangeSummary",
+      "type": "function",
+      "name": "getAnalyticsRangeSummary",
+      "filePath": "react-admin/src/lib/metrics.ts",
+      "lineRange": [
+        86,
+        160
+      ],
+      "summary": "Tổng hợp chi tiết doanh thu, phân bố danh mục, trạng thái đơn hàng và bảng số liệu theo khoảng thời gian phân tích tùy chọn.",
+      "tags": [
+        "thống-kê",
+        "phân-tích",
+        "báo-cáo"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:react-admin/src/lib/analyticsRange.ts",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:isoWeekString",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/analyticsRange.ts",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:isoWeekMonday",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/analyticsRange.ts",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:defaultSelection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/analyticsRange.ts",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:stepSelection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/analyticsRange.ts",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:resolveRange",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/analyticsRange.ts",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:formatSeriesLabel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/analyticsRange.ts",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:isoWeekString",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/analyticsRange.ts",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:defaultSelection",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/analyticsRange.ts",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:stepSelection",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/analyticsRange.ts",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:resolveRange",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/analyticsRange.ts",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:formatSeriesLabel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/analyticsRange.ts",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:react-admin/src/lib/analyticsRange.ts:defaultSelection",
+      "target": "function:react-admin/src/lib/format.ts:isoDay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/lib/analyticsRange.ts:defaultSelection",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:isoWeekString",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/lib/analyticsRange.ts:stepSelection",
+      "target": "function:react-admin/src/lib/format.ts:isoDay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/lib/analyticsRange.ts:stepSelection",
+      "target": "function:react-admin/src/lib/format.ts:shiftDays",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/lib/analyticsRange.ts:stepSelection",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:isoWeekString",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/lib/analyticsRange.ts:stepSelection",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:isoWeekMonday",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/lib/analyticsRange.ts:resolveRange",
+      "target": "function:react-admin/src/lib/format.ts:isoDay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/lib/analyticsRange.ts:resolveRange",
+      "target": "function:react-admin/src/lib/format.ts:shiftDays",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/lib/analyticsRange.ts:resolveRange",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:isoWeekMonday",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/export.ts",
+      "target": "function:react-admin/src/lib/export.ts:exportCsv",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/export.ts",
+      "target": "function:react-admin/src/lib/export.ts:exportCsv",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/format.ts",
+      "target": "function:react-admin/src/lib/format.ts:number",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/format.ts",
+      "target": "function:react-admin/src/lib/format.ts:money",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/format.ts",
+      "target": "function:react-admin/src/lib/format.ts:compactMoney",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/format.ts",
+      "target": "function:react-admin/src/lib/format.ts:percent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/format.ts",
+      "target": "function:react-admin/src/lib/format.ts:initials",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/format.ts",
+      "target": "function:react-admin/src/lib/format.ts:dateLabel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/format.ts",
+      "target": "function:react-admin/src/lib/format.ts:isoDay",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/format.ts",
+      "target": "function:react-admin/src/lib/format.ts:shiftDays",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/format.ts",
+      "target": "function:react-admin/src/lib/format.ts:matchText",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/format.ts",
+      "target": "function:react-admin/src/lib/format.ts:number",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/format.ts",
+      "target": "function:react-admin/src/lib/format.ts:money",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/format.ts",
+      "target": "function:react-admin/src/lib/format.ts:compactMoney",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/format.ts",
+      "target": "function:react-admin/src/lib/format.ts:percent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/format.ts",
+      "target": "function:react-admin/src/lib/format.ts:initials",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/format.ts",
+      "target": "function:react-admin/src/lib/format.ts:dateLabel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/format.ts",
+      "target": "function:react-admin/src/lib/format.ts:isoDay",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/format.ts",
+      "target": "function:react-admin/src/lib/format.ts:shiftDays",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/format.ts",
+      "target": "function:react-admin/src/lib/format.ts:matchText",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/metrics.ts",
+      "target": "function:react-admin/src/lib/metrics.ts:percentChange",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/metrics.ts",
+      "target": "function:react-admin/src/lib/metrics.ts:getSummary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/metrics.ts",
+      "target": "function:react-admin/src/lib/metrics.ts:getTodayDemoSales",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/metrics.ts",
+      "target": "function:react-admin/src/lib/metrics.ts:getAnalyticsRangeSummary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/metrics.ts",
+      "target": "function:react-admin/src/lib/metrics.ts:percentChange",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/metrics.ts",
+      "target": "function:react-admin/src/lib/metrics.ts:getSummary",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/metrics.ts",
+      "target": "function:react-admin/src/lib/metrics.ts:getTodayDemoSales",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/metrics.ts",
+      "target": "function:react-admin/src/lib/metrics.ts:getAnalyticsRangeSummary",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/metrics.ts",
+      "target": "file:react-admin/src/data/mock.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/lib/metrics.ts",
+      "target": "file:react-admin/src/lib/analyticsRange.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/lib/metrics.ts",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/lib/metrics.ts",
+      "target": "file:react-admin/src/lib/status.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/lib/metrics.ts",
+      "target": "file:react-admin/src/types/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:react-admin/src/lib/metrics.ts:getSummary",
+      "target": "function:react-admin/src/lib/format.ts:shiftDays",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/lib/metrics.ts:getSummary",
+      "target": "function:react-admin/src/lib/format.ts:isoDay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/lib/metrics.ts:getSummary",
+      "target": "function:react-admin/src/lib/format.ts:dateLabel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/lib/metrics.ts:getSummary",
+      "target": "function:react-admin/src/data/mock.ts:demoTraffic",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/lib/metrics.ts:getTodayDemoSales",
+      "target": "function:react-admin/src/lib/format.ts:isoDay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/lib/metrics.ts:getAnalyticsRangeSummary",
+      "target": "function:react-admin/src/lib/analyticsRange.ts:formatSeriesLabel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

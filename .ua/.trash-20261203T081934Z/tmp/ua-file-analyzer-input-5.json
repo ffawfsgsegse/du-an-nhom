@@ -1,0 +1,28 @@
+{
+  "projectRoot": "D:\\laragon\\www\\3DPrintHubDemo",
+  "batchFiles": [
+    {
+      "path": "HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "language": "markdown",
+      "sizeLines": 129,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "sizeLines": 29,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "README_HUONG_DAN.md",
+      "language": "markdown",
+      "sizeLines": 114,
+      "fileCategory": "docs"
+    }
+  ],
+  "batchImportData": {
+    "HUONG_DAN_CHATBOT_3DPRINTHUB.md": [],
+    "README.md": [],
+    "README_HUONG_DAN.md": []
+  }
+}

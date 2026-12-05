@@ -1,0 +1,149 @@
+{
+  "projectRoot": "D:\\laragon\\www\\3DPrintHubDemo",
+  "batchFiles": [
+    {
+      "path": "react-admin/src/components/common/ui.tsx",
+      "language": "typescript",
+      "sizeLines": 88,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/components/orders/OrderDetail.tsx",
+      "language": "typescript",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/components/products/ProductForm.tsx",
+      "language": "typescript",
+      "sizeLines": 96,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/hooks/useList.ts",
+      "language": "typescript",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/lib/status.ts",
+      "language": "typescript",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/Categories.tsx",
+      "language": "typescript",
+      "sizeLines": 69,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/LiveSettings.tsx",
+      "language": "typescript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/Messages.tsx",
+      "language": "typescript",
+      "sizeLines": 81,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/Orders.tsx",
+      "language": "typescript",
+      "sizeLines": 61,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/Products.tsx",
+      "language": "typescript",
+      "sizeLines": 69,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/Settings.tsx",
+      "language": "typescript",
+      "sizeLines": 137,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/store/useAdmin.ts",
+      "language": "typescript",
+      "sizeLines": 107,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "react-admin/src/components/common/ui.tsx": [
+      "react-admin/src/lib/format.ts",
+      "react-admin/src/lib/status.ts",
+      "react-admin/src/store/useAdmin.ts"
+    ],
+    "react-admin/src/components/orders/OrderDetail.tsx": [
+      "react-admin/src/components/common/ui.tsx",
+      "react-admin/src/lib/format.ts",
+      "react-admin/src/lib/metrics.ts",
+      "react-admin/src/lib/status.ts",
+      "react-admin/src/store/useAdmin.ts",
+      "react-admin/src/types/index.ts"
+    ],
+    "react-admin/src/components/products/ProductForm.tsx": [
+      "react-admin/src/components/common/ui.tsx",
+      "react-admin/src/store/useAdmin.ts",
+      "react-admin/src/types/index.ts"
+    ],
+    "react-admin/src/hooks/useList.ts": [],
+    "react-admin/src/lib/status.ts": [
+      "react-admin/src/types/index.ts"
+    ],
+    "react-admin/src/pages/Categories.tsx": [
+      "react-admin/src/components/common/ui.tsx",
+      "react-admin/src/hooks/useList.ts",
+      "react-admin/src/lib/format.ts",
+      "react-admin/src/store/useAdmin.ts",
+      "react-admin/src/types/index.ts"
+    ],
+    "react-admin/src/pages/LiveSettings.tsx": [
+      "react-admin/src/components/common/ui.tsx",
+      "react-admin/src/store/useAdmin.ts"
+    ],
+    "react-admin/src/pages/Messages.tsx": [
+      "react-admin/src/components/common/ui.tsx",
+      "react-admin/src/lib/format.ts",
+      "react-admin/src/store/useAdmin.ts"
+    ],
+    "react-admin/src/pages/Orders.tsx": [
+      "react-admin/src/components/common/ui.tsx",
+      "react-admin/src/components/orders/OrderDetail.tsx",
+      "react-admin/src/components/orders/OrderTable.tsx",
+      "react-admin/src/hooks/useList.ts",
+      "react-admin/src/lib/export.ts",
+      "react-admin/src/lib/format.ts",
+      "react-admin/src/lib/metrics.ts",
+      "react-admin/src/lib/status.ts",
+      "react-admin/src/store/useAdmin.ts"
+    ],
+    "react-admin/src/pages/Products.tsx": [
+      "react-admin/src/components/common/ui.tsx",
+      "react-admin/src/components/products/ProductForm.tsx",
+      "react-admin/src/components/products/ProductThumb.tsx",
+      "react-admin/src/hooks/useList.ts",
+      "react-admin/src/lib/format.ts",
+      "react-admin/src/store/useAdmin.ts",
+      "react-admin/src/types/index.ts"
+    ],
+    "react-admin/src/pages/Settings.tsx": [
+      "react-admin/src/components/common/ui.tsx",
+      "react-admin/src/lib/format.ts",
+      "react-admin/src/store/useAdmin.ts"
+    ],
+    "react-admin/src/store/useAdmin.ts": [
+      "react-admin/src/data/migrateVietnamese.ts",
+      "react-admin/src/data/mock.ts",
+      "react-admin/src/lib/format.ts",
+      "react-admin/src/lib/phpHost.ts",
+      "react-admin/src/types/index.ts"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "projectRoot": "D:\\laragon\\www\\3DPrintHubDemo",
+  "batchFiles": [
+    {
+      "path": "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "language": "sql",
+      "sizeLines": 480,
+      "fileCategory": "data"
+    },
+    {
+      "path": "database/admin_analytics_demo.sql",
+      "language": "sql",
+      "sizeLines": 146,
+      "fileCategory": "data"
+    },
+    {
+      "path": "database/vendor_payouts.sql",
+      "language": "sql",
+      "sizeLines": 43,
+      "fileCategory": "data"
+    },
+    {
+      "path": "database/viettelpost_shipping.sql",
+      "language": "sql",
+      "sizeLines": 35,
+      "fileCategory": "data"
+    },
+    {
+      "path": "database/wallet_withdrawals.sql",
+      "language": "sql",
+      "sizeLines": 48,
+      "fileCategory": "data"
+    }
+  ],
+  "batchImportData": {
+    "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql": [],
+    "database/admin_analytics_demo.sql": [],
+    "database/vendor_payouts.sql": [],
+    "database/viettelpost_shipping.sql": [],
+    "database/wallet_withdrawals.sql": []
+  }
+}

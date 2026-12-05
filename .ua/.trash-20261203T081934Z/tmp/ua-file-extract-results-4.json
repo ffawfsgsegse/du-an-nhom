@@ -1,0 +1,461 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 6,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 6,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 6,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "react-admin/src/components/customers/CustomerDetail.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 13,
+      "nonEmptyLines": 12,
+      "functions": [
+        {
+          "name": "CustomerDetail",
+          "startLine": 5,
+          "endLine": 13,
+          "params": [
+            "{ customer, orders, close }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CustomerDetail",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "CustomerDetail",
+          "callee": "initials",
+          "lineNumber": 8
+        },
+        {
+          "caller": "CustomerDetail",
+          "callee": "dateLabel",
+          "lineNumber": 9
+        },
+        {
+          "caller": "CustomerDetail",
+          "callee": "number",
+          "lineNumber": 10
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "react-admin/src/data/legacyDemo.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 43,
+      "nonEmptyLines": 40,
+      "exports": [
+        {
+          "name": "legacyProductNames",
+          "line": 2,
+          "isDefault": false
+        },
+        {
+          "name": "legacyCategoryText",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "legacyThreadSubjects",
+          "line": 32,
+          "isDefault": false
+        },
+        {
+          "name": "legacyMessageBodies",
+          "line": 38,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "react-admin/src/data/migrateVietnamese.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 48,
+      "nonEmptyLines": 44,
+      "functions": [
+        {
+          "name": "localizeProductName",
+          "startLine": 17,
+          "endLine": 19,
+          "params": [
+            "id",
+            "name"
+          ]
+        },
+        {
+          "name": "migrateVietnamese",
+          "startLine": 22,
+          "endLine": 48,
+          "params": [
+            "data"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "migrateVietnamese",
+          "line": 22,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "localizeProductName",
+          "callee": "productNameById.get",
+          "lineNumber": 18
+        },
+        {
+          "caller": "migrateVietnamese",
+          "callee": "data.categories.map",
+          "lineNumber": 24
+        },
+        {
+          "caller": "migrateVietnamese",
+          "callee": "categoryById.get",
+          "lineNumber": 26
+        },
+        {
+          "caller": "migrateVietnamese",
+          "callee": "data.products.map",
+          "lineNumber": 34
+        },
+        {
+          "caller": "migrateVietnamese",
+          "callee": "localizeProductName",
+          "lineNumber": 34
+        },
+        {
+          "caller": "migrateVietnamese",
+          "callee": "data.orders.map",
+          "lineNumber": 35
+        },
+        {
+          "caller": "migrateVietnamese",
+          "callee": "order.items.map",
+          "lineNumber": 37
+        },
+        {
+          "caller": "migrateVietnamese",
+          "callee": "localizeProductName",
+          "lineNumber": 37
+        },
+        {
+          "caller": "migrateVietnamese",
+          "callee": "data.threads.map",
+          "lineNumber": 39
+        },
+        {
+          "caller": "migrateVietnamese",
+          "callee": "threadById.get",
+          "lineNumber": 41
+        },
+        {
+          "caller": "migrateVietnamese",
+          "callee": "thread.messages.map",
+          "lineNumber": 42
+        },
+        {
+          "caller": "migrateVietnamese",
+          "callee": "messageBodyById.get",
+          "lineNumber": 44
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "react-admin/src/data/mock.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 107,
+      "nonEmptyLines": 97,
+      "functions": [
+        {
+          "name": "ago",
+          "startLine": 34,
+          "endLine": 34,
+          "params": [
+            "days"
+          ]
+        },
+        {
+          "name": "demoTraffic",
+          "startLine": 56,
+          "endLine": 59,
+          "params": [
+            "day"
+          ]
+        },
+        {
+          "name": "orderFor",
+          "startLine": 63,
+          "endLine": 74,
+          "params": [
+            "day",
+            "index",
+            "status",
+            "pinned"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "categories",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "products",
+          "line": 36,
+          "isDefault": false
+        },
+        {
+          "name": "customers",
+          "line": 49,
+          "isDefault": false
+        },
+        {
+          "name": "demoTraffic",
+          "line": 56,
+          "isDefault": false
+        },
+        {
+          "name": "orders",
+          "line": 76,
+          "isDefault": false
+        },
+        {
+          "name": "threads",
+          "line": 87,
+          "isDefault": false
+        },
+        {
+          "name": "preferences",
+          "line": 100,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ago",
+          "callee": "isoDay",
+          "lineNumber": 34
+        },
+        {
+          "caller": "ago",
+          "callee": "shiftDays",
+          "lineNumber": 34
+        },
+        {
+          "caller": "demoTraffic",
+          "callee": "Number",
+          "lineNumber": 57
+        },
+        {
+          "caller": "demoTraffic",
+          "callee": "day.replaceAll",
+          "lineNumber": 57
+        },
+        {
+          "caller": "orderFor",
+          "callee": "ago",
+          "lineNumber": 64
+        },
+        {
+          "caller": "orderFor",
+          "callee": "customers.filter",
+          "lineNumber": 65
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 7,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "react-admin/src/pages/Customers.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 44,
+      "nonEmptyLines": 43,
+      "functions": [
+        {
+          "name": "Customers",
+          "startLine": 12,
+          "endLine": 44,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Customers",
+          "line": 12,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Customers",
+          "callee": "useAdmin",
+          "lineNumber": 13
+        },
+        {
+          "caller": "Customers",
+          "callee": "useSearchParams",
+          "lineNumber": 14
+        },
+        {
+          "caller": "Customers",
+          "callee": "useState",
+          "lineNumber": 15
+        },
+        {
+          "caller": "Customers",
+          "callee": "useState",
+          "lineNumber": 16
+        },
+        {
+          "caller": "Customers",
+          "callee": "params.get",
+          "lineNumber": 17
+        },
+        {
+          "caller": "Customers",
+          "callee": "useMemo",
+          "lineNumber": 18
+        },
+        {
+          "caller": "Customers",
+          "callee": "results.set",
+          "lineNumber": 21
+        },
+        {
+          "caller": "Customers",
+          "callee": "results.get",
+          "lineNumber": 21
+        },
+        {
+          "caller": "Customers",
+          "callee": "useList",
+          "lineNumber": 25
+        },
+        {
+          "caller": "Customers",
+          "callee": "customers.filter",
+          "lineNumber": 25
+        },
+        {
+          "caller": "Customers",
+          "callee": "matchText",
+          "lineNumber": 25
+        },
+        {
+          "caller": "Customers",
+          "callee": "setParams",
+          "lineNumber": 29
+        },
+        {
+          "caller": "Customers",
+          "callee": "list.setPage",
+          "lineNumber": 29
+        },
+        {
+          "caller": "Customers",
+          "callee": "setStatus",
+          "lineNumber": 30
+        },
+        {
+          "caller": "Customers",
+          "callee": "list.setPage",
+          "lineNumber": 30
+        },
+        {
+          "caller": "Customers",
+          "callee": "list.rows.map",
+          "lineNumber": 34
+        },
+        {
+          "caller": "Customers",
+          "callee": "initials",
+          "lineNumber": 35
+        },
+        {
+          "caller": "Customers",
+          "callee": "dateLabel",
+          "lineNumber": 36
+        },
+        {
+          "caller": "Customers",
+          "callee": "setSelected",
+          "lineNumber": 37
+        },
+        {
+          "caller": "Customers",
+          "callee": "orderCounts.get",
+          "lineNumber": 42
+        },
+        {
+          "caller": "Customers",
+          "callee": "setSelected",
+          "lineNumber": 42
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "react-admin/src/types/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 78,
+      "nonEmptyLines": 69,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

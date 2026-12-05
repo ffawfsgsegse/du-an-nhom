@@ -1,0 +1,68 @@
+{
+  "projectRoot": "D:\\laragon\\www\\3DPrintHubDemo",
+  "batchFiles": [
+    {
+      "path": "react-admin/src/components/customers/CustomerDetail.tsx",
+      "language": "typescript",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/data/legacyDemo.ts",
+      "language": "typescript",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/data/migrateVietnamese.ts",
+      "language": "typescript",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/data/mock.ts",
+      "language": "typescript",
+      "sizeLines": 107,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/Customers.tsx",
+      "language": "typescript",
+      "sizeLines": 44,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/types/index.ts",
+      "language": "typescript",
+      "sizeLines": 78,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "react-admin/src/components/customers/CustomerDetail.tsx": [
+      "react-admin/src/components/common/ui.tsx",
+      "react-admin/src/lib/format.ts",
+      "react-admin/src/types/index.ts"
+    ],
+    "react-admin/src/data/legacyDemo.ts": [],
+    "react-admin/src/data/migrateVietnamese.ts": [
+      "react-admin/src/data/legacyDemo.ts",
+      "react-admin/src/data/mock.ts",
+      "react-admin/src/types/index.ts"
+    ],
+    "react-admin/src/data/mock.ts": [
+      "react-admin/src/lib/format.ts",
+      "react-admin/src/types/index.ts"
+    ],
+    "react-admin/src/pages/Customers.tsx": [
+      "react-admin/src/components/common/ui.tsx",
+      "react-admin/src/components/customers/CustomerDetail.tsx",
+      "react-admin/src/data/mock.ts",
+      "react-admin/src/hooks/useList.ts",
+      "react-admin/src/lib/format.ts",
+      "react-admin/src/store/useAdmin.ts",
+      "react-admin/src/types/index.ts"
+    ],
+    "react-admin/src/types/index.ts": []
+  }
+}

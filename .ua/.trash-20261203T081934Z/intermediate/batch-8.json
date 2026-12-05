@@ -1,0 +1,172 @@
+{
+  "nodes": [
+    {
+      "id": "config:react-admin/.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": "react-admin/.env.example",
+      "summary": "Khai báo biến môi trường mẫu VITE_API_BASE_URL làm đường dẫn cơ sở cho việc tích hợp REST API của bảng quản trị React.",
+      "tags": ["cấu-hình", "môi-trường", "configuration", "rest-api"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:react-admin/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "react-admin/README.md",
+      "summary": "Tài liệu hướng dẫn chạy cục bộ, quy trình biên dịch Vite, cấu trúc thư mục và hành vi dữ liệu mẫu của bảng quản trị 3DPrintHub.",
+      "tags": ["tài-liệu", "documentation", "entry-point", "hướng-dẫn"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "react-admin/index.html",
+      "summary": "Trang HTML gốc bằng tiếng Việt của ứng dụng quản trị React, khai báo phần tử gắn kết #root và nạp mô-đun khởi chạy /src/main.tsx.",
+      "tags": ["entry-point", "html", "giao-diện", "markup"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:react-admin/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "react-admin/package.json",
+      "summary": "Quản lý manifest npm, các script kiểm tra kiểu và đóng gói Vite (bao gồm build:php) cùng danh sách thư viện phụ thuộc cho bảng quản trị React.",
+      "tags": ["cấu-hình", "build-system", "configuration", "dependencies"],
+      "complexity": "simple",
+      "languageNotes": "Khai báo ESM (type: module), yêu cầu Node.js ^20.19.0 hoặc >=22.12.0 và tích hợp script build:php xuất tài nguyên sang assets/admin-react."
+    },
+    {
+      "id": "config:react-admin/tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "react-admin/tsconfig.json",
+      "summary": "Cấu hình trình biên dịch TypeScript cho thư mục src và vite.config.ts với chế độ strict, moduleResolution dạng Bundler và JSX react-jsx.",
+      "tags": ["cấu-hình", "typescript", "configuration", "build-system"],
+      "complexity": "simple",
+      "languageNotes": "Bật strict, verbatimModuleSyntax, noUnusedLocals, noUnusedParameters và khai báo types vite/client."
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:react-admin/.env.example",
+      "target": "file:react-admin/src/lib/api.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:react-admin/README.md",
+      "target": "file:react-admin/index.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:react-admin/README.md",
+      "target": "file:react-admin/public/_redirects",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:react-admin/README.md",
+      "target": "file:react-admin/src/data/mock.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:react-admin/README.md",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:react-admin/README.md",
+      "target": "file:react-admin/src/lib/api.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:react-admin/README.md",
+      "target": "file:react-admin/src/main.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:react-admin/README.md",
+      "target": "file:react-admin/src/App.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:react-admin/index.html",
+      "target": "file:react-admin/src/main.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:react-admin/package.json",
+      "target": "file:react-admin/vite.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:react-admin/package.json",
+      "target": "config:react-admin/tsconfig.json",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:react-admin/package.json",
+      "target": "file:react-admin/src/main.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:react-admin/package.json",
+      "target": "file:react-admin/scripts/prepare-php.mjs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:react-admin/tsconfig.json",
+      "target": "file:react-admin/vite.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:react-admin/tsconfig.json",
+      "target": "file:react-admin/src/main.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:react-admin/tsconfig.json",
+      "target": "file:react-admin/src/App.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:react-admin/tsconfig.json",
+      "target": "file:react-admin/src/types/index.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

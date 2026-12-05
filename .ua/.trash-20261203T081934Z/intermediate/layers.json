@@ -1,0 +1,604 @@
+[
+  {
+    "id": "layer:php-entry-and-api",
+    "name": "Tầng Cổng vào & API (PHP)",
+    "description": "Điểm vào ứng dụng web, bộ điều phối hành động người dùng/quản trị, phân quyền RBAC và webhook thanh toán.",
+    "nodeIds": [
+      "file:admin.php",
+      "file:api/admin.php",
+      "file:api/sepay-webhook.php",
+      "file:app/actions/admin.php",
+      "file:app/actions/admin_categories.php",
+      "file:app/actions/admin_users.php",
+      "file:app/actions/admin_vendors.php",
+      "file:app/actions/auth.php",
+      "file:app/actions/cart.php",
+      "file:app/actions/checkout.php",
+      "file:app/actions/products.php",
+      "file:app/actions/vendor.php",
+      "file:app/authorization.php",
+      "file:chatbot.php",
+      "file:index.php"
+    ],
+    "containerLabels": [
+      {
+        "name": "Điều phối & Điểm vào",
+        "nodeIds": [
+          "file:admin.php",
+          "file:app/authorization.php",
+          "file:index.php"
+        ]
+      },
+      {
+        "name": "Webhook & API Endpoint",
+        "nodeIds": [
+          "file:api/admin.php",
+          "file:api/sepay-webhook.php",
+          "file:chatbot.php"
+        ]
+      },
+      {
+        "name": "Quản trị Admin Action",
+        "nodeIds": [
+          "file:app/actions/admin.php",
+          "file:app/actions/admin_categories.php",
+          "file:app/actions/admin_users.php",
+          "file:app/actions/admin_vendors.php"
+        ]
+      },
+      {
+        "name": "Nghiệp vụ Sàn & Người dùng",
+        "nodeIds": [
+          "file:app/actions/auth.php",
+          "file:app/actions/cart.php",
+          "file:app/actions/checkout.php",
+          "file:app/actions/products.php",
+          "file:app/actions/vendor.php"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layer:php-services",
+    "name": "Tầng Dịch vụ & Tiện ích (PHP)",
+    "description": "Các mô-đun logic nghiệp vụ tài chính, giao vận ViettelPost, AI Chatbot Gemini, VietQR và tiện ích hệ thống.",
+    "nodeIds": [
+      "file:app/admin_registry.php",
+      "file:app/chatbot/engine.php",
+      "file:app/helpers.php",
+      "file:app/vendor_payouts.php",
+      "file:app/viettelpost.php",
+      "file:app/wallet_withdrawals.php",
+      "file:payments.php",
+      "file:test_gemini.php",
+      "file:tools/create_admin.php"
+    ],
+    "containerLabels": [
+      {
+        "name": "Hạ tầng & Công cụ CLI",
+        "nodeIds": [
+          "file:app/admin_registry.php",
+          "file:app/helpers.php",
+          "file:tools/create_admin.php"
+        ]
+      },
+      {
+        "name": "Chatbot AI & Giao vận",
+        "nodeIds": [
+          "file:app/chatbot/engine.php",
+          "file:app/viettelpost.php",
+          "file:test_gemini.php"
+        ]
+      },
+      {
+        "name": "Tài chính & Thanh toán",
+        "nodeIds": [
+          "file:app/vendor_payouts.php",
+          "file:app/wallet_withdrawals.php",
+          "file:payments.php"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layer:data-and-repositories",
+    "name": "Tầng Dữ liệu & Lưu trữ (SQL + Repository)",
+    "description": "Tầng truy vấn SQL qua các repository PHP cùng toàn bộ lược đồ bảng MySQL, dữ liệu mẫu và script nâng cấp.",
+    "nodeIds": [
+      "file:app/repositories/analytics.php",
+      "file:app/repositories/categories.php",
+      "file:app/repositories/orders.php",
+      "file:app/repositories/payouts.php",
+      "file:app/repositories/products.php",
+      "file:app/repositories/sales_insights.php",
+      "file:app/repositories/users.php",
+      "file:app/repositories/vendor_insights.php",
+      "file:app/repositories/vendors.php",
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:categories",
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:cod_collections",
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:custom_quotes",
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:demo_payments",
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:materials",
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:order_items",
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:order_payments",
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:orders",
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:payos_transactions",
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:product_images",
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:products",
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:reviews",
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:users",
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:vendor_earnings",
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:vendors",
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:wallet_accounts",
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:wallet_topups",
+      "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:wallet_transactions",
+      "table:database/admin_analytics_demo.sql",
+      "table:database/vendor_payouts.sql",
+      "table:database/vendor_payouts.sql:vendor_order_settlements",
+      "table:database/vendor_payouts.sql:vendor_payout_lines",
+      "table:database/vendor_payouts.sql:vendor_payouts",
+      "table:database/viettelpost_shipping.sql",
+      "table:database/wallet_withdrawals.sql",
+      "table:database/wallet_withdrawals.sql:wallet_withdrawals",
+      "table:database/wallet_withdrawals.sql:withdrawal_bank_receipts"
+    ],
+    "containerLabels": [
+      {
+        "name": "Repository Truy vấn PHP",
+        "nodeIds": [
+          "file:app/repositories/analytics.php",
+          "file:app/repositories/categories.php",
+          "file:app/repositories/orders.php",
+          "file:app/repositories/payouts.php",
+          "file:app/repositories/products.php",
+          "file:app/repositories/sales_insights.php",
+          "file:app/repositories/users.php",
+          "file:app/repositories/vendor_insights.php",
+          "file:app/repositories/vendors.php"
+        ]
+      },
+      {
+        "name": "Script Lược đồ & Migration",
+        "nodeIds": [
+          "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql",
+          "table:database/admin_analytics_demo.sql",
+          "table:database/vendor_payouts.sql",
+          "table:database/viettelpost_shipping.sql",
+          "table:database/wallet_withdrawals.sql"
+        ]
+      },
+      {
+        "name": "Bảng Cốt lõi Sàn",
+        "nodeIds": [
+          "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:categories",
+          "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:custom_quotes",
+          "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:materials",
+          "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:product_images",
+          "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:products",
+          "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:reviews",
+          "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:users",
+          "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:vendors"
+        ]
+      },
+      {
+        "name": "Bảng Đơn hàng & Thanh toán",
+        "nodeIds": [
+          "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:cod_collections",
+          "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:demo_payments",
+          "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:order_items",
+          "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:order_payments",
+          "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:orders",
+          "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:payos_transactions"
+        ]
+      },
+      {
+        "name": "Bảng Ví & Đối soát Chi trả",
+        "nodeIds": [
+          "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:vendor_earnings",
+          "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:wallet_accounts",
+          "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:wallet_topups",
+          "table:database/3DPrintHub_DATABASE_ALL_IN_ONE.sql:wallet_transactions",
+          "table:database/vendor_payouts.sql:vendor_order_settlements",
+          "table:database/vendor_payouts.sql:vendor_payout_lines",
+          "table:database/vendor_payouts.sql:vendor_payouts",
+          "table:database/wallet_withdrawals.sql:wallet_withdrawals",
+          "table:database/wallet_withdrawals.sql:withdrawal_bank_receipts"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layer:storefront-ui",
+    "name": "Tầng Giao diện Cửa hàng & Kênh người bán",
+    "description": "Giao diện PHP render phía máy chủ cho người mua, xưởng in 3D, shell React Admin cùng CSS và JS phía client.",
+    "nodeIds": [
+      "file:assets/css/animations.css",
+      "file:assets/css/auth.css",
+      "file:assets/css/base.css",
+      "file:assets/css/catalog.css",
+      "file:assets/css/chatbot.css",
+      "file:assets/css/components.css",
+      "file:assets/css/dashboard.css",
+      "file:assets/css/footer.css",
+      "file:assets/css/header.css",
+      "file:assets/css/home.css",
+      "file:assets/css/marketplace.css",
+      "file:assets/css/product.css",
+      "file:assets/css/responsive.css",
+      "file:assets/css/responsive_marketplace.css",
+      "file:assets/css/vendor_portal.css",
+      "file:assets/js/animations.js",
+      "file:assets/js/chatbot.js",
+      "file:assets/js/marketplace.js",
+      "file:assets/js/toast.js",
+      "file:assets/js/vendor_portal.js",
+      "file:assets/style.css",
+      "file:views/admin/react.php",
+      "file:views/layouts/footer.php",
+      "file:views/layouts/header.php",
+      "file:views/pages/apply.php",
+      "file:views/pages/cart.php",
+      "file:views/pages/catalog.php",
+      "file:views/pages/checkout.php",
+      "file:views/pages/demo_payment.php",
+      "file:views/pages/home.php",
+      "file:views/pages/login.php",
+      "file:views/pages/not_found.php",
+      "file:views/pages/orders.php",
+      "file:views/pages/product.php",
+      "file:views/pages/register.php",
+      "file:views/pages/topup.php",
+      "file:views/pages/vendor_payouts.php",
+      "file:views/pages/wallet_withdrawals.php",
+      "file:views/partials/chatbot.php",
+      "file:views/partials/product_card.php",
+      "file:views/partials/product_form.php",
+      "file:views/partials/side_nav.php",
+      "file:views/vendor/dashboard.php",
+      "file:views/vendor/orders.php",
+      "file:views/vendor/product_form.php",
+      "file:views/vendor/products.php"
+    ],
+    "containerLabels": [
+      {
+        "name": "Hệ thống Kiểu CSS",
+        "nodeIds": [
+          "file:assets/css/animations.css",
+          "file:assets/css/auth.css",
+          "file:assets/css/base.css",
+          "file:assets/css/catalog.css",
+          "file:assets/css/chatbot.css",
+          "file:assets/css/components.css",
+          "file:assets/css/dashboard.css",
+          "file:assets/css/footer.css",
+          "file:assets/css/header.css",
+          "file:assets/css/home.css",
+          "file:assets/css/marketplace.css",
+          "file:assets/css/product.css",
+          "file:assets/css/responsive.css",
+          "file:assets/css/responsive_marketplace.css",
+          "file:assets/css/vendor_portal.css",
+          "file:assets/style.css"
+        ]
+      },
+      {
+        "name": "Tương tác JavaScript Client",
+        "nodeIds": [
+          "file:assets/js/animations.js",
+          "file:assets/js/chatbot.js",
+          "file:assets/js/marketplace.js",
+          "file:assets/js/toast.js",
+          "file:assets/js/vendor_portal.js"
+        ]
+      },
+      {
+        "name": "Kênh Người bán & Layout",
+        "nodeIds": [
+          "file:views/admin/react.php",
+          "file:views/layouts/footer.php",
+          "file:views/layouts/header.php",
+          "file:views/partials/chatbot.php",
+          "file:views/partials/product_card.php",
+          "file:views/partials/product_form.php",
+          "file:views/partials/side_nav.php",
+          "file:views/vendor/dashboard.php",
+          "file:views/vendor/orders.php",
+          "file:views/vendor/product_form.php",
+          "file:views/vendor/products.php"
+        ]
+      },
+      {
+        "name": "Tài khoản, Ví & Onboarding",
+        "nodeIds": [
+          "file:views/pages/apply.php",
+          "file:views/pages/login.php",
+          "file:views/pages/register.php",
+          "file:views/pages/topup.php",
+          "file:views/pages/vendor_payouts.php",
+          "file:views/pages/wallet_withdrawals.php"
+        ]
+      },
+      {
+        "name": "Trang Sàn & Đơn hàng",
+        "nodeIds": [
+          "file:views/pages/cart.php",
+          "file:views/pages/catalog.php",
+          "file:views/pages/checkout.php",
+          "file:views/pages/demo_payment.php",
+          "file:views/pages/home.php",
+          "file:views/pages/not_found.php",
+          "file:views/pages/orders.php",
+          "file:views/pages/product.php"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layer:react-admin-ui",
+    "name": "Tầng Giao diện Quản trị (React Admin UI)",
+    "description": "Ứng dụng SPA quản trị viết bằng React/TypeScript gồm trang điều khiển, bảng dữ liệu live, biểu đồ và modal chi tiết.",
+    "nodeIds": [
+      "file:react-admin/index.html",
+      "file:react-admin/public/product-1.webp",
+      "file:react-admin/public/product-2.webp",
+      "file:react-admin/public/product-3.webp",
+      "file:react-admin/public/product-4.webp",
+      "file:react-admin/src/App.tsx",
+      "file:react-admin/src/components/common/ui.tsx",
+      "file:react-admin/src/components/customers/CustomerDetail.tsx",
+      "file:react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "file:react-admin/src/components/dashboard/Charts.tsx",
+      "file:react-admin/src/components/dashboard/OverviewParts.tsx",
+      "file:react-admin/src/components/layout/AdminLayout.tsx",
+      "file:react-admin/src/components/layout/SearchDialog.tsx",
+      "file:react-admin/src/components/orders/OrderDetail.tsx",
+      "file:react-admin/src/components/orders/OrderTable.tsx",
+      "file:react-admin/src/components/products/ProductForm.tsx",
+      "file:react-admin/src/components/products/ProductThumb.tsx",
+      "file:react-admin/src/main.tsx",
+      "file:react-admin/src/pages/Analytics.tsx",
+      "file:react-admin/src/pages/Categories.tsx",
+      "file:react-admin/src/pages/Customers.tsx",
+      "file:react-admin/src/pages/Dashboard.tsx",
+      "file:react-admin/src/pages/LiveDashboard.tsx",
+      "file:react-admin/src/pages/LiveSettings.tsx",
+      "file:react-admin/src/pages/LiveTable.tsx",
+      "file:react-admin/src/pages/Messages.tsx",
+      "file:react-admin/src/pages/Orders.tsx",
+      "file:react-admin/src/pages/Products.tsx",
+      "file:react-admin/src/pages/Settings.tsx",
+      "file:react-admin/src/styles.css"
+    ],
+    "containerLabels": [
+      {
+        "name": "Khởi chạy & Bố cục Admin",
+        "nodeIds": [
+          "file:react-admin/index.html",
+          "file:react-admin/src/App.tsx",
+          "file:react-admin/src/components/layout/AdminLayout.tsx",
+          "file:react-admin/src/components/layout/SearchDialog.tsx",
+          "file:react-admin/src/main.tsx",
+          "file:react-admin/src/styles.css"
+        ]
+      },
+      {
+        "name": "Sản phẩm & Ảnh tĩnh",
+        "nodeIds": [
+          "file:react-admin/public/product-1.webp",
+          "file:react-admin/public/product-2.webp",
+          "file:react-admin/public/product-3.webp",
+          "file:react-admin/public/product-4.webp",
+          "file:react-admin/src/components/products/ProductForm.tsx",
+          "file:react-admin/src/components/products/ProductThumb.tsx"
+        ]
+      },
+      {
+        "name": "Thành phần Đơn hàng & Khách",
+        "nodeIds": [
+          "file:react-admin/src/components/common/ui.tsx",
+          "file:react-admin/src/components/customers/CustomerDetail.tsx",
+          "file:react-admin/src/components/orders/OrderDetail.tsx",
+          "file:react-admin/src/components/orders/OrderTable.tsx"
+        ]
+      },
+      {
+        "name": "Trang Tổng quan & Phân tích",
+        "nodeIds": [
+          "file:react-admin/src/components/dashboard/AnalyticsControls.tsx",
+          "file:react-admin/src/components/dashboard/Charts.tsx",
+          "file:react-admin/src/components/dashboard/OverviewParts.tsx",
+          "file:react-admin/src/pages/Analytics.tsx",
+          "file:react-admin/src/pages/Dashboard.tsx",
+          "file:react-admin/src/pages/LiveDashboard.tsx"
+        ]
+      },
+      {
+        "name": "Trang Quản lý Nghiệp vụ",
+        "nodeIds": [
+          "file:react-admin/src/pages/Categories.tsx",
+          "file:react-admin/src/pages/Customers.tsx",
+          "file:react-admin/src/pages/LiveSettings.tsx",
+          "file:react-admin/src/pages/LiveTable.tsx",
+          "file:react-admin/src/pages/Messages.tsx",
+          "file:react-admin/src/pages/Orders.tsx",
+          "file:react-admin/src/pages/Products.tsx",
+          "file:react-admin/src/pages/Settings.tsx"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layer:react-admin-logic",
+    "name": "Tầng Logic, State & Dữ liệu (React Admin)",
+    "description": "Quản lý state tập trung bằng Zustand, custom hooks, client gọi API PHP, chuẩn hóa kiểu và bộ dữ liệu mẫu tiếng Việt.",
+    "nodeIds": [
+      "file:react-admin/src/data/legacyDemo.ts",
+      "file:react-admin/src/data/migrateVietnamese.ts",
+      "file:react-admin/src/data/mock.ts",
+      "file:react-admin/src/hooks/useList.ts",
+      "file:react-admin/src/hooks/useLiveResource.ts",
+      "file:react-admin/src/lib/analyticsRange.ts",
+      "file:react-admin/src/lib/api.ts",
+      "file:react-admin/src/lib/export.ts",
+      "file:react-admin/src/lib/format.ts",
+      "file:react-admin/src/lib/liveAdmin.ts",
+      "file:react-admin/src/lib/liveTables.ts",
+      "file:react-admin/src/lib/metrics.ts",
+      "file:react-admin/src/lib/navigation.ts",
+      "file:react-admin/src/lib/phpHost.ts",
+      "file:react-admin/src/lib/status.ts",
+      "file:react-admin/src/lib/validation.ts",
+      "file:react-admin/src/store/useAdmin.ts",
+      "file:react-admin/src/types/index.ts"
+    ],
+    "containerLabels": [
+      {
+        "name": "Dữ liệu Mẫu & Di trú Việt hóa",
+        "nodeIds": [
+          "file:react-admin/src/data/legacyDemo.ts",
+          "file:react-admin/src/data/migrateVietnamese.ts",
+          "file:react-admin/src/data/mock.ts"
+        ]
+      },
+      {
+        "name": "State Store & Custom Hooks",
+        "nodeIds": [
+          "file:react-admin/src/hooks/useList.ts",
+          "file:react-admin/src/hooks/useLiveResource.ts",
+          "file:react-admin/src/store/useAdmin.ts",
+          "file:react-admin/src/types/index.ts"
+        ]
+      },
+      {
+        "name": "Phân tích Số liệu & Tiện ích",
+        "nodeIds": [
+          "file:react-admin/src/lib/analyticsRange.ts",
+          "file:react-admin/src/lib/export.ts",
+          "file:react-admin/src/lib/format.ts",
+          "file:react-admin/src/lib/metrics.ts",
+          "file:react-admin/src/lib/status.ts",
+          "file:react-admin/src/lib/validation.ts"
+        ]
+      },
+      {
+        "name": "API Client & Cấu hình Bảng",
+        "nodeIds": [
+          "file:react-admin/src/lib/api.ts",
+          "file:react-admin/src/lib/liveAdmin.ts",
+          "file:react-admin/src/lib/liveTables.ts",
+          "file:react-admin/src/lib/navigation.ts",
+          "file:react-admin/src/lib/phpHost.ts"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layer:config-and-docs",
+    "name": "Tầng Cấu hình, Triển khai & Tài liệu",
+    "description": "Tệp cấu hình môi trường, build Vite/TypeScript, quy tắc bảo mật Apache và tài liệu hướng dẫn vận hành dự án.",
+    "nodeIds": [
+      "config:react-admin/.env.example",
+      "config:react-admin/package.json",
+      "config:react-admin/tsconfig.json",
+      "document:HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+      "document:README.md",
+      "document:README_HUONG_DAN.md",
+      "document:react-admin/README.md",
+      "file:app/chatbot/config.example.php",
+      "file:config.php",
+      "file:react-admin/.htaccess",
+      "file:react-admin/public/_redirects",
+      "file:react-admin/scripts/prepare-php.mjs",
+      "file:react-admin/vite.config.ts",
+      "file:uploads/.htaccess",
+      "file:uploads/products/.htaccess"
+    ],
+    "containerLabels": [
+      {
+        "name": "Cấu hình Build & Môi trường",
+        "nodeIds": [
+          "config:react-admin/.env.example",
+          "config:react-admin/package.json",
+          "config:react-admin/tsconfig.json",
+          "file:react-admin/.htaccess",
+          "file:react-admin/public/_redirects",
+          "file:react-admin/scripts/prepare-php.mjs",
+          "file:react-admin/vite.config.ts"
+        ]
+      },
+      {
+        "name": "Tài liệu Hướng dẫn",
+        "nodeIds": [
+          "document:HUONG_DAN_CHATBOT_3DPRINTHUB.md",
+          "document:README.md",
+          "document:README_HUONG_DAN.md",
+          "document:react-admin/README.md"
+        ]
+      },
+      {
+        "name": "Cấu hình PHP & Bảo mật Upload",
+        "nodeIds": [
+          "file:app/chatbot/config.example.php",
+          "file:config.php",
+          "file:uploads/.htaccess",
+          "file:uploads/products/.htaccess"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layer:testing",
+    "name": "Tầng Kiểm thử Tự động E2E (PHP)",
+    "description": "Bộ kiểm thử đầu-cuối chạy qua PHP-CGI cùng thư viện fixture MySQL và các suite phân tầng Tier 1 đến Tier 4.",
+    "nodeIds": [
+      "file:tests/e2e/lib/Assertions.php",
+      "file:tests/e2e/lib/CgiClient.php",
+      "file:tests/e2e/lib/DbFixture.php",
+      "file:tests/e2e/lib/TestRegistry.php",
+      "file:tests/e2e/run.php",
+      "file:tests/e2e/suites/tier1/Tier1_AccountsOrdersSuite.php",
+      "file:tests/e2e/suites/tier1/Tier1_AuthNavSuite.php",
+      "file:tests/e2e/suites/tier1/Tier1_CatalogSuite.php",
+      "file:tests/e2e/suites/tier1/Tier1_FinanceSuite.php",
+      "file:tests/e2e/suites/tier2/Tier2_AccountsOrdersBoundsSuite.php",
+      "file:tests/e2e/suites/tier2/Tier2_AuthNavBoundsSuite.php",
+      "file:tests/e2e/suites/tier2/Tier2_CatalogBoundsSuite.php",
+      "file:tests/e2e/suites/tier2/Tier2_FinanceBoundsSuite.php",
+      "file:tests/e2e/suites/tier3/Tier3_CrossFeatureSuite.php",
+      "file:tests/e2e/suites/tier4/Tier4_OperationalScenariosSuite.php"
+    ],
+    "containerLabels": [
+      {
+        "name": "Test Runner & Thư viện Hỗ trợ",
+        "nodeIds": [
+          "file:tests/e2e/lib/Assertions.php",
+          "file:tests/e2e/lib/CgiClient.php",
+          "file:tests/e2e/lib/DbFixture.php",
+          "file:tests/e2e/lib/TestRegistry.php",
+          "file:tests/e2e/run.php"
+        ]
+      },
+      {
+        "name": "Suite Cơ bản & Biên (Tier 1–2)",
+        "nodeIds": [
+          "file:tests/e2e/suites/tier1/Tier1_AccountsOrdersSuite.php",
+          "file:tests/e2e/suites/tier1/Tier1_AuthNavSuite.php",
+          "file:tests/e2e/suites/tier1/Tier1_CatalogSuite.php",
+          "file:tests/e2e/suites/tier1/Tier1_FinanceSuite.php",
+          "file:tests/e2e/suites/tier2/Tier2_AccountsOrdersBoundsSuite.php",
+          "file:tests/e2e/suites/tier2/Tier2_AuthNavBoundsSuite.php",
+          "file:tests/e2e/suites/tier2/Tier2_CatalogBoundsSuite.php",
+          "file:tests/e2e/suites/tier2/Tier2_FinanceBoundsSuite.php"
+        ]
+      },
+      {
+        "name": "Suite Tích hợp & Kịch bản (Tier 3–4)",
+        "nodeIds": [
+          "file:tests/e2e/suites/tier3/Tier3_CrossFeatureSuite.php",
+          "file:tests/e2e/suites/tier4/Tier4_OperationalScenariosSuite.php"
+        ]
+      }
+    ]
+  }
+]

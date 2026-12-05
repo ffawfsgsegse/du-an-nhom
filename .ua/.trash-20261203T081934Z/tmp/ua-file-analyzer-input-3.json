@@ -1,0 +1,140 @@
+{
+  "projectRoot": "D:\\laragon\\www\\3DPrintHubDemo",
+  "batchFiles": [
+    {
+      "path": "react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "language": "typescript",
+      "sizeLines": 164,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/components/dashboard/Charts.tsx",
+      "language": "typescript",
+      "sizeLines": 74,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/components/dashboard/OverviewParts.tsx",
+      "language": "typescript",
+      "sizeLines": 39,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/components/orders/OrderTable.tsx",
+      "language": "typescript",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/lib/analyticsRange.ts",
+      "language": "typescript",
+      "sizeLines": 174,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/lib/export.ts",
+      "language": "typescript",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/lib/format.ts",
+      "language": "typescript",
+      "sizeLines": 27,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/lib/metrics.ts",
+      "language": "typescript",
+      "sizeLines": 160,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/Analytics.tsx",
+      "language": "typescript",
+      "sizeLines": 70,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/Dashboard.tsx",
+      "language": "typescript",
+      "sizeLines": 57,
+      "fileCategory": "code"
+    },
+    {
+      "path": "react-admin/src/pages/LiveDashboard.tsx",
+      "language": "typescript",
+      "sizeLines": 158,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "react-admin/src/components/dashboard/AnalyticsControls.tsx": [
+      "react-admin/src/components/common/ui.tsx",
+      "react-admin/src/lib/analyticsRange.ts",
+      "react-admin/src/lib/format.ts"
+    ],
+    "react-admin/src/components/dashboard/Charts.tsx": [
+      "react-admin/src/components/common/ui.tsx",
+      "react-admin/src/lib/format.ts"
+    ],
+    "react-admin/src/components/dashboard/OverviewParts.tsx": [
+      "react-admin/src/components/common/ui.tsx",
+      "react-admin/src/components/products/ProductThumb.tsx",
+      "react-admin/src/lib/format.ts",
+      "react-admin/src/lib/metrics.ts",
+      "react-admin/src/types/index.ts"
+    ],
+    "react-admin/src/components/orders/OrderTable.tsx": [
+      "react-admin/src/components/common/ui.tsx",
+      "react-admin/src/lib/format.ts",
+      "react-admin/src/types/index.ts"
+    ],
+    "react-admin/src/lib/analyticsRange.ts": [
+      "react-admin/src/lib/format.ts"
+    ],
+    "react-admin/src/lib/export.ts": [],
+    "react-admin/src/lib/format.ts": [],
+    "react-admin/src/lib/metrics.ts": [
+      "react-admin/src/data/mock.ts",
+      "react-admin/src/lib/analyticsRange.ts",
+      "react-admin/src/lib/format.ts",
+      "react-admin/src/lib/status.ts",
+      "react-admin/src/types/index.ts"
+    ],
+    "react-admin/src/pages/Analytics.tsx": [
+      "react-admin/src/components/common/ui.tsx",
+      "react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "react-admin/src/components/dashboard/Charts.tsx",
+      "react-admin/src/components/dashboard/OverviewParts.tsx",
+      "react-admin/src/lib/analyticsRange.ts",
+      "react-admin/src/lib/format.ts",
+      "react-admin/src/lib/metrics.ts",
+      "react-admin/src/store/useAdmin.ts"
+    ],
+    "react-admin/src/pages/Dashboard.tsx": [
+      "react-admin/src/components/common/ui.tsx",
+      "react-admin/src/components/dashboard/Charts.tsx",
+      "react-admin/src/components/dashboard/OverviewParts.tsx",
+      "react-admin/src/components/orders/OrderTable.tsx",
+      "react-admin/src/lib/export.ts",
+      "react-admin/src/lib/format.ts",
+      "react-admin/src/lib/metrics.ts",
+      "react-admin/src/store/useAdmin.ts",
+      "react-admin/src/types/index.ts"
+    ],
+    "react-admin/src/pages/LiveDashboard.tsx": [
+      "react-admin/src/components/common/ui.tsx",
+      "react-admin/src/components/dashboard/AnalyticsControls.tsx",
+      "react-admin/src/components/dashboard/Charts.tsx",
+      "react-admin/src/components/dashboard/OverviewParts.tsx",
+      "react-admin/src/hooks/useLiveResource.ts",
+      "react-admin/src/lib/analyticsRange.ts",
+      "react-admin/src/lib/format.ts",
+      "react-admin/src/lib/liveAdmin.ts",
+      "react-admin/src/lib/liveTables.ts",
+      "react-admin/src/lib/metrics.ts",
+      "react-admin/src/types/index.ts"
+    ]
+  }
+}

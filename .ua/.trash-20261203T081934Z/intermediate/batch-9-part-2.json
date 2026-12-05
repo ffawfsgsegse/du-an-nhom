@@ -1,0 +1,1040 @@
+{
+  "nodes": [
+    {
+      "id": "file:app/actions/auth.php",
+      "type": "file",
+      "name": "auth.php",
+      "filePath": "app/actions/auth.php",
+      "summary": "Xử lý xác thực người dùng gồm đăng ký tài khoản, đăng nhập chống dò mật khẩu, đăng xuất và gửi hồ sơ đăng ký gian hàng in 3D.",
+      "tags": [
+        "action-handler",
+        "xac-thuc",
+        "dang-nhap",
+        "dang-ky"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Giới hạn 10 lần đăng nhập sai trong 5 phút qua session và tái tạo session ID bằng session_regenerate_id."
+    },
+    {
+      "id": "function:app/actions/auth.php:auth_action",
+      "type": "function",
+      "name": "auth_action",
+      "filePath": "app/actions/auth.php",
+      "lineRange": [
+        4,
+        38
+      ],
+      "summary": "Thực thi các luồng đăng xuất, đăng ký khách hàng, đăng nhập giới hạn thử sai và nộp hồ sơ đăng ký gian hàng.",
+      "tags": [
+        "action-handler",
+        "xac-thuc",
+        "session"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/actions/cart.php",
+      "type": "file",
+      "name": "cart.php",
+      "filePath": "app/actions/cart.php",
+      "summary": "Quản lý giỏ hàng lưu trong session cho khách hàng và người bán gồm thêm sản phẩm, cập nhật số lượng theo tồn kho và xóa giỏ hàng.",
+      "tags": [
+        "action-handler",
+        "gio-hang",
+        "session"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/actions/cart.php:cart_action",
+      "type": "function",
+      "name": "cart_action",
+      "filePath": "app/actions/cart.php",
+      "lineRange": [
+        4,
+        22
+      ],
+      "summary": "Xử lý thêm, cập nhật số lượng theo tồn kho thực tế và xóa sạch giỏ hàng trong session.",
+      "tags": [
+        "action-handler",
+        "gio-hang"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/actions/checkout.php",
+      "type": "file",
+      "name": "checkout.php",
+      "filePath": "app/actions/checkout.php",
+      "summary": "Xử lý quy trình báo giá vận chuyển ViettelPost, tách đơn theo từng xưởng, thanh toán COD/ví điện tử và xác nhận thanh toán QR demo.",
+      "tags": [
+        "action-handler",
+        "thanh-toan",
+        "don-hang",
+        "van-chuyen"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Khóa tồn kho và số dư ví bằng FOR UPDATE, đối chiếu giá theo đơn vị đồng và lưu chữ ký quote_id chống giả mạo."
+    },
+    {
+      "id": "function:app/actions/checkout.php:checkout_groups",
+      "type": "function",
+      "name": "checkout_groups",
+      "filePath": "app/actions/checkout.php",
+      "lineRange": [
+        24,
+        87
+      ],
+      "summary": "Nhóm sản phẩm trong giỏ theo từng xưởng in 3D, kiểm tra trạng thái mở bán/tồn kho và tổng hợp kích thước, khối lượng kiện hàng.",
+      "tags": [
+        "checkout",
+        "gio-hang",
+        "dong-goi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/actions/checkout.php:checkout_action",
+      "type": "function",
+      "name": "checkout_action",
+      "filePath": "app/actions/checkout.php",
+      "lineRange": [
+        89,
+        300
+      ],
+      "summary": "Thực thi hai bước báo giá ViettelPost và xác nhận đặt hàng COD/ví điện tử trong transaction, đồng thời xử lý xác nhận QR demo.",
+      "tags": [
+        "action-handler",
+        "checkout",
+        "thanh-toan",
+        "don-hang"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/actions/products.php",
+      "type": "file",
+      "name": "products.php",
+      "filePath": "app/actions/products.php",
+      "summary": "Xử lý các thao tác quản lý sản phẩm cho cả gian hàng và quản trị viên gồm lưu sản phẩm, cập nhật tồn kho, duyệt/ẩn, xóa mềm, khôi phục và tạo danh mục nhanh.",
+      "tags": [
+        "action-handler",
+        "san-pham",
+        "upload",
+        "crud"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Tải ảnh qua upload_image và tự động dọn tệp ảnh mới tải lên nếu giao dịch MySQL gặp lỗi."
+    },
+    {
+      "id": "function:app/actions/products.php:product_action",
+      "type": "function",
+      "name": "product_action",
+      "filePath": "app/actions/products.php",
+      "lineRange": [
+        13,
+        170
+      ],
+      "summary": "Xử lý toàn bộ nghiệp vụ CRUD sản phẩm, cập nhật tồn kho nhanh, duyệt/ẩn, xóa mềm, khôi phục và tạo nhanh danh mục cho shop/admin.",
+      "tags": [
+        "action-handler",
+        "san-pham",
+        "crud",
+        "upload"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/actions/vendor.php",
+      "type": "file",
+      "name": "vendor.php",
+      "filePath": "app/actions/vendor.php",
+      "summary": "Xử lý các thao tác dành cho gian hàng đã duyệt gồm yêu cầu chi trả, thêm vật liệu in 3D và chuyển trạng thái đơn hàng theo luồng xử lý.",
+      "tags": [
+        "action-handler",
+        "gian-hang",
+        "don-hang",
+        "vat-lieu"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Ghi nhận doanh thu hoàn tất qua payout_record_completed_order và tạo bản ghi đối soát COD khi đơn hoàn tất."
+    },
+    {
+      "id": "function:app/actions/vendor.php:vendor_action",
+      "type": "function",
+      "name": "vendor_action",
+      "filePath": "app/actions/vendor.php",
+      "lineRange": [
+        4,
+        30
+      ],
+      "summary": "Xử lý yêu cầu rút doanh thu gian hàng, thêm vật liệu in 3D mới và chuyển tiếp trạng thái đơn hàng của xưởng.",
+      "tags": [
+        "action-handler",
+        "gian-hang",
+        "don-hang"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/admin_registry.php",
+      "type": "file",
+      "name": "admin_registry.php",
+      "filePath": "app/admin_registry.php",
+      "summary": "Cung cấp danh mục tập trung các trạng thái nghiệp vụ, nhãn hiển thị tiếng Việt, lớp CSS và giới hạn kích thước đóng gói vận chuyển dùng chung.",
+      "tags": [
+        "cau-hinh",
+        "trang-thai",
+        "danh-muc-he-thong",
+        "registry"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/admin_registry.php:admin_status_catalog",
+      "type": "function",
+      "name": "admin_status_catalog",
+      "filePath": "app/admin_registry.php",
+      "lineRange": [
+        5,
+        50
+      ],
+      "summary": "Trả về bảng ánh xạ đầy đủ các trạng thái, nhãn tiếng Việt và CSS class cho sản phẩm, danh mục, gian hàng, người dùng, đơn hàng và chi trả.",
+      "tags": [
+        "registry",
+        "trang-thai",
+        "danh-muc-he-thong"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/admin_registry.php:admin_status_meta",
+      "type": "function",
+      "name": "admin_status_meta",
+      "filePath": "app/admin_registry.php",
+      "lineRange": [
+        52,
+        62
+      ],
+      "summary": "Tra cứu nhãn hiển thị và CSS class theo tên miền nghiệp vụ và mã trạng thái, tự động chuẩn hóa cờ 0/1 cho user và category.",
+      "tags": [
+        "registry",
+        "trang-thai"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/admin_registry.php:admin_status_options",
+      "type": "function",
+      "name": "admin_status_options",
+      "filePath": "app/admin_registry.php",
+      "lineRange": [
+        64,
+        68
+      ],
+      "summary": "Trả về danh sách cặp mã-nhãn trạng thái hợp lệ cho một miền nghiệp vụ cụ thể.",
+      "tags": [
+        "registry",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/admin_registry.php:admin_shipping_limits",
+      "type": "function",
+      "name": "admin_shipping_limits",
+      "filePath": "app/admin_registry.php",
+      "lineRange": [
+        70,
+        78
+      ],
+      "summary": "Cung cấp giới hạn nhỏ nhất/lớn nhất cho khối lượng (gram) và kích thước đóng gói (cm) của sản phẩm.",
+      "tags": [
+        "registry",
+        "van-chuyen",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/authorization.php",
+      "type": "file",
+      "name": "authorization.php",
+      "filePath": "app/authorization.php",
+      "summary": "Định nghĩa lớp phân quyền RBAC ba vai trò (client, vendor, admin), tải người dùng hiện tại từ MySQL mỗi request và kiểm tra trạng thái gian hàng được duyệt.",
+      "tags": [
+        "rbac",
+        "phan-quyen",
+        "xac-thuc",
+        "middleware"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Đọc trực tiếp role và status từ MySQL theo $_SESSION['uid'] thay vì tin dữ liệu từ trình duyệt."
+    },
+    {
+      "id": "function:app/authorization.php:user",
+      "type": "function",
+      "name": "user",
+      "filePath": "app/authorization.php",
+      "lineRange": [
+        11,
+        11
+      ],
+      "summary": "Trả về thông tin người dùng đã xác thực trong request hiện tại từ biến toàn cục currentUser.",
+      "tags": [
+        "rbac",
+        "xac-thuc",
+        "session"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/authorization.php:need_login",
+      "type": "function",
+      "name": "need_login",
+      "filePath": "app/authorization.php",
+      "lineRange": [
+        12,
+        12
+      ],
+      "summary": "Bắt buộc người dùng phải đăng nhập, nếu chưa đăng nhập sẽ gắn thông báo lỗi và chuyển hướng về trang login.",
+      "tags": [
+        "rbac",
+        "middleware",
+        "xac-thuc"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/authorization.php:need_role",
+      "type": "function",
+      "name": "need_role",
+      "filePath": "app/authorization.php",
+      "lineRange": [
+        13,
+        13
+      ],
+      "summary": "Kiểm tra người dùng đã đăng nhập có thuộc danh sách vai trò được phép hay không, trả về HTTP 403 nếu thiếu quyền.",
+      "tags": [
+        "rbac",
+        "middleware",
+        "bao-mat"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/authorization.php:vendor_of_user",
+      "type": "function",
+      "name": "vendor_of_user",
+      "filePath": "app/authorization.php",
+      "lineRange": [
+        14,
+        14
+      ],
+      "summary": "Truy vấn bản ghi gian hàng mới nhất gắn với tài khoản người dùng đang đăng nhập.",
+      "tags": [
+        "rbac",
+        "gian-hang"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/authorization.php:approved_vendor",
+      "type": "function",
+      "name": "approved_vendor",
+      "filePath": "app/authorization.php",
+      "lineRange": [
+        15,
+        15
+      ],
+      "summary": "Yêu cầu vai trò vendor và xác minh gian hàng của người dùng đã ở trạng thái approved.",
+      "tags": [
+        "rbac",
+        "middleware",
+        "gian-hang"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/chatbot/config.example.php",
+      "type": "file",
+      "name": "config.example.php",
+      "filePath": "app/chatbot/config.example.php",
+      "summary": "Cung cấp mẫu cấu hình khóa API và tên mô hình Google Gemini để sao chép thành config.local.php khi triển khai chatbot AI cục bộ.",
+      "tags": [
+        "cau-hinh",
+        "chatbot",
+        "gemini",
+        "mau-cau-hinh"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:app/actions/auth.php",
+      "target": "function:app/actions/auth.php:auth_action",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/actions/auth.php",
+      "target": "function:app/actions/auth.php:auth_action",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/auth.php:auth_action",
+      "target": "function:app/authorization.php:user",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/auth.php:auth_action",
+      "target": "function:app/authorization.php:need_role",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/auth.php:auth_action",
+      "target": "function:app/authorization.php:vendor_of_user",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/auth.php:auth_action",
+      "target": "function:app/helpers.php:utf8_len",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/auth.php:auth_action",
+      "target": "function:app/helpers.php:dbone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/auth.php:auth_action",
+      "target": "function:app/helpers.php:execsql",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/auth.php:auth_action",
+      "target": "function:app/helpers.php:flash",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/auth.php:auth_action",
+      "target": "function:app/helpers.php:go",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/actions/cart.php",
+      "target": "function:app/actions/cart.php:cart_action",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/actions/cart.php",
+      "target": "function:app/actions/cart.php:cart_action",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/cart.php:cart_action",
+      "target": "function:app/authorization.php:need_role",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/cart.php:cart_action",
+      "target": "function:app/repositories/products.php:public_product",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/cart.php:cart_action",
+      "target": "function:app/helpers.php:positive_int",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/cart.php:cart_action",
+      "target": "function:app/helpers.php:flash",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/cart.php:cart_action",
+      "target": "function:app/helpers.php:go",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/actions/checkout.php",
+      "target": "function:app/actions/checkout.php:checkout_groups",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/actions/checkout.php",
+      "target": "function:app/actions/checkout.php:checkout_groups",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/actions/checkout.php",
+      "target": "function:app/actions/checkout.php:checkout_action",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/actions/checkout.php",
+      "target": "function:app/actions/checkout.php:checkout_action",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/actions/checkout.php",
+      "target": "file:app/viettelpost.php",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:app/actions/checkout.php:checkout_groups",
+      "target": "function:app/helpers.php:positive_int",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/checkout.php:checkout_groups",
+      "target": "function:app/helpers.php:dball",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/checkout.php:checkout_action",
+      "target": "function:app/authorization.php:need_role",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/checkout.php:checkout_action",
+      "target": "function:app/actions/checkout.php:checkout_groups",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/checkout.php:checkout_action",
+      "target": "function:app/viettelpost.php:viettelpost_quote",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/checkout.php:checkout_action",
+      "target": "function:app/repositories/orders.php:order_items",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/checkout.php:checkout_action",
+      "target": "function:app/helpers.php:dbone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/checkout.php:checkout_action",
+      "target": "function:app/helpers.php:execsql",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/checkout.php:checkout_action",
+      "target": "function:app/helpers.php:positive_int",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/checkout.php:checkout_action",
+      "target": "function:app/helpers.php:utf8_len",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/checkout.php:checkout_action",
+      "target": "function:app/helpers.php:money",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/checkout.php:checkout_action",
+      "target": "function:app/helpers.php:flash",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/checkout.php:checkout_action",
+      "target": "function:app/helpers.php:go",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/actions/products.php",
+      "target": "function:app/actions/products.php:product_action",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/actions/products.php",
+      "target": "function:app/actions/products.php:product_action",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/products.php:product_action",
+      "target": "function:app/authorization.php:need_role",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/products.php:product_action",
+      "target": "function:app/authorization.php:approved_vendor",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/products.php:product_action",
+      "target": "function:app/admin_registry.php:admin_shipping_limits",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/products.php:product_action",
+      "target": "function:app/admin_registry.php:admin_status_options",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/products.php:product_action",
+      "target": "function:app/helpers.php:positive_int",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/products.php:product_action",
+      "target": "function:app/helpers.php:safe_price",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/products.php:product_action",
+      "target": "function:app/helpers.php:utf8_len",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/products.php:product_action",
+      "target": "function:app/helpers.php:upload_image",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/products.php:product_action",
+      "target": "function:app/helpers.php:dbone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/products.php:product_action",
+      "target": "function:app/helpers.php:execsql",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/products.php:product_action",
+      "target": "function:app/helpers.php:flash",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/products.php:product_action",
+      "target": "function:app/helpers.php:go",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/actions/vendor.php",
+      "target": "function:app/actions/vendor.php:vendor_action",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/actions/vendor.php",
+      "target": "function:app/actions/vendor.php:vendor_action",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/vendor.php:vendor_action",
+      "target": "function:app/authorization.php:approved_vendor",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/vendor.php:vendor_action",
+      "target": "function:app/authorization.php:user",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/vendor.php:vendor_action",
+      "target": "function:app/vendor_payouts.php:payout_submit",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/vendor.php:vendor_action",
+      "target": "function:app/vendor_payouts.php:payout_record_completed_order",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/vendor.php:vendor_action",
+      "target": "function:app/helpers.php:safe_price",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/vendor.php:vendor_action",
+      "target": "function:app/helpers.php:utf8_len",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/vendor.php:vendor_action",
+      "target": "function:app/helpers.php:positive_int",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/vendor.php:vendor_action",
+      "target": "function:app/helpers.php:dbone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/vendor.php:vendor_action",
+      "target": "function:app/helpers.php:execsql",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/vendor.php:vendor_action",
+      "target": "function:app/helpers.php:order_status_label",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/vendor.php:vendor_action",
+      "target": "function:app/helpers.php:flash",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/actions/vendor.php:vendor_action",
+      "target": "function:app/helpers.php:go",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/admin_registry.php",
+      "target": "function:app/admin_registry.php:admin_status_catalog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/admin_registry.php",
+      "target": "function:app/admin_registry.php:admin_status_catalog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/admin_registry.php",
+      "target": "function:app/admin_registry.php:admin_status_meta",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/admin_registry.php",
+      "target": "function:app/admin_registry.php:admin_status_meta",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/admin_registry.php",
+      "target": "function:app/admin_registry.php:admin_status_options",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/admin_registry.php",
+      "target": "function:app/admin_registry.php:admin_status_options",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/admin_registry.php",
+      "target": "function:app/admin_registry.php:admin_shipping_limits",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/admin_registry.php",
+      "target": "function:app/admin_registry.php:admin_shipping_limits",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/admin_registry.php:admin_status_meta",
+      "target": "function:app/admin_registry.php:admin_status_catalog",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/admin_registry.php:admin_status_options",
+      "target": "function:app/admin_registry.php:admin_status_catalog",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/authorization.php",
+      "target": "function:app/authorization.php:user",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/authorization.php",
+      "target": "function:app/authorization.php:user",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/authorization.php",
+      "target": "function:app/authorization.php:need_login",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/authorization.php",
+      "target": "function:app/authorization.php:need_login",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/authorization.php",
+      "target": "function:app/authorization.php:need_role",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/authorization.php",
+      "target": "function:app/authorization.php:need_role",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/authorization.php",
+      "target": "function:app/authorization.php:vendor_of_user",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/authorization.php",
+      "target": "function:app/authorization.php:vendor_of_user",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/authorization.php",
+      "target": "function:app/authorization.php:approved_vendor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/authorization.php",
+      "target": "function:app/authorization.php:approved_vendor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/authorization.php",
+      "target": "function:app/helpers.php:dbone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/authorization.php:need_login",
+      "target": "function:app/authorization.php:user",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/authorization.php:need_login",
+      "target": "function:app/helpers.php:flash",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/authorization.php:need_login",
+      "target": "function:app/helpers.php:go",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/authorization.php:need_role",
+      "target": "function:app/authorization.php:need_login",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/authorization.php:vendor_of_user",
+      "target": "function:app/authorization.php:user",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/authorization.php:vendor_of_user",
+      "target": "function:app/helpers.php:dbone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/authorization.php:approved_vendor",
+      "target": "function:app/authorization.php:need_role",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/authorization.php:approved_vendor",
+      "target": "function:app/authorization.php:vendor_of_user",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/authorization.php:approved_vendor",
+      "target": "function:app/helpers.php:flash",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/authorization.php:approved_vendor",
+      "target": "function:app/helpers.php:go",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/chatbot/config.example.php",
+      "target": "file:app/chatbot/engine.php",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

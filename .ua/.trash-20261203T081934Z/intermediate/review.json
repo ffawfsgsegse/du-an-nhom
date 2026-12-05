@@ -1,0 +1,12 @@
+{
+  "valid": true,
+  "stats": {
+    "nodes": 468,
+    "edges": 1647,
+    "layers": 8,
+    "tourSteps": 10,
+    "codeLessonFiles": 162,
+    "detailedLessonFiles": 32
+  },
+  "issues": []
+}

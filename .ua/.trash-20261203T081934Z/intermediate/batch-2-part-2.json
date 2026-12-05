@@ -1,0 +1,737 @@
+{
+  "nodes": [
+    {
+      "id": "file:react-admin/src/pages/LiveSettings.tsx",
+      "type": "file",
+      "name": "LiveSettings.tsx",
+      "filePath": "react-admin/src/pages/LiveSettings.tsx",
+      "summary": "Cung cấp trang cài đặt giao diện tối giản cho chế độ kết nối dữ liệu thực từ PHP host, cho phép chuyển đổi chế độ màu sáng, tối hoặc theo hệ thống.",
+      "tags": ["page", "cai-dat", "giao-dien", "live-admin"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/pages/LiveSettings.tsx:LiveSettings",
+      "type": "function",
+      "name": "LiveSettings",
+      "filePath": "react-admin/src/pages/LiveSettings.tsx",
+      "lineRange": [5, 22],
+      "summary": "Hiển thị tùy chọn chế độ màu (sáng, tối, theo hệ thống) và lưu trực tiếp vào store useAdmin kèm thông báo Toast.",
+      "tags": ["page", "cai-dat", "giao-dien"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/pages/Messages.tsx",
+      "type": "file",
+      "name": "Messages.tsx",
+      "filePath": "react-admin/src/pages/Messages.tsx",
+      "summary": "Xây dựng trang hộp thư quản trị cho phép lọc tin nhắn chưa đọc, tìm kiếm hội thoại, đánh dấu trạng thái đọc và gửi phản hồi.",
+      "tags": ["page", "tin-nhan", "hop-thu", "quan-tri"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/pages/Messages.tsx:Messages",
+      "type": "function",
+      "name": "Messages",
+      "filePath": "react-admin/src/pages/Messages.tsx",
+      "lineRange": [9, 81],
+      "summary": "Quản lý trạng thái chọn hội thoại qua URL query params, tự động cuộn cuối lịch sử tin nhắn và xử lý gửi câu trả lời qua useAdmin.",
+      "tags": ["page", "tin-nhan", "bieu-mau", "giao-dien"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:react-admin/src/pages/Orders.tsx",
+      "type": "file",
+      "name": "Orders.tsx",
+      "filePath": "react-admin/src/pages/Orders.tsx",
+      "summary": "Xây dựng trang quản lý đơn hàng hỗ trợ tìm kiếm, lọc theo trạng thái và khoảng ngày, xuất CSV và xem chi tiết đơn hàng.",
+      "tags": ["page", "don-hang", "bo-loc", "xuat-csv"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/pages/Orders.tsx:Orders",
+      "type": "function",
+      "name": "Orders",
+      "filePath": "react-admin/src/pages/Orders.tsx",
+      "lineRange": [13, 61],
+      "summary": "Đồng bộ bộ lọc đơn hàng với URL search params, phân trang qua useList, xuất danh sách ra CSV và mở modal OrderDetail khi chọn đơn.",
+      "tags": ["page", "don-hang", "phan-trang", "xuat-csv"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:react-admin/src/pages/Products.tsx",
+      "type": "file",
+      "name": "Products.tsx",
+      "filePath": "react-admin/src/pages/Products.tsx",
+      "summary": "Xây dựng trang quản lý sản phẩm hỗ trợ tìm kiếm, lọc theo danh mục và trạng thái, sắp xếp đa tiêu chí, phân trang và thao tác CRUD.",
+      "tags": ["page", "san-pham", "crud", "bo-loc"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/pages/Products.tsx:Products",
+      "type": "function",
+      "name": "Products",
+      "filePath": "react-admin/src/pages/Products.tsx",
+      "lineRange": [20, 69],
+      "summary": "Lọc và sắp xếp danh sách sản phẩm từ store useAdmin, hiển thị bảng có phân trang và mở ProductForm hoặc Confirm khi thêm, sửa, xóa.",
+      "tags": ["page", "san-pham", "crud", "phan-trang"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:react-admin/src/pages/Settings.tsx",
+      "type": "file",
+      "name": "Settings.tsx",
+      "filePath": "react-admin/src/pages/Settings.tsx",
+      "summary": "Xây dựng trang cài đặt nhiều tab gồm cài đặt chung, hồ sơ, bảo mật, thông báo và giao diện cho không gian quản trị.",
+      "tags": ["page", "cai-dat", "giao-dien", "bao-mat"],
+      "complexity": "moderate",
+      "languageNotes": "Hỗ trợ điều hướng tab bằng bàn phím (Arrow keys, Home, End) theo chuẩn ARIA tablist."
+    },
+    {
+      "id": "function:react-admin/src/pages/Settings.tsx:SettingsPanel",
+      "type": "function",
+      "name": "SettingsPanel",
+      "filePath": "react-admin/src/pages/Settings.tsx",
+      "lineRange": [23, 111],
+      "summary": "Hiển thị nội dung biểu mẫu và công tắc tùy chỉnh tương ứng cho từng tab cài đặt, kiểm tra hợp lệ và cập nhật preferences vào useAdmin.",
+      "tags": ["component", "cai-dat", "bieu-mau", "validation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/pages/Settings.tsx:Settings",
+      "type": "function",
+      "name": "Settings",
+      "filePath": "react-admin/src/pages/Settings.tsx",
+      "lineRange": [112, 137],
+      "summary": "Quản lý thanh chọn tab cài đặt đồng bộ với URL query param và điều hướng bàn phím cho các mục cài đặt.",
+      "tags": ["page", "cai-dat", "accessibility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/store/useAdmin.ts",
+      "type": "file",
+      "name": "useAdmin.ts",
+      "filePath": "react-admin/src/store/useAdmin.ts",
+      "summary": "Quản lý trạng thái toàn cục của ứng dụng React Admin bằng Zustand, bao gồm lưu trữ bền vững dữ liệu demo, migrate phiên bản và hệ thống thông báo Toast.",
+      "tags": ["store", "state-management", "zustand", "migration"],
+      "complexity": "moderate",
+      "languageNotes": "Sử dụng Zustand middleware persist với khóa lưu trữ phân tách theo storageScope từ PHP host và hàm migrate từ v0/v1 lên v2."
+    },
+    {
+      "id": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "type": "function",
+      "name": "useAdmin",
+      "filePath": "react-admin/src/store/useAdmin.ts",
+      "lineRange": [29, 95],
+      "summary": "Store Zustand chính quản lý sản phẩm, danh mục, đơn hàng, tin nhắn, tùy chọn hệ thống và cơ chế quy đổi tiền tệ/dịch tiếng Việt khi migrate localStorage.",
+      "tags": ["store", "hook", "state-management", "zustand"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/store/useAdmin.ts:useToasts",
+      "type": "function",
+      "name": "useToasts",
+      "filePath": "react-admin/src/store/useAdmin.ts",
+      "lineRange": [99, 107],
+      "summary": "Store Zustand quản lý hàng đợi thông báo Toast với chức năng hiển thị và tự động ẩn sau 4,4 giây.",
+      "tags": ["store", "hook", "thong-bao", "toast"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:react-admin/src/pages/LiveSettings.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveSettings.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveSettings.tsx",
+      "target": "function:react-admin/src/pages/LiveSettings.tsx:LiveSettings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/pages/LiveSettings.tsx",
+      "target": "function:react-admin/src/pages/LiveSettings.tsx:LiveSettings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveSettings.tsx:LiveSettings",
+      "target": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveSettings.tsx:LiveSettings",
+      "target": "function:react-admin/src/store/useAdmin.ts:useToasts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/LiveSettings.tsx:LiveSettings",
+      "target": "function:react-admin/src/components/common/ui.tsx:Heading",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/pages/Messages.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Messages.tsx",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Messages.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Messages.tsx",
+      "target": "function:react-admin/src/pages/Messages.tsx:Messages",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/pages/Messages.tsx",
+      "target": "function:react-admin/src/pages/Messages.tsx:Messages",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Messages.tsx:Messages",
+      "target": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Messages.tsx:Messages",
+      "target": "function:react-admin/src/store/useAdmin.ts:useToasts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Messages.tsx:Messages",
+      "target": "function:react-admin/src/lib/format.ts:dateLabel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Messages.tsx:Messages",
+      "target": "function:react-admin/src/lib/format.ts:initials",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Messages.tsx:Messages",
+      "target": "function:react-admin/src/lib/format.ts:matchText",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Messages.tsx:Messages",
+      "target": "function:react-admin/src/components/common/ui.tsx:Heading",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Messages.tsx:Messages",
+      "target": "function:react-admin/src/components/common/ui.tsx:SearchField",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Messages.tsx:Messages",
+      "target": "function:react-admin/src/components/common/ui.tsx:Empty",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Messages.tsx:Messages",
+      "target": "function:react-admin/src/components/common/ui.tsx:Button",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/pages/Orders.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Orders.tsx",
+      "target": "file:react-admin/src/components/orders/OrderDetail.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Orders.tsx",
+      "target": "file:react-admin/src/components/orders/OrderTable.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Orders.tsx",
+      "target": "file:react-admin/src/hooks/useList.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Orders.tsx",
+      "target": "file:react-admin/src/lib/export.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Orders.tsx",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Orders.tsx",
+      "target": "file:react-admin/src/lib/metrics.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Orders.tsx",
+      "target": "file:react-admin/src/lib/status.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Orders.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Orders.tsx",
+      "target": "function:react-admin/src/pages/Orders.tsx:Orders",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/pages/Orders.tsx",
+      "target": "function:react-admin/src/pages/Orders.tsx:Orders",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Orders.tsx:Orders",
+      "target": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Orders.tsx:Orders",
+      "target": "function:react-admin/src/store/useAdmin.ts:useToasts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Orders.tsx:Orders",
+      "target": "function:react-admin/src/hooks/useList.ts:useList",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Orders.tsx:Orders",
+      "target": "function:react-admin/src/lib/export.ts:exportCsv",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Orders.tsx:Orders",
+      "target": "function:react-admin/src/lib/format.ts:matchText",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Orders.tsx:Orders",
+      "target": "function:react-admin/src/components/orders/OrderDetail.tsx:OrderDetail",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Orders.tsx:Orders",
+      "target": "function:react-admin/src/components/orders/OrderTable.tsx:OrderTable",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Orders.tsx:Orders",
+      "target": "function:react-admin/src/components/common/ui.tsx:Heading",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Orders.tsx:Orders",
+      "target": "function:react-admin/src/components/common/ui.tsx:Pagination",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/pages/Products.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Products.tsx",
+      "target": "file:react-admin/src/components/products/ProductForm.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Products.tsx",
+      "target": "file:react-admin/src/components/products/ProductThumb.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Products.tsx",
+      "target": "file:react-admin/src/hooks/useList.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Products.tsx",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Products.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Products.tsx",
+      "target": "file:react-admin/src/types/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Products.tsx",
+      "target": "function:react-admin/src/pages/Products.tsx:Products",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/pages/Products.tsx",
+      "target": "function:react-admin/src/pages/Products.tsx:Products",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Products.tsx:Products",
+      "target": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Products.tsx:Products",
+      "target": "function:react-admin/src/store/useAdmin.ts:useToasts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Products.tsx:Products",
+      "target": "function:react-admin/src/hooks/useList.ts:useList",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Products.tsx:Products",
+      "target": "function:react-admin/src/lib/format.ts:matchText",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Products.tsx:Products",
+      "target": "function:react-admin/src/lib/format.ts:money",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Products.tsx:Products",
+      "target": "function:react-admin/src/lib/format.ts:number",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Products.tsx:Products",
+      "target": "function:react-admin/src/components/products/ProductForm.tsx:ProductForm",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Products.tsx:Products",
+      "target": "function:react-admin/src/components/products/ProductThumb.tsx:ProductThumb",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Products.tsx:Products",
+      "target": "function:react-admin/src/components/common/ui.tsx:Heading",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Products.tsx:Products",
+      "target": "function:react-admin/src/components/common/ui.tsx:Pagination",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Products.tsx:Products",
+      "target": "function:react-admin/src/components/common/ui.tsx:Confirm",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/pages/Settings.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Settings.tsx",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Settings.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/pages/Settings.tsx",
+      "target": "function:react-admin/src/pages/Settings.tsx:SettingsPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/pages/Settings.tsx",
+      "target": "function:react-admin/src/pages/Settings.tsx:Settings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/pages/Settings.tsx",
+      "target": "function:react-admin/src/pages/Settings.tsx:Settings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Settings.tsx:SettingsPanel",
+      "target": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Settings.tsx:SettingsPanel",
+      "target": "function:react-admin/src/store/useAdmin.ts:useToasts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Settings.tsx:SettingsPanel",
+      "target": "function:react-admin/src/lib/format.ts:dateLabel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Settings.tsx:SettingsPanel",
+      "target": "function:react-admin/src/lib/format.ts:initials",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Settings.tsx:SettingsPanel",
+      "target": "function:react-admin/src/components/common/ui.tsx:Button",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Settings.tsx:Settings",
+      "target": "function:react-admin/src/components/common/ui.tsx:Heading",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/pages/Settings.tsx:Settings",
+      "target": "function:react-admin/src/components/common/ui.tsx:Button",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/store/useAdmin.ts",
+      "target": "file:react-admin/src/data/migrateVietnamese.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/store/useAdmin.ts",
+      "target": "file:react-admin/src/data/mock.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/store/useAdmin.ts",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/store/useAdmin.ts",
+      "target": "file:react-admin/src/lib/phpHost.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/store/useAdmin.ts",
+      "target": "file:react-admin/src/types/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/store/useAdmin.ts",
+      "target": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/store/useAdmin.ts",
+      "target": "function:react-admin/src/store/useAdmin.ts:useToasts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/store/useAdmin.ts",
+      "target": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/store/useAdmin.ts",
+      "target": "function:react-admin/src/store/useAdmin.ts:useToasts",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "target": "function:react-admin/src/lib/format.ts:isoDay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "target": "function:react-admin/src/data/migrateVietnamese.ts:migrateVietnamese",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

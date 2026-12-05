@@ -1,0 +1,2101 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 12,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 12,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 12,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "react-admin/src/components/common/ui.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 88,
+      "nonEmptyLines": 87,
+      "functions": [
+        {
+          "name": "Button",
+          "startLine": 8,
+          "endLine": 10,
+          "params": [
+            "{ className = '', ...props }"
+          ]
+        },
+        {
+          "name": "Heading",
+          "startLine": 11,
+          "endLine": 13,
+          "params": [
+            "{ title, description, actions }"
+          ]
+        },
+        {
+          "name": "Badge",
+          "startLine": 14,
+          "endLine": 16,
+          "params": [
+            "{ status }"
+          ]
+        },
+        {
+          "name": "Empty",
+          "startLine": 17,
+          "endLine": 21,
+          "params": [
+            "{ title = 'Không tìm thấy kết quả', text = 'Hãy thử đổi từ khóa hoặc bộ lọc.', children }"
+          ]
+        },
+        {
+          "name": "SearchField",
+          "startLine": 22,
+          "endLine": 24,
+          "params": [
+            "{ label, value, onChange }"
+          ]
+        },
+        {
+          "name": "Select",
+          "startLine": 25,
+          "endLine": 27,
+          "params": [
+            "{ label, value, onChange, children }"
+          ]
+        },
+        {
+          "name": "Pagination",
+          "startLine": 28,
+          "endLine": 48,
+          "params": [
+            "{ page, pages, count, start, pageSize, setPage }"
+          ]
+        },
+        {
+          "name": "Modal",
+          "startLine": 49,
+          "endLine": 75,
+          "params": [
+            "{ title, description, children, onClose, className = '' }"
+          ]
+        },
+        {
+          "name": "Confirm",
+          "startLine": 76,
+          "endLine": 80,
+          "params": [
+            "{ title, text, onCancel, onConfirm }"
+          ]
+        },
+        {
+          "name": "Toasts",
+          "startLine": 81,
+          "endLine": 88,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Button",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "Heading",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "Badge",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "Empty",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "SearchField",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "Select",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "Pagination",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "Modal",
+          "line": 49,
+          "isDefault": false
+        },
+        {
+          "name": "Confirm",
+          "line": 76,
+          "isDefault": false
+        },
+        {
+          "name": "Toasts",
+          "line": 81,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "SearchField",
+          "callee": "onChange",
+          "lineNumber": 23
+        },
+        {
+          "caller": "Select",
+          "callee": "onChange",
+          "lineNumber": 26
+        },
+        {
+          "caller": "Pagination",
+          "callee": "Math.abs",
+          "lineNumber": 34
+        },
+        {
+          "caller": "Pagination",
+          "callee": "visiblePages.push",
+          "lineNumber": 34
+        },
+        {
+          "caller": "Pagination",
+          "callee": "number",
+          "lineNumber": 37
+        },
+        {
+          "caller": "Pagination",
+          "callee": "number",
+          "lineNumber": 37
+        },
+        {
+          "caller": "Pagination",
+          "callee": "Math.min",
+          "lineNumber": 37
+        },
+        {
+          "caller": "Pagination",
+          "callee": "number",
+          "lineNumber": 37
+        },
+        {
+          "caller": "Pagination",
+          "callee": "setPage",
+          "lineNumber": 39
+        },
+        {
+          "caller": "Pagination",
+          "callee": "visiblePages.map",
+          "lineNumber": 40
+        },
+        {
+          "caller": "Pagination",
+          "callee": "setPage",
+          "lineNumber": 43
+        },
+        {
+          "caller": "Pagination",
+          "callee": "number",
+          "lineNumber": 43
+        },
+        {
+          "caller": "Pagination",
+          "callee": "setPage",
+          "lineNumber": 45
+        },
+        {
+          "caller": "Modal",
+          "callee": "useRef",
+          "lineNumber": 52
+        },
+        {
+          "caller": "Modal",
+          "callee": "useId",
+          "lineNumber": 53
+        },
+        {
+          "caller": "Modal",
+          "callee": "useId",
+          "lineNumber": 54
+        },
+        {
+          "caller": "Modal",
+          "callee": "useEffect",
+          "lineNumber": 55
+        },
+        {
+          "caller": "Modal",
+          "callee": "element.showModal",
+          "lineNumber": 58
+        },
+        {
+          "caller": "Modal",
+          "callee": "element.close",
+          "lineNumber": 62
+        },
+        {
+          "caller": "Modal",
+          "callee": "event.preventDefault",
+          "lineNumber": 67
+        },
+        {
+          "caller": "Modal",
+          "callee": "onClose",
+          "lineNumber": 67
+        },
+        {
+          "caller": "Modal",
+          "callee": "onClose",
+          "lineNumber": 67
+        },
+        {
+          "caller": "Toasts",
+          "callee": "useToasts",
+          "lineNumber": 82
+        },
+        {
+          "caller": "Toasts",
+          "callee": "useToasts",
+          "lineNumber": 83
+        },
+        {
+          "caller": "Toasts",
+          "callee": "items.map",
+          "lineNumber": 84
+        },
+        {
+          "caller": "Toasts",
+          "callee": "dismiss",
+          "lineNumber": 86
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 10,
+        "functionCount": 10,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "react-admin/src/components/orders/OrderDetail.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 26,
+      "nonEmptyLines": 25,
+      "functions": [
+        {
+          "name": "OrderDetail",
+          "startLine": 9,
+          "endLine": 26,
+          "params": [
+            "{ order, close }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "OrderDetail",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "OrderDetail",
+          "callee": "useState",
+          "lineNumber": 10
+        },
+        {
+          "caller": "OrderDetail",
+          "callee": "useAdmin",
+          "lineNumber": 11
+        },
+        {
+          "caller": "OrderDetail",
+          "callee": "useToasts",
+          "lineNumber": 12
+        },
+        {
+          "caller": "OrderDetail",
+          "callee": "dateLabel",
+          "lineNumber": 13
+        },
+        {
+          "caller": "OrderDetail",
+          "callee": "order.items.map",
+          "lineNumber": 15
+        },
+        {
+          "caller": "OrderDetail",
+          "callee": "number",
+          "lineNumber": 16
+        },
+        {
+          "caller": "OrderDetail",
+          "callee": "money",
+          "lineNumber": 16
+        },
+        {
+          "caller": "OrderDetail",
+          "callee": "money",
+          "lineNumber": 16
+        },
+        {
+          "caller": "OrderDetail",
+          "callee": "money",
+          "lineNumber": 18
+        },
+        {
+          "caller": "OrderDetail",
+          "callee": "setStatus",
+          "lineNumber": 20
+        },
+        {
+          "caller": "OrderDetail",
+          "callee": "orderStatuses.map",
+          "lineNumber": 21
+        },
+        {
+          "caller": "OrderDetail",
+          "callee": "update",
+          "lineNumber": 23
+        },
+        {
+          "caller": "OrderDetail",
+          "callee": "show",
+          "lineNumber": 23
+        },
+        {
+          "caller": "OrderDetail",
+          "callee": "close",
+          "lineNumber": 23
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "react-admin/src/components/products/ProductForm.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 96,
+      "nonEmptyLines": 93,
+      "functions": [
+        {
+          "name": "ProductForm",
+          "startLine": 7,
+          "endLine": 96,
+          "params": [
+            "{ product, close }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ProductForm",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ProductForm",
+          "callee": "useAdmin",
+          "lineNumber": 8
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useAdmin",
+          "lineNumber": 9
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useAdmin",
+          "lineNumber": 10
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useToasts",
+          "lineNumber": 11
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useState",
+          "lineNumber": 12
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useState",
+          "lineNumber": 13
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useState",
+          "lineNumber": 14
+        },
+        {
+          "caller": "createCategory",
+          "callee": "newCategory.trim",
+          "lineNumber": 17
+        },
+        {
+          "caller": "createCategory",
+          "callee": "setError",
+          "lineNumber": 19
+        },
+        {
+          "caller": "createCategory",
+          "callee": "useAdmin.getState().categories.find",
+          "lineNumber": 22
+        },
+        {
+          "caller": "createCategory",
+          "callee": "useAdmin.getState",
+          "lineNumber": 22
+        },
+        {
+          "caller": "createCategory",
+          "callee": "c.name.toLowerCase",
+          "lineNumber": 22
+        },
+        {
+          "caller": "createCategory",
+          "callee": "trimmed.toLowerCase",
+          "lineNumber": 22
+        },
+        {
+          "caller": "createCategory",
+          "callee": "setCategoryId",
+          "lineNumber": 24
+        },
+        {
+          "caller": "createCategory",
+          "callee": "setNewCategory",
+          "lineNumber": 25
+        },
+        {
+          "caller": "createCategory",
+          "callee": "show",
+          "lineNumber": 26
+        },
+        {
+          "caller": "createCategory",
+          "callee": "saveCategory",
+          "lineNumber": 29
+        },
+        {
+          "caller": "createCategory",
+          "callee": "setError",
+          "lineNumber": 30
+        },
+        {
+          "caller": "createCategory",
+          "callee": "useAdmin.getState().categories.find",
+          "lineNumber": 31
+        },
+        {
+          "caller": "createCategory",
+          "callee": "useAdmin.getState",
+          "lineNumber": 31
+        },
+        {
+          "caller": "createCategory",
+          "callee": "c.name.toLowerCase",
+          "lineNumber": 31
+        },
+        {
+          "caller": "createCategory",
+          "callee": "trimmed.toLowerCase",
+          "lineNumber": 31
+        },
+        {
+          "caller": "createCategory",
+          "callee": "setCategoryId",
+          "lineNumber": 33
+        },
+        {
+          "caller": "createCategory",
+          "callee": "setNewCategory",
+          "lineNumber": 34
+        },
+        {
+          "caller": "createCategory",
+          "callee": "show",
+          "lineNumber": 35
+        },
+        {
+          "caller": "submit",
+          "callee": "event.preventDefault",
+          "lineNumber": 40
+        },
+        {
+          "caller": "submit",
+          "callee": "String(data.get('name') ?? '').trim",
+          "lineNumber": 42
+        },
+        {
+          "caller": "submit",
+          "callee": "String",
+          "lineNumber": 42
+        },
+        {
+          "caller": "submit",
+          "callee": "data.get",
+          "lineNumber": 42
+        },
+        {
+          "caller": "submit",
+          "callee": "String(data.get('sku') ?? '').trim",
+          "lineNumber": 43
+        },
+        {
+          "caller": "submit",
+          "callee": "String",
+          "lineNumber": 43
+        },
+        {
+          "caller": "submit",
+          "callee": "data.get",
+          "lineNumber": 43
+        },
+        {
+          "caller": "submit",
+          "callee": "Number",
+          "lineNumber": 44
+        },
+        {
+          "caller": "submit",
+          "callee": "data.get",
+          "lineNumber": 44
+        },
+        {
+          "caller": "submit",
+          "callee": "Number",
+          "lineNumber": 45
+        },
+        {
+          "caller": "submit",
+          "callee": "data.get",
+          "lineNumber": 45
+        },
+        {
+          "caller": "submit",
+          "callee": "setError",
+          "lineNumber": 46
+        },
+        {
+          "caller": "submit",
+          "callee": "/^[a-z0-9][a-z0-9-]{2,23}$/i.test",
+          "lineNumber": 47
+        },
+        {
+          "caller": "submit",
+          "callee": "setError",
+          "lineNumber": 47
+        },
+        {
+          "caller": "submit",
+          "callee": "Number.isInteger",
+          "lineNumber": 48
+        },
+        {
+          "caller": "submit",
+          "callee": "Number.isInteger",
+          "lineNumber": 48
+        },
+        {
+          "caller": "submit",
+          "callee": "setError",
+          "lineNumber": 49
+        },
+        {
+          "caller": "submit",
+          "callee": "createCategory",
+          "lineNumber": 53
+        },
+        {
+          "caller": "submit",
+          "callee": "save",
+          "lineNumber": 57
+        },
+        {
+          "caller": "submit",
+          "callee": "sku.toUpperCase",
+          "lineNumber": 58
+        },
+        {
+          "caller": "submit",
+          "callee": "String",
+          "lineNumber": 59
+        },
+        {
+          "caller": "submit",
+          "callee": "data.get",
+          "lineNumber": 59
+        },
+        {
+          "caller": "submit",
+          "callee": "setError",
+          "lineNumber": 61
+        },
+        {
+          "caller": "submit",
+          "callee": "show",
+          "lineNumber": 62
+        },
+        {
+          "caller": "submit",
+          "callee": "close",
+          "lineNumber": 63
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "setError",
+          "lineNumber": 66
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "setCategoryId",
+          "lineNumber": 70
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "categories.map",
+          "lineNumber": 72
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "setNewCategory",
+          "lineNumber": 80
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "react-admin/src/hooks/useList.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 8,
+      "functions": [
+        {
+          "name": "useList",
+          "startLine": 3,
+          "endLine": 9,
+          "params": [
+            "rows",
+            "pageSize"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "useList",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useList",
+          "callee": "useState",
+          "lineNumber": 4
+        },
+        {
+          "caller": "useList",
+          "callee": "Math.max",
+          "lineNumber": 5
+        },
+        {
+          "caller": "useList",
+          "callee": "Math.ceil",
+          "lineNumber": 5
+        },
+        {
+          "caller": "useList",
+          "callee": "Math.min",
+          "lineNumber": 6
+        },
+        {
+          "caller": "useList",
+          "callee": "rows.slice",
+          "lineNumber": 8
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "react-admin/src/lib/status.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 13,
+      "nonEmptyLines": 12,
+      "exports": [
+        {
+          "name": "statusLabels",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "react-admin/src/pages/Categories.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 69,
+      "nonEmptyLines": 68,
+      "functions": [
+        {
+          "name": "CategoryForm",
+          "startLine": 10,
+          "endLine": 33,
+          "params": [
+            "{ category, close }"
+          ]
+        },
+        {
+          "name": "Categories",
+          "startLine": 34,
+          "endLine": 69,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Categories",
+          "line": 34,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "CategoryForm",
+          "callee": "useAdmin",
+          "lineNumber": 11
+        },
+        {
+          "caller": "CategoryForm",
+          "callee": "useToasts",
+          "lineNumber": 12
+        },
+        {
+          "caller": "CategoryForm",
+          "callee": "useState",
+          "lineNumber": 13
+        },
+        {
+          "caller": "submit",
+          "callee": "event.preventDefault",
+          "lineNumber": 15
+        },
+        {
+          "caller": "submit",
+          "callee": "String(data.get('name') ?? '').trim",
+          "lineNumber": 17
+        },
+        {
+          "caller": "submit",
+          "callee": "String",
+          "lineNumber": 17
+        },
+        {
+          "caller": "submit",
+          "callee": "data.get",
+          "lineNumber": 17
+        },
+        {
+          "caller": "submit",
+          "callee": "setError",
+          "lineNumber": 18
+        },
+        {
+          "caller": "submit",
+          "callee": "save",
+          "lineNumber": 19
+        },
+        {
+          "caller": "submit",
+          "callee": "String(data.get('description') ?? '').trim",
+          "lineNumber": 19
+        },
+        {
+          "caller": "submit",
+          "callee": "String",
+          "lineNumber": 19
+        },
+        {
+          "caller": "submit",
+          "callee": "data.get",
+          "lineNumber": 19
+        },
+        {
+          "caller": "submit",
+          "callee": "data.get",
+          "lineNumber": 19
+        },
+        {
+          "caller": "submit",
+          "callee": "setError",
+          "lineNumber": 20
+        },
+        {
+          "caller": "submit",
+          "callee": "notify",
+          "lineNumber": 21
+        },
+        {
+          "caller": "submit",
+          "callee": "close",
+          "lineNumber": 22
+        },
+        {
+          "caller": "CategoryForm",
+          "callee": "setError",
+          "lineNumber": 25
+        },
+        {
+          "caller": "Categories",
+          "callee": "useAdmin",
+          "lineNumber": 35
+        },
+        {
+          "caller": "Categories",
+          "callee": "useAdmin",
+          "lineNumber": 36
+        },
+        {
+          "caller": "Categories",
+          "callee": "useAdmin",
+          "lineNumber": 37
+        },
+        {
+          "caller": "Categories",
+          "callee": "useToasts",
+          "lineNumber": 38
+        },
+        {
+          "caller": "Categories",
+          "callee": "useState",
+          "lineNumber": 39
+        },
+        {
+          "caller": "Categories",
+          "callee": "useState",
+          "lineNumber": 40
+        },
+        {
+          "caller": "Categories",
+          "callee": "useState",
+          "lineNumber": 41
+        },
+        {
+          "caller": "Categories",
+          "callee": "useState",
+          "lineNumber": 42
+        },
+        {
+          "caller": "Categories",
+          "callee": "useList",
+          "lineNumber": 43
+        },
+        {
+          "caller": "Categories",
+          "callee": "categories.filter",
+          "lineNumber": 43
+        },
+        {
+          "caller": "Categories",
+          "callee": "matchText",
+          "lineNumber": 43
+        },
+        {
+          "caller": "Categories",
+          "callee": "setForm",
+          "lineNumber": 46
+        },
+        {
+          "caller": "Categories",
+          "callee": "setQuery",
+          "lineNumber": 48
+        },
+        {
+          "caller": "Categories",
+          "callee": "list.setPage",
+          "lineNumber": 48
+        },
+        {
+          "caller": "Categories",
+          "callee": "setStatus",
+          "lineNumber": 49
+        },
+        {
+          "caller": "Categories",
+          "callee": "list.setPage",
+          "lineNumber": 49
+        },
+        {
+          "caller": "Categories",
+          "callee": "list.rows.map",
+          "lineNumber": 52
+        },
+        {
+          "caller": "Categories",
+          "callee": "number",
+          "lineNumber": 54
+        },
+        {
+          "caller": "Categories",
+          "callee": "products.filter",
+          "lineNumber": 54
+        },
+        {
+          "caller": "Categories",
+          "callee": "setForm",
+          "lineNumber": 55
+        },
+        {
+          "caller": "Categories",
+          "callee": "setDeleting",
+          "lineNumber": 56
+        },
+        {
+          "caller": "Categories",
+          "callee": "setForm",
+          "lineNumber": 60
+        },
+        {
+          "caller": "Categories",
+          "callee": "setDeleting",
+          "lineNumber": 62
+        },
+        {
+          "caller": "Categories",
+          "callee": "remove",
+          "lineNumber": 63
+        },
+        {
+          "caller": "Categories",
+          "callee": "setDeleting",
+          "lineNumber": 64
+        },
+        {
+          "caller": "Categories",
+          "callee": "notify",
+          "lineNumber": 65
+        },
+        {
+          "caller": "Categories",
+          "callee": "notify",
+          "lineNumber": 66
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "react-admin/src/pages/LiveSettings.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 22,
+      "nonEmptyLines": 21,
+      "functions": [
+        {
+          "name": "LiveSettings",
+          "startLine": 5,
+          "endLine": 22,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "LiveSettings",
+          "line": 5,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "LiveSettings",
+          "callee": "useAdmin",
+          "lineNumber": 6
+        },
+        {
+          "caller": "LiveSettings",
+          "callee": "useAdmin",
+          "lineNumber": 7
+        },
+        {
+          "caller": "LiveSettings",
+          "callee": "useToasts",
+          "lineNumber": 8
+        },
+        {
+          "caller": "LiveSettings",
+          "callee": "([{ key:'light', label:'Sáng', icon:Sun }, { key:'dark', label:'Tối', icon:Moon }, { key:'system', label:'Theo hệ thống', icon:Laptop }] as const)\n          .map",
+          "lineNumber": 15
+        },
+        {
+          "caller": "LiveSettings",
+          "callee": "update",
+          "lineNumber": 17
+        },
+        {
+          "caller": "LiveSettings",
+          "callee": "show",
+          "lineNumber": 17
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "react-admin/src/pages/Messages.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 81,
+      "nonEmptyLines": 80,
+      "functions": [
+        {
+          "name": "Messages",
+          "startLine": 9,
+          "endLine": 81,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Messages",
+          "line": 9,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Messages",
+          "callee": "useAdmin",
+          "lineNumber": 10
+        },
+        {
+          "caller": "Messages",
+          "callee": "useAdmin",
+          "lineNumber": 11
+        },
+        {
+          "caller": "Messages",
+          "callee": "useAdmin",
+          "lineNumber": 12
+        },
+        {
+          "caller": "Messages",
+          "callee": "useAdmin",
+          "lineNumber": 13
+        },
+        {
+          "caller": "Messages",
+          "callee": "useToasts",
+          "lineNumber": 14
+        },
+        {
+          "caller": "Messages",
+          "callee": "useSearchParams",
+          "lineNumber": 15
+        },
+        {
+          "caller": "Messages",
+          "callee": "useState",
+          "lineNumber": 16
+        },
+        {
+          "caller": "Messages",
+          "callee": "useState",
+          "lineNumber": 17
+        },
+        {
+          "caller": "Messages",
+          "callee": "useState",
+          "lineNumber": 18
+        },
+        {
+          "caller": "Messages",
+          "callee": "useRef",
+          "lineNumber": 19
+        },
+        {
+          "caller": "Messages",
+          "callee": "params.get",
+          "lineNumber": 20
+        },
+        {
+          "caller": "Messages",
+          "callee": "threads.filter",
+          "lineNumber": 21
+        },
+        {
+          "caller": "Messages",
+          "callee": "matchText",
+          "lineNumber": 21
+        },
+        {
+          "caller": "Messages",
+          "callee": "params.get",
+          "lineNumber": 22
+        },
+        {
+          "caller": "Messages",
+          "callee": "threads.find",
+          "lineNumber": 23
+        },
+        {
+          "caller": "setView",
+          "callee": "setParams",
+          "lineNumber": 25
+        },
+        {
+          "caller": "setView",
+          "callee": "setDraft",
+          "lineNumber": 26
+        },
+        {
+          "caller": "setView",
+          "callee": "setError",
+          "lineNumber": 27
+        },
+        {
+          "caller": "choose",
+          "callee": "next.set",
+          "lineNumber": 31
+        },
+        {
+          "caller": "choose",
+          "callee": "setParams",
+          "lineNumber": 32
+        },
+        {
+          "caller": "choose",
+          "callee": "setUnread",
+          "lineNumber": 33
+        },
+        {
+          "caller": "choose",
+          "callee": "setDraft",
+          "lineNumber": 34
+        },
+        {
+          "caller": "choose",
+          "callee": "setError",
+          "lineNumber": 35
+        },
+        {
+          "caller": "Messages",
+          "callee": "useEffect",
+          "lineNumber": 37
+        },
+        {
+          "caller": "send",
+          "callee": "event.preventDefault",
+          "lineNumber": 41
+        },
+        {
+          "caller": "send",
+          "callee": "draft.trim",
+          "lineNumber": 43
+        },
+        {
+          "caller": "send",
+          "callee": "setError",
+          "lineNumber": 43
+        },
+        {
+          "caller": "send",
+          "callee": "reply",
+          "lineNumber": 44
+        },
+        {
+          "caller": "send",
+          "callee": "setDraft",
+          "lineNumber": 45
+        },
+        {
+          "caller": "send",
+          "callee": "setError",
+          "lineNumber": 46
+        },
+        {
+          "caller": "send",
+          "callee": "notify",
+          "lineNumber": 47
+        },
+        {
+          "caller": "Messages",
+          "callee": "setView",
+          "lineNumber": 54
+        },
+        {
+          "caller": "Messages",
+          "callee": "setView",
+          "lineNumber": 54
+        },
+        {
+          "caller": "Messages",
+          "callee": "visible.map",
+          "lineNumber": 57
+        },
+        {
+          "caller": "Messages",
+          "callee": "choose",
+          "lineNumber": 58
+        },
+        {
+          "caller": "Messages",
+          "callee": "initials",
+          "lineNumber": 59
+        },
+        {
+          "caller": "Messages",
+          "callee": "setUnread",
+          "lineNumber": 66
+        },
+        {
+          "caller": "Messages",
+          "callee": "selected.messages.map",
+          "lineNumber": 68
+        },
+        {
+          "caller": "Messages",
+          "callee": "dateLabel",
+          "lineNumber": 70
+        },
+        {
+          "caller": "Messages",
+          "callee": "setDraft",
+          "lineNumber": 74
+        },
+        {
+          "caller": "Messages",
+          "callee": "setError",
+          "lineNumber": 74
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "react-admin/src/pages/Orders.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 61,
+      "nonEmptyLines": 60,
+      "functions": [
+        {
+          "name": "Orders",
+          "startLine": 13,
+          "endLine": 61,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Orders",
+          "line": 13,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Orders",
+          "callee": "useAdmin",
+          "lineNumber": 14
+        },
+        {
+          "caller": "Orders",
+          "callee": "useToasts",
+          "lineNumber": 15
+        },
+        {
+          "caller": "Orders",
+          "callee": "useSearchParams",
+          "lineNumber": 16
+        },
+        {
+          "caller": "Orders",
+          "callee": "params.get",
+          "lineNumber": 17
+        },
+        {
+          "caller": "Orders",
+          "callee": "params.get",
+          "lineNumber": 18
+        },
+        {
+          "caller": "Orders",
+          "callee": "params.get",
+          "lineNumber": 19
+        },
+        {
+          "caller": "Orders",
+          "callee": "params.get",
+          "lineNumber": 20
+        },
+        {
+          "caller": "Orders",
+          "callee": "params.get",
+          "lineNumber": 22
+        },
+        {
+          "caller": "Orders",
+          "callee": "orders.find",
+          "lineNumber": 23
+        },
+        {
+          "caller": "Orders",
+          "callee": "orders.filter",
+          "lineNumber": 24
+        },
+        {
+          "caller": "Orders",
+          "callee": "matchText",
+          "lineNumber": 24
+        },
+        {
+          "caller": "Orders",
+          "callee": "query.replace",
+          "lineNumber": 24
+        },
+        {
+          "caller": "Orders",
+          "callee": "useList",
+          "lineNumber": 26
+        },
+        {
+          "caller": "set",
+          "callee": "next.set",
+          "lineNumber": 29
+        },
+        {
+          "caller": "set",
+          "callee": "next.delete",
+          "lineNumber": 30
+        },
+        {
+          "caller": "set",
+          "callee": "setParams",
+          "lineNumber": 31
+        },
+        {
+          "caller": "set",
+          "callee": "list.setPage",
+          "lineNumber": 32
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "exportCsv",
+          "lineNumber": 35
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "rows.map",
+          "lineNumber": 37
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "notify",
+          "lineNumber": 39
+        },
+        {
+          "caller": "Orders",
+          "callee": "set",
+          "lineNumber": 46
+        },
+        {
+          "caller": "Orders",
+          "callee": "set",
+          "lineNumber": 47
+        },
+        {
+          "caller": "Orders",
+          "callee": "orderStatuses.map",
+          "lineNumber": 48
+        },
+        {
+          "caller": "Orders",
+          "callee": "set",
+          "lineNumber": 50
+        },
+        {
+          "caller": "Orders",
+          "callee": "set",
+          "lineNumber": 51
+        },
+        {
+          "caller": "Orders",
+          "callee": "setParams",
+          "lineNumber": 52
+        },
+        {
+          "caller": "Orders",
+          "callee": "list.setPage",
+          "lineNumber": 52
+        },
+        {
+          "caller": "Orders",
+          "callee": "set",
+          "lineNumber": 55
+        },
+        {
+          "caller": "Orders",
+          "callee": "set",
+          "lineNumber": 58
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "react-admin/src/pages/Products.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 69,
+      "nonEmptyLines": 68,
+      "functions": [
+        {
+          "name": "Products",
+          "startLine": 20,
+          "endLine": 69,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Products",
+          "line": 20,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Products",
+          "callee": "useAdmin",
+          "lineNumber": 21
+        },
+        {
+          "caller": "Products",
+          "callee": "useAdmin",
+          "lineNumber": 22
+        },
+        {
+          "caller": "Products",
+          "callee": "useAdmin",
+          "lineNumber": 23
+        },
+        {
+          "caller": "Products",
+          "callee": "useToasts",
+          "lineNumber": 24
+        },
+        {
+          "caller": "Products",
+          "callee": "useSearchParams",
+          "lineNumber": 25
+        },
+        {
+          "caller": "Products",
+          "callee": "params.get",
+          "lineNumber": 26
+        },
+        {
+          "caller": "Products",
+          "callee": "useState",
+          "lineNumber": 27
+        },
+        {
+          "caller": "Products",
+          "callee": "useState",
+          "lineNumber": 28
+        },
+        {
+          "caller": "Products",
+          "callee": "useState",
+          "lineNumber": 29
+        },
+        {
+          "caller": "Products",
+          "callee": "useState",
+          "lineNumber": 30
+        },
+        {
+          "caller": "Products",
+          "callee": "useState",
+          "lineNumber": 31
+        },
+        {
+          "caller": "Products",
+          "callee": "products.filter(p => matchText(p.name + ' ' + p.sku, query) &&\n    (!category || p.categoryId === category) && (!status || p.status === status)).sort",
+          "lineNumber": 32
+        },
+        {
+          "caller": "Products",
+          "callee": "products.filter",
+          "lineNumber": 32
+        },
+        {
+          "caller": "Products",
+          "callee": "matchText",
+          "lineNumber": 32
+        },
+        {
+          "caller": "Products",
+          "callee": "useList",
+          "lineNumber": 34
+        },
+        {
+          "caller": "Products",
+          "callee": "setForm",
+          "lineNumber": 37
+        },
+        {
+          "caller": "Products",
+          "callee": "setParams",
+          "lineNumber": 40
+        },
+        {
+          "caller": "Products",
+          "callee": "list.setPage",
+          "lineNumber": 40
+        },
+        {
+          "caller": "Products",
+          "callee": "setCategory",
+          "lineNumber": 41
+        },
+        {
+          "caller": "Products",
+          "callee": "list.setPage",
+          "lineNumber": 41
+        },
+        {
+          "caller": "Products",
+          "callee": "categories.map",
+          "lineNumber": 42
+        },
+        {
+          "caller": "Products",
+          "callee": "setStatus",
+          "lineNumber": 44
+        },
+        {
+          "caller": "Products",
+          "callee": "list.setPage",
+          "lineNumber": 44
+        },
+        {
+          "caller": "Products",
+          "callee": "setSort",
+          "lineNumber": 47
+        },
+        {
+          "caller": "Products",
+          "callee": "list.setPage",
+          "lineNumber": 47
+        },
+        {
+          "caller": "Products",
+          "callee": "list.rows.map",
+          "lineNumber": 54
+        },
+        {
+          "caller": "Products",
+          "callee": "categories.find",
+          "lineNumber": 56
+        },
+        {
+          "caller": "Products",
+          "callee": "money",
+          "lineNumber": 56
+        },
+        {
+          "caller": "Products",
+          "callee": "number",
+          "lineNumber": 57
+        },
+        {
+          "caller": "Products",
+          "callee": "setForm",
+          "lineNumber": 58
+        },
+        {
+          "caller": "Products",
+          "callee": "setDeleting",
+          "lineNumber": 59
+        },
+        {
+          "caller": "Products",
+          "callee": "setForm",
+          "lineNumber": 64
+        },
+        {
+          "caller": "Products",
+          "callee": "setDeleting",
+          "lineNumber": 65
+        },
+        {
+          "caller": "Products",
+          "callee": "remove",
+          "lineNumber": 66
+        },
+        {
+          "caller": "Products",
+          "callee": "setDeleting",
+          "lineNumber": 66
+        },
+        {
+          "caller": "Products",
+          "callee": "show",
+          "lineNumber": 66
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "react-admin/src/pages/Settings.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 137,
+      "nonEmptyLines": 134,
+      "functions": [
+        {
+          "name": "SettingsPanel",
+          "startLine": 23,
+          "endLine": 111,
+          "params": [
+            "{ tab }"
+          ]
+        },
+        {
+          "name": "Settings",
+          "startLine": 112,
+          "endLine": 137,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Settings",
+          "line": 112,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "SettingsPanel",
+          "callee": "useAdmin",
+          "lineNumber": 24
+        },
+        {
+          "caller": "SettingsPanel",
+          "callee": "useAdmin",
+          "lineNumber": 25
+        },
+        {
+          "caller": "SettingsPanel",
+          "callee": "useToasts",
+          "lineNumber": 26
+        },
+        {
+          "caller": "SettingsPanel",
+          "callee": "useState",
+          "lineNumber": 27
+        },
+        {
+          "caller": "reportSave",
+          "callee": "setError",
+          "lineNumber": 28
+        },
+        {
+          "caller": "reportSave",
+          "callee": "notify",
+          "lineNumber": 28
+        },
+        {
+          "caller": "submitGeneral",
+          "callee": "event.preventDefault",
+          "lineNumber": 30
+        },
+        {
+          "caller": "submitGeneral",
+          "callee": "String(data.get('workspace')).trim",
+          "lineNumber": 32
+        },
+        {
+          "caller": "submitGeneral",
+          "callee": "String",
+          "lineNumber": 32
+        },
+        {
+          "caller": "submitGeneral",
+          "callee": "data.get",
+          "lineNumber": 32
+        },
+        {
+          "caller": "submitGeneral",
+          "callee": "setError",
+          "lineNumber": 33
+        },
+        {
+          "caller": "submitGeneral",
+          "callee": "save",
+          "lineNumber": 34
+        },
+        {
+          "caller": "submitGeneral",
+          "callee": "String(data.get('email')).trim",
+          "lineNumber": 34
+        },
+        {
+          "caller": "submitGeneral",
+          "callee": "String",
+          "lineNumber": 34
+        },
+        {
+          "caller": "submitGeneral",
+          "callee": "data.get",
+          "lineNumber": 34
+        },
+        {
+          "caller": "submitGeneral",
+          "callee": "String",
+          "lineNumber": 34
+        },
+        {
+          "caller": "submitGeneral",
+          "callee": "data.get",
+          "lineNumber": 34
+        },
+        {
+          "caller": "submitGeneral",
+          "callee": "reportSave",
+          "lineNumber": 35
+        },
+        {
+          "caller": "submitProfile",
+          "callee": "event.preventDefault",
+          "lineNumber": 38
+        },
+        {
+          "caller": "submitProfile",
+          "callee": "String(data.get('name')).trim",
+          "lineNumber": 40
+        },
+        {
+          "caller": "submitProfile",
+          "callee": "String",
+          "lineNumber": 40
+        },
+        {
+          "caller": "submitProfile",
+          "callee": "data.get",
+          "lineNumber": 40
+        },
+        {
+          "caller": "submitProfile",
+          "callee": "setError",
+          "lineNumber": 41
+        },
+        {
+          "caller": "submitProfile",
+          "callee": "save",
+          "lineNumber": 42
+        },
+        {
+          "caller": "submitProfile",
+          "callee": "String(data.get('email')).trim",
+          "lineNumber": 42
+        },
+        {
+          "caller": "submitProfile",
+          "callee": "String",
+          "lineNumber": 42
+        },
+        {
+          "caller": "submitProfile",
+          "callee": "data.get",
+          "lineNumber": 42
+        },
+        {
+          "caller": "submitProfile",
+          "callee": "reportSave",
+          "lineNumber": 43
+        },
+        {
+          "caller": "submitSecurity",
+          "callee": "event.preventDefault",
+          "lineNumber": 46
+        },
+        {
+          "caller": "submitSecurity",
+          "callee": "String",
+          "lineNumber": 49
+        },
+        {
+          "caller": "submitSecurity",
+          "callee": "data.get",
+          "lineNumber": 49
+        },
+        {
+          "caller": "submitSecurity",
+          "callee": "setError",
+          "lineNumber": 50
+        },
+        {
+          "caller": "submitSecurity",
+          "callee": "data.get",
+          "lineNumber": 51
+        },
+        {
+          "caller": "submitSecurity",
+          "callee": "setError",
+          "lineNumber": 51
+        },
+        {
+          "caller": "submitSecurity",
+          "callee": "save",
+          "lineNumber": 52
+        },
+        {
+          "caller": "submitSecurity",
+          "callee": "new Date().toISOString",
+          "lineNumber": 52
+        },
+        {
+          "caller": "submitSecurity",
+          "callee": "form.reset",
+          "lineNumber": 53
+        },
+        {
+          "caller": "submitSecurity",
+          "callee": "reportSave",
+          "lineNumber": 54
+        },
+        {
+          "caller": "SettingsPanel",
+          "callee": "setError",
+          "lineNumber": 58
+        },
+        {
+          "caller": "SettingsPanel",
+          "callee": "zones.map",
+          "lineNumber": 61
+        },
+        {
+          "caller": "SettingsPanel",
+          "callee": "setError",
+          "lineNumber": 68
+        },
+        {
+          "caller": "SettingsPanel",
+          "callee": "initials",
+          "lineNumber": 69
+        },
+        {
+          "caller": "SettingsPanel",
+          "callee": "save",
+          "lineNumber": 81
+        },
+        {
+          "caller": "SettingsPanel",
+          "callee": "reportSave",
+          "lineNumber": 81
+        },
+        {
+          "caller": "SettingsPanel",
+          "callee": "setError",
+          "lineNumber": 83
+        },
+        {
+          "caller": "SettingsPanel",
+          "callee": "dateLabel",
+          "lineNumber": 87
+        },
+        {
+          "caller": "SettingsPanel",
+          "callee": "([\n        ['orderAlerts', 'Thông báo đơn hàng', 'Thông báo về đơn hàng mới đang chờ xử lý.'],\n        ['messageAlerts', 'Thông báo tin nhắn', 'Thông báo về cuộc trò chuyện chưa đọc.'],\n      ] as const).map",
+          "lineNumber": 95
+        },
+        {
+          "caller": "SettingsPanel",
+          "callee": "save",
+          "lineNumber": 100
+        },
+        {
+          "caller": "SettingsPanel",
+          "callee": "reportSave",
+          "lineNumber": 100
+        },
+        {
+          "caller": "SettingsPanel",
+          "callee": "([{ key: 'light', title: 'Sáng', icon: Sun }, { key: 'dark', title: 'Tối', icon: Moon }, { key: 'system', title: 'Theo hệ thống', icon: Laptop }] as const)\n        .map",
+          "lineNumber": 106
+        },
+        {
+          "caller": "SettingsPanel",
+          "callee": "save",
+          "lineNumber": 108
+        },
+        {
+          "caller": "SettingsPanel",
+          "callee": "reportSave",
+          "lineNumber": 108
+        },
+        {
+          "caller": "Settings",
+          "callee": "useSearchParams",
+          "lineNumber": 113
+        },
+        {
+          "caller": "Settings",
+          "callee": "tabs.find",
+          "lineNumber": 114
+        },
+        {
+          "caller": "Settings",
+          "callee": "params.get",
+          "lineNumber": 114
+        },
+        {
+          "caller": "Settings",
+          "callee": "useId",
+          "lineNumber": 115
+        },
+        {
+          "caller": "choose",
+          "callee": "setParams",
+          "lineNumber": 116
+        },
+        {
+          "caller": "Settings",
+          "callee": "tabs.map",
+          "lineNumber": 121
+        },
+        {
+          "caller": "Settings",
+          "callee": "choose",
+          "lineNumber": 122
+        },
+        {
+          "caller": "Settings",
+          "callee": "event.preventDefault",
+          "lineNumber": 127
+        },
+        {
+          "caller": "Settings",
+          "callee": "choose",
+          "lineNumber": 128
+        },
+        {
+          "caller": "Settings",
+          "callee": "document.getElementById(id + tabs[next].key)?.focus",
+          "lineNumber": 129
+        },
+        {
+          "caller": "Settings",
+          "callee": "document.getElementById",
+          "lineNumber": 129
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "react-admin/src/store/useAdmin.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 107,
+      "nonEmptyLines": 103,
+      "exports": [
+        {
+          "name": "useAdmin",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "useToasts",
+          "line": 99,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "usdToVnd",
+          "callee": "Math.round",
+          "lineNumber": 70
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

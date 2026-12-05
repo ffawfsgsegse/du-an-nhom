@@ -1,0 +1,361 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-03T08:20:00Z",
+  "files": {
+    "README.md": {
+      "overview": "Tài liệu khởi đầu ngắn gọn của dự án 3DPrintHub, tóm tắt cách triển khai trên Laragon và thứ tự nhập các tệp SQL. Tài liệu cũng giải thích mối liên kết giữa storefront PHP truyền thống, khu quản trị React tại `admin.php` và các khóa cấu hình tích hợp bên ngoài, mở đầu cho Bước 1 của hành trình khám phá mã nguồn.",
+      "sections": [
+        {
+          "title": "Giới thiệu kiến trúc và Laragon",
+          "lineRange": [1, 8],
+          "explanation": "Phần mở đầu giới thiệu 3DPrintHub là sàn sản phẩm in 3D với ba nhóm người dùng gồm khách hàng, người bán và quản trị viên. Đồng thời nêu rõ cách giải nén mã nguồn vào thư mục `www` của Laragon và giữ lại dữ liệu `uploads/` cùng cấu hình MySQL khi cập nhật phiên bản.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Cài đặt CSDL và tích hợp",
+          "lineRange": [9, 19],
+          "explanation": "Liệt kê chính xác thứ tự nhập bốn tệp SQL trong thư mục `database/` để tránh lỗi phụ thuộc khóa ngoại và thiếu bảng mở rộng. Phần này cũng làm rõ rằng API quản trị chỉ đọc dữ liệu qua `api/admin.php`, các khóa SePay và Viettel Post lấy từ biến môi trường, và thao tác đối soát chỉ ghi nhận giao dịch chứ không tự chuyển tiền.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Biên dịch lại giao diện React",
+          "lineRange": [20, 29],
+          "explanation": "Hướng dẫn quy trình cài đặt phụ thuộc bằng `npm ci` và dựng bundle `npm run build:php` trong thư mục `react-admin` để xuất kết quả vào `assets/admin-react/`. Đoạn cuối nhấn mạnh ranh giới trách nhiệm: PHP trong `app/` vẫn giữ toàn bộ logic xác thực và nghiệp vụ lõi.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "README_HUONG_DAN.md": {
+      "overview": "Cẩm nang kỹ thuật chi tiết bằng tiếng Việt dành cho sinh viên và lập trình viên tiếp nhận hệ thống 3DPrintHub. Tệp này trình bày tường tận tài khoản demo, ma trận phân quyền ba vai trò, bản đồ ánh xạ chức năng tới từng tệp mã nguồn và các nguyên tắc bảo vệ dữ liệu cốt lõi ở Bước 1.",
+      "sections": [
+        {
+          "title": "Giới thiệu và cài đặt Laragon",
+          "lineRange": [1, 17],
+          "explanation": "Xác định phạm vi học tập của dự án PHP thuần kết hợp MySQL trên Laragon mà không dùng framework, đồng thời cảnh báo các luồng MoMo/QR chỉ mang tính trình diễn. Hướng dẫn từng bước mở HeidiSQL để chạy `3DPrintHub_DATABASE_ALL_IN_ONE.sql` và lưu ý sao lưu trước khi nâng cấp cơ sở dữ liệu sẵn có.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Tài khoản mẫu và tạo Admin",
+          "lineRange": [18, 30],
+          "explanation": "Cung cấp bảng email và mật khẩu mặc định cho các tài khoản mẫu chỉ được nạp khi bảng `users` hoàn toàn trống. Khi triển khai trên cơ sở dữ liệu đã có dữ liệu, tài liệu chỉ dẫn chạy script CLI `tools/create_admin.php` qua Terminal để tạo quản trị viên an toàn.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Mô hình phân quyền ba vai trò",
+          "lineRange": [31, 40],
+          "explanation": "Phân tách rạch ròi quyền hạn của `client`, `vendor` và `admin` trong vòng đời mua bán và quản trị sàn. Nhấn mạnh nguyên tắc bảo mật ở `app/authorization.php`: vai trò luôn được đọc lại từ MySQL ở mỗi request chứ không tin vào trạng thái hiển thị trên trình duyệt.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Bản đồ mã nguồn theo chức năng",
+          "lineRange": [41, 76],
+          "explanation": "Bảng tra cứu nhanh giúp người đọc định vị ngay tệp cần chỉnh sửa từ cấu hình, router, action xử lý POST cho tới view PHP và trang React Admin. Đây là cầu nối trực tiếp từ tài liệu Bước 1 sang các lớp kiến trúc cụ thể ở những bước tiếp theo.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Quy trình kiểm thử đầu-cuối",
+          "lineRange": [77, 86],
+          "explanation": "Mô tả kịch bản kiểm thử thủ công theo 7 bước liên hoàn từ lúc khách gửi hồ sơ mở xưởng, Admin duyệt gian hàng và sản phẩm, cho tới khi đặt đơn và hoàn tất giao hàng. Kịch bản này giúp kiểm chứng sự phối hợp giữa ba vai trò và dữ liệu thống kê doanh thu.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Luồng xử lý và bảo vệ dữ liệu",
+          "lineRange": [87, 100],
+          "explanation": "Tổng hợp các cơ chế an toàn quan trọng: tách đơn theo từng xưởng khi checkout, khóa hàng tồn bằng `FOR UPDATE` trong transaction, xóa mềm bằng `deleted_at` để bảo toàn lịch sử đơn hàng và đổi tên ngẫu nhiên kèm kiểm tra MIME khi upload ảnh.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Hạn chế và môi trường vận hành",
+          "lineRange": [101, 114],
+          "explanation": "Liệt kê những phần còn thiếu nếu muốn đưa sàn lên môi trường thương mại thực tế như cổng thanh toán được cấp phép, đối soát vận chuyển thật và giám sát bảo mật. Phần cuối chốt yêu cầu phiên bản PHP 8.1+, MySQL 8.0+ và nhắc lại vị trí giao diện quản trị tách riêng tại `admin.php`.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "index.php": {
+      "overview": "Điểm vào duy nhất (Front Controller) cho toàn bộ storefront PHP dành cho khách mua hàng và người bán. Tệp này nạp cấu hình, thiết lập hàm trợ giúp và repository, kiểm tra CSRF khi nhận POST, áp dụng kiểm soát truy cập theo vai trò rồi render view nằm trong layout chung ở Bước 2.",
+      "sections": [
+        {
+          "title": "Khởi tạo và nạp thư viện lõi",
+          "lineRange": [1, 20],
+          "explanation": "Đặt cờ `APP_BOOTSTRAPPED` để ngăn truy cập trực tiếp vào các tệp nội bộ, sau đó nạp `config.php`, `helpers.php`, `authorization.php`, các repository dữ liệu và dịch vụ thanh toán. Việc nạp tập trung tại đây bảo đảm mọi route và action đều dùng chung một kết nối PDO và phiên làm việc đã chuẩn hóa.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Bảng định tuyến và chuyển hướng Admin",
+          "lineRange": [21, 35],
+          "explanation": "Ánh xạ tham số `?page=` sang đường dẫn view tương ứng trong thư mục `views/` và trả về mã HTTP 404 nếu route không tồn tại. Riêng các request GET bắt đầu bằng `admin_` sẽ được `go()` chuyển hướng sang `admin.php` để tách biệt khu vực quản trị React mà vẫn giữ các tham số lọc cơ bản.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Xử lý POST, CSRF và ngoại lệ",
+          "lineRange": [36, 58],
+          "explanation": "Mọi biểu mẫu POST đều phải vượt qua `check_csrf()` trước khi rẽ nhánh theo `action` tới `auth.php`, `cart.php`, `checkout.php`, `products.php`, `vendor.php` hoặc `admin.php`. Khối `try/catch` bắt lỗi `PDOException` để ghi log nội bộ và chuyển mã lỗi ràng buộc `23000` thành thông báo tiếng Việt thân thiện cho người dùng.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Kiểm tra phân quyền theo trang",
+          "lineRange": [59, 65],
+          "explanation": "Áp dụng rào chắn truy cập trước khi nạp file giao diện: chuyển người đã đăng nhập rời khỏi trang `login`/`register`, yêu cầu vai trò `client` hoặc `vendor` cho giỏ hàng và rút tiền ví, và khóa toàn bộ nhóm trang `vendor_*` bằng `need_role('vendor')`. Đồng thời lấy thông báo `flash` một lần từ `$_SESSION`.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Render layout và bộ đệm đầu ra",
+          "lineRange": [66, 74],
+          "explanation": "Mở output buffering (`ob_start()`) bao quanh `header.php`, `$viewFile` và `footer.php` cùng khối `finally` xả buffer an toàn. Kỹ thuật này cho phép các view hoặc logic trung gian gửi header chuyển hướng trước khi HTML thực sự được đẩy ra trình duyệt.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "config.php": {
+      "overview": "Tệp cấu hình nền tảng của hệ thống, chịu trách nhiệm khai báo thông số kết nối MySQL, đọc khóa tích hợp từ biến môi trường, khởi tạo session an toàn và tạo đối tượng PDO dùng chung. Mọi điểm vào như `index.php`, `admin.php` hay các API đều phụ thuộc vào tệp này ở Bước 2.",
+      "sections": [
+        {
+          "title": "Hằng số CSDL và khóa tích hợp",
+          "lineRange": [1, 11],
+          "explanation": "Định nghĩa thông tin máy chủ MySQL cục bộ (`127.0.0.1`, `3dprinthub_db`, `root`) bằng hằng số PHP. Hai khóa bí mật `SEPAY_WEBHOOK_API_KEY` và `VIETTEL_POST_TOKEN` được đọc qua `getenv()` để tránh lưu cứng thông tin nhạy cảm trong mã nguồn.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Thiết lập session cookie an toàn",
+          "lineRange": [13, 20],
+          "explanation": "Kiểm tra nếu phiên chưa hoạt động thì cấu hình cookie với `httponly = true` (chống JavaScript đọc trộm cookie), `samesite = 'Lax'` (giảm rủi ro CSRF) và tự động bật `secure` khi chạy trên HTTPS trước khi gọi `session_start()`.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Khởi tạo kết nối PDO MySQL",
+          "lineRange": [22, 36],
+          "explanation": "Khởi tạo `$pdo` với bộ mã `utf8mb4`, bật chế độ ném ngoại lệ `ERRMODE_EXCEPTION`, trả kết quả dạng mảng kết hợp `FETCH_ASSOC` và tắt `EMULATE_PREPARES` để câu lệnh chuẩn bị dùng native prepared statements. Nếu kết nối thất bại, hệ thống trả mã 500 kèm hướng dẫn khởi động Laragon và import SQL.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "app/helpers.php": {
+      "overview": "Thư viện hàm tiện ích dùng chung cho toàn bộ mã nguồn PHP, đóng gói từ thoát ký tự HTML chống XSS, thực thi truy vấn PDO, xác thực CSRF cho tới kiểm tra dữ liệu đầu vào, phân trang và upload ảnh. Tệp này giữ cho các tệp action và view gọn gàng, nhất quán ngay từ Bước 2.",
+      "sections": [
+        {
+          "title": "Bảo vệ nạp tệp và điều hướng",
+          "lineRange": [1, 17],
+          "explanation": "Chặn truy cập trực tiếp bằng `APP_BOOTSTRAPPED` và cung cấp `h()` dùng `htmlspecialchars` chuẩn UTF-8 để chống XSS khi in dữ liệu. Hàm `url()` tự động chuyển các tuyến `admin_*` sang `admin.php?section=...`, còn `go()` hỗ trợ chuyển hướng HTTP 303 hoặc callback JSON cho API quản trị.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Định dạng tiền, truy vấn PDO và CSRF",
+          "lineRange": [18, 25],
+          "explanation": "Cung cấp `money()` định dạng tiền tệ Việt Nam và ba hàm `dball()`, `dbone()`, `execsql()` bọc quy trình `prepare`/`execute` của PDO toàn cục. Đồng thời quản lý mã chống giả mạo yêu cầu (`csrf_token()`, `csrf_field()`, `check_csrf()` sử dụng `hash_equals`) và thông báo `flash()` lưu trong session.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Kiểm tra dữ liệu, giỏ hàng và chuỗi",
+          "lineRange": [26, 43],
+          "explanation": "Các hàm `positive_int()` và `safe_price()` ép kiểu và chặn giá trị âm hoặc vượt ngưỡng trước khi lưu đơn hàng hay sản phẩm. Ngoài ra còn có `cart_count()`, `order_status_label()`, `utf8_len()` (có dự phòng khi thiếu extension `mbstring`) và `admin_like_escape()` để thoát ký tự đại diện `!`, `%`, `_` trong truy vấn `LIKE`.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Hàm phân trang truy vấn quản trị",
+          "lineRange": [44, 63],
+          "explanation": "Hàm `admin_paginate()` nhận vào hai câu SQL đếm tổng và lấy dữ liệu, tự giới hạn `$perPage` trong khoảng `1..100`, tính tổng số trang và kẹp `$page` hợp lệ. Do `PDO::ATTR_EMULATE_PREPARES => false` không chấp nhận bind chuỗi cho `LIMIT`/`OFFSET`, hàm nối trực tiếp hai số nguyên đã kiểm soát vào cuối câu truy vấn.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Render thanh điều hướng phân trang",
+          "lineRange": [64, 94],
+          "explanation": "Hàm `render_pagination()` sinh HTML thanh phân trang chuẩn trợ năng (`aria-label`, `aria-current`, `aria-disabled`) giữ nguyên các bộ lọc đang có trên URL. Thuật toán hiển thị trang đầu, trang cuối và tối đa hai trang lân cận quanh trang hiện tại kèm dấu ba chấm rút gọn.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Tải lên và kiểm duyệt ảnh sản phẩm",
+          "lineRange": [95, 104],
+          "explanation": "Hàm `upload_image()` kiểm tra lỗi tải tệp và giới hạn dung lượng tối đa 3MB, sau đó dùng `finfo` đọc MIME thực tế và `getimagesize()` để chỉ cho phép ảnh JPG, PNG hoặc WEBP hợp lệ. Tên tệp được sinh ngẫu nhiên 32 ký tự hex bằng `random_bytes(16)` nhằm tránh ghi đè hoặc đoán đường dẫn trong `uploads/products/`.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "app/authorization.php": {
+      "overview": "Lớp kiểm soát truy cập trung tâm (RBAC) của 3DPrintHub, hoạt động trên mọi request ngay sau khi nạp kết nối CSDL và hàm trợ giúp ở Bước 2. Tệp này đảm bảo thông tin người dùng và trạng thái tài khoản luôn được đối chiếu lại với bảng `users` trong MySQL.",
+      "sections": [
+        {
+          "title": "Tải phiên người dùng từ MySQL",
+          "lineRange": [1, 10],
+          "explanation": "Khi `$_SESSION['uid']` tồn tại, hệ thống truy vấn trực tiếp `id, full_name, email, role, status` từ bảng `users`. Nếu tài khoản không còn tồn tại hoặc đã bị khóa (`status = 0`), phiên đăng nhập bị xóa ngay lập tức để ngăn người dùng bị khóa tiếp tục thao tác.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Kiểm tra đăng nhập và vai trò",
+          "lineRange": [11, 13],
+          "explanation": "Hàm `user()` trả về thông tin người dùng hiện tại, `need_login()` chuyển hướng về trang đăng nhập kèm thông báo lỗi nếu chưa đăng nhập, còn `need_role()` nhận danh sách vai trò hợp lệ và trả về mã HTTP `403` nếu người dùng không đủ quyền.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Xác thực hồ sơ xưởng in được duyệt",
+          "lineRange": [14, 15],
+          "explanation": "Hàm `vendor_of_user()` lấy bản ghi gian hàng mới nhất gắn với `user_id`, còn `approved_vendor()` vừa kiểm tra vai trò `vendor` vừa bắt buộc trạng thái gian hàng phải là `approved`. Nếu gian hàng đang chờ duyệt hoặc bị từ chối, người bán sẽ bị chuyển hướng về bảng điều khiển xưởng.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "database/3DPrintHub_DATABASE_ALL_IN_ONE.sql": {
+      "overview": "Tệp SQL tổng hợp toàn bộ lược đồ cơ sở dữ liệu `3dprinthub_db` đạt chuẩn 3NF cùng các bản nâng cấp tích lũy qua 8 phần, phục vụ Bước 3. Thiết kế theo hướng không phá hủy dữ liệu cũ (`CREATE TABLE IF NOT EXISTS`, kiểm tra `information_schema` trước khi `ALTER TABLE`) và chỉ chèn dữ liệu mẫu khi bảng `users` hoàn toàn trống.",
+      "sections": [
+        {
+          "title": "Tổng quan gộp SQL và tạo DB",
+          "lineRange": [1, 33],
+          "explanation": "Phần chú thích đầu tệp liệt kê 7 bản SQL lịch sử được gộp lại và cam kết không dùng `DROP TABLE` hay `TRUNCATE`. Tiếp đó lệnh tạo cơ sở dữ liệu `3dprinthub_db` với bộ mã `utf8mb4_unicode_ci` và chọn database để thực thi các phần bên dưới.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Bảng người dùng, xưởng và sản phẩm",
+          "lineRange": [34, 96],
+          "explanation": "Định nghĩa 5 bảng nền tảng đầu tiên: `users` (phân quyền `client`/`vendor`/`admin` và trạng thái khóa), `vendors` (hồ sơ xưởng và thông tin ngân hàng), `categories` (danh mục toàn sàn), `materials` (đơn giá in theo `cm3` riêng của từng xưởng) và `products` (sản phẩm in sẵn có kèm ràng buộc khóa ngoại 3NF).",
+          "tourOrder": 3
+        },
+        {
+          "title": "Báo giá in 3D, đơn hàng và đánh giá",
+          "lineRange": [98, 158],
+          "explanation": "Tạo `custom_quotes` lưu thông số đặt in file `.STL`/`.OBJ` (`volume_cm3`, `infill_percent`, `layer_height`), bảng `orders` gắn một khách hàng với một xưởng in duy nhất, `order_items` hỗ trợ đồng thời cả sản phẩm mẫu và báo giá in riêng, cùng bảng `reviews` lưu đánh giá của người mua.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Ảnh sản phẩm, thanh toán và PayOS",
+          "lineRange": [160, 243],
+          "explanation": "Bổ sung bảng `product_images` tách riêng ảnh sản phẩm, dùng truy vấn `information_schema` để thêm cột `bank_account_holder` và `payment_provider` an toàn trên MySQL 8.4, đồng thời tạo `order_payments` (lưu ảnh biên lai dạng `MEDIUMBLOB` và lịch sử duyệt) cùng `payos_transactions`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Ví điện tử, thu hộ COD và thu nhập",
+          "lineRange": [245, 315],
+          "explanation": "Mở rộng `orders.payment_method` thêm `'wallet'` và xây dựng bộ bảng tài chính: `wallet_accounts` lưu số dư hiện tại, `wallet_transactions` đóng vai trò sổ cái bất biến có khóa duy nhất `uq_wallet_event` chống ghi trùng, `wallet_topups` theo dõi lệnh nạp tiền, `cod_collections` ghi nhận thu hộ và `vendor_earnings` theo dõi phần thu nhập ròng của xưởng.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Bảng mô phỏng thanh toán demo",
+          "lineRange": [317, 341],
+          "explanation": "Cập nhật `order_payments.payment_provider` để hỗ trợ hai kênh mô phỏng `demo_momo` và `demo_bank`, tách biệt rõ với giao dịch PayOS thật. Bảng `demo_payments` quản lý phiên xác nhận thanh toán thử nghiệm kèm thời hạn `expires_at` cho cả đơn hàng lẫn nạp ví.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Xóa mềm sản phẩm và thống kê đơn",
+          "lineRange": [343, 381],
+          "explanation": "Kiểm tra động để thêm `products.deleted_at` phục vụ xóa mềm (giữ toàn vẹn tham chiếu trong `order_items`) và `orders.completed_at` để biểu đồ doanh thu tính chính xác theo thời điểm hoàn tất. Với các đơn hoàn tất cũ chưa có `completed_at`, lệnh `UPDATE` tạm gán bằng `created_at` để không làm gãy báo cáo lịch sử.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Nạp dữ liệu mẫu khi DB trống",
+          "lineRange": [382, 480],
+          "explanation": "Kiểm tra biến `@seed_empty_database` xem bảng `users` có rỗng hay không trước khi dùng `PREPARE/EXECUTE` chèn các tài khoản demo, 3 xưởng in, 3 danh mục, vật liệu, sản phẩm mẫu, báo giá, đơn hàng và đánh giá. Cuối tệp trả về tổng số bảng và trạng thái nạp seed để người cài dễ kiểm chứng.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "database/vendor_payouts.sql": {
+      "overview": "Tệp migration SQL bổ sung cơ chế rút doanh thu cho xưởng in theo lô và tất toán chi tiết từng đơn hàng, thuộc nhóm lược đồ dữ liệu ở Bước 3. Các ràng buộc duy nhất và khóa ngoại `ON DELETE RESTRICT` giúp ngăn chi trả trùng lặp hoặc xóa nhầm dữ liệu kế toán.",
+      "sections": [
+        {
+          "title": "Bảng yêu cầu rút tiền xưởng in",
+          "lineRange": [1, 23],
+          "explanation": "Tạo bảng `vendor_payouts` lưu số tiền yêu cầu, phí, số tiền thực chuyển, thông tin tài khoản nhận và trạng thái xử lý từ `pending` tới `paid` hoặc `rejected`. Khóa duy nhất `uq_vendor_payout_request` chống gửi trùng cùng một yêu cầu, còn `uq_vendor_payout_bank_ref` ngăn dùng lại cùng mã giao dịch ngân hàng.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Chi tiết đơn hàng trong đợt rút",
+          "lineRange": [25, 33],
+          "explanation": "Bảng `vendor_payout_lines` liên kết nhiều-một từ từng bản ghi `vendor_earnings` về một yêu cầu `vendor_payouts`. Khóa chính ghép `(payout_id, order_id)` bảo đảm mỗi đơn hàng chỉ góp phần một lần trong mỗi đợt chi trả.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Bảng đối soát tất toán từng đơn",
+          "lineRange": [35, 43],
+          "explanation": "Tạo `vendor_order_settlements` dùng `order_id` làm khóa chính để đánh dấu đơn hàng đã được Admin đối soát trực tiếp với mã tham chiếu ngân hàng và thời điểm xác nhận. Cách tách bảng riêng bảo toàn lịch sử kiểm toán ngay cả khi đơn hàng không đi qua đợt rút gộp.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "database/wallet_withdrawals.sql": {
+      "overview": "Tệp migration SQL mở rộng tính năng rút tiền từ ví nội bộ về tài khoản ngân hàng và thống nhất cơ chế chống trùng mã giao dịch ngân hàng giữa ví và xưởng in ở Bước 3. Tệp cũng cập nhật động kiểu `ENUM` của sổ cái `wallet_transactions` mà không làm mất dữ liệu hiện có.",
+      "sections": [
+        {
+          "title": "Bảng yêu cầu rút tiền từ ví",
+          "lineRange": [1, 23],
+          "explanation": "Định nghĩa `wallet_withdrawals` với cấu trúc song song `vendor_payouts` gồm số tiền gộp, phí, tiền thực chuyển, tài khoản thụ hưởng và thông tin duyệt của Admin. Ràng buộc `uq_wallet_withdrawal_request (user_id, request_key)` bảo đảm tính bất biến (idempotency) khi người dùng bấm gửi lặp.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Chống trùng mã giao dịch ngân hàng",
+          "lineRange": [25, 33],
+          "explanation": "Bảng `withdrawal_bank_receipts` lấy `bank_reference` làm khóa chính để khóa cứng mã giao dịch ngân hàng trên toàn hệ thống, bất kể khoản chi đến từ rút ví (`wallet`) hay chi trả xưởng (`vendor`). Lệnh `INSERT IGNORE` ngay sau đó đồng bộ các mã đã trả từ `vendor_payouts` sang bảng chung này.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Mở rộng kiểu giao dịch ví an toàn",
+          "lineRange": [35, 48],
+          "explanation": "Đọc định nghĩa `COLUMN_TYPE` hiện tại của `wallet_transactions.type` từ `information_schema.COLUMNS` và kiểm tra xem `'wallet_withdrawal'` cùng `'wallet_withdrawal_return'` đã có chưa. Nếu thiếu, script tự ghép câu lệnh `ALTER TABLE` qua `PREPARE/EXECUTE`, giúp chạy lại migration nhiều lần mà không gây lỗi hay mất dữ liệu ENUM cũ.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "app/repositories/products.php": {
+      "overview": "Tầng repository chuyên trách mọi truy vấn PDO liên quan đến danh mục, vật liệu và sản phẩm cho cả storefront lẫn bảng quản trị ở Bước 4. Các hàm tại đây áp dụng nhất quán bộ lọc xóa mềm (`deleted_at`), kiểm tra trạng thái duyệt của gian hàng và tái sử dụng `admin_paginate()` cho tìm kiếm nâng cao.",
+      "sections": [
+        {
+          "title": "Truy vấn danh mục và sản phẩm công khai",
+          "lineRange": [1, 24],
+          "explanation": "Cung cấp `categories()`, `public_products()`, `public_products_paginated()` và `public_product()` phục vụ trang chủ, danh mục và chi tiết sản phẩm. Mọi truy vấn công khai đều bắt buộc sản phẩm đang `active`, chưa bị xóa mềm, danh mục mở, gian hàng đã `approved` và chủ shop không bị khóa (`u.status = 1`).",
+          "tourOrder": 4
+        },
+        {
+          "title": "Sản phẩm theo xưởng và vật liệu",
+          "lineRange": [25, 27],
+          "explanation": "Hàm `vendor_products()` trả về toàn bộ sản phẩm chưa xóa mềm thuộc một xưởng cụ thể (bao gồm cả trạng thái chờ duyệt hoặc ẩn) để người bán tự quản lý. Trong khi đó `all_vendor_materials()` lấy các vật liệu đang hoạt động của những xưởng đã duyệt để dùng trong biểu mẫu quản trị.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Lọc, tìm kiếm và phân trang Admin",
+          "lineRange": [29, 71],
+          "explanation": "Hàm `admin_products_paginated()` dựng mệnh đề `WHERE` động theo từ khóa (hỗ trợ khớp chính xác theo ID nếu là số, hoặc tìm theo tên SP/shop/danh mục/vật liệu bằng `LIKE ESCAPE '!'`), trạng thái (`pending`/`active`/`hidden`/`trash`), xưởng in, danh mục và kiểu sắp xếp. Khi không ở thùng rác, mặc định ưu tiên đưa sản phẩm `pending` lên đầu để Admin duyệt nhanh.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Thùng rác, bộ lọc và sản phẩm chờ duyệt",
+          "lineRange": [73, 92],
+          "explanation": "Gồm `admin_product_trash_count()` đếm số sản phẩm đang nằm trong thùng rác, `admin_product_find()` tìm một sản phẩm kèm tùy chọn lấy cả bản ghi đã xóa mềm, cùng hai hàm lấy danh sách shop và danh mục thực sự có sản phẩm để đổ vào dropdown lọc. Ngoài ra `admin_pending_products_preview()` lấy nhanh một số sản phẩm chờ duyệt mới nhất cho dashboard.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Chi tiết sản phẩm và thống kê liên quan",
+          "lineRange": [94, 115],
+          "explanation": "Hàm `admin_product_detail()` trả về hồ sơ đầy đủ của một sản phẩm bất kỳ (kể cả trong thùng rác) cùng thông tin trạng thái của xưởng, danh mục và đơn giá vật liệu. Ba truy vấn con đếm số dòng chi tiết đơn hàng, số đơn hàng duy nhất và số đánh giá giúp Admin đánh giá mức độ ảnh hưởng trước khi xóa hoặc ẩn.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "app/repositories/orders.php": {
+      "overview": "Tầng repository đóng gói các truy vấn đọc đơn hàng cho khách mua, người bán và quản trị viên ở Bước 4. Tệp này tách biệt logic ghép bảng `orders`, `users`, `vendors` và `order_items`, giúp các trang lịch sử đơn, kênh xưởng in và API quản trị React dùng chung bộ lọc chuẩn hóa.",
+      "sections": [
+        {
+          "title": "Đơn hàng khách, xưởng và chi tiết món",
+          "lineRange": [1, 10],
+          "explanation": "Cung cấp `customer_orders()` và `customer_orders_paginated()` lấy danh sách đơn theo `user_id` kèm tên xưởng in, `vendor_orders()` lấy đơn thuộc một xưởng kèm tên khách mua, và `order_items()` đọc các dòng sản phẩm trong một đơn (dùng `LEFT JOIN products` để vẫn giữ dòng đơn in 3D từ báo giá riêng).",
+          "tourOrder": 4
+        },
+        {
+          "title": "Lọc đa tiêu chí đơn hàng Admin",
+          "lineRange": [12, 52],
+          "explanation": "Hàm `admin_orders_paginated()` hỗ trợ lọc đồng thời theo từ khóa (tìm ID đơn nếu nhập số, mã đơn, tên/số điện thoại người nhận, tên tài khoản hoặc tên shop), trạng thái đơn hàng, phương thức thanh toán (`cod`/`banking`/`wallet`), xưởng in và khoảng ngày `from`/`to` mở rộng tới `23:59:59.999999`. Kết quả được phân trang thống nhất qua `admin_paginate()`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Đơn hàng bảng điều khiển và bộ lọc shop",
+          "lineRange": [54, 67],
+          "explanation": "Hàm `admin_dashboard_orders()` trả về 5 đơn hàng mới nhất mỗi trang cho khu vực tổng quan nhanh của bảng điều khiển. Hàm `admin_order_filter_shops()` truy vấn danh sách các xưởng đã từng phát sinh đơn hàng để hiển thị trong bộ lọc quản trị.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Chi tiết đơn, đơn gần đây và đếm trạng thái",
+          "lineRange": [69, 80],
+          "explanation": "Hàm `admin_order_find()` lấy đầy đủ thông tin một đơn hàng kèm email khách hàng và `vendor_user_id` của chủ xưởng. Hai hàm cuối `admin_recent_orders()` và `admin_order_status_counts()` cung cấp dữ liệu tóm tắt cho widget đơn gần đây và đếm phân bố trạng thái toàn sàn.",
+          "tourOrder": 4
+        }
+      ]
+    }
+  }
+}

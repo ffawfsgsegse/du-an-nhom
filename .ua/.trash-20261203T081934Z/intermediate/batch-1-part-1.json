@@ -1,0 +1,913 @@
+{
+  "nodes": [
+    {
+      "id": "file:react-admin/src/App.tsx",
+      "type": "file",
+      "name": "App.tsx",
+      "filePath": "react-admin/src/App.tsx",
+      "summary": "Định nghĩa bộ định tuyến gốc của ứng dụng quản trị React, phân nhánh tuyến đường giữa chế độ dữ liệu MySQL trực tiếp và chế độ dữ liệu mẫu cùng lazy-loading các trang con.",
+      "tags": [
+        "entry-point",
+        "routing",
+        "lazy-loading",
+        "quan-tri"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Sử dụng React.lazy kết hợp Suspense để tách mã nguồn theo từng trang quản trị."
+    },
+    {
+      "id": "function:react-admin/src/App.tsx:App",
+      "type": "function",
+      "name": "App",
+      "filePath": "react-admin/src/App.tsx",
+      "lineRange": [
+        22,
+        44
+      ],
+      "summary": "Khởi tạo cấu trúc Routes bọc trong AdminLayout và Suspense, tự động chuyển hướng trang chủ và sinh động các route bảng quản trị trực tiếp.",
+      "tags": [
+        "component",
+        "routing",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/components/layout/AdminLayout.tsx",
+      "type": "file",
+      "name": "AdminLayout.tsx",
+      "filePath": "react-admin/src/components/layout/AdminLayout.tsx",
+      "summary": "Cung cấp khung bố cục chính cho khu vực quản trị gồm thanh bên điều hướng, thanh tiêu đề, thông báo trực tiếp, chuyển đổi giao diện sáng/tối và phím tắt tìm kiếm.",
+      "tags": [
+        "component",
+        "layout",
+        "navigation",
+        "accessibility"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Tích hợp lắng nghe sự kiện onInvalidCapture/onInputCapture ở cấp shell để Việt hóa thông báo kiểm tra biểu mẫu."
+    },
+    {
+      "id": "function:react-admin/src/components/layout/AdminLayout.tsx:Sidebar",
+      "type": "function",
+      "name": "Sidebar",
+      "filePath": "react-admin/src/components/layout/AdminLayout.tsx",
+      "lineRange": [
+        14,
+        38
+      ],
+      "summary": "Hiển thị thanh điều hướng bên trái theo từng nhóm chức năng, chuyển đổi danh sách mục giữa chế độ dữ liệu mẫu và MySQL trực tiếp.",
+      "tags": [
+        "component",
+        "navigation",
+        "sidebar"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/layout/AdminLayout.tsx:Header",
+      "type": "function",
+      "name": "Header",
+      "filePath": "react-admin/src/components/layout/AdminLayout.tsx",
+      "lineRange": [
+        44,
+        104
+      ],
+      "summary": "Quản lý thanh tiêu đề trên cùng bao gồm breadcrumb, nút mở tìm kiếm toàn cục, chuyển đổi chủ đề, popover thông báo và menu tài khoản quản trị.",
+      "tags": [
+        "component",
+        "header",
+        "event-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:react-admin/src/components/layout/AdminLayout.tsx:LiveAlerts",
+      "type": "function",
+      "name": "LiveAlerts",
+      "filePath": "react-admin/src/components/layout/AdminLayout.tsx",
+      "lineRange": [
+        105,
+        118
+      ],
+      "summary": "Tải và hiển thị số lượng yêu cầu đang chờ duyệt từ API trực tiếp như gian hàng, sản phẩm, chi trả và rút ví.",
+      "tags": [
+        "component",
+        "thong-bao",
+        "live-data"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/layout/AdminLayout.tsx:AdminLayout",
+      "type": "function",
+      "name": "AdminLayout",
+      "filePath": "react-admin/src/components/layout/AdminLayout.tsx",
+      "lineRange": [
+        119,
+        176
+      ],
+      "summary": "Điều phối trạng thái drawer di động, hộp thoại tìm kiếm Cmd/Ctrl+K, chủ đề sáng/tối theo hệ thống và vùng nội dung Outlet.",
+      "tags": [
+        "component",
+        "layout",
+        "theme"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:react-admin/src/components/layout/SearchDialog.tsx",
+      "type": "file",
+      "name": "SearchDialog.tsx",
+      "filePath": "react-admin/src/components/layout/SearchDialog.tsx",
+      "summary": "Cung cấp hộp thoại tìm kiếm nhanh trong không gian làm việc, hỗ trợ điều hướng trang và tra cứu sản phẩm, đơn hàng, khách hàng.",
+      "tags": [
+        "component",
+        "tim-kiem",
+        "dialog"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/layout/SearchDialog.tsx:SearchDialog",
+      "type": "function",
+      "name": "SearchDialog",
+      "filePath": "react-admin/src/components/layout/SearchDialog.tsx",
+      "lineRange": [
+        11,
+        44
+      ],
+      "summary": "Lọc danh sách trang và dữ liệu phù hợp với từ khóa nhập vào, đồng thời hỗ trợ di chuyển bằng phím mũi tên hoặc Enter.",
+      "tags": [
+        "component",
+        "tim-kiem",
+        "keyboard-navigation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/components/products/ProductThumb.tsx",
+      "type": "file",
+      "name": "ProductThumb.tsx",
+      "filePath": "react-admin/src/components/products/ProductThumb.tsx",
+      "summary": "Hiển thị ảnh thu nhỏ sản phẩm với cơ chế tải lười và tự động fallback sang biểu tượng gói hàng khi ảnh lỗi hoặc trống.",
+      "tags": [
+        "component",
+        "san-pham",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/components/products/ProductThumb.tsx:ProductThumb",
+      "type": "function",
+      "name": "ProductThumb",
+      "filePath": "react-admin/src/components/products/ProductThumb.tsx",
+      "lineRange": [
+        5,
+        10
+      ],
+      "summary": "Render ảnh đại diện sản phẩm chuẩn hóa đường dẫn qua demoImageUrl và xử lý sự kiện onError để hiển thị icon thay thế.",
+      "tags": [
+        "component",
+        "san-pham",
+        "image"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/hooks/useLiveResource.ts",
+      "type": "file",
+      "name": "useLiveResource.ts",
+      "filePath": "react-admin/src/hooks/useLiveResource.ts",
+      "summary": "Cung cấp React hook tổng quát để tải dữ liệu bất đồng bộ từ API quản trị PHP với hỗ trợ hủy request và làm mới không nhấp nháy.",
+      "tags": [
+        "hook",
+        "data-fetching",
+        "live-data"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Sử dụng AbortController trong useEffect và giữ trạng thái URL khớp trước đó để phân biệt loading lần đầu với refreshing."
+    },
+    {
+      "id": "function:react-admin/src/hooks/useLiveResource.ts:useLiveResource",
+      "type": "function",
+      "name": "useLiveResource",
+      "filePath": "react-admin/src/hooks/useLiveResource.ts",
+      "lineRange": [
+        6,
+        28
+      ],
+      "summary": "Thực hiện gọi liveRead theo URL truyền vào, quản lý trạng thái data, error, loading, refreshing và hàm reload.",
+      "tags": [
+        "hook",
+        "data-fetching",
+        "abort-controller"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/lib/api.ts",
+      "type": "file",
+      "name": "api.ts",
+      "filePath": "react-admin/src/lib/api.ts",
+      "summary": "Khởi tạo và export instance Axios dùng chung với baseURL cấu hình qua biến môi trường, timeout 10 giây và header JSON.",
+      "tags": [
+        "api-client",
+        "http",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:react-admin/src/lib/liveAdmin.ts",
+      "type": "file",
+      "name": "liveAdmin.ts",
+      "filePath": "react-admin/src/lib/liveAdmin.ts",
+      "summary": "Cung cấp các kiểu dữ liệu, hàm định dạng tiền VND/ngày tháng và tầng giao tiếp HTTP đọc/ghi kèm CSRF token với backend PHP.",
+      "tags": [
+        "api-client",
+        "utility",
+        "formatting",
+        "live-data"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/liveAdmin.ts:dong",
+      "type": "function",
+      "name": "dong",
+      "filePath": "react-admin/src/lib/liveAdmin.ts",
+      "lineRange": [
+        11,
+        11
+      ],
+      "summary": "Định dạng giá trị số thành chuỗi tiền tệ VND theo chuẩn locale vi-VN.",
+      "tags": [
+        "utility",
+        "formatting",
+        "currency"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/liveAdmin.ts:liveDate",
+      "type": "function",
+      "name": "liveDate",
+      "filePath": "react-admin/src/lib/liveAdmin.ts",
+      "lineRange": [
+        12,
+        15
+      ],
+      "summary": "Chuyển đổi chuỗi ngày chuẩn ISO YYYY-MM-DD từ cơ sở dữ liệu sang định dạng DD/MM/YYYY.",
+      "tags": [
+        "utility",
+        "formatting",
+        "date"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/liveAdmin.ts:liveUrl",
+      "type": "function",
+      "name": "liveUrl",
+      "filePath": "react-admin/src/lib/liveAdmin.ts",
+      "lineRange": [
+        17,
+        22
+      ],
+      "summary": "Xây dựng URL gọi API quản trị PHP dựa trên phpHost.apiUrl và gắn các tham số truy vấn khác rỗng.",
+      "tags": [
+        "utility",
+        "api-client",
+        "url"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/liveAdmin.ts:liveRead",
+      "type": "function",
+      "name": "liveRead",
+      "filePath": "react-admin/src/lib/liveAdmin.ts",
+      "lineRange": [
+        24,
+        26
+      ],
+      "summary": "Gửi yêu cầu GET qua instance api kèm AbortSignal và trả về dữ liệu kiểu generic T.",
+      "tags": [
+        "api-client",
+        "data-fetching"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/liveAdmin.ts:liveWrite",
+      "type": "function",
+      "name": "liveWrite",
+      "filePath": "react-admin/src/lib/liveAdmin.ts",
+      "lineRange": [
+        28,
+        34
+      ],
+      "summary": "Đính kèm CSRF token và tên action vào FormData rồi gửi POST lên endpoint quản trị PHP, trả về thông báo kết quả.",
+      "tags": [
+        "api-client",
+        "mutation",
+        "csrf"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:react-admin/src/lib/liveAdmin.ts:liveError",
+      "type": "function",
+      "name": "liveError",
+      "filePath": "react-admin/src/lib/liveAdmin.ts",
+      "lineRange": [
+        36,
+        39
+      ],
+      "summary": "Trích xuất thông báo lỗi tiếng Việt thân thiện từ lỗi Axios hoặc Error thông thường.",
+      "tags": [
+        "utility",
+        "error-handling"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:react-admin/src/App.tsx",
+      "target": "function:react-admin/src/App.tsx:App",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/App.tsx",
+      "target": "function:react-admin/src/App.tsx:App",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/App.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/App.tsx",
+      "target": "file:react-admin/src/components/layout/AdminLayout.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/App.tsx",
+      "target": "file:react-admin/src/lib/liveTables.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/App.tsx",
+      "target": "file:react-admin/src/lib/phpHost.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/App.tsx",
+      "target": "file:react-admin/src/pages/Dashboard.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/App.tsx",
+      "target": "file:react-admin/src/pages/LiveTable.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:react-admin/src/App.tsx:App",
+      "target": "function:react-admin/src/components/layout/AdminLayout.tsx:AdminLayout",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/App.tsx:App",
+      "target": "function:react-admin/src/pages/Dashboard.tsx:Dashboard",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/App.tsx:App",
+      "target": "function:react-admin/src/components/common/ui.tsx:Empty",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/App.tsx:App",
+      "target": "function:react-admin/src/pages/LiveTable.tsx:LiveTable",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/layout/AdminLayout.tsx",
+      "target": "function:react-admin/src/components/layout/AdminLayout.tsx:Sidebar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/layout/AdminLayout.tsx",
+      "target": "function:react-admin/src/components/layout/AdminLayout.tsx:Header",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/layout/AdminLayout.tsx",
+      "target": "function:react-admin/src/components/layout/AdminLayout.tsx:LiveAlerts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/layout/AdminLayout.tsx",
+      "target": "function:react-admin/src/components/layout/AdminLayout.tsx:AdminLayout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/layout/AdminLayout.tsx",
+      "target": "function:react-admin/src/components/layout/AdminLayout.tsx:AdminLayout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/layout/AdminLayout.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/layout/AdminLayout.tsx",
+      "target": "file:react-admin/src/components/layout/SearchDialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/layout/AdminLayout.tsx",
+      "target": "file:react-admin/src/hooks/useLiveResource.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/layout/AdminLayout.tsx",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/layout/AdminLayout.tsx",
+      "target": "file:react-admin/src/lib/liveAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/layout/AdminLayout.tsx",
+      "target": "file:react-admin/src/lib/navigation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/layout/AdminLayout.tsx",
+      "target": "file:react-admin/src/lib/phpHost.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/layout/AdminLayout.tsx",
+      "target": "file:react-admin/src/lib/validation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/layout/AdminLayout.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/layout/AdminLayout.tsx",
+      "target": "file:react-admin/src/hooks/useLiveResource.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:react-admin/src/components/layout/AdminLayout.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:react-admin/src/components/layout/AdminLayout.tsx:Sidebar",
+      "target": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/layout/AdminLayout.tsx:Sidebar",
+      "target": "function:react-admin/src/lib/format.ts:number",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/layout/AdminLayout.tsx:Header",
+      "target": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/layout/AdminLayout.tsx:Header",
+      "target": "function:react-admin/src/lib/format.ts:number",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/layout/AdminLayout.tsx:Header",
+      "target": "function:react-admin/src/lib/format.ts:initials",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/layout/AdminLayout.tsx:Header",
+      "target": "function:react-admin/src/components/layout/AdminLayout.tsx:LiveAlerts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/layout/AdminLayout.tsx:LiveAlerts",
+      "target": "function:react-admin/src/hooks/useLiveResource.ts:useLiveResource",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/layout/AdminLayout.tsx:LiveAlerts",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveUrl",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/layout/AdminLayout.tsx:LiveAlerts",
+      "target": "function:react-admin/src/lib/format.ts:number",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/layout/AdminLayout.tsx:AdminLayout",
+      "target": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/layout/AdminLayout.tsx:AdminLayout",
+      "target": "function:react-admin/src/components/layout/AdminLayout.tsx:Sidebar",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/layout/AdminLayout.tsx:AdminLayout",
+      "target": "function:react-admin/src/components/layout/AdminLayout.tsx:Header",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/layout/AdminLayout.tsx:AdminLayout",
+      "target": "function:react-admin/src/components/layout/SearchDialog.tsx:SearchDialog",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/layout/AdminLayout.tsx:AdminLayout",
+      "target": "function:react-admin/src/components/common/ui.tsx:Modal",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/layout/AdminLayout.tsx:AdminLayout",
+      "target": "function:react-admin/src/components/common/ui.tsx:Toasts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/layout/AdminLayout.tsx:AdminLayout",
+      "target": "function:react-admin/src/lib/validation.ts:localizeValidation",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/layout/AdminLayout.tsx:AdminLayout",
+      "target": "function:react-admin/src/lib/validation.ts:clearValidation",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/layout/SearchDialog.tsx",
+      "target": "function:react-admin/src/components/layout/SearchDialog.tsx:SearchDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/layout/SearchDialog.tsx",
+      "target": "function:react-admin/src/components/layout/SearchDialog.tsx:SearchDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/layout/SearchDialog.tsx",
+      "target": "file:react-admin/src/components/common/ui.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/layout/SearchDialog.tsx",
+      "target": "file:react-admin/src/data/mock.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/layout/SearchDialog.tsx",
+      "target": "file:react-admin/src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/layout/SearchDialog.tsx",
+      "target": "file:react-admin/src/lib/navigation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/layout/SearchDialog.tsx",
+      "target": "file:react-admin/src/lib/phpHost.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/layout/SearchDialog.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/components/layout/SearchDialog.tsx",
+      "target": "file:react-admin/src/store/useAdmin.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:react-admin/src/components/layout/SearchDialog.tsx:SearchDialog",
+      "target": "function:react-admin/src/store/useAdmin.ts:useAdmin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/layout/SearchDialog.tsx:SearchDialog",
+      "target": "function:react-admin/src/lib/format.ts:matchText",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/layout/SearchDialog.tsx:SearchDialog",
+      "target": "function:react-admin/src/components/common/ui.tsx:Modal",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/components/layout/SearchDialog.tsx:SearchDialog",
+      "target": "function:react-admin/src/components/common/ui.tsx:Empty",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/products/ProductThumb.tsx",
+      "target": "function:react-admin/src/components/products/ProductThumb.tsx:ProductThumb",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/components/products/ProductThumb.tsx",
+      "target": "function:react-admin/src/components/products/ProductThumb.tsx:ProductThumb",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/components/products/ProductThumb.tsx",
+      "target": "file:react-admin/src/lib/phpHost.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:react-admin/src/components/products/ProductThumb.tsx:ProductThumb",
+      "target": "function:react-admin/src/lib/phpHost.ts:demoImageUrl",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/hooks/useLiveResource.ts",
+      "target": "function:react-admin/src/hooks/useLiveResource.ts:useLiveResource",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/hooks/useLiveResource.ts",
+      "target": "function:react-admin/src/hooks/useLiveResource.ts:useLiveResource",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/hooks/useLiveResource.ts",
+      "target": "file:react-admin/src/lib/liveAdmin.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:react-admin/src/hooks/useLiveResource.ts:useLiveResource",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveRead",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:react-admin/src/hooks/useLiveResource.ts:useLiveResource",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveError",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/liveAdmin.ts",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:dong",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/liveAdmin.ts",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveDate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/liveAdmin.ts",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveUrl",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/liveAdmin.ts",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveRead",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/liveAdmin.ts",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveWrite",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/liveAdmin.ts",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:react-admin/src/lib/liveAdmin.ts",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:dong",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/liveAdmin.ts",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveDate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/liveAdmin.ts",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveUrl",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/liveAdmin.ts",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveRead",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/liveAdmin.ts",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveWrite",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/liveAdmin.ts",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:react-admin/src/lib/liveAdmin.ts",
+      "target": "file:react-admin/src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:react-admin/src/lib/liveAdmin.ts",
+      "target": "file:react-admin/src/lib/phpHost.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:react-admin/src/lib/liveAdmin.ts:liveWrite",
+      "target": "function:react-admin/src/lib/liveAdmin.ts:liveUrl",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}
