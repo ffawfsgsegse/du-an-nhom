@@ -3,11 +3,8 @@
 /.env
 *.log
 .DS_Store
-HEAD
-=======
 
 # API key rieng cho chatbot (khong commit)
 /app/chatbot/config.local.php
 
 /node_modules/
->>>>>>> origin/Chi-Bao

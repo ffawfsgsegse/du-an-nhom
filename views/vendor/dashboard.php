@@ -7,33 +7,21 @@
 <?php else:
  require_once __DIR__.'/../../app/repositories/vendor_insights.php';
  $approved = $v['status'] === 'approved';
- $insights = $approved ? vendor_dashboard_insights((int)$v['id']) : null;
+ $revenuePeriods = [
+  'day' => ['label'=>'Ngày','title'=>'Doanh thu theo ngày','range'=>'7 ngày gần nhất'],
+  'week' => ['label'=>'Tuần','title'=>'Doanh thu theo tuần','range'=>'8 tuần gần nhất'],
+  'month' => ['label'=>'Tháng','title'=>'Doanh thu theo tháng','range'=>'6 tháng gần nhất'],
+  'quarter' => ['label'=>'Quý','title'=>'Doanh thu theo quý','range'=>'4 quý gần nhất'],
+  'year' => ['label'=>'Năm','title'=>'Doanh thu theo năm','range'=>'5 năm gần nhất'],
+ ];
+ $requestedPeriod = is_string($_GET['revenue_period'] ?? null) ? $_GET['revenue_period'] : 'month';
+ $revenuePeriod = isset($revenuePeriods[$requestedPeriod]) ? $requestedPeriod : 'month';
+ $insights = $approved ? vendor_dashboard_insights((int)$v['id'], $revenuePeriod) : null;
  $pstat = $insights['products'] ?? [];
  $ostat = $insights['orders'] ?? [];
- HEAD
- $revenuePeriod = (string)($_GET['revenue_period'] ?? 'month');
- if (!in_array($revenuePeriod, ['day','week','month','quarter','year'], true)) $revenuePeriod = 'month';
- $revenueDate = (string)($_GET['revenue_date'] ?? date('Y-m-d'));
- if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $revenueDate)) $revenueDate = date('Y-m-d');
- $revenueDateObject = new DateTimeImmutable($revenueDate);
- $categoryOptions = $approved ? vendor_revenue_categories((int)$v['id']) : [];
- $categoryId = (int)($_GET['category_id'] ?? 0);
- $validCategoryIds = array_map(fn($category) => (int)$category['id'], $categoryOptions);
- if ($categoryId > 0 && !in_array($categoryId, $validCategoryIds, true)) $categoryId = 0;
- $selectedCategoryName = 'Tất cả danh mục';
- foreach ($categoryOptions as $category) {
-  if ($categoryId === (int)$category['id']) {
-   $selectedCategoryName = (string)$category['name'];
-   break;
-  }
- }
- $revenueSeries = $approved ? vendor_revenue_series((int)$v['id'], $revenuePeriod, $categoryId, $revenueDate) : [];
- $revenueTotals = $approved ? vendor_revenue_period_totals((int)$v['id'], $categoryId) : ['day'=>0,'week'=>0,'month'=>0,'quarter'=>0,'year'=>0];
- $maxRevenue = max([1, ...array_column($revenueSeries, 'total')]);
-=======
- $months = $insights['months'] ?? [];
- $maxRevenue = max([1, ...array_column($months, 'total')]);
->>>>>>> origin/Chi-Bao
+ $revenuePoints = $insights['revenue_chart']['points'] ?? [];
+ $revenueTotal = $insights['revenue_chart']['total'] ?? 0;
+ $maxRevenue = max([1, ...array_column($revenuePoints, 'total')]);
 ?>
 <section class="container section page-top seller-portal">
  <div class="dash-layout">
@@ -46,68 +34,6 @@
    <?php if (!$approved): ?>
     <div class="notice notice-info">Gian hàng đang chờ duyệt hoặc chưa được phê duyệt. Các chức năng bán hàng sẽ mở sau khi Admin xác nhận.</div>
    <?php else: ?>
- HEAD
-    <div class="seller-live-bar"><span></span><b>Trực tiếp</b><small>Hôm nay · <?=date('d/m/Y')?></small><em>Cập nhật lúc <?=date('H:i:s')?></em></div>
-     <section class="panel seller-owner-stats">
-      <div class="seller-panel-title">
-       <div>
-        <div class="eyebrow" style="margin:0 0 6px">THỐNG KÊ CHỦ SHOP</div>
-        <h2>Hiệu quả kinh doanh của <?=h($v['shop_name'])?></h2>
-       </div>
-       <span class="seller-status-pill is-active">Đã duyệt</span>
-      </div>
-      <div class="seller-owner-info">
-       <div><span>Chủ gian hàng</span><strong><?=h(user()['full_name'])?></strong></div>
-       <div><span>Ngày mở shop</span><strong><?=date('d/m/Y', strtotime($v['created_at']))?></strong></div>
-       <div><span>Đơn đã hủy</span><strong><?= (int)($ostat['cancelled_count']??0) ?></strong></div>
-       <div><span>Doanh thu hoàn tất</span><strong><?=money($ostat['revenue_total']??0)?></strong></div>
-      </div>
-     </section>
-   <div class="seller-metric-grid" aria-label="Thống kê gian hàng">
-    <div class="seller-metric"><div class="seller-metric-icon">▱</div><span>Doanh thu tháng này</span><strong><?=money($revenueTotals['month']??0)?></strong><small>Giá trị đơn hoàn tất theo danh mục</small></div>
-    <div class="seller-metric"><div class="seller-metric-icon">▤</div><span>Đơn hàng hoàn tất</span><strong><?= (int)($ostat['completed_count']??0) ?></strong><small><?= (int)($ostat['pending_count']??0) ?> đơn chờ xác nhận</small></div>
-    <div class="seller-metric"><div class="seller-metric-icon">⬡</div><span>Sản phẩm đang bán</span><strong><?= (int)($pstat['active_count']??0) ?></strong><small><?= (int)($pstat['pending_count']??0) ?> sản phẩm chờ duyệt</small></div>
-    <div class="seller-metric seller-metric-alert"><div class="seller-metric-icon">♙</div><span>Cảnh báo tồn kho</span><strong><?= (int)($pstat['low_count']??0) + (int)($pstat['out_count']??0) ?></strong><small>Hết hàng hoặc còn ≤ 5 sản phẩm</small></div>
-   </div>
-   <div class="seller-shortcuts"><a class="btn btn-outline" href="<?=h(url('vendor_products'))?>">Quản lý tồn kho</a><a class="btn btn-outline" href="<?=h(url('vendor_orders'))?>">Xử lý đơn hàng</a><a class="btn btn-outline" href="<?=h(url('vendor_payouts'))?>">Doanh thu &amp; rút tiền</a></div>
-   <div class="seller-dashboard-columns">
-    <section class="panel seller-panel">
-     <div class="seller-panel-title">
-      <div><h2>Doanh thu theo thời gian</h2><p>Đơn đã hoàn tất · tính theo thời điểm hoàn tất</p></div>
-      <form class="seller-revenue-category" method="get" action="<?=h(url('vendor_dashboard'))?>">
-       <input type="hidden" name="page" value="vendor_dashboard">
-       <input type="hidden" name="revenue_period" value="<?=h($revenuePeriod)?>">
-       <input type="hidden" name="revenue_date" value="<?=h($revenueDate)?>">
-       <label>
-        <span class="seller-visually-hidden">Danh mục doanh thu</span>
-        <select name="category_id" onchange="this.form.submit()">
-         <option value="0">Tất cả danh mục</option>
-         <?php foreach ($categoryOptions as $category): ?>
-          <option value="<?=$category['id']?>" <?=$categoryId==(int)$category['id']?'selected':''?>><?=h($category['name'])?></option>
-         <?php endforeach; ?>
-        </select>
-       </label>
-      </form>
-     </div>
-     <div class="seller-revenue-toolbar">
-      <nav class="seller-revenue-tabs" aria-label="Khoảng thời gian doanh thu">
-       <?php foreach (['day'=>'Ngày','week'=>'Tuần','month'=>'Tháng','quarter'=>'Quý','year'=>'Năm'] as $key=>$label): ?>
-        <a class="<?=$revenuePeriod=== $key?'active':''?>" <?=$revenuePeriod=== $key?'aria-current="page"':''?> href="<?=h(url('vendor_dashboard',['revenue_period'=>$key,'category_id'=>$categoryId,'revenue_date'=>$revenueDate]))?>"><?=h($label)?></a>
-       <?php endforeach; ?>
-      </nav>
-      <form class="seller-revenue-date" method="get" action="<?=h(url('vendor_dashboard'))?>">
-       <input type="hidden" name="page" value="vendor_dashboard">
-       <input type="hidden" name="revenue_period" value="<?=h($revenuePeriod)?>">
-       <input type="hidden" name="category_id" value="<?=$categoryId?>">
-       <a href="<?=h(url('vendor_dashboard',['revenue_period'=>$revenuePeriod,'category_id'=>$categoryId,'revenue_date'=>$revenueDateObject->modify('-1 day')->format('Y-m-d')]))?>" aria-label="Ngày trước">‹</a>
-       <input type="date" name="revenue_date" value="<?=h($revenueDate)?>" onchange="this.form.submit()">
-       <a href="<?=h(url('vendor_dashboard',['revenue_period'=>$revenuePeriod,'category_id'=>$categoryId,'revenue_date'=>$revenueDateObject->modify('+1 day')->format('Y-m-d')]))?>" aria-label="Ngày sau">›</a>
-       <a class="seller-revenue-today" href="<?=h(url('vendor_dashboard',['revenue_period'=>$revenuePeriod,'category_id'=>$categoryId,'revenue_date'=>date('Y-m-d')]))?>">Hôm nay</a>
-      </form>
-     </div>
-     <div class="seller-bar-chart" role="img" aria-label="Biểu đồ doanh thu theo <?=h(['day'=>'ngày','week'=>'tuần','month'=>'tháng','quarter'=>'quý','year'=>'năm'][$revenuePeriod])?>">
-      <?php foreach ($revenueSeries as $m): $percent = $maxRevenue > 0 ? (float)$m['total'] / $maxRevenue * 100 : 0; ?>
-=======
    <div class="seller-metric-grid" aria-label="Thống kê gian hàng">
     <div class="seller-metric"><span>Doanh thu tháng này</span><strong><?=money($ostat['revenue_month']??0)?></strong><small>Giá trị đơn hoàn tất, gồm phí giao</small></div>
     <div class="seller-metric"><span>Tổng đơn hàng</span><strong><?= (int)($ostat['total']??0) ?></strong><small><?= (int)($ostat['pending_count']??0) ?> đơn chờ xác nhận</small></div>
@@ -116,14 +42,16 @@
    </div>
    <div class="seller-shortcuts"><a class="btn btn-outline" href="<?=h(url('vendor_products'))?>">Quản lý tồn kho</a><a class="btn btn-outline" href="<?=h(url('vendor_orders'))?>">Xử lý đơn hàng</a><a class="btn btn-outline" href="<?=h(url('vendor_payouts'))?>">Doanh thu &amp; rút tiền</a></div>
    <div class="seller-dashboard-columns">
-    <section class="panel seller-panel"><div class="seller-panel-title"><div><h2>Doanh thu 6 tháng</h2><p>Đơn đã hoàn tất · tính theo thời điểm hoàn tất</p></div><b><?=money($ostat['revenue_total']??0)?></b></div>
-     <div class="seller-bar-chart" role="img" aria-label="Biểu đồ doanh thu 6 tháng gần nhất">
-      <?php foreach ($months as $m): $percent = $maxRevenue > 0 ? (float)$m['total'] / $maxRevenue * 100 : 0; ?>
->>>>>>> origin/Chi-Bao
-       <div class="seller-bar-group" title="<?=h($m['key'].': '.money($m['total']))?>"><span class="seller-bar-value"><?=h(money($m['total']))?></span><div class="seller-bar-track"><div class="seller-bar-fill" style="height:<?=max(0,min(100,$percent))?>%"></div></div><span class="seller-bar-label"><?=h($m['label'])?></span></div>
+    <section class="panel seller-panel"><div class="seller-panel-title"><div><h2><?=h($revenuePeriods[$revenuePeriod]['title'])?></h2><p><?=h($revenuePeriods[$revenuePeriod]['range'])?> · đơn đã hoàn tất</p></div><b><?=money($revenueTotal)?></b></div>
+     <nav class="seller-period-switch" aria-label="Chọn kỳ thống kê doanh thu">
+      <?php foreach ($revenuePeriods as $key=>$option): ?><a href="<?=h(url('vendor_dashboard',['revenue_period'=>$key]))?>" class="<?=$revenuePeriod===$key?'is-active':''?>" <?=$revenuePeriod===$key?'aria-current="true"':''?>><?=h($option['label'])?></a><?php endforeach; ?>
+     </nav>
+     <div class="seller-bar-chart" role="img" aria-label="<?=h($revenuePeriods[$revenuePeriod]['title'].' - '.$revenuePeriods[$revenuePeriod]['range'])?>">
+      <?php foreach ($revenuePoints as $point): $percent = $maxRevenue > 0 ? (float)$point['total'] / $maxRevenue * 100 : 0; ?>
+       <div class="seller-bar-group" title="<?=h($point['range'].': '.money($point['total']))?>"><span class="seller-bar-value"><?=h(money($point['total']))?></span><div class="seller-bar-track"><div class="seller-bar-fill" style="height:<?=max(0,min(100,$percent))?>%"></div></div><span class="seller-bar-label"><?=h($point['label'])?></span></div>
       <?php endforeach; ?>
      </div>
-     <p class="seller-help">Dữ liệu các đơn cũ không có ngày hoàn tất sẽ dùng ngày tạo đơn.</p>
+     <p class="seller-help">Doanh thu tính theo thời điểm hoàn tất đơn; đơn cũ chưa có thời điểm hoàn tất dùng ngày tạo đơn.</p>
     </section>
     <section class="panel seller-panel"><h2>Tiến độ đơn hàng</h2>
      <div class="seller-status-list">

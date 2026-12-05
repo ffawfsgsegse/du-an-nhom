@@ -1,51 +1,15 @@
 /* Điều chỉnh cho máy tính bảng và điện thoại. */
 
 @media (max-width:1000px) {
-<<<<<<< HEAD
-  .topbar nav {
-    gap: 12px;
-  }
-  .topbar nav a {
-    font-size: 11px;
-  }
-  .nav-user {
-    display: none;
-  }
-=======
->>>>>>> origin/Chi-Bao
   .product-grid {
     grid-template-columns: repeat(3,1fr);
   }
   .hero h1 {
     font-size: 53px;
   }
-<<<<<<< HEAD
-  .shop-stat-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width:760px) {
-  .topbar {
-    height: auto;
-    min-height: 72px;
-    flex-wrap: wrap;
-    padding: 12px 20px;
-  }
-  .topbar nav {
-    order: 3;
-    overflow: auto;
-    width: 100%;
-    padding: 6px 0;
-  }
-  .nav-actions {
-    gap: 7px;
-  }
-=======
-}
-
-@media (max-width:760px) {
->>>>>>> origin/Chi-Bao
   .hero {
     grid-template-columns: 1fr;
     padding-top: 60px;
@@ -115,18 +79,6 @@
   .auth-card {
     padding: 25px;
   }
-<<<<<<< HEAD
-  .topbar .btn-sm {
-    padding: 7px;
-  }
-  .topbar .logo {
-    font-size: 17px;
-  }
-  .shop-stat-cards {
-    grid-template-columns: 1fr;
-  }
-=======
->>>>>>> origin/Chi-Bao
 }
 
 @media (max-width:760px) {
@@ -136,12 +88,6 @@
   .product-grid {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
-<<<<<<< HEAD
-  .user-pill {
-    display: none;
-  }
-=======
->>>>>>> origin/Chi-Bao
 }
 
 @media (max-width:460px) {

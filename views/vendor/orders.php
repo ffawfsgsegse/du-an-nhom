@@ -32,39 +32,14 @@
          $pay = $o['payment_method']==='banking' ? dbone('SELECT status FROM order_payments WHERE order_id=?',[$o['id']]) : null;
          $canMove = $o['payment_method']!=='banking' || ($pay && $pay['status']==='confirmed');
        ?>
- HEAD
-      <?php if ($canMove): ?>
-        <form method="post" action="<?=h(url('vendor_orders'))?>" class="seller-order-status-form" data-confirm="Cập nhật trạng thái đơn hàng này?">
-         <?php csrf_field();?>
-         <input type="hidden" name="action" value="vendor_order_status">
-         <input type="hidden" name="order_id" value="<?= (int)$o['id'] ?>">
-         <label class="seller-visually-hidden" for="status-<?= (int)$o['id'] ?>">Trạng thái đơn <?=h($o['order_code'])?></label>
-         <select id="status-<?= (int)$o['id'] ?>" name="next_status" required>
-          <option value="">Chọn trạng thái</option>
-          <?php if ($o['order_status']==='pending'): ?>
-           <option value="printing">Đang sản xuất</option>
-           <option value="cancelled">Hủy đơn</option>
-          <?php elseif ($o['order_status']==='printing'): ?>
-           <option value="shipping">Đang giao hàng</option>
-          <?php elseif ($o['order_status']==='shipping'): ?>
-           <option value="completed">Hoàn tất</option>
-          <?php endif; ?>
-         </select>
-         <button type="submit" class="btn btn-primary btn-sm">Cập nhật trạng thái</button>
-        </form>
-=======
        <?php if ($canMove): ?><form method="post" action="<?=h(url('vendor_orders'))?>" class="inline-form sf-vendor-step-form" <?= $nextMap[$o['order_status']]==='completed'?'data-confirm="Xác nhận đã giao hàng và thu COD (nếu có)?"':'' ?>><?php csrf_field();?><input type="hidden" name="action" value="vendor_order_status"><input type="hidden" name="order_id" value="<?= (int)$o['id'] ?>"><input type="hidden" name="next_status" value="<?=h($nextMap[$o['order_status']])?>"><?php if($nextMap[$o['order_status']]==='shipping'):?><input name="tracking_code" maxlength="80" placeholder="Mã vận đơn (tùy chọn)" class="sf-tracking-input"><?php endif;?><button type="submit" class="btn btn-primary btn-sm">Chuyển: <?=h(order_status_label($nextMap[$o['order_status']]))?></button></form>
->>>>>>> origin/Chi-Bao
        <?php else: ?><span class="notice notice-info">Chờ xác nhận thanh toán QR</span><?php endif; ?>
       <?php endif; ?>
      </div>
     </article>
    <?php endforeach; ?>
    </div>
- HEAD
-=======
    <div data-order-pager></div>
->>>>>>> origin/Chi-Bao
    <p class="panel empty-state" data-orders-no-results hidden>Không tìm thấy đơn hàng khớp bộ lọc.</p>
    <?php if (!$orders): ?><div class="panel empty-state">Chưa có đơn hàng nào trong gian hàng.</div><?php endif; ?>
   </div>

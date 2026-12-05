@@ -5,8 +5,6 @@
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim();
   const number = value => { const v = Number(value); return Number.isFinite(v) ? v : 0; };
 
-<<<<<<< HEAD
-=======
   const PAGE_SIZE = 10;
   const renderPager = (host, page, total, onSelect) => {
     if (!host) return;
@@ -52,7 +50,6 @@
     host.append(nav);
   };
 
->>>>>>> origin/Chi-Bao
   const productsRoot = document.querySelector('[data-seller-products]');
   if (productsRoot) {
     const find = name => productsRoot.querySelector(`[data-product-${name}]`);
@@ -61,14 +58,10 @@
     const rows = Array.from(productsRoot.querySelectorAll('[data-seller-product-row]'));
     const counter = productsRoot.querySelector('[data-seller-count]');
     const empty = productsRoot.querySelector('[data-product-no-results]');
-<<<<<<< HEAD
-    const filter = () => {
-=======
     const pager = productsRoot.querySelector('[data-product-pager]');
     let currentPage = 1;
     const render = (resetPage = false) => {
       if (resetPage) currentPage = 1;
->>>>>>> origin/Chi-Bao
       const query = normalize(find('search')?.value);
       const status = find('status')?.value || '';
       const category = find('category')?.value || '';
@@ -76,10 +69,6 @@
       const stockFilter = find('stock')?.value || '';
       const minRaw = find('min')?.value || '';
       const maxRaw = find('max')?.value || '';
-<<<<<<< HEAD
-      let visible = 0;
-      for (const row of rows) {
-=======
       const sort = find('sort')?.value || 'newest';
       const sorted = [...rows].sort((a,b) => {
         if (sort === 'price_asc') return number(a.dataset.price) - number(b.dataset.price);
@@ -91,7 +80,6 @@
       const matched = [];
       for (const row of sorted) {
         tbody.append(row);
->>>>>>> origin/Chi-Bao
         const stock = number(row.dataset.stock), price = number(row.dataset.price);
         const isMatch = (!query || normalize(row.dataset.search).includes(query))
           && (!status || row.dataset.status === status)
@@ -102,26 +90,6 @@
             || (stockFilter === 'ok' && stock > 5))
           && (!minRaw || price >= number(minRaw))
           && (!maxRaw || price <= number(maxRaw));
-<<<<<<< HEAD
-        row.hidden = !isMatch;
-        if (isMatch) visible += 1;
-      }
-      const sort = find('sort')?.value || 'newest';
-      const sorted = [...rows].sort((a,b) => {
-        if (sort === 'price_asc') return number(a.dataset.price) - number(b.dataset.price);
-        if (sort === 'price_desc') return number(b.dataset.price) - number(a.dataset.price);
-        if (sort === 'stock_asc') return number(a.dataset.stock) - number(b.dataset.stock);
-        if (sort === 'name') return (a.dataset.name || '').localeCompare(b.dataset.name || '', 'vi');
-        return number(b.dataset.id) - number(a.dataset.id);
-      });
-      sorted.forEach(row => tbody.append(row));
-      if (counter) counter.textContent = `Hiển thị ${visible}/${rows.length} sản phẩm`;
-      if (empty) empty.hidden = visible !== 0 || rows.length === 0;
-    };
-    fields.forEach(name => {
-      const el = find(name);
-      if (el) { el.addEventListener('input', filter); el.addEventListener('change', filter); }
-=======
         row.hidden = true;
         if (isMatch) matched.push(row);
       }
@@ -136,20 +104,13 @@
     fields.forEach(name => {
       const el = find(name);
       if (el) { el.addEventListener('input', () => render(true)); el.addEventListener('change', () => render(true)); }
->>>>>>> origin/Chi-Bao
     });
     const reset = productsRoot.querySelector('[data-product-reset]');
     if (reset) reset.addEventListener('click', () => {
       fields.forEach(name => { const el = find(name); if (el) el.value = name === 'sort' ? 'newest' : ''; });
-<<<<<<< HEAD
-      filter();
-    });
-    filter();
-=======
       render(true);
     });
     render();
->>>>>>> origin/Chi-Bao
   }
 
   const ordersRoot = document.querySelector('[data-seller-orders]');
@@ -160,20 +121,6 @@
     const rows = Array.from(ordersRoot.querySelectorAll('[data-seller-order]'));
     const counter = ordersRoot.querySelector('[data-orders-count]');
     const empty = ordersRoot.querySelector('[data-orders-no-results]');
-<<<<<<< HEAD
-    const filter = () => {
-      const query = normalize(find('search')?.value);
-      const status = find('status')?.value || '';
-      const payment = find('payment')?.value || '';
-      let visible = 0;
-      for (const row of rows) {
-        const matched = (!query || normalize(row.dataset.search).includes(query))
-          && (!status || row.dataset.status === status)
-          && (!payment || row.dataset.payment === payment);
-        row.hidden = !matched;
-        if (matched) visible++;
-      }
-=======
     const pager = ordersRoot.querySelector('[data-order-pager]');
     let currentPage = 1;
     const render = (resetPage = false) => {
@@ -181,26 +128,12 @@
       const query = normalize(find('search')?.value);
       const status = find('status')?.value || '';
       const payment = find('payment')?.value || '';
->>>>>>> origin/Chi-Bao
       const sort = find('sort')?.value || 'newest';
       const sorted = [...rows].sort((a,b) => {
         if (sort === 'amount_desc') return number(b.dataset.amount) - number(a.dataset.amount);
         if (sort === 'amount_asc') return number(a.dataset.amount) - number(b.dataset.amount);
         return sort === 'oldest' ? number(a.dataset.id)-number(b.dataset.id) : number(b.dataset.id)-number(a.dataset.id);
       });
-<<<<<<< HEAD
-      sorted.forEach(row => list.append(row));
-      if (counter) counter.textContent = `Hiển thị ${visible}/${rows.length} đơn`;
-      if (empty) empty.hidden = visible !== 0 || rows.length === 0;
-    };
-    keys.forEach(key => { const el = find(key); if (el) { el.addEventListener('input', filter); el.addEventListener('change', filter); } });
-    const reset = ordersRoot.querySelector('[data-order-reset]');
-    if (reset) reset.addEventListener('click', () => {
-      keys.forEach(key => { const el = find(key); if (el) el.value = key === 'sort' ? 'newest' : ''; });
-      filter();
-    });
-    filter();
-=======
       const matched = [];
       for (const row of sorted) {
         list.append(row);
@@ -225,7 +158,6 @@
       render(true);
     });
     render();
->>>>>>> origin/Chi-Bao
   }
 
   document.querySelectorAll('[data-seller-cost]').forEach(box => {

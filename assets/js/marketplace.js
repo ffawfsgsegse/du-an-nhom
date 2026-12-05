@@ -1,12 +1,4 @@
 // Các xử lý giao diện được giữ trong JS riêng; kiểm tra quyền luôn thực hiện ở PHP.
- HEAD
-document.querySelectorAll('form[data-confirm]').forEach(form=>form.addEventListener('submit', e=>{
- if(!window.confirm(form.dataset.confirm))e.preventDefault();
-}));
-document.querySelectorAll('button[data-confirm]').forEach(btn=>btn.addEventListener('click', e=>{
- if(!window.confirm(btn.dataset.confirm))e.preventDefault();
-}));
-=======
 document.addEventListener('submit', e => {
  const form = e.target instanceof Element ? e.target.closest('form[data-confirm]') : null;
  if (!form || !form.dataset.confirm) return;
@@ -21,7 +13,6 @@ document.addEventListener('click', e => {
   e.stopPropagation();
  }
 });
->>>>>>> origin/Chi-Bao
 const vendorSelect=document.getElementById('vendorSelect');
 const materialSelect=document.getElementById('materialSelect');
 if(vendorSelect&&materialSelect){
@@ -36,8 +27,6 @@ if(vendorSelect&&materialSelect){
  vendorSelect.addEventListener('change',selectMaterial);selectMaterial();
 }
 
-// Category Select
-=======
 const categorySelect=document.getElementById('categorySelect');
 const newCategoryField=document.getElementById('newCategoryField');
 const newCategoryInput=document.getElementById('newCategoryInput');
@@ -64,15 +53,12 @@ if (navToggle && mainNav) {
  });
 }
 
->>>>>>> origin/Chi-Bao
 // QR DEMO: chỉ là đồng hồ giao diện; PHP kiểm tra expires_at trong database.
 document.querySelectorAll('[data-demo-countdown]').forEach(node=>{
  let sec=Math.max(0,Number(node.dataset.seconds)||0);
  const draw=()=>{node.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');};draw();
  if(sec>0){const timer=setInterval(()=>{sec--;draw();if(sec<=0){clearInterval(timer);location.reload();}},1000);}
 });
-<<<<<<< HEAD
-=======
 
 // Thư viện nhiều ảnh sản phẩm
 document.querySelectorAll('[data-product-gallery]').forEach(wrap => {
@@ -150,4 +136,3 @@ if (quoteForm) {
  filterMats();
  calcEstimate();
 }
->>>>>>> origin/Chi-Bao

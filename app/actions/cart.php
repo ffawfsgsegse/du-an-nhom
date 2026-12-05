@@ -2,10 +2,7 @@
 declare(strict_types=1);
 defined('APP_BOOTSTRAPPED')||exit;
 function cart_action(string $action): void {
-     HEAD
-=======
  need_role('client','vendor');
->>>>>>> origin/Chi-Bao
  $id=(int)($_POST['product_id']??0);
  if($action==='cart_clear'){unset($_SESSION['cart']);flash('Đã xóa giỏ hàng.');go('cart');}
  if($id<1)throw new RuntimeException('Mã sản phẩm không hợp lệ.');

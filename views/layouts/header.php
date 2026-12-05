@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-<?php defined('APP_BOOTSTRAPPED')||exit; ?>
-=======
 <?php 
 defined('APP_BOOTSTRAPPED')||exit; 
 
@@ -33,27 +30,10 @@ if ($authUser) {
     $userInitials = $char($first) . $char($last);
 }
 ?>
->>>>>>> origin/Chi-Bao
 <!doctype html><html lang="vi"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3DPrintHub · Sàn sản phẩm in 3D</title>
 <meta name="description" content="3DPrintHub - marketplace sản phẩm in 3D, gian hàng và quản trị">
-<<<<<<< HEAD
-<link rel="stylesheet" href="assets/style.css?v=<?=filemtime(__DIR__.'/../../assets/style.css')?>">
-</head><body>
-<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-<header class="topbar">
- <a class="logo" href="<?=h(url('home'))?>"><span class="logo-icon">⬡</span>3D<span>PRINT</span>HUB</a>
- <nav aria-label="Điều hướng"><a href="<?=h(url('home'))?>">Trang chủ</a><a href="<?=h(url('catalog'))?>">Khám phá</a><a href="<?=h(url('apply'))?>">Bán hàng trên 3DPrintHub</a></nav>
- <div class="nav-actions">
-  <a class="cart-link" href="<?=h(url('cart'))?>" title="Giỏ hàng">🛒 <span><?=cart_count()?></span></a>
-  <?php if(user()):?>
-  <?php if(user()['role']==='admin'):?><a class="btn btn-outline btn-sm" href="<?=h(url('admin_dashboard'))?>">Admin</a><?php endif;?>
-  <?php if(user()['role']==='vendor'):?><a class="btn btn-outline btn-sm" href="<?=h(url('vendor_dashboard'))?>">Kênh bán</a><?php endif;?>
-  <a class="user-pill" href="<?=h(url('my_orders'))?>"><?=h(user()['full_name'])?></a>
-  <form class="inline-form" method="post" action="<?=h(url('home'))?>"><?php csrf_field();?><input type="hidden" name="action" value="logout"><button class="btn btn-ghost btn-sm">Đăng xuất</button></form>
-  <?php else:?><a class="btn btn-ghost btn-sm" href="<?=h(url('login'))?>">Đăng nhập</a><a class="btn btn-primary btn-sm" href="<?=h(url('register'))?>">Đăng ký</a><?php endif;?>
-=======
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/css/chatbot.css?v=3">
 <?php if($curPage==='home'):?><script>document.documentElement.classList.add('js-3d');try{if(sessionStorage.getItem('3dph_intro_seen')==='1'||window.matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('intro-skip');}}catch(_){}</script><?php endif;?>
@@ -127,7 +107,6 @@ if ($authUser) {
    <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
    <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
   </button>
->>>>>>> origin/Chi-Bao
  </div>
 </header>
 <?php if($flash):?><div class="toast <?=($flash['type']??'')==='error'?'toast-error':''?>" id="toast"><?=h($flash['message'])?></div><?php endif;?>
